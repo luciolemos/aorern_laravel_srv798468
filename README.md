@@ -45,6 +45,17 @@ O cargo na diretoria pode conceder "operador" ou "gerente" (campo *Acesso ao pai
 
 **Fluxo da filiação:** pendente → (complementação ↔ pendente) → aprovada ou rejeitada. Na aprovação o sistema cria o associado (matrícula `SE-<ano NPOR><nº>`) e a conta de acesso com a senha escolhida no pedido. Cada decisão envia e-mail ao solicitante; falhas de envio aparecem no pedido.
 
+## Manuais
+
+- [`docs/manual-do-administrador.md`](docs/manual-do-administrador.md): uso do painel, para administradores leigos.
+- [`docs/identidade-visual.md`](docs/identidade-visual.md): cores, fontes, elementos gráficos, fotos e licenças.
+
+Os dois aparecem também dentro do painel, em **Administração → Manuais**.
+
+## E-mails
+
+Tema próprio em `resources/views/vendor/mail/html/themes/aorern.css` (config `mail.markdown.theme`), com cabeçalho só com o nome "AORE/RN" em estêncil. As fontes vêm de `public/fonts/email/` (com `.htaccess` liberando o uso por outros domínios); onde o programa de e-mail não carrega fontes da web (Gmail), valem as alternativas.
+
 ## Arquivos
 
 - `public/uploads/`: imagens enviadas (fora do git; incluir no backup).
@@ -60,3 +71,4 @@ O cargo na diretoria pode conceder "operador" ou "gerente" (campo *Acesso ao pai
 - **Não use `php artisan config:cache` enquanto rodar testes neste servidor**: com o config em cache, o
   `php artisan test` ignora o `phpunit.xml` e o `RefreshDatabase` apagaria o banco MySQL real.
 - Depois de atualizar o código: `composer install && npm run build && php artisan migrate --force && php artisan route:cache`.
+  As rotas ficam em cache: **página nova no painel só aparece depois do `route:cache`**.

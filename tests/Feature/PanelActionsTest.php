@@ -57,6 +57,23 @@ class PanelActionsTest extends TestCase
         $this->get('/painel/galeria/'.$album->id)->assertOk();
     }
 
+    public function test_manuals_page_shows_both_documents(): void
+    {
+        $this->actingAs($this->staff(UserRole::Operador));
+
+        $this->get('/painel/manuais')->assertOk()->assertSee('Manual do painel da AORE/RN');
+        $this->get('/painel/manuais?doc=identidade')->assertOk()->assertSee('Saira Stencil One');
+    }
+
+    public function test_secretary_email_links_to_existing_panel_page(): void
+    {
+        $application = $this->application();
+        $html = (new \App\Mail\MembershipUpdate($application, 'new', forSecretary: true))->render();
+
+        $this->assertStringContainsString('/painel/filiacoes/'.$application->id, $html);
+        $this->assertStringNotContainsString('membership-applications', $html);
+    }
+
     public function test_approve_action_from_panel(): void
     {
         Mail::fake();

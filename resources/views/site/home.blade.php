@@ -7,7 +7,7 @@
         <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
         <div class="container-site relative grid items-center gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:py-28">
             <div>
-                <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// Natal · Rio Grande do Norte · Desde o NPOR/16º BI Mtz</p>
+                <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// Natal · Rio Grande do Norte · Fundada em 1993</p>
                 <h1 class="stencil mt-5 text-5xl leading-[1.02] sm:text-7xl">
                     Oficiais<br>da Reserva<br><span class="text-gold-400">do Exército</span>
                 </h1>
@@ -20,8 +20,54 @@
                     <a href="{{ route('about') }}" class="btn-ghost-light px-6 py-3 text-base">Conheça a associação</a>
                 </div>
             </div>
-            <div class="hidden justify-center lg:flex">
-                <img src="{{ asset('images/brand/medalhao-800.webp') }}" alt="Selo da AORE/RN" class="w-full max-w-sm drop-shadow-2xl" width="384" height="384">
+            {{-- Ficha de identificação (dossiê). Alternativas guardadas em public/images:
+                 combatente-silhueta.svg (ilustração própria), grupo-de-combate.webp e combatente-infantaria.webp (DECEx, CC0)
+                 e combatente-selva.webp (Exército Brasileiro, CC BY 2.0 — exige crédito). --}}
+            <div class="hidden justify-end lg:flex">
+                <figure class="relative w-full max-w-lg">
+                    <div class="relative overflow-hidden bg-olive-950/80 px-9 pt-7 pb-8 shadow-2xl ring-1 ring-gold-500/30 backdrop-blur-sm">
+                        <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
+                        <span class="absolute top-0 left-0 size-6 border-t-2 border-l-2 border-gold-500"></span>
+                        <span class="absolute top-0 right-0 size-6 border-t-2 border-r-2 border-gold-500"></span>
+                        <span class="absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-gold-500"></span>
+                        <span class="absolute right-0 bottom-0 size-6 border-r-2 border-b-2 border-gold-500"></span>
+
+                        <div class="relative">
+                            <div class="flex items-center justify-between border-b border-gold-500/25 pb-3 font-mono text-[0.65rem] tracking-[0.2em] text-sand-300 uppercase">
+                                <span class="flex items-center gap-2"><span class="size-1.5 animate-pulse rounded-full bg-gold-500"></span> Ficha de identificação</span>
+                                <span>Nº 001/RN</span>
+                            </div>
+
+                            <p class="stencil mt-6 text-6xl leading-none text-white">AORE/RN</p>
+                            <p class="stencil mt-2 text-2xl text-gold-400">Fundada em 1993</p>
+                            <div class="gold-rule mt-5"></div>
+
+                            <dl class="mt-6 space-y-3 font-mono text-sm uppercase">
+                                @foreach ([
+                                    'Sede' => '16º BI Mtz · Tirol',
+                                    'Cidade' => 'Natal · RN',
+                                    'Origem' => 'NPOR',
+                                    'Quadro' => 'Oficiais R/2',
+                                    'Coord' => "05°47'S 035°12'W",
+                                ] as $label => $value)
+                                    <div class="flex items-baseline gap-3">
+                                        <dt class="tracking-[0.2em] text-sand-300">{{ $label }}</dt>
+                                        <span class="flex-1 translate-y-[-0.2rem] border-b border-dotted border-sand-300/40" aria-hidden="true"></span>
+                                        <dd class="tracking-wider text-white">{{ $value }}</dd>
+                                    </div>
+                                @endforeach
+                            </dl>
+
+                            <p class="mt-8 font-mono text-[0.6rem] leading-relaxed tracking-[0.25em] text-sand-300/60 uppercase">
+                                AORE-RN // 1993 // R-2<br>Classificação: ostensivo
+                            </p>
+                        </div>
+                    </div>
+                    <figcaption class="mt-3 flex justify-between font-mono text-[0.65rem] tracking-[0.2em] text-sand-300/80 uppercase">
+                        <span>// Ficha institucional</span>
+                        <span>Natal · RN</span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -128,12 +174,12 @@
     <section class="container-site mt-20">
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ([
-                ['slug' => 'selo', 'img' => 'images/brand/aore1.webp', 'label' => 'Selo institucional'],
-                ['slug' => 'cancao-aorern', 'img' => 'images/brand/medalhao-800.webp', 'label' => 'Canção da AORE/RN'],
-                ['slug' => 'npor-historico', 'img' => 'images/distintivo_npor1-820.webp', 'label' => 'História do NPOR'],
+                ['slug' => 'selo', 'icon' => 'heroicon-o-shield-check', 'label' => 'Selo institucional'],
+                ['slug' => 'cancao-aorern', 'icon' => 'heroicon-o-musical-note', 'label' => 'Canção da AORE/RN'],
+                ['slug' => 'npor-historico', 'icon' => 'heroicon-o-book-open', 'label' => 'História do NPOR'],
             ] as $item)
                 <a href="{{ route('institutional.show', $item['slug']) }}" class="card group flex items-center gap-5 p-5 transition hover:border-olive-300 hover:shadow-md">
-                    <img src="{{ asset($item['img']) }}" alt="" class="size-16 object-contain" loading="lazy">
+                    <span class="flex size-14 shrink-0 items-center justify-center rounded-sm bg-olive-800 text-gold-400 ring-1 ring-gold-500/30 transition group-hover:bg-olive-700">@svg($item['icon'], 'size-7')</span>
                     <span>
                         <span class="block font-display text-xl font-bold tracking-[0.12em] text-olive-900 uppercase">{{ $item['label'] }}</span>
                         <span class="text-sm text-olive-600 group-hover:underline">Saiba mais</span>

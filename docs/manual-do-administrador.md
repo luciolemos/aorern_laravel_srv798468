@@ -1,0 +1,302 @@
+# Manual do painel da AORE/RN
+
+Este manual explica, passo a passo, como usar o painel administrativo do site da AORE/RN. Não é preciso saber nada de informática além de usar um navegador e o celular.
+
+> **Endereço do painel:** `https://srv798468.hstgr.cloud/aorern-laravel/painel`
+> O site público fica no mesmo endereço, sem o `/painel` no fim.
+
+---
+
+## 1. Primeiro acesso
+
+### 1.1 O que você precisa
+
+- O **e-mail** e a **senha** da sua conta. Quem cria as contas é o administrador.
+- Um **celular** com um aplicativo autenticador instalado: **Google Authenticator**, **Microsoft Authenticator** ou **Authy**. São gratuitos na loja de aplicativos.
+
+### 1.2 Entrando pela primeira vez
+
+1. Abra o endereço do painel e digite seu e-mail e senha.
+2. O painel mostra um **QR code**, o quadrado de pontinhos.
+3. No celular, abra o aplicativo autenticador, toque em **"+"** ou **"Adicionar conta"** e aponte a câmera para o QR code.
+4. O aplicativo passa a mostrar um **código de 6 números**, que muda a cada 30 segundos. Digite esse código no painel.
+5. O painel mostra os **códigos de recuperação**. **Guarde-os em lugar seguro**: imprima ou anote num caderno. Eles servem para entrar se você perder o celular.
+
+### 1.3 Nas próximas vezes
+
+Digite e-mail e senha. Depois, abra o aplicativo no celular e digite o código de 6 números que aparece para "AORE/RN".
+
+> **Por que esse código?** O painel guarda dados pessoais e documentos dos associados. O código no celular garante que, mesmo que alguém descubra sua senha, não conseguirá entrar sem o seu aparelho.
+
+### 1.4 Perdi o celular ou troquei de aparelho
+
+- Use um dos **códigos de recuperação** no lugar do código de 6 números. Cada código só funciona uma vez.
+- Sem os códigos, peça ao **administrador** para **zerar a verificação em duas etapas** da sua conta (seção 10). No próximo acesso o painel mostra um novo QR code.
+
+### 1.5 Esqueci a senha
+
+Na tela de login do painel, clique em **"Esqueceu sua senha?"** e informe seu e-mail. Chega uma mensagem com um link para criar uma nova senha.
+
+### 1.6 Atenção: dois logins diferentes
+
+| Endereço | Para quem | Leva para |
+|---|---|---|
+| `/painel/login` | Diretoria e equipe | Este painel |
+| `/entrar` | Associados | Área do associado e carteirinha digital |
+
+Se alguém da equipe usar o login do site (`/entrar`), o sistema mostra o aviso **"Equipe da diretoria: entre pelo painel"** e manda a pessoa para o login do painel.
+
+---
+
+## 2. Perfis de acesso
+
+Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
+
+| Perfil | O que pode fazer |
+|---|---|
+| **Administrador** | Tudo, inclusive criar contas, trocar perfis e zerar a verificação em duas etapas. |
+| **Gerente** | Conteúdo do site, associados, filiações e diretoria. Publica notícias. |
+| **Operador** | Escreve notícias e cuida da galeria, documentos e patrocinadores. Só **consulta** associados e filiações. As notícias dele passam pela revisão de um gerente. |
+| **Associado** | Não entra no painel. Usa apenas a área do associado no site. |
+
+> **Diretoria ganha acesso automaticamente.** Quando um associado ocupa um cargo da diretoria num mandato **em exercício**, ele recebe o perfil definido para o cargo (gerente ou operador). Quando o mandato termina, a conta volta a ser de associado. O perfil de administrador nunca é alterado automaticamente.
+
+---
+
+## 3. Conhecendo a tela
+
+- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Conteúdo do site** e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
+- **Barra superior:** a busca rápida e, no canto direito, o seu **avatar**. Clicando nele: **Meu perfil e segurança**, **Ver o site** e **Sair**.
+- **Página inicial do painel:** quatro números de resumo e a lista dos aniversariantes do mês:
+  - **Filiações em análise:** pedidos esperando decisão.
+  - **Associados ativos.**
+  - **Notícias em revisão:** textos de operadores esperando publicação.
+  - **Mensagens não lidas:** recebidas pelo formulário de contato.
+
+### Botões e símbolos comuns
+
+- **Nova / Novo** (canto superior direito de uma lista): cria um registro.
+- **Lápis ou "Editar":** abre o registro para alterar.
+- **Três pontinhos (⋮):** mais ações daquela linha, como publicar, devolver ou apagar.
+- **Funil:** filtros da lista.
+- **Lupa:** busca por nome, título etc.
+- **Salvar:** grava as alterações. **Sempre clique em Salvar antes de sair da página.**
+
+---
+
+## 4. Filiações (pedidos de novos associados)
+
+Menu **Associados → Filiações**.
+
+Quem quer se associar preenche o formulário **"Filie-se"** no site, com dados pessoais, dados militares e documentos. O pedido chega aqui e a secretaria recebe um e-mail **"Nova solicitação de filiação"**.
+
+### 4.1 As abas
+
+- **Em análise:** pedidos pendentes ou aguardando complementação. **É aqui que se trabalha.**
+- **Aprovadas**, **Rejeitadas** e **Todas:** histórico.
+
+### 4.2 Analisando um pedido
+
+1. Clique no nome do solicitante para abrir o pedido.
+2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba).
+3. No alto da página, escolha uma das três decisões:
+
+| Botão | Quando usar | O que acontece |
+|---|---|---|
+| **Aprovar** | Está tudo certo. | Escolha a **categoria de sócio**. Se quiser, escreva uma mensagem de boas-vindas. O sistema **cria o associado** com matrícula no formato **SE-AAAANN** (ano do NPOR + número), **cria a conta** dele com a senha que ele escolheu no formulário e manda o **e-mail de boas-vindas**. |
+| **Pedir complementação** | Falta algum documento ou dado. | Escreva **o que falta**. O solicitante recebe um e-mail e completa pelo site, em "Acompanhar filiação". Quando ele responde, o pedido volta para "Em análise" e a secretaria recebe o e-mail **"Filiação complementada"**. |
+| **Rejeitar** | O pedido não pode ser aceito. | Se quiser, escreva o **motivo**, que vai no e-mail ao solicitante. |
+
+> Só **gerentes** e **administradores** veem esses botões. Operadores apenas consultam.
+
+---
+
+## 5. Associados
+
+Menu **Associados → Associados**.
+
+### 5.1 Lista e busca
+
+Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Provisório, Efetivo, Honorário, Fundador, Benemérito, Veterano, Aluno), **situação** (Ativo, Licenciado, Desligado, Falecido) e **ano do NPOR**.
+
+> A lista abre mostrando **só os associados ativos**. Para ver licenciados, desligados ou falecidos, mude o filtro **Situação**.
+
+### 5.2 Cadastrar um associado sem pedido de filiação
+
+Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo. Se deixar a **matrícula** em branco, o sistema gera uma automaticamente a partir do ano do NPOR.
+
+A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
+
+### 5.3 Mudar a categoria
+
+As mudanças de categoria seguem uma regra:
+
+- **Provisório** pode ir para qualquer categoria.
+- **Efetivo** pode ir para Honorário, Fundador, Benemérito ou Veterano.
+- **Aluno** só pode ir para Efetivo.
+
+### 5.4 Dar acesso ao site a um associado antigo
+
+Associados cadastrados à mão não têm conta. Abra o associado e clique em **Criar acesso**. Informe o e-mail e uma **senha provisória** de pelo menos 8 caracteres, e passe esses dados ao associado.
+
+### 5.5 Carteirinha digital
+
+Dentro do cadastro do associado, na parte **Carteirinhas**:
+
+- **Emitir carteirinha:** gera uma carteirinha nova com **QR code** de validação. Se havia uma anterior, ela é revogada automaticamente.
+- **Revogar:** cancela a carteirinha, por exemplo em caso de desligamento. É preciso informar o motivo.
+- **Abrir validação:** mostra a página pública que aparece quando alguém lê o QR code.
+
+O associado vê e baixa a carteirinha na área dele no site.
+
+---
+
+## 6. Diretoria
+
+### 6.1 Cargos
+
+Menu **Diretoria → Cargos**. Lista os cargos (Presidente, Vice-presidente, Secretário, Conselho Fiscal etc.) e, para cada um, **qual perfil do painel** quem o ocupa recebe (**gerente**, **operador** ou nenhum).
+
+### 6.2 Mandatos
+
+Menu **Diretoria → Mandatos**.
+
+1. Clique em **Novo mandato** e informe o período (início e fim).
+2. Na parte **Membros**, inclua quem ocupa cada cargo, escolhendo o associado e o cargo.
+3. Marque o mandato como **em exercício**. **Só um mandato fica em exercício por vez**: marcar um novo encerra o anterior.
+
+A página **Diretoria** do site mostra automaticamente o mandato em exercício, e os acessos ao painel são ajustados sozinhos (seção 2).
+
+---
+
+## 7. Conteúdo do site
+
+### 7.1 Notícias
+
+Menu **Conteúdo do site → Notícias**.
+
+**Escrever uma notícia:**
+
+1. Clique em **Nova notícia**.
+2. Preencha o **título** e o **texto**. O texto aceita negrito, listas, links e imagens.
+3. Se quiser, escreva um **resumo**, que aparece na lista de notícias e quando o link é compartilhado. Em branco, o sistema usa o começo do texto.
+4. Envie uma **imagem de capa** horizontal (formato 16:9, com pelo menos 1200 pixels de largura).
+5. Escolha a **categoria** e a **situação**, e clique em **Salvar**.
+
+**Situações de uma notícia:**
+
+| Situação | Significado |
+|---|---|
+| **Rascunho** | Ainda em edição. Não aparece no site. |
+| **Em revisão** | O autor (operador) terminou. Espera um gerente publicar. |
+| **Publicada** | Está no site. |
+| **Devolvida** | O gerente pediu ajustes. A observação aparece na notícia. |
+
+**Para operadores:** quando terminar, mude a situação para **"Em revisão"** e salve. Um gerente vai publicar ou devolver com observações.
+
+**Para gerentes e administradores**, pelo menu **⋮** da linha:
+
+- **Publicar:** coloca no ar. Uma **data de publicação futura** agenda a notícia.
+- **Devolver ao autor:** escreva o que ajustar.
+- **Despublicar:** tira do site e a notícia volta a rascunho.
+- **Destaque na página inicial:** a notícia aparece com destaque no início do site.
+
+> Depois de publicada, **evite mudar o endereço (identificador)** da notícia: links já compartilhados no WhatsApp deixam de funcionar.
+
+### 7.2 Categorias de notícias
+
+Menu **Conteúdo do site → Categorias**. Crie ou renomeie as categorias, como "Eventos" ou "Comunicados", e escolha a cor da etiqueta. Também é possível criar uma categoria direto na tela da notícia.
+
+### 7.3 Galeria de fotos
+
+Menu **Conteúdo do site → Galeria**.
+
+1. **Novo álbum:** informe o nome, a data do evento e uma descrição curta.
+2. Salve e, na parte **Fotos**, clique em **Enviar fotos**. Dá para mandar **até 40 fotos de uma vez**, com até 4 MB cada. O sistema reduz e otimiza as imagens sozinho.
+3. Em cada foto, você pode escrever uma **legenda**.
+4. A opção **Publicado no site** já vem ligada. Desligue enquanto o álbum não estiver pronto. Na lista de álbuns, a chave **No site** liga e desliga rapidamente.
+
+### 7.4 Documentos oficiais
+
+Menu **Conteúdo do site → Documentos**. Estatuto, atas, regimentos etc. Envie o **arquivo** (PDF, imagem ou Word, até 20 MB) **ou** informe um **link externo**. Escolha o **tipo** e a **data do documento**. Os documentos aparecem em **Institucional → Documentos** no site.
+
+### 7.5 Patrocinadores e apoiadores
+
+Menu **Conteúdo do site → Patrocinadores**. Nome, logotipo e site. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
+
+### 7.6 Mensagens do formulário de contato
+
+Menu **Conteúdo do site → Mensagens**.
+
+- As mensagens **não lidas** aparecem em **negrito**. Ao abrir, passam a lidas.
+- **Responder por e-mail** abre o seu programa de e-mail já com o destinatário e o assunto preenchidos.
+- O filtro **Lidas / Não lidas** ajuda a organizar.
+
+---
+
+## 8. Imagens: dicas rápidas
+
+- **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
+- **Foto de associado:** quadrada, rosto no centro, fundo neutro.
+- **Logotipo de patrocinador:** fundo transparente.
+- **Não use fotos de internet sem permissão.** Fotos de tropa devem ser do **Exército Brasileiro**, com licença livre (veja o manual de identidade visual).
+- O sistema converte e reduz as imagens automaticamente. Não é preciso editar antes.
+
+---
+
+## 9. Meu perfil e segurança
+
+Clique no seu avatar (canto superior direito) → **Meu perfil e segurança**. Ali você:
+
+- muda **nome**, **e-mail** e **foto**;
+- troca a **senha** (digite a atual e a nova duas vezes);
+- vê ou gera novos **códigos de recuperação** da verificação em duas etapas.
+
+---
+
+## 10. Usuários (somente administrador)
+
+Menu **Administração → Usuários**.
+
+- **Novo usuário:** nome, e-mail, senha e **perfil** (seção 2).
+- **Conta ativa:** desligue para **bloquear** o acesso de alguém sem apagar a conta. A pessoa deixa de entrar no site e no painel.
+- **Zerar 2FA:** use quando a pessoa perdeu o celular e os códigos de recuperação. No próximo acesso, ela cadastra o aplicativo de novo.
+- A coluna **Último acesso** mostra quando a pessoa entrou pela última vez.
+
+> **Lembre-se:** membros da diretoria em exercício recebem o perfil do cargo automaticamente. Não é preciso mudar o perfil deles à mão.
+
+---
+
+## 11. E-mails que o sistema envia
+
+Todos saem do endereço oficial **aorern.oficial@gmail.com**, com a identidade visual da AORE/RN.
+
+| Quando | Para quem | Assunto |
+|---|---|---|
+| Alguém pede filiação | Solicitante | Confirmação de recebimento |
+| Alguém pede filiação | Secretaria | Nova solicitação de filiação |
+| A secretaria pede complementação | Solicitante | O que falta enviar |
+| O solicitante complementa | Secretaria | Filiação complementada |
+| A filiação é aprovada | Novo associado | Boas-vindas, matrícula e como entrar |
+| A filiação é rejeitada | Solicitante | Comunicação da decisão |
+| Alguém usa "Esqueceu sua senha?" | A própria pessoa | Link para nova senha |
+
+Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lixo eletrônico**.
+
+---
+
+## 12. Problemas comuns
+
+| Problema | O que fazer |
+|---|---|
+| "Código inválido" ao entrar | Confira se a **hora do celular** está automática (Configurações → Data e hora). Digite o código antes que ele mude. |
+| Não vejo um menu que outra pessoa vê | Seu perfil não dá acesso. Fale com o administrador. |
+| Não consigo editar um associado ou filiação | Operadores só consultam. Peça a um gerente. |
+| A notícia não aparece no site | Confira se a situação é **Publicada** e se a data de publicação não está no futuro. |
+| A imagem não sobe | Confira o tamanho: até 4 MB por foto. Tente uma foto menor. |
+| O painel pede login toda hora | Marque **"Lembre de mim"** na tela de login (não faça isso em computador compartilhado). |
+| Saí sem salvar | As alterações se perdem. Sempre clique em **Salvar**. |
+
+---
+
+*Dúvidas que este manual não responde: fale com o administrador do sistema.*

@@ -28,11 +28,11 @@
     --aore-mono: 'Share Tech Mono', ui-monospace, monospace;
     --aore-display: 'Saira Condensed', 'Saira Variable', sans-serif;
     --aore-stencil: 'Saira Stencil One', 'Saira Condensed', sans-serif;
-    --aore-olive-950: #161d0b;
-    --aore-olive-900: #1f2812;
-    --aore-sand-50: #f7f5ef;
+    --aore-olive-950: #14180c;
+    --aore-olive-900: #262e17;
+    --aore-sand-50: #f8f6ef;
     --aore-gold: #c9a227;
-    --aore-gold-light: #e3c766;
+    --aore-gold-light: #ecd486;
 }
 
 /* ---------- Base ---------- */
@@ -56,7 +56,7 @@
     font-size: 0.58rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #6f8650;
+    color: #6a7a3b;
 }
 .dark .aore-brand-name,
 .fi-topbar .aore-brand-name,
@@ -123,7 +123,7 @@
     border-left: 2px solid transparent;
 
     & > .fi-icon {
-        color: #a9b88a !important;
+        color: #a6b27a !important;
     }
 }
 .fi-sidebar-item-label {
@@ -226,8 +226,10 @@
 
 /* Cantoneiras nas seções e widgets */
 .fi-section,
-.fi-wi-stats-overview-stat {
-    --corner: #6f8650;
+.fi-wi-stats-overview-stat,
+.fi-simple-main {
+    /* mesma cantoneira do utilitário .card do site (resources/css/app.css) */
+    --corner: #6a7a3b;
     background-image:
         linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
         linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
@@ -252,9 +254,6 @@
     background-size: cover, 2.5rem 2.5rem, 2.5rem 2.5rem;
     background-position: center;
 }
-.fi-simple-main {
-    border-top: 3px solid var(--aore-gold);
-}
 .fi-simple-header-heading {
     font-family: var(--aore-stencil);
     font-weight: 400;
@@ -264,4 +263,54 @@
 }
 .dark .fi-simple-header-heading {
     color: #fff;
+}
+
+/* Telas simples (login, 2FA, senha): só o nome, sem o selo */
+.fi-simple-layout .aore-brand-seal {
+    display: none;
+}
+
+/* Cartão do login igual ao .card do site: canto reto e borda areia fina */
+.fi-simple-main {
+    border-radius: 2px !important;
+    border: 1px solid #e2dac2;
+    --tw-ring-color: transparent;
+}
+
+/* Página de manuais (docs/*.md) */
+.aore-manual h1,
+.aore-manual h2,
+.aore-manual h3 {
+    font-family: var(--aore-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--aore-olive-950);
+}
+.dark .aore-manual h1,
+.dark .aore-manual h2,
+.dark .aore-manual h3 {
+    color: #fff;
+}
+.aore-manual h2 {
+    border-bottom: 2px solid var(--aore-gold);
+    padding-bottom: 0.35rem;
+}
+.aore-manual table {
+    width: 100%;
+    font-size: 0.875rem;
+}
+.aore-manual th {
+    font-family: var(--aore-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+}
+.aore-manual blockquote {
+    border-left: 4px solid var(--aore-gold);
+    background: var(--aore-sand-50);
+    padding: 0.5rem 1rem;
+    font-style: normal;
+}
+.dark .aore-manual blockquote {
+    background: rgb(255 255 255 / 0.04);
 }

@@ -44,7 +44,6 @@
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="container-site flex h-16 items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/brand/medalhao-800.webp') }}" alt="" class="size-11 drop-shadow" width="44" height="44">
                 <span class="leading-tight">
                     <span class="block font-stencil text-2xl tracking-wider">AORE/RN</span>
                     <span class="hidden font-mono text-[0.62rem] tracking-[0.18em] text-sand-300 uppercase sm:block">Oficiais da Reserva do Exército · RN</span>
@@ -111,7 +110,6 @@
         <div class="container-site relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
             <div class="lg:col-span-2">
                 <div class="flex items-center gap-4">
-                    <img src="{{ asset('images/brand/medalhao-800.webp') }}" alt="Selo da AORE/RN" class="size-20" width="80" height="80" loading="lazy">
                     <div>
                         <p class="font-stencil text-3xl tracking-wider text-white">AORE/RN</p>
                         <p class="max-w-sm text-sm text-sand-300">{{ config('site.name') }}</p>

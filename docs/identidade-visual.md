@@ -1,0 +1,214 @@
+# Identidade visual da AORE/RN — "militar moderno"
+
+Guia de referência para quem produz material da AORE/RN: site, painel, e-mails, cartazes, posts em redes sociais e apresentações. A ideia é que tudo pareça vir da mesma instituição: **sóbrio, militar e atual**.
+
+> **Princípio:** verde de campanha, dourado de insígnia, letras de estêncil e linhas retas. Pouco enfeite, nada de brilho ou degradê colorido.
+
+---
+
+## 1. Nome e marca
+
+- **Sigla:** **AORE/RN**, sempre em maiúsculas, com barra e sem espaços.
+- **Nome completo:** Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.
+- **Assinatura curta:** "Oficiais da Reserva do Exército · RN".
+- **Fundação:** 1993.
+
+### Marca nominal (preferencial)
+
+No site, no painel e nos e-mails, a marca é **só o texto "AORE/RN" em Saira Stencil One**, sem símbolo. Assim fica limpa e legível em qualquer tamanho.
+
+| Fundo escuro (verde) | Fundo claro (branco ou areia) |
+|---|---|
+| "AORE/RN" em **branco** | "AORE/RN" em **verde-oliva 950** |
+| Assinatura em **dourado claro**, fonte mono | Assinatura em **verde-oliva 500**, fonte mono |
+
+### Brasão e medalhão
+
+O brasão (elmo, escudo "NATAL", faixa "1993") e o medalhão circular são **símbolos institucionais**. Use-os em documentos oficiais, timbre, diplomas e na página "Selo institucional". **Não** use como logotipo no topo de telas e e-mails: os arquivos atuais são ilustrações detalhadas e perdem qualidade quando pequenos.
+
+> **Recomendação:** encomendar a um designer uma versão vetorial simplificada do brasão (poucas cores, traço limpo). Com ela, o símbolo pode voltar a acompanhar a marca.
+
+O **distintivo do NPOR** pertence ao NPOR, não à AORE/RN. Use-o só em conteúdos sobre o NPOR, como a página "História do NPOR".
+
+---
+
+## 2. Cores
+
+### Verde-oliva (cor principal)
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Oliva 950 | `#14180C` | Cabeçalho, rodapé, fundos escuros, títulos sobre fundo claro |
+| Oliva 900 | `#262E17` | Topo das páginas, faixa do e-mail, menu do painel |
+| Oliva 800 | `#343F1E` | Quadrados dos ícones |
+| Oliva 700 | `#435325` | **Botões principais** |
+| Oliva 600 | `#556B2F` | Cor de destaque do painel |
+| Oliva 500 | `#6A7A3B` | **Cantoneiras dos cartões**, textos de apoio |
+
+### Dourado (destaque, com moderação)
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Ouro 300 | `#ECD486` | Textos de apoio sobre fundo escuro |
+| Ouro 400 | `#DFBD4F` | Destaques sobre fundo escuro (ex.: "do Exército" no título) |
+| Ouro 500 | `#C9A227` | Botão "Filie-se", filetes, cantoneiras das molduras escuras |
+
+### Areia (fundos e bordas)
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Areia 50 | `#F8F6EF` | **Fundo geral** do site e do e-mail (no lugar do branco puro) |
+| Areia 200 | `#E2DAC2` | Bordas finas dos cartões |
+| Areia 300 | `#CFC29C` | Textos secundários sobre fundo escuro |
+
+### Proporção sugerida
+
+**60 %** areia ou branco · **30 %** verde-oliva · **10 %** dourado.
+O dourado é como a insígnia na farda: **pouco e no lugar certo**.
+
+### Evite
+
+- Verde-limão, verde-bandeira saturado ou verde "neon".
+- Dourado em grandes áreas ou em texto corrido longo.
+- Texto dourado sobre fundo claro (pouco contraste).
+- Preto puro (`#000`). Use o oliva 950.
+
+---
+
+## 3. Tipografia
+
+Todas as fontes são livres (licença Open Font License) e estão incluídas no próprio site.
+
+| Fonte | Papel | Onde usar |
+|---|---|---|
+| **Saira Stencil One** | Impacto | Marca "AORE/RN", títulos grandes de página, chamadas de cartaz. **Sempre em maiúsculas.** |
+| **Saira Condensed** (600 e 700) | Comando | Menu, botões, títulos de seção e de cartão, rótulos de formulário. **Maiúsculas com espaçamento entre letras.** |
+| **Saira** | Leitura | Texto corrido, parágrafos, descrições. Normal, sem maiúsculas. |
+| **Share Tech Mono** | Código | Etiquetas de seção, datas, matrículas, coordenadas, rodapé. Maiúsculas e espaçada. |
+
+### Exemplos de aplicação
+
+- Título de página: **OFICIAIS DA RESERVA** (Stencil)
+- Título de seção: **CAMARADAGEM** (Condensed 700, espaçamento largo)
+- Etiqueta de seção: `// 01 · COMUNICAÇÃO` (Mono, dourado)
+- Dado técnico: `MATRÍCULA SE-200815` · `05°47'S 035°12'W` (Mono)
+
+### Regras
+
+- No máximo **duas fontes** no mesmo bloco de texto.
+- **Nunca** use Stencil em texto corrido: cansa a leitura.
+- Para programas sem essas fontes (Word, PowerPoint), use as alternativas: **Arial Narrow** para Condensed, **Arial** para Saira e **Courier New** para Mono. Para o Stencil, instale a fonte gratuita do Google Fonts.
+
+---
+
+## 4. Elementos gráficos
+
+### Cantoneiras
+
+São a "assinatura" visual. Há **dois estilos**, cada um com seu lugar:
+
+| Estilo | Onde | Como é |
+|---|---|---|
+| **Cartão claro** | Cartões brancos: pilares, atalhos, formulários, logins do site e do painel | Cantoneira **verde-oliva 500**, **dentro** do cartão, com 12 px de comprimento e 2 px de espessura; borda areia 200 fina; cantos retos |
+| **Moldura escura** | Destaques sobre fundo verde (ex.: ficha de identificação na página inicial) | Cantoneira **dourada** maior, **para fora** da moldura |
+
+### Filete dourado com losango
+
+Linha dourada curta terminada em losango, logo abaixo de títulos grandes. Marca o fim do título e o início do texto.
+
+### Numeração de seções
+
+Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o tom de "relatório" ou "ordem de operações".
+
+### Carta topográfica e grade tática
+
+- **Curvas de nível** douradas e bem suaves (cerca de 18 % de opacidade) sobre o verde escuro, no topo das páginas, no rodapé e nas telas de login.
+- **Grade tática:** linhas finas a cada 48 px, quase invisíveis.
+- Nunca sobre fundo claro nem atrás de texto longo.
+
+### Cantos
+
+**Retos** ou quase retos (2 px). Nada de cantos muito arredondados ou "pílulas".
+
+### Ícones
+
+Traço fino, monocromáticos (conjunto Heroicons "outline"). Em **dourado dentro de um quadrado verde-oliva 800**.
+
+---
+
+## 5. Fotografia e ilustração
+
+### Fotos de tropa
+
+- Devem mostrar o **Exército Brasileiro**: camuflado, armamento e bandeira nacionais. **Não use** fotos genéricas de bancos de imagem com tropas estrangeiras.
+- Prefira cenas de **campo, instrução e formação**, sem rostos muito em destaque.
+- **Tratamento:** leve sépia, um pouco menos de saturação e mais contraste, para conversar com o verde-oliva.
+
+### Licenças: use só imagens com permissão
+
+| Fonte | Licença | Crédito |
+|---|---|---|
+| Fotos dos próprios associados e eventos da AORE/RN | Da associação | "Foto: AORE/RN" |
+| DECEx / Exército no Wikimedia Commons (licença CC0) | Domínio público | Opcional, recomendado: "Foto: DECEx · Exército Brasileiro" |
+| Perfil oficial do Exército no Flickr (licença CC BY 2.0) | Livre **com crédito** | **Obrigatório:** "Foto: Exército Brasileiro · CC BY 2.0" |
+| Qualquer outra | Verificar foto a foto | Na dúvida, **não use** |
+
+Imagens já aprovadas e guardadas no site (`public/images`):
+
+- `grupo-de-combate.webp` e `combatente-infantaria.webp` (DECEx, CC0);
+- `combatente-selva.webp` (Exército Brasileiro, CC BY 2.0, exige crédito);
+- `combatente-silhueta.svg` (ilustração própria, sem restrição).
+
+### Fotos de pessoas
+
+Retrato de associado (carteirinha): **quadrado**, rosto centralizado, fundo neutro e boa luz.
+
+---
+
+## 6. Tom de voz
+
+- **Direto e respeitoso**, como uma boa comunicação militar: frases curtas, voz ativa.
+- Trate o leitor por **"você"**. Em comunicações formais, use "o(a) associado(a)".
+- Use os **postos e graduações** por extenso ou na forma abreviada oficial (Asp Of, 2º Ten, Cap…).
+- **Evite** jargão excessivo, exclamações em série e letras maiúsculas para "gritar".
+- Lemas e chamadas curtas combinam com a identidade: "Prontos para servir", "Apresente-se".
+
+---
+
+## 7. Aplicações
+
+### Site
+
+Fundo areia, cabeçalho e rodapé verde-oliva 950 com filete dourado, títulos em Stencil e cartões com cantoneiras.
+
+### Painel administrativo
+
+Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em dourado, títulos em Condensed maiúsculo e cartões com cantoneiras.
+
+### E-mails
+
+- Cabeçalho em faixa verde-oliva 900 com filete dourado e **"AORE/RN" em Stencil, sem símbolo**.
+- Corpo em cartão branco sobre fundo areia. Títulos em Condensed maiúsculo com sublinhado dourado. Botões verde-oliva em maiúsculas.
+- Rodapé em fonte mono.
+
+> Alguns programas de e-mail, como o **Gmail**, não carregam fontes da internet. Neles o e-mail aparece com fontes parecidas (Arial Narrow ou Arial), mantendo cores e estrutura. O Apple Mail, o iPhone e o Thunderbird mostram as fontes originais.
+
+### Redes sociais e cartazes
+
+- Fundo verde-oliva 950 ou 900, com curvas de nível suaves.
+- Título em Stencil branco, com uma palavra-chave em dourado.
+- Etiqueta mono no alto (ex.: `// EVENTO · 12 OUT 2026`).
+- Marca "AORE/RN" em Stencil no canto inferior.
+
+---
+
+## 8. Arquivos de referência no projeto
+
+| Item | Arquivo |
+|---|---|
+| Cores, fontes e componentes do site | `resources/css/app.css` |
+| Tema do painel | `resources/css/filament/admin/theme.css` |
+| Tema dos e-mails | `resources/views/vendor/mail/html/themes/aorern.css` |
+| Textura topográfica | `resources/images/textura-topografica.svg` |
+| Fontes para e-mail | `public/fonts/email/` |
+| Brasão, medalhão, timbre e manual antigo | `public/images/brand/` |

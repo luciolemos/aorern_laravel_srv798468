@@ -59,8 +59,8 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 // Mesma escala verde-oliva do site (resources/css/app.css); o gerador do Filament saía verde-limão.
                 'primary' => [
-                    50 => '#f5f7f0', 100 => '#e8eddc', 200 => '#d2dcbb', 300 => '#b2c38f', 400 => '#8fa565',
-                    500 => '#6f8650', 600 => '#556b2f', 700 => '#445626', 800 => '#374420', 900 => '#2c361b', 950 => '#161d0b',
+                    50 => '#f3f4ec', 100 => '#e3e7d2', 200 => '#c8d0aa', 300 => '#a6b27a', 400 => '#85934f',
+                    500 => '#6a7a3b', 600 => '#556b2f', 700 => '#435325', 800 => '#343f1e', 900 => '#262e17', 950 => '#14180c',
                 ],
                 'gray' => Color::Stone,
             ])

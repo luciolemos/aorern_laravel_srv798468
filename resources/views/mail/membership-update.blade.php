@@ -64,7 +64,7 @@ Se tiver dúvidas, responda este e-mail ou fale com a secretaria pelo site.
 
 **{{ $a->name }}** ({{ $a->rank }} {{ $a->war_name }}, NPOR {{ $a->npor_year }}) pediu filiação.
 
-<x-mail::button :url="url('/painel/membership-applications/'.$a->id)">Analisar no painel</x-mail::button>
+<x-mail::button :url="\App\Filament\Resources\MembershipApplications\MembershipApplicationResource::getUrl('view', ['record' => $a], panel: 'admin')">Analisar no painel</x-mail::button>
 @break
 
 @case('complemented')
@@ -72,7 +72,7 @@ Se tiver dúvidas, responda este e-mail ou fale com a secretaria pelo site.
 
 **{{ $a->name }}** respondeu ao pedido de complementação. O pedido voltou para a fila como pendente.
 
-<x-mail::button :url="url('/painel/membership-applications/'.$a->id)">Analisar no painel</x-mail::button>
+<x-mail::button :url="\App\Filament\Resources\MembershipApplications\MembershipApplicationResource::getUrl('view', ['record' => $a], panel: 'admin')">Analisar no painel</x-mail::button>
 @break
 @endswitch
 
