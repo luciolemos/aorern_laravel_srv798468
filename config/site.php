@@ -1,0 +1,35 @@
+<?php
+
+/*
+ * Dados institucionais da AORE/RN usados no site, no painel e nos e-mails.
+ * Contatos vêm do .env (SITE_*) para mudar sem mexer no código.
+ */
+return [
+    'short_name' => 'AORE/RN',
+    'name' => 'Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte',
+    'tagline' => 'Camaradagem, tradição e serviço à Pátria',
+    'description' => 'A AORE/RN congrega os Oficiais da Reserva do Exército formados pelo NPOR no Rio Grande do Norte, preservando tradições, fortalecendo a camaradagem e promovendo a valorização cívica dos oficiais R/2.',
+
+    'contact' => [
+        'phone_display' => env('SITE_PHONE_DISPLAY', '+55 84 98806-1000'),
+        'whatsapp' => env('SITE_WHATSAPP', '5584988061000'),
+        'whatsapp_message' => env('SITE_WHATSAPP_MESSAGE', 'Olá! Como faço para me filiar à AORE/RN?'),
+        'email' => env('SITE_EMAIL', 'aorern.comunicacao@gmail.com'),
+        'email_secondary' => env('SITE_EMAIL_SECONDARY', 'aorern.oficial@gmail.com'),
+        'address' => [
+            env('SITE_ADDRESS_LINE_1', '16º Batalhão de Infantaria Motorizado'),
+            env('SITE_ADDRESS_LINE_2', 'Bairro Tirol, Natal/RN'),
+        ],
+        'instagram' => env('SITE_INSTAGRAM', 'https://www.instagram.com/aore.rn/'),
+    ],
+
+    // Quem recebe o aviso de cada nova solicitação de filiação e de cada mensagem de contato.
+    'membership_email' => env('SITE_MEMBERSHIP_EMAIL', env('SITE_EMAIL', 'aorern.oficial@gmail.com')),
+    'contact_email' => env('SITE_CONTACT_EMAIL', env('SITE_EMAIL', 'aorern.comunicacao@gmail.com')),
+
+    // Opções do formulário de filiação.
+    'ranks' => ['Gen Ex', 'Gen Div', 'Gen Bda', 'Cel', 'Ten Cel', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'Al CPOR', 'Al NPOR', 'Al CFGS', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd'],
+    'default_rank' => 'Asp Of',
+    'branches' => ['Infantaria', 'Artilharia', 'Cavalaria', 'Engenharia', 'Comunicações', 'Aviação', 'Quadro de Material Bélico', 'Quadro de Engenheiros Militares', 'Serviço de Saúde', 'Serviço de Intendência', 'Quadro Complementar de Oficiais', 'Serviço de Assistência Religiosa'],
+    'states' => ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'],
+];

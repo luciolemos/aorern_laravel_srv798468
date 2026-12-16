@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\DigitalCardStatus;
+use App\Enums\MemberCategory;
+use App\Enums\MemberStatus;
+use App\Models\Concerns\DeletesReplacedUploads;
+use App\Models\Concerns\OptimizesUploads;
+use App\Support\Cpf;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
+
+/** Associado da AORE/RN (quadro social). */
+class Member extends Model
+{
+    use DeletesReplacedUploads, OptimizesUploads;
+
+    protected $guarded = ['id'];
+
+    /** @var list<string> */
+    protected array $uploadColumns = ['photo'];
+
+    /** @var array<string, array{0:int,1:?int,2:bool}> */
+    protected array $uploadSizes = ['photo' => [480, 480, true]];
+
+    protected function casts(): array
+    {
+        return [
+            'birth_date' => 'date',
+            'joined_on' => 'date',
+            'category' => MemberCategory::class,
+            'status' => MemberStatus::class,
+        ];
+    }
+
+    protected function cpf(): Attribute
+    {
+        return Attribute::set(fn (?string $value) => Cpf::digits($value));
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function application(): HasOne
+    {
+        return $this->hasOne(MembershipApplication::class)->latestOfMany();
+    }
+
+    public function boardMemberships(): HasMany
+    {
+        return $this->hasMany(BoardMembership::class);
+    }
+
+    public function digitalCards(): HasMany
+    {
+        return $this->hasMany(DigitalCard::class);
+    }
+
+    public function activeCard(): HasOne
+    {
+        return $this->hasOne(DigitalCard::class)
+            ->ofMany(['issued_at' => 'max'], fn ($q) => $q->where('status', DigitalCardStatus::Ativa));
+    }
+
+    public function photoUrl(): ?string
+    {
+        return filled($this->photo) ? Storage::disk('site')->url($this->photo) : null;
+    }
+
+    public function displayName(): string
+    {
+        return filled($this->war_name) && filled($this->rank)
+            ? "{$this->rank} {$this->war_name}"
+            : $this->name;
+    }
+
+    public function location(): ?string
+    {
+        return collect([$this->city, $this->state])->filter()->implode('/') ?: null;
+    }
+
+    /**
+     * Matrícula: SE-<ano NPOR><nº com 2 dígitos> (com sufixo -02, -03... se repetir);
+     * sem esses dados, ASSOC-<ano corrente>-<sequência>.
+     */
+    public static function nextRegistration(?string $nporYear, ?string $militaryNumber): string
+    {
+        $year = preg_replace('/\D/', '', (string) $nporYear);
+        $number = preg_replace('/\D/', '', (string) $militaryNumber);
+
+        if (strlen($year) === 4 && $number !== '' && strlen($number) <= 3) {
+            $base = 'SE-'.$year.str_pad($number, 2, '0', STR_PAD_LEFT);
+            $candidate = $base;
+
+            for ($seq = 2; static::where('registration', $candidate)->exists(); $seq++) {
+                $candidate = $base.'-'.str_pad((string) $seq, 2, '0', STR_PAD_LEFT);
+            }
+
+            return $candidate;
+        }
+
+        $prefix = 'ASSOC-'.now()->format('Y').'-';
+        $last = static::where('registration', 'like', $prefix.'%')->orderByDesc('registration')->value('registration');
+        $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
+
+        return $prefix.str_pad((string) $next, 4, '0', STR_PAD_LEFT);
+    }
+}

@@ -1,0 +1,164 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\ApplicationStatus;
+use App\Enums\DigitalCardStatus;
+use App\Enums\MemberCategory;
+use App\Enums\UserRole;
+use App\Mail\MembershipUpdate;
+use App\Models\DigitalCard;
+use App\Models\Member;
+use App\Models\MembershipApplication;
+use App\Models\User;
+use App\Services\MembershipWorkflow;
+use DomainException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class MembershipFlowTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('site');
+        Storage::fake('private');
+        Mail::fake();
+    }
+
+    private function payload(array $overrides = []): array
+    {
+        return array_merge([
+            'name' => 'João da Silva Reservista',
+            'email' => 'Joao@Exemplo.com',
+            'password' => 'Senha12345',
+            'password_confirmation' => 'Senha12345',
+            'cpf' => '529.982.247-25',
+            'rg' => '001234567',
+            'cam' => 'CAM-998877',
+            'birth_date' => '1990-05-10',
+            'phone' => '(84) 99999-1234',
+            'state' => 'RN',
+            'city' => 'Natal',
+            'npor_year' => 2010,
+            'military_number' => '7',
+            'war_name' => 'Silva',
+            'rank' => 'Asp Of',
+            'branch' => 'Infantaria',
+            'photo' => UploadedFile::fake()->image('foto.jpg', 600, 600),
+            'documents' => [UploadedFile::fake()->create('cam.pdf', 200, 'application/pdf')],
+            'terms' => '1',
+        ], $overrides);
+    }
+
+    public function test_applicant_submits_and_secretary_is_notified(): void
+    {
+        $this->post(route('membership.store'), $this->payload())
+            ->assertRedirect(route('membership.status'))
+            ->assertSessionHasNoErrors();
+
+        $application = MembershipApplication::sole();
+        $this->assertSame('52998224725', $application->cpf);
+        $this->assertSame('joao@exemplo.com', $application->email);
+        $this->assertSame(ApplicationStatus::Pendente, $application->status);
+        $this->assertNotSame('Senha12345', $application->password);
+        Storage::disk('private')->assertExists($application->documents[0]);
+        $this->assertSame(0, User::count(), 'A conta só nasce na aprovação.');
+
+        Mail::assertSent(MembershipUpdate::class, fn ($m) => $m->type === 'received' && $m->hasTo('joao@exemplo.com'));
+        Mail::assertSent(MembershipUpdate::class, fn ($m) => $m->type === 'new');
+
+        $this->get(route('membership.status'))->assertOk()->assertSee('Pendente');
+    }
+
+    public function test_invalid_cpf_and_duplicate_open_application_are_rejected(): void
+    {
+        $this->post(route('membership.store'), $this->payload(['cpf' => '111.111.111-11']))->assertSessionHasErrors('cpf');
+
+        $this->post(route('membership.store'), $this->payload());
+        $this->post(route('membership.store'), $this->payload(['email' => 'outro@exemplo.com']))->assertSessionHasErrors('cpf');
+    }
+
+    public function test_approval_creates_member_and_account_that_can_log_in(): void
+    {
+        $this->post(route('membership.store'), $this->payload());
+        $application = MembershipApplication::sole();
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+        $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, 'Bem-vindo!', $admin);
+
+        $this->assertSame('SE-201007', $member->registration);
+        $this->assertSame(MemberCategory::Efetivo, $member->category);
+        $this->assertSame(UserRole::Associado, $member->user->role);
+        $this->assertSame(ApplicationStatus::Aprovada, $application->fresh()->status);
+        Mail::assertSent(MembershipUpdate::class, fn ($m) => $m->type === 'approved');
+
+        $this->post(route('login.store'), ['email' => 'joao@exemplo.com', 'password' => 'Senha12345'])
+            ->assertRedirect(route('member.area'));
+        $this->get(route('member.area'))->assertOk()->assertSee('SE-201007');
+    }
+
+    public function test_closed_application_cannot_change_again(): void
+    {
+        $this->post(route('membership.store'), $this->payload());
+        $application = MembershipApplication::sole();
+        $workflow = app(MembershipWorkflow::class);
+        $workflow->reject($application, 'Documentos inconsistentes.', null);
+
+        $this->expectException(DomainException::class);
+        $workflow->approve($application->fresh(), MemberCategory::Provisorio, null, null);
+    }
+
+    public function test_complementation_round_trip(): void
+    {
+        $this->post(route('membership.store'), $this->payload());
+        $application = MembershipApplication::sole();
+        app(MembershipWorkflow::class)->requestComplement($application, 'Envie o CAM legível.', null);
+
+        $this->get(route('membership.status'))->assertSee('Envie o CAM legível.');
+        $this->post(route('membership.complement'), [
+            'note' => 'Segue o CAM.',
+            'documents' => [UploadedFile::fake()->image('cam2.jpg')],
+        ])->assertRedirect(route('membership.status'));
+
+        $application->refresh();
+        $this->assertSame(ApplicationStatus::Pendente, $application->status);
+        $this->assertCount(2, $application->documents);
+        $this->assertNotNull($application->complemented_at);
+    }
+
+    public function test_lookup_by_email_and_cpf(): void
+    {
+        $this->post(route('membership.store'), $this->payload());
+        $this->flushSession();
+
+        $this->post(route('membership.lookup'), ['email' => 'x@y.com', 'cpf' => '52998224725'])->assertSessionHasErrors('email');
+        $this->post(route('membership.lookup'), ['email' => 'joao@exemplo.com', 'cpf' => '529.982.247-25'])->assertRedirect(route('membership.status'));
+    }
+
+    public function test_digital_card_issue_revoke_and_public_validation(): void
+    {
+        $member = Member::create(['registration' => 'SE-201099', 'name' => 'Maria Souza', 'cpf' => '52998224725', 'category' => 'efetivo', 'status' => 'ativo']);
+
+        $first = DigitalCard::issueFor($member);
+        $second = DigitalCard::issueFor($member);
+
+        $this->assertSame(DigitalCardStatus::Revogada, $first->fresh()->status);
+        $this->get(route('card.validate', $second->token))->assertOk()->assertSee('Carteirinha válida')->assertSee('SE-201099')->assertDontSee('52998224725');
+        $this->get(route('card.validate', $first->token))->assertOk()->assertSee('revogada');
+        $this->get(route('card.validate', 'nada'))->assertOk()->assertSee('não encontrada');
+    }
+
+    public function test_staff_logging_in_on_the_site_is_sent_to_the_panel(): void
+    {
+        User::factory()->create(['email' => 'gerente@x.com', 'password' => 'Senha12345', 'role' => UserRole::Gerente]);
+
+        $this->post(route('login.store'), ['email' => 'gerente@x.com', 'password' => 'Senha12345'])->assertRedirect('/painel/login');
+        $this->assertGuest();
+    }
+}

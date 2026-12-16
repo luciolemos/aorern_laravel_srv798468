@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Member;
+use App\Models\MembershipApplication;
+use App\Models\User;
+use App\Support\Cpf;
+use Closure;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
+use Illuminate\Validation\Rules\Password;
+
+class StoreMembershipApplicationRequest extends FormRequest
+{
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'cpf' => Cpf::digits($this->input('cpf')),
+            'phone' => preg_replace('/\D/', '', (string) $this->input('phone')),
+            'email' => mb_strtolower(trim((string) $this->input('email'))),
+        ]);
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:160'],
+            'email' => ['required', 'email', 'max:160',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    if (User::where('email', $value)->exists()) {
+                        $fail('Já existe uma conta com este e-mail. Entre na área do associado ou fale com a secretaria.');
+                    }
+                }],
+            'password' => ['required', 'confirmed', Password::defaults()],
+            'cpf' => ['required', 'digits:11',
+                function (string $attribute, mixed $value, Closure $fail) {
+                    if (! Cpf::isValid($value)) {
+                        $fail('CPF inválido.');
+                    } elseif (MembershipApplication::open()->where('cpf', $value)->exists()) {
+                        $fail('Já há um pedido em análise para este CPF. Acompanhe em "Acompanhar filiação".');
+                    } elseif (Member::where('cpf', $value)->whereNotNull('user_id')->exists()) {
+                        $fail('Este CPF já é de um associado com acesso. Entre na área do associado.');
+                    }
+                }],
+            'rg' => ['required', 'string', 'max:40'],
+            'cam' => ['required', 'string', 'max:40'],
+            'birth_date' => ['required', 'date', 'before:-17 years', 'after:1900-01-01'],
+            'phone' => ['required', 'digits_between:10,11'],
+            'state' => ['required', Rule::in(config('site.states'))],
+            'city' => ['required', 'string', 'max:120'],
+            'mother_name' => ['nullable', 'string', 'max:160'],
+            'father_name' => ['nullable', 'string', 'max:160'],
+            'npor_year' => ['required', 'integer', 'between:1940,'.date('Y')],
+            'npor_class' => ['nullable', 'string', 'max:80'],
+            'military_number' => ['required', 'string', 'max:10'],
+            'war_name' => ['required', 'string', 'max:60'],
+            'rank' => ['required', Rule::in(config('site.ranks'))],
+            'branch' => ['required', Rule::in(config('site.branches'))],
+            'military_situation' => ['nullable', 'string', 'max:120'],
+            'photo' => ['required', File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(4 * 1024)],
+            'documents' => ['required', 'array', 'min:1', 'max:6'],
+            'documents.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
+            'applicant_notes' => ['nullable', 'string', 'max:2000'],
+            'terms' => ['accepted'],
+            'website' => ['prohibited'], // campo-isca para robôs
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'name' => 'nome completo', 'password' => 'senha', 'rg' => 'RG', 'cam' => 'CAM',
+            'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'state' => 'UF', 'city' => 'cidade',
+            'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
+            'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
+            'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'birth_date.before' => 'Confira a data de nascimento.',
+            'documents.required' => 'Envie pelo menos um documento (foto do CAM ou do RG).',
+        ];
+    }
+}

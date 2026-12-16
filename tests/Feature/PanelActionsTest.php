@@ -1,0 +1,119 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\ApplicationStatus;
+use App\Enums\DigitalCardStatus;
+use App\Enums\PostStatus;
+use App\Enums\UserRole;
+use App\Filament\Resources\Members\Pages\EditMember;
+use App\Filament\Resources\Members\RelationManagers\DigitalCardsRelationManager;
+use App\Filament\Resources\MembershipApplications\Pages\ViewMembershipApplication;
+use App\Filament\Resources\Posts\Pages\CreatePost;
+use App\Models\BoardTerm;
+use App\Models\GalleryAlbum;
+use App\Models\Member;
+use App\Models\MembershipApplication;
+use App\Models\Post;
+use App\Models\User;
+use Filament\Actions\Testing\TestAction;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class PanelActionsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function staff(UserRole $role): User
+    {
+        return User::factory()->create(['role' => $role, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']);
+    }
+
+    private function application(): MembershipApplication
+    {
+        return MembershipApplication::forceCreate([
+            'name' => 'Carlos Pereira', 'email' => 'carlos@x.com', 'password' => Hash::make('Senha12345'), 'cpf' => '52998224725',
+            'rg' => '1', 'cam' => '2', 'birth_date' => '1990-01-01', 'phone' => '84999999999', 'city' => 'Natal', 'state' => 'RN',
+            'npor_year' => '2012', 'military_number' => '15', 'war_name' => 'Pereira', 'rank' => 'Asp Of', 'branch' => 'Infantaria',
+            'photo' => 'uploads/filiacao/x.webp', 'documents' => [], 'terms_accepted_at' => now(), 'status' => ApplicationStatus::Pendente,
+        ]);
+    }
+
+    public function test_record_pages_open(): void
+    {
+        $this->actingAs($this->staff(UserRole::Admin));
+        $member = Member::create(['registration' => 'X1', 'name' => 'Ana', 'cpf' => '11144477735']);
+        $term = BoardTerm::create(['name' => 'Diretoria', 'starts_on' => '2026-01-01']);
+        $post = Post::create(['title' => 'Olá', 'slug' => 'ola', 'body' => '<p>Texto</p>']);
+        $album = GalleryAlbum::create(['name' => 'Álbum', 'slug' => 'album']);
+
+        $this->get('/painel/filiacoes/'.$this->application()->id)->assertOk()->assertSee('Carlos Pereira');
+        $this->get('/painel/associados/'.$member->id)->assertOk();
+        $this->get('/painel/mandatos/'.$term->id)->assertOk();
+        $this->get('/painel/noticias/'.$post->id)->assertOk();
+        $this->get('/painel/galeria/'.$album->id)->assertOk();
+    }
+
+    public function test_approve_action_from_panel(): void
+    {
+        Mail::fake();
+        $this->actingAs($this->staff(UserRole::Gerente));
+        $application = $this->application();
+
+        Livewire::test(ViewMembershipApplication::class, ['record' => $application->getRouteKey()])
+            ->callAction('approve', data: ['category' => 'efetivo', 'note' => 'Seja bem-vindo'])
+            ->assertHasNoActionErrors();
+
+        $application->refresh();
+        $this->assertSame(ApplicationStatus::Aprovada, $application->status);
+        $this->assertSame('SE-201215', $application->member->registration);
+        $this->assertTrue(Hash::check('Senha12345', $application->user->password));
+    }
+
+    public function test_operador_sees_no_review_actions(): void
+    {
+        $this->actingAs($this->staff(UserRole::Operador));
+
+        Livewire::test(ViewMembershipApplication::class, ['record' => $this->application()->getRouteKey()])
+            ->assertActionHidden('approve')
+            ->assertActionHidden('reject');
+    }
+
+    public function test_issue_card_from_member_page(): void
+    {
+        $this->actingAs($this->staff(UserRole::Admin));
+        $member = Member::create(['registration' => 'X1', 'name' => 'Ana', 'cpf' => '11144477735', 'status' => 'ativo', 'category' => 'efetivo']);
+
+        Livewire::test(DigitalCardsRelationManager::class, ['ownerRecord' => $member, 'pageClass' => EditMember::class])
+            ->callAction(TestAction::make('issue')->table(), data: ['valid_until' => now()->addYear()->toDateString()])
+            ->assertHasNoActionErrors();
+
+        $this->assertSame(DigitalCardStatus::Ativa, $member->digitalCards()->sole()->status);
+    }
+
+    public function test_operador_post_goes_to_review_and_cannot_publish(): void
+    {
+        $operador = $this->staff(UserRole::Operador);
+        $this->actingAs($operador);
+
+        Livewire::test(CreatePost::class)
+            ->fillForm(['title' => 'Encontro da turma 2010', 'slug' => 'encontro-2010', 'body' => '<p>Foi ótimo.</p>', 'status' => 'published'])
+            ->call('create')
+            ->assertHasFormErrors(['status']);
+
+        Livewire::test(CreatePost::class)
+            ->fillForm(['title' => 'Encontro da turma 2010', 'slug' => 'encontro-2010', 'body' => '<p>Foi ótimo.</p>', 'status' => 'in_review'])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $post = Post::sole();
+        $this->assertSame(PostStatus::InReview, $post->status);
+        $this->assertSame($operador->id, $post->author_id);
+        $this->get(route('news.show', $post->slug))->assertOk(); // prévia para a equipe
+        auth()->logout();
+        $this->get(route('news.show', $post->slug))->assertNotFound();
+    }
+}
