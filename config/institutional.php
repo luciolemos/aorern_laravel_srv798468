@@ -32,7 +32,7 @@ return [
                 'title' => 'Diretrizes que nos guiam',
                 'description' => 'A missão institucional da AORE/RN se apoia em princípios de unidade, representação e continuidade histórica.',
                 'items' => [
-                    'Congregar oficiais da reserva formados pelos NPOR e CPOR em ambiente de camaradagem e respeito mútuo.',
+                    'Congregar oficiais da reserva formados pelo NPOR do 16º BI Mtz em ambiente de camaradagem e respeito mútuo.',
                     'Preservar valores, tradições, símbolos e referências do Exército Brasileiro no âmbito associativo estadual.',
                     'Fortalecer a identidade institucional dos oficiais R/2 e seu vínculo permanente com a Pátria.',
                 ],

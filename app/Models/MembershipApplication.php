@@ -35,6 +35,7 @@ class MembershipApplication extends Model
             'status' => ApplicationStatus::class,
             'category' => MemberCategory::class,
             'terms_accepted_at' => 'datetime',
+            'npor_declared_at' => 'datetime',
             'reviewed_at' => 'datetime',
             'complemented_at' => 'datetime',
             'notified_at' => 'datetime',

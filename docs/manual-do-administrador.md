@@ -88,7 +88,7 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 
 Menu **Associados → Filiações**.
 
-Quem quer se associar preenche o formulário **"Filie-se"** no site, com dados pessoais, dados militares e documentos. O pedido chega aqui e a secretaria recebe um e-mail **"Nova solicitação de filiação"**.
+A filiação é **exclusiva para formados no NPOR do 16º BI Mtz**. Quem quer se associar preenche o formulário **"Filie-se"** no site, com dados pessoais, dados militares e documentos, e marca obrigatoriamente a declaração de que se formou nesse NPOR. O pedido chega aqui e a secretaria recebe um e-mail **"Nova solicitação de filiação"**.
 
 ### 4.1 As abas
 
@@ -98,7 +98,7 @@ Quem quer se associar preenche o formulário **"Filie-se"** no site, com dados p
 ### 4.2 Analisando um pedido
 
 1. Clique no nome do solicitante para abrir o pedido.
-2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba).
+2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido.
 3. No alto da página, escolha uma das três decisões:
 
 | Botão | Quando usar | O que acontece |
@@ -124,6 +124,8 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 ### 5.2 Cadastrar um associado sem pedido de filiação
 
 Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo. Se deixar a **matrícula** em branco, o sistema gera uma automaticamente a partir do ano do NPOR.
+
+> **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.4).
 
 A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
 

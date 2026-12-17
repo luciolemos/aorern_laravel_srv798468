@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BoardTermStatus;
 use App\Enums\UserRole;
 use App\Models\Concerns\DeletesReplacedUploads;
 use Database\Factories\UserFactory;
@@ -62,6 +63,28 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
+     * Função exibida no menu do usuário do painel: o(s) cargo(s) na diretoria em
+     * exercício (ex.: "Presidente") ou, sem cargo, o perfil de acesso.
+     */
+    public function panelTitle(): string
+    {
+        $positions = $this->member
+            ? BoardMembership::query()
+                ->where('member_id', $this->member->id)
+                ->whereHas('term', fn ($q) => $q->where('status', BoardTermStatus::Active))
+                ->with('position')
+                ->get()
+                ->map(fn (BoardMembership $m) => $m->position?->name)
+                ->filter()
+                ->unique()
+            : collect();
+
+        return $positions->isNotEmpty()
+            ? $positions->join(' · ')
+            : ($this->role?->getLabel() ?? '');
+    }
+
+    /**
      * Perfil vindo da diretoria: o maior perfil (gerente > operador) entre os cargos do
      * associado em mandato em exercício; sem cargo, volta a "associado".
      * Administrador nunca é alterado por aqui.
@@ -75,7 +98,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         $roles = BoardMembership::query()
             ->where('member_id', $this->member->id)
             ->whereNotNull('panel_role')
-            ->whereHas('term', fn ($q) => $q->where('status', \App\Enums\BoardTermStatus::Active))
+            ->whereHas('term', fn ($q) => $q->where('status', BoardTermStatus::Active))
             ->pluck('panel_role')
             ->map(fn ($r) => $r instanceof UserRole ? $r : UserRole::from($r));
 

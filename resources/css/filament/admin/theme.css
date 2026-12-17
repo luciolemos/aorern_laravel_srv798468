@@ -265,11 +265,6 @@
     color: #fff;
 }
 
-/* Telas simples (login, 2FA, senha): só o nome, sem o selo */
-.fi-simple-layout .aore-brand-seal {
-    display: none;
-}
-
 /* Cartão do login igual ao .card do site: canto reto e borda areia fina */
 .fi-simple-main {
     border-radius: 2px !important;
@@ -313,4 +308,54 @@
 }
 .dark .aore-manual blockquote {
     background: rgb(255 255 255 / 0.04);
+}
+
+/* Menu do usuário na barra superior: nome e função ao lado da foto */
+.aore-um-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    border-radius: 2px;
+    transition: background-color 0.15s;
+}
+.aore-um-trigger:hover {
+    background-color: rgb(255 255 255 / 0.06);
+}
+.aore-um-text {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    line-height: 1.1;
+    text-align: right;
+    max-width: 16rem;
+}
+@media (min-width: 640px) {
+    .aore-um-text {
+        display: flex;
+    }
+}
+.aore-um-name {
+    font-family: var(--aore-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+.aore-um-role {
+    font-family: var(--aore-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aore-gold-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
 }

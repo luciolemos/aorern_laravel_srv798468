@@ -2,6 +2,8 @@
 
 Guia de referência para quem produz material da AORE/RN: site, painel, e-mails, cartazes, posts em redes sociais e apresentações. A ideia é que tudo pareça vir da mesma instituição: **sóbrio, militar e atual**.
 
+> **Versão visual** (amostras de cor, fontes desenhadas e exemplos, com botão para salvar em PDF): `https://srv798468.hstgr.cloud/aorern-laravel/identidade-visual`, também no link "Identidade visual" do rodapé do site.
+
 > **Princípio:** verde de campanha, dourado de insígnia, letras de estêncil e linhas retas. Pouco enfeite, nada de brilho ou degradê colorido.
 
 ---

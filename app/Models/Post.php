@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PostStatus;
 use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\OptimizesUploads;
+use App\Support\PanelNotifier;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -41,6 +42,13 @@ class Post extends Model
         static::saving(function (self $post) {
             if ($post->status === PostStatus::Published && $post->published_at === null) {
                 $post->published_at = now();
+            }
+        });
+
+        // Sininho do painel: revisão para a diretoria; publicada/devolvida para o autor.
+        static::saved(function (self $post) {
+            if ($post->wasChanged('status') || ($post->wasRecentlyCreated && $post->status !== PostStatus::Draft)) {
+                PanelNotifier::postStatusChanged($post);
             }
         });
     }

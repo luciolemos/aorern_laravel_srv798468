@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Support\PanelNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -38,6 +39,7 @@ class ContactController extends Controller
 
         unset($data['consent']);
         $message = ContactMessage::create($data + ['ip' => $request->ip()]);
+        PanelNotifier::newContactMessage($message);
 
         try {
             Mail::raw(

@@ -196,3 +196,45 @@
         @apply absolute top-1/2 -right-1.5 size-2 -translate-y-1/2 rotate-45 bg-gold-500;
     }
 }
+
+/* Impressão / PDF (ex.: manual de identidade visual): sem menu e rodapé, cores fiéis. */
+@media print {
+    body > header,
+    body > footer {
+        display: none !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        margin: 12mm;
+    }
+
+    /* Manual de identidade visual: A4 deitado (layout largo) e blocos inteiros. */
+    .brand-manual {
+        page: brand;
+    }
+
+    .brand-manual figure,
+    .brand-manual .card {
+        break-inside: avoid;
+    }
+
+    .brand-manual section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    .brand-manual h2,
+    .brand-manual h3 {
+        break-after: avoid;
+    }
+}
+
+@page brand {
+    size: A4 landscape;
+    margin: 10mm;
+}

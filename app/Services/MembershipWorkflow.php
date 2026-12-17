@@ -10,6 +10,7 @@ use App\Mail\MembershipUpdate;
 use App\Models\Member;
 use App\Models\MembershipApplication;
 use App\Models\User;
+use App\Support\PanelNotifier;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -141,12 +142,14 @@ class MembershipWorkflow
         ]);
 
         $this->notifySecretary($application, 'complemented');
+        PanelNotifier::applicationComplemented($application);
     }
 
     public function submitted(MembershipApplication $application): void
     {
         $this->notify($application, 'received');
         $this->notifySecretary($application, 'new');
+        PanelNotifier::newApplication($application);
     }
 
     private function accountFor(MembershipApplication $application): User

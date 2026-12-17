@@ -13,6 +13,7 @@ Route::get('/sobre', [Site\PageController::class, 'about'])->name('about');
 Route::get('/diretoria', [Site\PageController::class, 'board'])->name('board');
 Route::get('/privacidade', [Site\PageController::class, 'privacy'])->name('privacy');
 Route::get('/termos', [Site\PageController::class, 'terms'])->name('terms');
+Route::view('/identidade-visual', 'site.brand')->name('brand');
 
 Route::get('/noticias', [Site\NewsController::class, 'index'])->name('news.index');
 Route::get('/noticias/{slug}', [Site\NewsController::class, 'show'])->name('news.show');

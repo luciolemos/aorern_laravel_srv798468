@@ -13,7 +13,7 @@
                 </h1>
                 <div class="gold-rule mt-6"></div>
                 <p class="mt-7 max-w-xl text-lg leading-relaxed text-sand-100/90">
-                    A AORE/RN congrega os oficiais R/2 formados pelo NPOR, preserva as tradições militares e mantém vivo o vínculo entre a reserva, a ativa e a sociedade potiguar.
+                    A AORE/RN congrega os oficiais R/2 formados pelo NPOR do 16º BI Mtz, preserva as tradições militares e mantém vivo o vínculo entre a reserva, a ativa e a sociedade potiguar.
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a href="{{ route('membership.create') }}" class="btn-gold px-6 py-3 text-base">Quero me filiar</a>
@@ -46,7 +46,7 @@
                                 @foreach ([
                                     'Sede' => '16º BI Mtz · Tirol',
                                     'Cidade' => 'Natal · RN',
-                                    'Origem' => 'NPOR',
+                                    'Origem' => 'NPOR · 16º BI Mtz',
                                     'Quadro' => 'Oficiais R/2',
                                     'Coord' => "05°47'S 035°12'W",
                                 ] as $label => $value)
@@ -117,8 +117,8 @@
             <div class="relative grid gap-8 p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
                 <div>
                     <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// 02 · Filiação</p>
-                    <h2 class="stencil mt-3 text-3xl sm:text-5xl">Formado pelo NPOR?<br><span class="text-gold-400">Apresente-se.</span></h2>
-                    <p class="mt-4 max-w-xl text-sand-100/90">O pedido é feito aqui pelo site, com seus dados militares e os documentos de comprovação. A secretaria analisa e responde por e-mail; aprovado, você recebe acesso à área do associado e à carteirinha digital.</p>
+                    <h2 class="stencil mt-3 text-3xl sm:text-5xl">Formado pelo NPOR<br>do 16º BI Mtz?<br><span class="text-gold-400">Apresente-se.</span></h2>
+                    <p class="mt-4 max-w-xl text-sand-100/90">A filiação é para oficiais formados pelo NPOR do 16º Batalhão de Infantaria Motorizado, em Natal. O pedido é feito aqui pelo site, com seus dados militares e os documentos de comprovação. A secretaria analisa e responde por e-mail; aprovado, você recebe acesso à área do associado e à carteirinha digital.</p>
                 </div>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                     <a href="{{ route('membership.create') }}" class="btn-gold py-3 text-base">Solicitar filiação</a>

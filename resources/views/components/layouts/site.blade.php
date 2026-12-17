@@ -146,6 +146,7 @@
                 <p class="flex gap-4">
                     <a class="hover:text-white" href="{{ route('privacy') }}">Privacidade</a>
                     <a class="hover:text-white" href="{{ route('terms') }}">Termos de uso</a>
+                    <a class="hover:text-white" href="{{ route('brand') }}">Identidade visual</a>
                     <a class="hover:text-white" href="{{ url('/painel') }}">Painel</a>
                 </p>
             </div>

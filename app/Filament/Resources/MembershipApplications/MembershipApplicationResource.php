@@ -102,6 +102,9 @@ class MembershipApplicationResource extends Resource
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)
                         ->schema([
+                            TextEntry::make('npor_declared_at')->label('Formação no NPOR do 16º BI Mtz')
+                                ->formatStateUsing(fn ($state) => 'Declarada em '.$state->format('d/m/Y H:i'))
+                                ->placeholder('Não declarada')->badge()->color(fn ($state) => $state ? 'success' : 'warning')->columnSpanFull(),
                             TextEntry::make('npor_year')->label('Ano do NPOR'),
                             TextEntry::make('npor_class')->label('Turma')->placeholder('—'),
                             TextEntry::make('military_number')->label('Número'),

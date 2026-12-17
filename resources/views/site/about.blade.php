@@ -4,7 +4,7 @@
 
     <section class="container-site mt-16 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <div class="prose prose-stone prose-lg max-w-none prose-headings:font-display prose-headings:uppercase prose-headings:text-olive-900">
-            <p>A <strong>Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte (AORE/RN)</strong> tem como finalidade congregar os Oficiais da Reserva (R/2), preservando valores, tradições e a cultura militar do Exército Brasileiro no âmbito estadual, além de fortalecer a camaradagem, o espírito de corpo e a identidade institucional dos oficiais formados pelos NPOR e CPOR.</p>
+            <p>A <strong>Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte (AORE/RN)</strong> tem como finalidade congregar os Oficiais da Reserva (R/2), preservando valores, tradições e a cultura militar do Exército Brasileiro no âmbito estadual, além de fortalecer a camaradagem, o espírito de corpo e a identidade institucional dos oficiais formados pelo NPOR do 16º Batalhão de Infantaria Motorizado (16º BI Mtz), em Natal.</p>
             <p>No campo institucional, a associação promove ações de valorização dos oficiais da reserva, defesa de direitos, participação cívica e social, integração com organizações militares e reconhecimento de trajetórias marcadas pelo compromisso com a Pátria.</p>
             <h2>Natureza, finalidade e compromisso</h2>
             <p>A AORE/RN organiza a vida associativa dos oficiais da reserva no estado, preserva a memória militar, fortalece a identidade institucional e mantém vivo o vínculo permanente entre a ativa e a reserva.</p>

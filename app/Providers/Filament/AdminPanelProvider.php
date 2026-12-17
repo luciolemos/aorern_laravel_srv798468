@@ -4,6 +4,8 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Support\InitialsAvatarProvider;
+use App\Filament\Widgets\BirthdaysWidget;
+use App\Filament\Widgets\OverviewStats;
 use Filament\Actions\Action;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\FontProviders\LocalFontProvider;
@@ -48,6 +50,9 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->favicon(asset('favicon-32x32.png'))
             ->sidebarCollapsibleOnDesktop()
+            // Sininho na barra superior (avisos em App\Support\PanelNotifier), atualizado a cada 30 s.
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->login()
             ->passwordReset()
@@ -67,8 +72,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->widgets([
-                \App\Filament\Widgets\OverviewStats::class,
-                \App\Filament\Widgets\BirthdaysWidget::class,
+                OverviewStats::class,
+                BirthdaysWidget::class,
             ])
             ->pages([
                 Dashboard::class,

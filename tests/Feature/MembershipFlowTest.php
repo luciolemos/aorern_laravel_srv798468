@@ -52,8 +52,17 @@ class MembershipFlowTest extends TestCase
             'branch' => 'Infantaria',
             'photo' => UploadedFile::fake()->image('foto.jpg', 600, 600),
             'documents' => [UploadedFile::fake()->create('cam.pdf', 200, 'application/pdf')],
+            'npor_16bi' => '1',
             'terms' => '1',
         ], $overrides);
+    }
+
+    public function test_application_requires_npor_16bi_declaration(): void
+    {
+        $this->post(route('membership.store'), $this->payload(['npor_16bi' => null]))
+            ->assertSessionHasErrors('npor_16bi');
+
+        $this->assertSame(0, MembershipApplication::count());
     }
 
     public function test_applicant_submits_and_secretary_is_notified(): void
@@ -65,6 +74,7 @@ class MembershipFlowTest extends TestCase
         $application = MembershipApplication::sole();
         $this->assertSame('52998224725', $application->cpf);
         $this->assertSame('joao@exemplo.com', $application->email);
+        $this->assertNotNull($application->npor_declared_at);
         $this->assertSame(ApplicationStatus::Pendente, $application->status);
         $this->assertNotSame('Senha12345', $application->password);
         Storage::disk('private')->assertExists($application->documents[0]);

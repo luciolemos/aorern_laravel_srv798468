@@ -63,6 +63,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'documents' => ['required', 'array', 'min:1', 'max:6'],
             'documents.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
             'applicant_notes' => ['nullable', 'string', 'max:2000'],
+            'npor_16bi' => ['accepted'],
             'terms' => ['accepted'],
             'website' => ['prohibited'], // campo-isca para robôs
         ];
@@ -75,7 +76,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'state' => 'UF', 'city' => 'cidade',
             'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
             'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
-            'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão',
+            'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão', 'npor_16bi' => 'declaração de formação no NPOR do 16º BI Mtz',
         ];
     }
 

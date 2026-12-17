@@ -4,9 +4,9 @@
     $branches = array_combine(config('site.branches'), config('site.branches'));
     $years = collect(range((int) date('Y'), 1940))->mapWithKeys(fn ($y) => [$y => $y])->all();
 @endphp
-<x-layouts.site title="Solicitar filiação" description="Formulário de filiação à AORE/RN para oficiais da reserva formados pelo NPOR.">
+<x-layouts.site title="Solicitar filiação" description="Formulário de filiação à AORE/RN para oficiais da reserva formados pelo NPOR do 16º BI Mtz.">
     <x-page-header title="Solicitar filiação" kicker="Filie-se" :crumbs="['Filiação' => null]"
-        lead="Para oficiais e ex-alunos do NPOR. Preencha seus dados e envie os documentos: a secretaria analisa e responde por e-mail." />
+        lead="Exclusivo para oficiais e ex-alunos formados pelo NPOR do 16º Batalhão de Infantaria Motorizado (Natal/RN). Preencha seus dados e envie os documentos: a secretaria analisa e responde por e-mail." />
 
     <section class="container-site mt-10 max-w-5xl">
         <ol class="grid gap-3 text-sm sm:grid-cols-3">
@@ -45,8 +45,15 @@
             </fieldset>
 
             <fieldset class="card p-6 sm:p-8">
-                <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Dados militares (NPOR)</legend>
-                <div class="clear-both grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Dados militares (NPOR do 16º BI Mtz)</legend>
+                <div class="clear-both mb-6 border-l-4 border-gold-500 bg-sand-50 p-4">
+                    <label class="flex gap-3 text-sm text-stone-700">
+                        <input type="checkbox" name="npor_16bi" value="1" required class="mt-0.5 size-4 rounded-sm border-stone-300 text-olive-600" @checked(old('npor_16bi'))>
+                        <span><strong class="text-olive-900">Declaro que me formei no NPOR do 16º Batalhão de Infantaria Motorizado</strong> (16º BI Mtz, Natal/RN). A filiação à AORE/RN é exclusiva para os formados nesse núcleo.</span>
+                    </label>
+                    @error('npor_16bi')<p class="form-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <x-field name="npor_year" label="Ano de formação no NPOR" required :options="$years" />
                     <x-field name="npor_class" label="Turma" maxlength="80" hint="Opcional. Ex.: Turma Correia Lima" />
                     <x-field name="military_number" label="Número (de aluno)" required maxlength="10" inputmode="numeric" />
@@ -61,7 +68,7 @@
                 <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Foto e documentos</legend>
                 <div class="clear-both grid gap-5 sm:grid-cols-2">
                     <x-field name="photo" label="Foto de rosto" type="file" required accept="image/jpeg,image/png,image/webp" hint="JPG, PNG ou WebP, até 4 MB. Usada na carteirinha: rosto de frente, fundo neutro." />
-                    <x-field name="documents[]" label="Documentos de comprovação" type="file" required multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="CAM, RG ou certificado do NPOR. PDF ou imagem, até 8 MB cada (máx. 6)." />
+                    <x-field name="documents[]" label="Documentos de comprovação" type="file" required multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="CAM, RG ou certificado do NPOR do 16º BI Mtz. PDF ou imagem, até 8 MB cada (máx. 6)." />
                     <x-field name="applicant_notes" label="Observações" type="textarea" span="sm:col-span-2" maxlength="2000" hint="Opcional. Algo que a secretaria deva saber." />
                 </div>
             </fieldset>

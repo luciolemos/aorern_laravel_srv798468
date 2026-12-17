@@ -12,7 +12,7 @@
     <h2>2. Para que usamos</h2>
     <ul>
         <li>responder às mensagens enviadas à AORE/RN;</li>
-        <li>analisar a filiação, comprovar o vínculo com o NPOR e manter o quadro social;</li>
+        <li>analisar a filiação, comprovar a formação no NPOR do 16º BI Mtz e manter o quadro social;</li>
         <li>emitir e validar a carteirinha digital;</li>
         <li>comunicar decisões, avisos e atividades da associação ao associado;</li>
         <li>proteger o portal contra spam, fraude e incidentes de segurança;</li>
