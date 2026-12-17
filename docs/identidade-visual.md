@@ -135,6 +135,7 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 - **Data-hora-grupo (DTG):** notícias mostram a data também no formato militar, por exemplo `171430P DEZ 26` (dia, hora e minuto, fuso P de Natal, mês e ano), em fonte mono. Componente `<x-dtg :at="..."/>`.
 - **Cantoneiras que travam no alvo:** nos cartões clicáveis, ao passar o mouse, as cantoneiras avançam para dentro e ficam douradas, como um retículo travando.
 - **Ícones de mira e mapa** nos botões principais do início: "Quero me filiar" e "Conheça a associação".
+- **Insígnias de posto na Diretoria:** ao lado da foto de cada membro, a platina do posto, do Aspirante ao Coronel, na disposição oficial do Exército: estrelas com o Cruzeiro do Sul, e estrelas compostas (com resplendor dourado) para os oficiais superiores. Generais e praças não têm platina. Componente `<x-insignia :rank="..."/>`.
 - **Página 404 tática:** "Fora da área de operações", com a carta de fundo e o botão "Retornar à base".
 
 ### Cantos
