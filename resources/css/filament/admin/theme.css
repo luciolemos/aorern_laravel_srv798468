@@ -272,6 +272,117 @@
     --tw-ring-color: transparent;
 }
 
+/* ---------- Telas simples sem cartão: campos direto sobre a carta topográfica
+   (mesmo visual de /entrar no site, .form-on-dark em resources/css/app.css) ---------- */
+.fi-simple-layout .fi-simple-main {
+    background: transparent !important;
+    border: 0;
+    box-shadow: none !important;
+    --tw-ring-color: transparent;
+}
+.fi-simple-layout .fi-simple-header .fi-logo {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.fi-simple-layout .fi-simple-header .fi-logo > span {
+    align-items: center;
+    gap: 0.6rem;
+}
+.fi-simple-layout .aore-brand-name {
+    color: #fff;
+    font-size: 2.25rem;
+    text-align: center;
+}
+.fi-simple-layout .aore-brand-sub {
+    color: var(--aore-gold-light);
+    text-align: center;
+}
+.fi-simple-layout .fi-simple-header .fi-logo::after {
+    /* divisor dourado: linha · losango · linha */
+    content: '';
+    display: block;
+    width: 8rem;
+    height: 8px;
+    margin: 1.75rem auto 0.5rem;
+    background:
+        linear-gradient(var(--aore-gold), var(--aore-gold)) left center / 3rem 1px no-repeat,
+        linear-gradient(var(--aore-gold), var(--aore-gold)) right center / 3rem 1px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z' fill='%23c9a227'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
+}
+.fi-simple-layout .fi-simple-header-heading,
+.fi-simple-layout .fi-simple-header-heading * {
+    color: #fff;
+}
+.fi-simple-layout .fi-simple-header-subheading {
+    color: #cfc29c;
+}
+.fi-simple-layout .fi-fo-field-label-content,
+.fi-simple-layout .fi-fo-field-label,
+.fi-simple-layout .fi-checkbox-input + span,
+.fi-simple-layout label {
+    color: #e2dac2;
+}
+.fi-simple-layout .fi-fo-field-label-required-mark,
+.fi-simple-layout .fi-fo-field-wrp-error-message,
+.fi-simple-layout .fi-fo-field-error-message {
+    color: #fca5a5 !important;
+}
+.fi-simple-layout .fi-input-wrp {
+    background-color: rgb(20 24 12 / 0.55) !important;
+    --tw-ring-color: rgb(207 194 156 / 0.35);
+    box-shadow: 0 0 0 1px rgb(207 194 156 / 0.35) !important;
+    border-radius: 2px;
+    backdrop-filter: blur(2px);
+}
+.fi-simple-layout .fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px var(--aore-gold) !important;
+}
+.fi-simple-layout .fi-input-wrp.fi-invalid {
+    box-shadow: 0 0 0 1px #fca5a5 !important;
+}
+.fi-simple-layout .fi-input {
+    color: #fff;
+}
+.fi-simple-layout .fi-input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #1f2612 inset;
+    caret-color: #fff;
+}
+.fi-simple-layout .fi-input-wrp .fi-icon-btn {
+    color: #cfc29c;
+}
+.fi-simple-layout .fi-checkbox-input {
+    background-color: rgb(20 24 12 / 0.55);
+    --tw-ring-color: rgb(207 194 156 / 0.5);
+}
+.fi-simple-layout .fi-checkbox-input:checked {
+    background-color: var(--aore-gold);
+}
+.fi-simple-layout .fi-link,
+.fi-simple-layout .fi-link .fi-link-label,
+.fi-simple-layout .fi-link .fi-icon {
+    color: #dfbd4f !important;
+}
+.fi-simple-layout .fi-sc-text,
+.fi-simple-layout .fi-sc-text * {
+    color: #cfc29c;
+}
+/* Botão principal dourado, como o .btn-gold do site */
+.fi-simple-layout .fi-btn.fi-color-primary {
+    background-color: var(--aore-gold) !important;
+    color: var(--aore-olive-950) !important;
+    border-radius: 2px;
+}
+.fi-simple-layout .fi-btn.fi-color-primary:hover {
+    background-color: #dfbd4f !important;
+}
+.fi-simple-layout .fi-btn.fi-color-primary .fi-icon,
+.fi-simple-layout .fi-btn.fi-color-primary .fi-loading-indicator {
+    color: var(--aore-olive-950) !important;
+}
+
 /* Página de manuais (docs/*.md) */
 .aore-manual h1,
 .aore-manual h2,
