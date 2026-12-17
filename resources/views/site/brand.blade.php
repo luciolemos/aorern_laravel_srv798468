@@ -31,7 +31,7 @@
                     Pouco enfeite, nada de brilho ou degradê colorido. Este guia vale para o site, o painel, os e-mails,
                     cartazes, redes sociais e apresentações.
                 </p>
-                <div class="mt-9 flex flex-wrap gap-3 print:hidden">
+                <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
                     <button type="button" onclick="window.print()" class="btn-gold px-6 py-3 text-base">Salvar em PDF / imprimir</button>
                     <a href="#cores" class="btn-ghost-light px-6 py-3 text-base">Ver as cores</a>
                 </div>
@@ -411,6 +411,34 @@
             <div class="container-site">
                 <p class="kicker">// 08 · Arquivos</p>
                 <h2 class="section-title mt-2">Para baixar</h2>
+
+                {{-- Wallpapers: gerados a partir da textura topográfica (ver docs/identidade-visual.md) --}}
+                <div id="wallpapers" class="mt-8 scroll-mt-24 bg-olive-950 p-6 sm:p-8">
+                    <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Wallpapers · carta topográfica</p>
+                    <p class="mt-2 max-w-2xl text-sm text-sand-200">A carta topográfica como papel de parede, sem nomes nem marcas, de uso livre: curvas de nível, pontos cotados, igreja, cemitério, pedreira, vértice e RN.</p>
+                    <div class="mt-6 grid items-start gap-6 md:grid-cols-[4fr_1fr]">
+                        @foreach ([
+                            ['computador-4k', 'Computador', '3840 × 2160 · PNG · 2,6 MB', 'aspect-video', ''],
+                            ['celular', 'Celular', '1290 × 2796 · PNG · 1,1 MB', 'aspect-[1290/2796]', ''],
+                        ] as [$file, $label, $meta, $ratio, $width])
+                            <figure class="flex flex-col {{ $width }}">
+                                <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png") }}" download class="block ring-1 ring-gold-500/30 transition hover:ring-gold-400">
+                                    <img src="{{ asset("images/wallpapers/carta-topografica-{$file}-previa.webp") }}" alt="Wallpaper de carta topográfica para {{ mb_strtolower($label) }}" class="{{ $ratio }} w-full object-cover">
+                                </a>
+                                <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                                    <span>
+                                        <span class="block font-display text-base font-bold tracking-[0.1em] text-white uppercase">{{ $label }}</span>
+                                        <span class="block font-mono text-[0.7rem] tracking-wider text-sand-300 uppercase">{{ $meta }}</span>
+                                    </span>
+                                    <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png") }}" download class="btn-gold px-4 py-2 text-sm">
+                                        @svg('heroicon-o-arrow-down-tray', 'size-4') Baixar
+                                    </a>
+                                </figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                </div>
+
                 <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ([
                         ['Saira Stencil One', 'https://fonts.google.com/specimen/Saira+Stencil+One'],

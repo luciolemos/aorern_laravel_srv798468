@@ -146,6 +146,13 @@
 }
 
 /* Cartão com cantoneiras (as "marcas de mira" nos quatro cantos). */
+/* Cor da cantoneira registrada como <color> para poder fazer transição no hover. */
+@property --corner {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #6a7a3b;
+}
+
 @utility card {
     --corner: var(--color-olive-500);
     @apply rounded-sm border border-sand-200 bg-white shadow-[0_1px_2px_rgb(20_24_12/0.06)];
@@ -157,6 +164,26 @@
     background-repeat: no-repeat;
     background-size: 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px;
     background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+}
+
+/* "Travar no alvo": nos cartões clicáveis (um <a> ou com a classe group), as cantoneiras
+   avançam para dentro e ficam douradas no hover/foco. Fica fora do @utility para vencer o
+   transition-property da classe "transition" do Tailwind usada nesses cartões. */
+.card:is(a, .group) {
+    transition-property: background-position, --corner, border-color, box-shadow, translate, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:is(a, .group):is(:hover, :focus-within) {
+    --corner: var(--color-gold-500);
+    background-position:
+        left 6px top 6px, left 6px top 6px, right 6px top 6px, right 6px top 6px,
+        left 6px bottom 6px, left 6px bottom 6px, right 6px bottom 6px, right 6px bottom 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .card:is(a, .group) {
+        transition-duration: 0s;
+    }
 }
 
 /* Grade tática para fundos escuros (topo das páginas). */

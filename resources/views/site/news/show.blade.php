@@ -13,6 +13,7 @@
                 <div class="gold-rule mt-5"></div>
                 <p class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-olive-200">
                     <time datetime="{{ $post->published_at?->toIso8601String() }}">{{ $post->published_at?->translatedFormat('d \d\e F \d\e Y') ?? 'Não publicada' }}</time>
+                    <x-dtg :at="$post->published_at" class="text-gold-300" />
                     <span>{{ $post->readingMinutes() }} min de leitura</span>
                 </p>
             </div>

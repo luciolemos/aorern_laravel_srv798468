@@ -125,8 +125,17 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 ### Carta topográfica e grade tática
 
 - **Curvas de nível** douradas e bem suaves (cerca de 18 % de opacidade) sobre o verde escuro, no topo das páginas, no rodapé e nas telas de login.
+- **Símbolos de carta**, no mesmo dourado: pontos cotados, cotas nas curvas mestras, vértice de triangulação, RN, igreja, cemitério, pedreira, caixa d'água, casas e caminhos tracejados. A curva é interrompida sob cada rótulo, como numa carta impressa. O centro da imagem fica sem símbolos, livre para os formulários.
+- **Wallpapers** para computador e celular, feitos com a mesma carta, para baixar na página de identidade visual. Não levam nome nem marca, para poderem ser usados livremente.
 - **Grade tática:** linhas finas a cada 48 px, quase invisíveis.
 - Nunca sobre fundo claro nem atrás de texto longo.
+
+### Toques militares
+
+- **Data-hora-grupo (DTG):** notícias mostram a data também no formato militar, por exemplo `171430P DEZ 26` (dia, hora e minuto, fuso P de Natal, mês e ano), em fonte mono. Componente `<x-dtg :at="..."/>`.
+- **Cantoneiras que travam no alvo:** nos cartões clicáveis, ao passar o mouse, as cantoneiras avançam para dentro e ficam douradas, como um retículo travando.
+- **Ícones de mira e mapa** nos botões principais do início: "Quero me filiar" e "Conheça a associação".
+- **Página 404 tática:** "Fora da área de operações", com a carta de fundo e o botão "Retornar à base".
 
 ### Cantos
 
@@ -212,5 +221,7 @@ Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em doura
 | Tema do painel | `resources/css/filament/admin/theme.css` |
 | Tema dos e-mails | `resources/views/vendor/mail/html/themes/aorern.css` |
 | Textura topográfica | `resources/images/textura-topografica.svg` |
+| Gerador da textura e dos wallpapers | `tools/carta-topografica/` |
+| Wallpapers | `public/images/wallpapers/` |
 | Fontes para e-mail | `public/fonts/email/` |
 | Brasão, medalhão, timbre e manual antigo | `public/images/brand/` |

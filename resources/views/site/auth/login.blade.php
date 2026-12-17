@@ -1,5 +1,5 @@
 <x-layouts.site title="Área do associado">
-    {{-- Formulário direto sobre a carta topográfica, sem cartão (experimento). --}}
+    {{-- Formulário direto sobre a carta topográfica, sem cartão (mesmo visual do login do painel). --}}
     <section class="relative -mb-20 overflow-hidden bg-olive-950">
         <div class="bg-topo pointer-events-none absolute inset-0"></div>
         <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
