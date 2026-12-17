@@ -69,7 +69,8 @@
                 <a href="{{ route('membership.create') }}" class="btn-gold hidden sm:inline-flex">Filie-se</a>
                 <button type="button" class="rounded p-2 text-white hover:bg-white/10 lg:hidden" data-toggle="menu-mobile" aria-expanded="false" aria-controls="menu-mobile">
                     <span class="sr-only">Abrir menu</span>
-                    @svg('heroicon-o-bars-3', 'size-6')
+                    @svg('heroicon-o-bars-3', 'size-6', ['data-icon-open' => true])
+                    @svg('heroicon-o-x-mark', 'size-6 hidden', ['data-icon-close' => true])
                 </button>
             </div>
         </div>

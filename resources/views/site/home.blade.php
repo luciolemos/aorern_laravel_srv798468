@@ -15,7 +15,7 @@
                 <p class="mt-7 max-w-xl text-lg leading-relaxed text-sand-100/90">
                     A AORE/RN congrega os oficiais R/2 formados pelo NPOR do 16º BI Mtz, preserva as tradições militares e mantém vivo o vínculo entre a reserva, a ativa e a sociedade potiguar.
                 </p>
-                <div class="mt-8 flex flex-wrap gap-3">
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <a href="{{ route('membership.create') }}" class="btn-gold px-6 py-3 text-base">Quero me filiar</a>
                     <a href="{{ route('about') }}" class="btn-ghost-light px-6 py-3 text-base">Conheça a associação</a>
                 </div>

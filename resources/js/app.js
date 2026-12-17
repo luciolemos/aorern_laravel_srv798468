@@ -1,12 +1,41 @@
 // Menu do celular, abas e máscaras simples: JavaScript mínimo, sem dependências.
 
+// Menus recolhíveis ([data-toggle="id"]): abrem no botão e fecham no próprio botão,
+// num clique fora, na tecla Esc, ao escolher um link ou ao passar para a tela larga.
+const setOpen = (toggle, open) => {
+    document.getElementById(toggle.dataset.toggle)?.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+    const label = toggle.querySelector('.sr-only');
+    if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+};
+const openToggles = () => [...document.querySelectorAll('[data-toggle][aria-expanded="true"]')];
+
 document.addEventListener('click', (event) => {
     const toggle = event.target.closest('[data-toggle]');
     if (toggle) {
-        const target = document.getElementById(toggle.dataset.toggle);
-        const open = target.classList.toggle('hidden') === false;
-        toggle.setAttribute('aria-expanded', String(open));
+        setOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+        return;
     }
+    for (const t of openToggles()) {
+        const panel = document.getElementById(t.dataset.toggle);
+        // clique fora do menu, ou num link dentro dele: fecha
+        if (!panel?.contains(event.target) || event.target.closest('a')) setOpen(t, false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const t of openToggles()) {
+        setOpen(t, false);
+        t.focus();
+    }
+});
+
+// Ao girar o celular ou alargar a janela até o menu de desktop (lg = 1024px), recolhe.
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) openToggles().forEach((t) => setOpen(t, false));
 });
 
 // Máscaras: data-mask="cpf" | "phone"
