@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', Site\HomeController::class)->name('home');
 Route::get('/sobre', [Site\PageController::class, 'about'])->name('about');
 Route::get('/diretoria', [Site\PageController::class, 'board'])->name('board');
+Route::get('/turmas', [Site\NporClassController::class, 'index'])->name('npor-classes');
 Route::get('/privacidade', [Site\PageController::class, 'privacy'])->name('privacy');
 Route::get('/termos', [Site\PageController::class, 'terms'])->name('terms');
 Route::view('/identidade-visual', 'site.brand')->name('brand');

@@ -234,6 +234,18 @@ Menu **Conteúdo do site → Mensagens**.
 - **Responder por e-mail** abre o seu programa de e-mail já com o destinatário e o assunto preenchidos.
 - O filtro **Lidas / Não lidas** ajuda a organizar.
 
+### 7.7 Turmas do NPOR
+
+Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do site, uma linha do tempo com as turmas formadas pelo NPOR do 16º BI Mtz.
+
+1. **Nova turma:** informe o **ano de formação** e, se houver, a **denominação ou o patrono** (ex.: Turma Tiradentes).
+2. Envie uma **foto da turma** (de preferência na horizontal) e escreva um **texto** curto: comandante, número de formandos, fatos marcantes.
+3. Se a turma tiver um álbum na galeria, escolha-o em **Álbum da galeria**. O site mostra o link **Fotos da turma**.
+
+**A contagem de associados é automática.** O sistema conta os associados **ativos** cujo **Ano do NPOR**, no cadastro, é igual ao ano da turma. O site mostra só **quantos** são, nunca os nomes.
+
+**Anos sem turma cadastrada também aparecem.** Se houver associados ativos de um ano sem turma cadastrada, o ano aparece mesmo assim, só com a contagem. Para esconder um ano, cadastre a turma e desligue **Publicada no site**.
+
 ---
 
 ## 8. Imagens: dicas rápidas

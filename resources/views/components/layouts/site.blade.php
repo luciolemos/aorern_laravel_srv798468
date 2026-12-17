@@ -8,6 +8,7 @@
         ['label' => 'Sobre', 'route' => 'about', 'active' => 'about'],
         ['label' => 'Institucional', 'route' => 'institutional.index', 'active' => 'institutional.*'],
         ['label' => 'Diretoria', 'route' => 'board', 'active' => 'board'],
+        ['label' => 'Turmas', 'route' => 'npor-classes', 'active' => 'npor-classes'],
         ['label' => 'Notícias', 'route' => 'news.index', 'active' => 'news.*'],
         ['label' => 'Galeria', 'route' => 'gallery.index', 'active' => 'gallery.*'],
         ['label' => 'Contato', 'route' => 'contact', 'active' => 'contact'],
@@ -46,14 +47,14 @@
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 <span class="leading-tight">
                     <span class="block font-stencil text-2xl tracking-wider">AORE/RN</span>
-                    <span class="hidden font-mono text-[0.62rem] tracking-[0.18em] text-sand-300 uppercase sm:block">Oficiais da Reserva do Exército · RN</span>
+                    <span class="hidden font-mono text-[0.62rem] tracking-[0.18em] text-sand-300 uppercase sm:block lg:hidden xl:block">Oficiais da Reserva do Exército · RN</span>
                 </span>
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
                 @foreach ($nav as $item)
                     <a href="{{ route($item['route']) }}"
-                       @class(['relative px-3 py-2 font-display text-[0.95rem] font-semibold tracking-[0.14em] uppercase transition after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => request()->routeIs($item['active']), 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100' => ! request()->routeIs($item['active'])])
+                       @class(['relative px-2 py-2 font-display text-[0.95rem] font-semibold tracking-[0.1em] uppercase xl:px-3 xl:tracking-[0.14em] transition after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => request()->routeIs($item['active']), 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100' => ! request()->routeIs($item['active'])])
                        @if (request()->routeIs($item['active'])) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endforeach
             </nav>
@@ -125,6 +126,7 @@
                     <li><a class="hover:text-white" href="{{ route('institutional.index') }}">Institucional</a></li>
                     <li><a class="hover:text-white" href="{{ route('institutional.documents') }}">Documentos oficiais</a></li>
                     <li><a class="hover:text-white" href="{{ route('board') }}">Diretoria</a></li>
+                    <li><a class="hover:text-white" href="{{ route('npor-classes') }}">Turmas do NPOR</a></li>
                     <li><a class="hover:text-white" href="{{ route('membership.create') }}">Filie-se</a></li>
                     <li><a class="hover:text-white" href="{{ route('membership.status') }}">Acompanhar filiação</a></li>
                     <li><a class="hover:text-white" href="{{ route('login') }}">Área do associado</a></li>
