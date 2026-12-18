@@ -16,6 +16,16 @@ trait UploadsImages
             ->directory('uploads/'.$directory)
             ->visibility('public')
             ->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])
-            ->maxSize(4096);
+            ->maxSize(4096)
+            // Campo de um arquivo só: se a foto antiga não sair do estado ao trocar (aba
+            // aberta há tempo, remoção que não chegou ao servidor), o Filament salvaria a
+            // primeira da lista, a antiga. Aqui fica sempre só a última enviada.
+            ->afterStateUpdated(function (FileUpload $component): void {
+                $files = $component->getRawState();
+
+                if (! $component->isMultiple() && is_array($files) && count($files) > 1) {
+                    $component->rawState(array_slice($files, -1, 1, preserve_keys: true));
+                }
+            });
     }
 }

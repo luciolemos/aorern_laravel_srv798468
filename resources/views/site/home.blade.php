@@ -128,11 +128,43 @@
         </div>
     </section>
 
+    {{-- Datas militares --}}
+    @if ($militaryDates->isNotEmpty())
+        <section class="container-site mt-20">
+            <div>
+                <p class="kicker">// 03 · Calendário</p>
+                <h2 class="section-title mt-2">Datas militares</h2>
+                <p class="mt-2 max-w-2xl text-stone-600">As próximas datas que o Exército e a reserva comemoram.</p>
+            </div>
+            <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($militaryDates as $date)
+                    @php($isToday = $date['days'] === 0)
+                    <li @class(['card relative flex flex-col p-5', 'ring-2 ring-gold-500' => $isToday])>
+                        <div class="flex items-start justify-between gap-3">
+                            <time datetime="{{ $date['date']->toDateString() }}" class="leading-none">
+                                <span class="stencil block text-5xl text-olive-900">{{ $date['date']->format('d') }}</span>
+                                <span class="mt-1 block font-mono text-sm tracking-[0.3em] text-gold-600">{{ \App\Support\Dtg::MONTHS[$date['date']->month - 1] }} {{ $date['date']->format('y') }}</span>
+                            </time>
+                            @if ($isToday)
+                                <span class="rounded-sm bg-gold-500 px-2 py-1 font-mono text-xs font-bold tracking-[0.2em] text-olive-950">HOJE</span>
+                            @else
+                                <span class="rounded-sm bg-olive-900 px-2 py-1 font-mono text-xs tracking-[0.15em] text-gold-300" title="Faltam {{ $date['days'] }} {{ $date['days'] === 1 ? 'dia' : 'dias' }}">D-{{ $date['days'] }}</span>
+                            @endif
+                        </div>
+                        <h3 class="mt-4 font-display text-xl font-bold tracking-[0.1em] text-olive-900 uppercase">{{ $date['name'] }}</h3>
+                        <p class="mt-1 text-sm text-stone-600">{{ $date['text'] }}</p>
+                        <p class="mt-auto pt-4 font-mono text-[0.68rem] tracking-[0.2em] text-olive-600 uppercase">{{ $date['date']->locale('pt_BR')->translatedFormat('l') }}</p>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
+    @endif
+
     {{-- Diretoria --}}
     @if ($term && $term->memberships->isNotEmpty())
         <section class="container-site mt-20">
             <div class="text-center">
-                <p class="kicker">// 03 · Governança</p>
+                <p class="kicker">// 04 · Governança</p>
                 <h2 class="section-title mt-2">{{ $term->name }}</h2>
                 <p class="mt-2 font-mono text-sm tracking-wider text-stone-500">MANDATO {{ $term->period() }}</p>
             </div>
@@ -152,7 +184,7 @@
         <section class="container-site mt-20">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="kicker">// 04 · Memória</p>
+                    <p class="kicker">// 05 · Memória</p>
                     <h2 class="section-title mt-2">Galeria</h2>
                 </div>
                 <a href="{{ route('gallery.index') }}" class="btn-outline">Ver todos os álbuns @svg('heroicon-m-arrow-right', 'size-4')</a>
@@ -192,7 +224,7 @@
     {{-- Patrocinadores --}}
     @if ($sponsors->isNotEmpty())
         <section class="container-site mt-20">
-            <p class="kicker text-center">// 05 · Apoio</p>
+            <p class="kicker text-center">// 06 · Apoio</p>
             <h2 class="section-title mt-2 text-center">Patrocinadores e parceiros</h2>
             <div class="mt-8 flex flex-wrap items-center justify-center gap-8">
                 @foreach ($sponsors as $sponsor)

@@ -46,7 +46,7 @@ class DigitalCardsRelationManager extends RelationManager
         return $table
             ->defaultSort('issued_at', 'desc')
             ->columns([
-                TextColumn::make('code')->label('Código')->copyable()->weight('medium'),
+                TextColumn::make('code')->label('Nº da carteirinha')->copyable()->weight('medium')->sortable(query: fn ($query, string $direction) => $query->orderBy('number', $direction)),
                 TextColumn::make('status')->label('Situação')->badge()
                     ->state(fn (DigitalCard $record) => $record->effectiveStatus()),
                 TextColumn::make('issued_at')->label('Emitida em')->dateTime('d/m/Y H:i'),

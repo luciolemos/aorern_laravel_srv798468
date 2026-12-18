@@ -98,3 +98,64 @@ if (lightbox) {
         if (e.key === 'ArrowRight') show(index + 1);
     });
 }
+
+// Nomes de pessoas em MAIÚSCULAS enquanto se digita (o servidor também grava assim).
+document.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement) || !field.hasAttribute('data-uppercase') || event.isComposing) {
+        return;
+    }
+    const upper = field.value.toLocaleUpperCase('pt-BR');
+    if (upper !== field.value) {
+        const { selectionStart, selectionEnd } = field;
+        field.value = upper;
+        field.setSelectionRange(selectionStart, selectionEnd);
+    }
+});
+
+// "Olhinho" dos campos de senha: alterna entre mostrar e esconder o texto digitado.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-reveal]');
+    if (!button) {
+        return;
+    }
+    const input = document.getElementById(button.dataset.reveal);
+    if (!input) {
+        return;
+    }
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(show));
+    button.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    button.title = button.getAttribute('aria-label');
+    button.querySelector('[data-icon-show]')?.classList.toggle('hidden', show);
+    button.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
+});
+
+// Ao enviar o formulário, as senhas voltam a ficar ocultas (o navegador não as guarda como texto).
+document.addEventListener('submit', (event) => {
+    event.target.querySelectorAll('[data-reveal]').forEach((button) => {
+        const input = document.getElementById(button.dataset.reveal);
+        if (input && input.type === 'text') {
+            button.click();
+        }
+    });
+});
+
+// Carteirinha digital: clique (ou Enter/Espaço) no cartão ou no botão "Virar" mostra o verso.
+const card = document.querySelector('[data-card]');
+if (card) {
+    const flip = () => {
+        const flipped = card.toggleAttribute('data-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+        card.setAttribute('aria-label', `Carteirinha digital. Clique para ver ${flipped ? 'a frente' : 'o verso'}.`);
+    };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            flip();
+        }
+    });
+    document.querySelector('[data-card-flip]')?.addEventListener('click', flip);
+}

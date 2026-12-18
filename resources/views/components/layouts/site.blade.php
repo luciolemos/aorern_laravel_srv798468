@@ -44,30 +44,29 @@
     <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950/95 text-white backdrop-blur">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="container-site flex h-16 items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <span class="leading-tight">
-                    <span class="block font-stencil text-2xl tracking-wider">AORE/RN</span>
-                    <span class="hidden font-mono text-[0.62rem] tracking-[0.18em] text-sand-300 uppercase sm:block lg:hidden xl:block">Oficiais da Reserva do Exército · RN</span>
-                </span>
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3">
+                <span class="font-stencil text-2xl tracking-wider">AORE/RN</span>
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
                 @foreach ($nav as $item)
                     <a href="{{ route($item['route']) }}"
-                       @class(['relative px-2 py-2 font-display text-[0.95rem] font-semibold tracking-[0.1em] uppercase xl:px-3 xl:tracking-[0.14em] transition after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => request()->routeIs($item['active']), 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100' => ! request()->routeIs($item['active'])])
+                       @class(['relative px-2 py-2 font-display whitespace-nowrap text-[0.95rem] font-semibold tracking-[0.1em] uppercase xl:px-3 xl:tracking-[0.14em] transition after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => request()->routeIs($item['active']), 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100' => ! request()->routeIs($item['active'])])
                        @if (request()->routeIs($item['active'])) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endforeach
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex shrink-0 items-center gap-2">
+                {{-- Logado: um só botão para a área (associado) ou o painel (equipe); "Filie-se" não faz sentido. --}}
                 @auth
-                    <a href="{{ auth()->user()->role?->canAccessPanel() ? url('/painel') : route('member.area') }}" class="hidden font-display text-sm font-semibold tracking-[0.14em] text-sand-200 uppercase hover:text-white sm:inline">
-                        {{ auth()->user()->role?->canAccessPanel() ? 'Painel' : 'Área do associado' }}
+                    @php($panel = auth()->user()->role?->canAccessPanel())
+                    <a href="{{ $panel ? url('/painel') : route('member.area') }}" class="btn-gold hidden whitespace-nowrap sm:inline-flex">
+                        @svg($panel ? 'heroicon-o-squares-2x2' : 'heroicon-o-user-circle', 'size-5') {{ $panel ? 'Painel' : 'Minha área' }}
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="hidden font-display text-sm font-semibold tracking-[0.14em] text-sand-200 uppercase hover:text-white sm:inline">Entrar</a>
+                    <a href="{{ route('login') }}" class="hidden font-display text-sm font-semibold tracking-[0.14em] whitespace-nowrap text-sand-200 uppercase hover:text-white sm:inline">Entrar</a>
+                    <a href="{{ route('membership.create') }}" class="btn-gold hidden whitespace-nowrap sm:inline-flex">Filie-se</a>
                 @endauth
-                <a href="{{ route('membership.create') }}" class="btn-gold hidden sm:inline-flex">Filie-se</a>
                 <button type="button" class="rounded p-2 text-white hover:bg-white/10 lg:hidden" data-toggle="menu-mobile" aria-expanded="false" aria-controls="menu-mobile">
                     <span class="sr-only">Abrir menu</span>
                     @svg('heroicon-o-bars-3', 'size-6', ['data-icon-open' => true])
@@ -82,10 +81,13 @@
                     <a href="{{ route($item['route']) }}" @class(['border-l-2 px-3 py-2 font-display font-semibold tracking-[0.14em] uppercase', 'border-gold-500 bg-white/5 text-gold-300' => request()->routeIs($item['active']), 'border-transparent text-sand-100' => ! request()->routeIs($item['active'])])>{{ $item['label'] }}</a>
                 @endforeach
                 <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
-                    <a href="{{ route('membership.create') }}" class="btn-gold flex-1">Filie-se</a>
                     @auth
-                        <a href="{{ route('member.area') }}" class="btn-ghost-light flex-1">Minha área</a>
+                        @php($panel = auth()->user()->role?->canAccessPanel())
+                        <a href="{{ $panel ? url('/painel') : route('member.area') }}" class="btn-gold flex-1">
+                            @svg($panel ? 'heroicon-o-squares-2x2' : 'heroicon-o-user-circle', 'size-5') {{ $panel ? 'Painel' : 'Minha área' }}
+                        </a>
                     @else
+                        <a href="{{ route('membership.create') }}" class="btn-gold flex-1">Filie-se</a>
                         <a href="{{ route('login') }}" class="btn-ghost-light flex-1">Entrar</a>
                     @endauth
                 </div>

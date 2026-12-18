@@ -11,6 +11,14 @@
         </select>
     @elseif ($type === 'textarea')
         <textarea id="{{ $id }}" name="{{ $name }}" {{ $attributes->merge(['class' => 'form-input', 'rows' => 3]) }} @required($required)>{{ old($name, $value) }}</textarea>
+    @elseif ($type === 'password')
+        {{-- Senha com o "olhinho" para mostrar o que foi digitado (ver resources/js/app.js) --}}
+        <div class="relative">
+            <input id="{{ $id }}" name="{{ $name }}" type="password"
+                {{ $attributes->merge(['class' => 'form-input pr-11']) }} @required($required)
+                @error($name) aria-invalid="true" @enderror>
+            <x-password-toggle :for="$id" />
+        </div>
     @else
         <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" @if ($type !== 'password' && $type !== 'file') value="{{ old($name, $value) }}" @endif
             {{ $attributes->merge(['class' => $type === 'file' ? 'block w-full text-sm text-stone-600 file:mr-3 file:rounded-md file:border-0 file:bg-olive-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-olive-700' : 'form-input']) }} @required($required)

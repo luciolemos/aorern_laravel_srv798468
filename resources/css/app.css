@@ -241,6 +241,14 @@
     backdrop-filter: blur(2px);
 }
 
+.form-on-dark .password-toggle {
+    color: var(--color-sand-300);
+}
+
+.form-on-dark .password-toggle:is(:hover, :focus-visible) {
+    color: var(--color-gold-400);
+}
+
 .form-on-dark .form-input:focus {
     --tw-ring-color: var(--color-gold-500);
 }

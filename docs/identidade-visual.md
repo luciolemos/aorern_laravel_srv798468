@@ -12,17 +12,15 @@ Guia de referência para quem produz material da AORE/RN: site, painel, e-mails,
 
 - **Sigla:** **AORE/RN**, sempre em maiúsculas, com barra e sem espaços.
 - **Nome completo:** Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.
-- **Assinatura curta:** "Oficiais da Reserva do Exército · RN".
 - **Fundação:** 1993.
 
 ### Marca nominal (preferencial)
 
-No site, no painel e nos e-mails, a marca é **só o texto "AORE/RN" em Saira Stencil One**, sem símbolo. Assim fica limpa e legível em qualquer tamanho.
+No site, no painel e nos e-mails, a marca é **só o texto "AORE/RN" em Saira Stencil One**, sem símbolo e sem frase de apoio embaixo. Assim fica limpa e legível em qualquer tamanho.
 
 | Fundo escuro (verde) | Fundo claro (branco ou areia) |
 |---|---|
 | "AORE/RN" em **branco** | "AORE/RN" em **verde-oliva 950** |
-| Assinatura em **dourado claro**, fonte mono | Assinatura em **verde-oliva 500**, fonte mono |
 
 ### Brasão e medalhão
 
@@ -93,12 +91,13 @@ Todas as fontes são livres (licença Open Font License) e estão incluídas no 
 - Título de página: **OFICIAIS DA RESERVA** (Stencil)
 - Título de seção: **CAMARADAGEM** (Condensed 700, espaçamento largo)
 - Etiqueta de seção: `// 01 · COMUNICAÇÃO` (Mono, dourado)
-- Dado técnico: `MATRÍCULA SE-200815` · `05°47'S 035°12'W` (Mono)
+- Dado técnico: `MATRÍCULA 2008-15` · `05°47'S 035°12'W` (Mono)
 
 ### Regras
 
 - No máximo **duas fontes** no mesmo bloco de texto.
 - **Nunca** use Stencil em texto corrido: cansa a leitura.
+- **Nomes de pessoas em maiúsculas**, como nos documentos militares: posto abreviado e nome de guerra, por exemplo **Cap L. LEMOS**; nome completo **JOÃO DA SILVA D'ÁVILA**. O site e o painel já gravam assim os campos de nome completo, nome da mãe, nome do pai e nome de guerra.
 - Para programas sem essas fontes (Word, PowerPoint), use as alternativas: **Arial Narrow** para Condensed, **Arial** para Saira e **Courier New** para Mono. Para o Stencil, instale a fonte gratuita do Google Fonts.
 
 ---
@@ -136,6 +135,7 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 - **Cantoneiras que travam no alvo:** nos cartões clicáveis, ao passar o mouse, as cantoneiras avançam para dentro e ficam douradas, como um retículo travando.
 - **Ícones de mira e mapa** nos botões principais do início: "Quero me filiar" e "Conheça a associação".
 - **Insígnias de posto na Diretoria:** ao lado da foto de cada membro, a platina do posto, do Aspirante ao Coronel, na disposição oficial do Exército: estrelas com o Cruzeiro do Sul, e estrelas compostas (com resplendor dourado) para os oficiais superiores. Generais e praças não têm platina. Componente `<x-insignia :rank="..."/>`.
+- **Datas militares:** no início, as quatro próximas datas comemorativas (Dia do Exército, dias das Armas e Serviços com seus patronos, Soldado, Reservista e datas cívicas como a Proclamação da República), com o dia em stencil e a contagem regressiva `D-123`; no próprio dia aparece "HOJE" em dourado.
 - **Página 404 tática:** "Fora da área de operações", com a carta de fundo e o botão "Retornar à base".
 
 ### Cantos
@@ -182,7 +182,7 @@ Retrato de associado (carteirinha): **quadrado**, rosto centralizado, fundo neut
 - **Direto e respeitoso**, como uma boa comunicação militar: frases curtas, voz ativa.
 - Trate o leitor por **"você"**. Em comunicações formais, use "o(a) associado(a)".
 - Use os **postos e graduações** por extenso ou na forma abreviada oficial (Asp Of, 2º Ten, Cap…).
-- **Evite** jargão excessivo, exclamações em série e letras maiúsculas para "gritar".
+- **Evite** jargão excessivo, exclamações em série e letras maiúsculas para "gritar". Nomes de pessoas em maiúsculas não são grito: são o padrão militar (veja Tipografia).
 - Lemas e chamadas curtas combinam com a identidade: "Prontos para servir", "Apresente-se".
 
 ---
@@ -196,6 +196,10 @@ Fundo areia, cabeçalho e rodapé verde-oliva 950 com filete dourado, títulos e
 ### Painel administrativo
 
 Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em dourado, títulos em Condensed maiúsculo e cartões com cantoneiras.
+
+### Carteirinha digital
+
+Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 com a carta topográfica e a grade tática: no topo, centralizado, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, branco) e "RIO GRANDE DO NORTE" (mono, dourado); logo abaixo, foto, chip dourado decorativo à direita, matrícula em mono espaçada, nome completo em branco e categoria num selo dourado; no canto inferior direito, o número da carteirinha ("Nº 000002-AORE/RN", mono pequeno) sobre "Válida até MM/AA". **Verso** em areia, com tarja escura, turma do NPOR, datas, número da carteirinha, QR code e o aviso de que não substitui documento oficial. Sem medalhão enquanto a marca gráfica não for definida, e nunca com brasões oficiais. Há um contorno do Rio Grande do Norte pronto para uso futuro (`<x-contorno-rn/>`, malha do IBGE, com um ponto em Natal), fora da carteirinha por enquanto. Os dados exibidos e o motivo de cada um estão no manual do administrador (5.5).
 
 ### E-mails
 
@@ -224,5 +228,7 @@ Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em doura
 | Textura topográfica | `resources/images/textura-topografica.svg` |
 | Gerador da textura e dos wallpapers | `tools/carta-topografica/` |
 | Wallpapers | `public/images/wallpapers/` |
+| Datas militares do início | `config/military_dates.php` |
+| Insígnias de posto, DTG e mira | `resources/views/components/insignia.blade.php`, `dtg.blade.php`, `icon/mira.blade.php` |
 | Fontes para e-mail | `public/fonts/email/` |
 | Brasão, medalhão, timbre e manual antigo | `public/images/brand/` |

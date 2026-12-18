@@ -57,7 +57,7 @@ class NporClassResource extends Resource
                 static::imageUpload('photo', 'Foto da turma', 'turmas')->columnSpanFull()
                     ->helperText('Foto de formatura ou do grupo, na horizontal.'),
                 Textarea::make('description')->label('Texto')->rows(3)->maxLength(1500)->columnSpanFull()
-                    ->placeholder('Ex.: comandante do NPOR, número de formandos, fatos marcantes da turma.'),
+                    ->placeholder('Ex.: instrutor-chefe, número de formandos, fatos marcantes da turma.'),
                 Select::make('gallery_album_id')->label('Álbum da galeria')
                     ->options(fn () => GalleryAlbum::query()->orderByDesc('event_date')->pluck('name', 'id'))
                     ->searchable()->placeholder('Nenhum')

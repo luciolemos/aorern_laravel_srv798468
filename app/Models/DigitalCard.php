@@ -6,19 +6,27 @@ use App\Enums\DigitalCardStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
  * Carteirinha digital. Guarda um retrato (snapshot) dos dados no momento da emissão;
  * o QR code aponta para a página pública de validação (/carteirinha/validar/{token}).
+ *
+ * Número de série (number/code, ex.: 000002-AORE/RN): identifica o documento, enquanto a
+ * matrícula identifica a pessoa. Sequencial, único e nunca reaproveitado, nem quando a
+ * carteirinha é revogada. A autenticidade vem do token do QR code, não do número.
  */
 class DigitalCard extends Model
 {
     protected $guarded = ['id'];
 
+    public const NUMBER_SUFFIX = '-AORE/RN';
+
     protected function casts(): array
     {
         return [
+            'number' => 'integer',
             'status' => DigitalCardStatus::class,
             'issued_at' => 'datetime',
             'valid_until' => 'date',
@@ -52,12 +60,30 @@ class DigitalCard extends Model
         return route('card.validate', $this->token);
     }
 
+    /** Ex.: 2 → "000002-AORE/RN". */
+    public static function formatNumber(int $number): string
+    {
+        return str_pad((string) $number, 6, '0', STR_PAD_LEFT).self::NUMBER_SUFFIX;
+    }
+
     public static function issueFor(Member $member, ?\DateTimeInterface $validUntil = null): self
     {
-        $member->digitalCards()->active()->get()->each->revoke('Substituída por nova emissão.');
+        return DB::transaction(function () use ($member, $validUntil) {
+            $member->digitalCards()->active()->get()->each->revoke('Substituída por nova emissão.');
 
+            // Lê o maior número com trava (FOR UPDATE) para duas emissões simultâneas não
+            // pegarem o mesmo; o índice único em "number" é a segunda garantia.
+            $number = (int) static::query()->lockForUpdate()->max('number') + 1;
+
+            return static::createFor($member, $number, $validUntil);
+        });
+    }
+
+    private static function createFor(Member $member, int $number, ?\DateTimeInterface $validUntil): self
+    {
         return $member->digitalCards()->create([
-            'code' => 'AORE-'.now()->format('Y').'-'.str_pad((string) $member->id, 5, '0', STR_PAD_LEFT).'-'.strtoupper(Str::random(4)),
+            'number' => $number,
+            'code' => static::formatNumber($number),
             'token' => Str::random(48),
             'status' => DigitalCardStatus::Ativa,
             'issued_at' => now(),

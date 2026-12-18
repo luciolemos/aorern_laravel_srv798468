@@ -103,7 +103,7 @@ A filiação é **exclusiva para formados no NPOR do 16º BI Mtz**. Quem quer se
 
 | Botão | Quando usar | O que acontece |
 |---|---|---|
-| **Aprovar** | Está tudo certo. | Escolha a **categoria de sócio**. Se quiser, escreva uma mensagem de boas-vindas. O sistema **cria o associado** com matrícula no formato **SE-AAAANN** (ano do NPOR + número), **cria a conta** dele com a senha que ele escolheu no formulário e manda o **e-mail de boas-vindas**. |
+| **Aprovar** | Está tudo certo. | Escolha a **categoria de sócio**. Se quiser, escreva uma mensagem de boas-vindas. O sistema **cria o associado** com matrícula no formato **AAAA-NN** (ano do NPOR e número do aluno, ex.: 2010-10; a matrícula não muda quando a categoria muda), **cria a conta** dele com a senha que ele escolheu no formulário e manda o **e-mail de boas-vindas**. |
 | **Pedir complementação** | Falta algum documento ou dado. | Escreva **o que falta**. O solicitante recebe um e-mail e completa pelo site, em "Acompanhar filiação". Quando ele responde, o pedido volta para "Em análise" e a secretaria recebe o e-mail **"Filiação complementada"**. |
 | **Rejeitar** | O pedido não pode ser aceito. | Se quiser, escreva o **motivo**, que vai no e-mail ao solicitante. |
 
@@ -129,6 +129,8 @@ Use **Novo associado** para incluir quem já era sócio antes do site, por exemp
 
 A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
 
+> **Nomes em maiúsculas.** Nome completo, nome da mãe, nome do pai e nome de guerra são gravados sempre em MAIÚSCULAS, como nos documentos militares, mesmo que sejam digitados em minúsculas. Abreviações ficam como digitadas: "L. Lemos" vira **L. LEMOS**. O mesmo vale para o formulário de filiação do site.
+
 ### 5.3 Mudar a categoria
 
 As mudanças de categoria seguem uma regra:
@@ -150,6 +152,31 @@ Dentro do cadastro do associado, na parte **Carteirinhas**:
 - **Abrir validação:** mostra a página pública que aparece quando alguém lê o QR code.
 
 O associado vê e baixa a carteirinha na área dele no site.
+
+#### O que a carteirinha mostra, e por quê
+
+A carteirinha é uma **identificação de associado**, não um documento de identidade. Documento de identificação oficial (carteira de identidade, carteira funcional ou profissional, passaporte) só pode ser emitido por órgão público ou conselho de classe (Lei 12.037/2009 e Decreto 10.977/2022). A carteirinha serve para identificar o associado perante a AORE/RN e para qualquer pessoa conferir se ela é válida.
+
+Ela tem o formato de cartão de crédito (85,6 × 54 mm), com frente e verso, e mostra:
+
+| Informação | Para quê |
+|---|---|
+| Nome da entidade: Associação dos Oficiais da Reserva do Exército, Rio Grande do Norte | Quem emite |
+| Foto | Reconhecer o portador |
+| Nome completo | Identificar |
+| Matrícula | Número único na associação |
+| Categoria | Direitos do sócio (efetivo, honorário etc.) |
+| Turma do NPOR e arma (verso) | O vínculo que dá direito à filiação |
+| Emissão e validade | Saber se está em dia |
+| Nº da carteirinha, ex.: 000002-AORE/RN (frente e verso) | Identificar o documento. A matrícula identifica a pessoa; cada emissão recebe o próximo número, que nunca é reaproveitado |
+| QR code de validação (verso) | Conferir na hora, na página oficial |
+| Aviso "Não substitui documento oficial de identidade" (verso) | Evitar uso indevido como RG |
+
+**O que fica de fora, de propósito:** CPF, RG, data de nascimento, nome dos pais e endereço. A carteirinha é mostrada a qualquer pessoa, e esses dados não são necessários para a finalidade dela (LGPD, princípio da necessidade). Se for preciso confirmar a identidade, peça também um documento oficial. Também não use brasão das Armas da República, brasão do Exército nem dizeres como "identidade militar", para a carteirinha não se passar por documento oficial.
+
+**Opcionais, ainda não incluídos:** assinatura do associado (comum só em carteira impressa) e tipo sanguíneo (útil em eventos e atividades de campo, mas é dado de saúde, sensível na LGPD, e exigiria um campo novo no cadastro com o consentimento do associado).
+
+Os dados são os do momento da emissão. Se o associado mudar de nome, categoria ou foto, **emita uma carteirinha nova** para que ela mostre os dados atualizados. A nova recebe outro número e a anterior é revogada, mas continua registrada com o número dela. Assim dá para dizer, por exemplo, que a matrícula 2010-10 possui a carteirinha nº 000002 e que a nº 000001 foi revogada.
 
 ---
 
@@ -248,6 +275,10 @@ Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do 
 
 ---
 
+### 7.8 Datas militares
+
+O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas datas, com a contagem de dias. A lista tem o Dia do Exército, os dias das Armas e Serviços com seus patronos (Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações, Intendência, Saúde, Material Bélico, QEM), o Dia do Soldado, o do Reservista e datas cívicas como a Independência e a Proclamação da República. A lista não fica no painel: está no arquivo `config/military_dates.php`. Para incluir uma data (por exemplo o aniversário da AORE/RN ou do 16º BI Mtz), peça ao responsável técnico que acrescente uma linha com mês, dia, nome e uma frase curta.
+
 ## 8. Imagens: dicas rápidas
 
 - **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
@@ -255,6 +286,7 @@ Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do 
 - **Logotipo de patrocinador:** fundo transparente.
 - **Não use fotos de internet sem permissão.** Fotos de tropa devem ser do **Exército Brasileiro**, com licença livre (veja o manual de identidade visual).
 - O sistema converte e reduz as imagens automaticamente. Não é preciso editar antes.
+- **Para trocar uma imagem**, remova a atual no campo (botão **×**), envie a nova e clique em **Salvar**. A imagem antiga é apagada sozinha depois que a nova é gravada. Se a prévia não aparecer, recarregue a página (F5).
 
 ---
 

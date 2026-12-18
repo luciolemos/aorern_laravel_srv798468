@@ -61,7 +61,7 @@ class MemberResource extends Resource
                     Section::make('Dados pessoais')
                         ->columns(2)
                         ->schema([
-                            TextInput::make('name')->label('Nome completo')->required()->maxLength(160)->columnSpanFull(),
+                            TextInput::make('name')->label('Nome completo')->required()->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters'])->columnSpanFull(),
                             TextInput::make('cpf')->label('CPF')->required()->mask('999.999.999-99')
                                 ->formatStateUsing(fn (?string $state) => Cpf::format($state))
                                 ->dehydrateStateUsing(fn (?string $state) => Cpf::digits($state))
@@ -78,8 +78,8 @@ class MemberResource extends Resource
                             TextInput::make('phone')->label('Telefone')->tel()->mask('(99) 99999-9999')->maxLength(20),
                             TextInput::make('city')->label('Cidade')->maxLength(120),
                             Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
-                            TextInput::make('mother_name')->label('Nome da mãe')->maxLength(160),
-                            TextInput::make('father_name')->label('Nome do pai')->maxLength(160),
+                            TextInput::make('mother_name')->label('Nome da mãe')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
+                            TextInput::make('father_name')->label('Nome do pai')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                         ]),
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)
@@ -88,7 +88,7 @@ class MemberResource extends Resource
                             TextInput::make('npor_class')->label('Turma')->maxLength(80),
                             TextInput::make('military_number')->label('Número')->maxLength(10),
                             Select::make('rank')->label('Posto/graduação')->options(array_combine(config('site.ranks'), config('site.ranks')))->searchable(),
-                            TextInput::make('war_name')->label('Nome de guerra')->maxLength(60),
+                            TextInput::make('war_name')->label('Nome de guerra')->maxLength(60)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             Select::make('branch')->label('Arma/quadro/serviço')->options(array_combine(config('site.branches'), config('site.branches')))->searchable(),
                             TextInput::make('military_situation')->label('Situação militar')->maxLength(120)->columnSpanFull(),
                         ]),
@@ -100,7 +100,7 @@ class MemberResource extends Resource
                                 ->avatar()->imageEditor()->imageEditorAspectRatioOptions(['1:1'])
                                 ->helperText('Usada na carteirinha. Quadrada, rosto centralizado.'),
                             TextInput::make('registration')->label('Matrícula')
-                                ->helperText('Em branco: gerada do ano do NPOR e do número (SE-AAAANN).')
+                                ->helperText('Em branco: gerada do ano do NPOR e do número (AAAA-NN, ex.: 2010-10).')
                                 ->maxLength(30)->unique(ignoreRecord: true),
                             Select::make('category')->label('Categoria')
                                 ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::class)

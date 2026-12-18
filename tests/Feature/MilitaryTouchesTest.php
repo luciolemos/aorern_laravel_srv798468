@@ -34,4 +34,15 @@ class MilitaryTouchesTest extends TestCase
             ->assertSee('/rota-inexistente')
             ->assertSee('Retornar à base');
     }
+
+    public function test_inicio_mostra_proximas_datas_militares(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-04-19 08:00', 'America/Fortaleza'));
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Datas militares')
+            ->assertSee('Dia do Exército')
+            ->assertSee('HOJE')
+            ->assertSee('D-2');
+    }
 }

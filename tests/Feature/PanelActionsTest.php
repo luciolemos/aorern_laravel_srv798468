@@ -50,7 +50,7 @@ class PanelActionsTest extends TestCase
         $post = Post::create(['title' => 'Olá', 'slug' => 'ola', 'body' => '<p>Texto</p>']);
         $album = GalleryAlbum::create(['name' => 'Álbum', 'slug' => 'album']);
 
-        $this->get('/painel/filiacoes/'.$this->application()->id)->assertOk()->assertSee('Carlos Pereira');
+        $this->get('/painel/filiacoes/'.$this->application()->id)->assertOk()->assertSee('CARLOS PEREIRA');
         $this->get('/painel/associados/'.$member->id)->assertOk();
         $this->get('/painel/mandatos/'.$term->id)->assertOk();
         $this->get('/painel/noticias/'.$post->id)->assertOk();
@@ -86,7 +86,7 @@ class PanelActionsTest extends TestCase
 
         $application->refresh();
         $this->assertSame(ApplicationStatus::Aprovada, $application->status);
-        $this->assertSame('SE-201215', $application->member->registration);
+        $this->assertSame('2012-15', $application->member->registration);
         $this->assertTrue(Hash::check('Senha12345', $application->user->password));
     }
 

@@ -56,16 +56,14 @@
                 <figure>
                     <div class="flex h-56 flex-col items-center justify-center bg-olive-950 text-center">
                         <span class="font-stencil text-6xl tracking-wider text-white">AORE/RN</span>
-                        <span class="mt-2 font-mono text-[0.7rem] tracking-[0.25em] text-gold-300 uppercase">Oficiais da Reserva do Exército · RN</span>
                     </div>
-                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Fundo escuro: branco + assinatura dourada</figcaption>
+                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Fundo escuro: AORE/RN em branco</figcaption>
                 </figure>
                 <figure>
                     <div class="card flex h-56 flex-col items-center justify-center text-center">
                         <span class="font-stencil text-6xl tracking-wider text-olive-950">AORE/RN</span>
-                        <span class="mt-2 font-mono text-[0.7rem] tracking-[0.25em] text-olive-500 uppercase">Oficiais da Reserva do Exército · RN</span>
                     </div>
-                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Fundo claro: oliva 950 + assinatura oliva 500</figcaption>
+                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Fundo claro: AORE/RN em oliva 950</figcaption>
                 </figure>
             </div>
 
@@ -154,7 +152,7 @@
                     ['Saira Stencil One', 'Impacto', 'font-stencil text-5xl tracking-wider uppercase', 'Oficiais da reserva', 'Marca, títulos grandes, chamadas de cartaz. Sempre em maiúsculas. Nunca em texto corrido.', 'Instalar do Google Fonts'],
                     ['Saira Condensed 600 / 700', 'Comando', 'font-display text-4xl font-bold tracking-[0.12em] uppercase', 'Camaradagem · Tradição', 'Menu, botões, títulos de seção e de cartão, rótulos de formulário. Maiúsculas com espaçamento.', 'Arial Narrow'],
                     ['Saira', 'Leitura', 'font-sans text-xl', 'A AORE/RN congrega os oficiais R/2 formados pelo NPOR do 16º BI Mtz, preserva as tradições militares e mantém vivo o vínculo entre a reserva, a ativa e a sociedade potiguar.', 'Texto corrido, parágrafos, descrições. Normal, sem maiúsculas.', 'Arial'],
-                    ['Share Tech Mono', 'Código', 'font-mono text-2xl tracking-[0.2em] uppercase', '// 01 · Matrícula SE-200815 · 05°47\'S 035°12\'W', 'Etiquetas de seção, datas, matrículas, coordenadas, rodapé. Maiúsculas e espaçada.', 'Courier New'],
+                    ['Share Tech Mono', 'Código', 'font-mono text-2xl tracking-[0.2em] uppercase', '// 01 · Matrícula 2008-15 · 05°47\'S 035°12\'W', 'Etiquetas de seção, datas, matrículas, coordenadas, rodapé. Maiúsculas e espaçada.', 'Courier New'],
                 ] as [$font, $role, $class, $sample, $use, $fallback])
                     <div class="card grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_2fr]">
                         <div>
@@ -186,7 +184,7 @@
         <section id="elementos" class="scroll-mt-24 bg-white py-16">
             <div class="container-site">
                 <p class="kicker">// 04 · Elementos gráficos</p>
-                <h2 class="section-title mt-2">Cantoneiras, filetes e mapa</h2>
+                <h2 class="section-title mt-2">Cantoneiras, filetes, mapa e toques militares</h2>
 
                 <div class="mt-10 grid gap-6 lg:grid-cols-2">
                     <figure>
@@ -253,6 +251,37 @@
                         </div>
                         <div class="mt-3 inline-flex bg-olive-950 p-3"><span class="btn-ghost-light">Sobre fundo escuro</span></div>
                         <p class="mt-4 text-sm text-stone-600">Cantos retos, Saira Condensed em maiúsculas espaçadas.</p>
+                    </div>
+                </div>
+
+                {{-- Toques militares (ver docs/identidade-visual.md) --}}
+                <h3 class="mt-14 font-display text-2xl font-bold tracking-[0.12em] text-olive-900 uppercase">Toques militares</h3>
+                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="card p-6">
+                        <p class="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">Data-hora-grupo</p>
+                        <x-dtg :at="now()" class="mt-5 block text-lg text-olive-900" />
+                        <p class="mt-4 text-sm text-stone-600">Datas das notícias: dia, hora, fuso P (Natal), mês e ano, em mono.</p>
+                    </div>
+                    <div class="card p-6">
+                        <p class="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">Contagem regressiva</p>
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span class="rounded-sm bg-olive-900 px-2 py-1 font-mono text-xs tracking-[0.15em] text-gold-300">D-114</span>
+                            <span class="rounded-sm bg-gold-500 px-2 py-1 font-mono text-xs font-bold tracking-[0.2em] text-olive-950">HOJE</span>
+                        </div>
+                        <p class="mt-4 text-sm text-stone-600">Datas militares do início: dias que faltam e, no dia, "HOJE" em dourado.</p>
+                    </div>
+                    <div class="card p-6">
+                        <p class="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">Posto e nome</p>
+                        <div class="mt-4 flex items-center gap-4">
+                            <x-insignia rank="Cap" class="h-16 shrink-0" />
+                            <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900">Cap L. LEMOS</p>
+                        </div>
+                        <p class="mt-4 text-sm text-stone-600">Platina do posto na Diretoria. Posto abreviado e nome em maiúsculas.</p>
+                    </div>
+                    <div class="card group p-6">
+                        <p class="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">Mira e trava no alvo</p>
+                        <x-icon.mira class="mt-4 size-12 text-olive-800 transition group-hover:text-gold-600" stroke-width="1.4" />
+                        <p class="mt-4 text-sm text-stone-600">Passe o mouse: as cantoneiras avançam e ficam douradas, como um retículo travando.</p>
                     </div>
                 </div>
             </div>
@@ -325,7 +354,6 @@
                         <div class="bg-sand-50 p-5 ring-1 ring-sand-200">
                             <div class="border-b-[3px] border-gold-500 bg-olive-900 py-5 text-center">
                                 <span class="block font-stencil text-2xl tracking-wider text-white">AORE/RN</span>
-                                <span class="mt-1 block font-mono text-[0.6rem] tracking-[0.25em] text-gold-300 uppercase">Oficiais da Reserva do Exército · RN</span>
                             </div>
                             <div class="mx-auto mt-4 max-w-sm border border-sand-200 bg-white p-5">
                                 <p class="border-b-2 border-gold-500 pb-2 font-display text-lg font-bold tracking-[0.06em] text-olive-950 uppercase">Bem-vindo à AORE/RN!</p>
@@ -391,6 +419,8 @@
                     ['Fotos de tropa brasileira, com licença e crédito', 'Fotos de bancos de imagem com tropas estrangeiras'],
                     ['Frases curtas e diretas: "Prontos para servir"', 'Exclamações em série e maiúsculas para "gritar"'],
                     ['Carta topográfica suave sobre verde escuro', 'Textura topográfica sobre fundo claro ou atrás de texto longo'],
+                    ['Nomes de pessoas em maiúsculas: "Cap L. LEMOS"', 'Nomes misturando caixas: "Cap l. Lemos", "Capitão L. lemos"'],
+                    ['Datas no formato militar, em mono: "171430P DEZ 26"', 'Datas militares em fonte de título ou por extenso no meio de rótulos'],
                 ] as [$do, $dont])
                     <div class="grid grid-cols-2 overflow-hidden rounded-sm border border-sand-200 bg-white text-sm">
                         <div class="border-r border-sand-200 p-4">

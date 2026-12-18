@@ -17,7 +17,7 @@
                         <div><dt class="text-stone-500">Matrícula</dt><dd class="font-mono font-semibold">{{ $card->snapshot['registration'] }}</dd></div>
                         <div><dt class="text-stone-500">Categoria</dt><dd class="font-semibold">{{ $card->snapshot['category'] }}</dd></div>
                         <div><dt class="text-stone-500">Validade</dt><dd class="font-semibold">{{ $card->valid_until?->format('d/m/Y') ?? '—' }}</dd></div>
-                        <div><dt class="text-stone-500">Código</dt><dd class="font-mono">{{ $card->code }}</dd></div>
+                        <div><dt class="text-stone-500">Nº da carteirinha</dt><dd class="font-mono">{{ $card->code }}</dd></div>
                         @if ($status === DigitalCardStatus::Revogada)
                             <div><dt class="text-stone-500">Revogada em</dt><dd>{{ $card->revoked_at?->format('d/m/Y') }}</dd></div>
                         @endif

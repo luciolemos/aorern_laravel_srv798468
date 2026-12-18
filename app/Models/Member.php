@@ -6,6 +6,7 @@ use App\Enums\DigitalCardStatus;
 use App\Enums\MemberCategory;
 use App\Enums\MemberStatus;
 use App\Models\Concerns\DeletesReplacedUploads;
+use App\Models\Concerns\UppercasesNames;
 use App\Models\Concerns\OptimizesUploads;
 use App\Support\Cpf;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -18,7 +19,10 @@ use Illuminate\Support\Facades\Storage;
 /** Associado da AORE/RN (quadro social). */
 class Member extends Model
 {
-    use DeletesReplacedUploads, OptimizesUploads;
+    use DeletesReplacedUploads, OptimizesUploads, UppercasesNames;
+
+    /** @var list<string> */
+    protected array $uppercaseColumns = ['name', 'mother_name', 'father_name', 'war_name'];
 
     protected $guarded = ['id'];
 
@@ -87,8 +91,9 @@ class Member extends Model
     }
 
     /**
-     * Matrícula: SE-<ano NPOR><nº com 2 dígitos> (com sufixo -02, -03... se repetir);
-     * sem esses dados, ASSOC-<ano corrente>-<sequência>.
+     * Matrícula: <ano NPOR>-<nº com 2 dígitos>, ex.: 2010-10 (com sufixo /2, /3... se repetir).
+     * Não leva a categoria: ela muda com o tempo e a matrícula é permanente.
+     * Sem esses dados, ASSOC-<ano corrente>-<sequência>.
      */
     public static function nextRegistration(?string $nporYear, ?string $militaryNumber): string
     {
@@ -96,11 +101,11 @@ class Member extends Model
         $number = preg_replace('/\D/', '', (string) $militaryNumber);
 
         if (strlen($year) === 4 && $number !== '' && strlen($number) <= 3) {
-            $base = 'SE-'.$year.str_pad($number, 2, '0', STR_PAD_LEFT);
+            $base = $year.'-'.str_pad($number, 2, '0', STR_PAD_LEFT);
             $candidate = $base;
 
             for ($seq = 2; static::where('registration', $candidate)->exists(); $seq++) {
-                $candidate = $base.'-'.str_pad((string) $seq, 2, '0', STR_PAD_LEFT);
+                $candidate = $base.'/'.$seq;
             }
 
             return $candidate;

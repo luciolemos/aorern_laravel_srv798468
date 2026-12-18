@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ApplicationStatus;
 use App\Enums\MemberCategory;
 use App\Models\Concerns\DeletesReplacedUploads;
+use App\Models\Concerns\UppercasesNames;
 use App\Support\Cpf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -18,7 +19,10 @@ use Illuminate\Support\Facades\Storage;
  */
 class MembershipApplication extends Model
 {
-    use DeletesReplacedUploads;
+    use DeletesReplacedUploads, UppercasesNames;
+
+    /** @var list<string> */
+    protected array $uppercaseColumns = ['name', 'mother_name', 'father_name', 'war_name'];
 
     protected $guarded = ['id'];
 

@@ -102,7 +102,7 @@ class MembershipFlowTest extends TestCase
 
         $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, 'Bem-vindo!', $admin);
 
-        $this->assertSame('SE-201007', $member->registration);
+        $this->assertSame('2010-07', $member->registration);
         $this->assertSame(MemberCategory::Efetivo, $member->category);
         $this->assertSame(UserRole::Associado, $member->user->role);
         $this->assertSame(ApplicationStatus::Aprovada, $application->fresh()->status);
@@ -110,7 +110,7 @@ class MembershipFlowTest extends TestCase
 
         $this->post(route('login.store'), ['email' => 'joao@exemplo.com', 'password' => 'Senha12345'])
             ->assertRedirect(route('member.area'));
-        $this->get(route('member.area'))->assertOk()->assertSee('SE-201007');
+        $this->get(route('member.area'))->assertOk()->assertSee('2010-07');
     }
 
     public function test_closed_application_cannot_change_again(): void
@@ -153,13 +153,13 @@ class MembershipFlowTest extends TestCase
 
     public function test_digital_card_issue_revoke_and_public_validation(): void
     {
-        $member = Member::create(['registration' => 'SE-201099', 'name' => 'Maria Souza', 'cpf' => '52998224725', 'category' => 'efetivo', 'status' => 'ativo']);
+        $member = Member::create(['registration' => '2010-99', 'name' => 'Maria Souza', 'cpf' => '52998224725', 'category' => 'efetivo', 'status' => 'ativo']);
 
         $first = DigitalCard::issueFor($member);
         $second = DigitalCard::issueFor($member);
 
         $this->assertSame(DigitalCardStatus::Revogada, $first->fresh()->status);
-        $this->get(route('card.validate', $second->token))->assertOk()->assertSee('Carteirinha válida')->assertSee('SE-201099')->assertDontSee('52998224725');
+        $this->get(route('card.validate', $second->token))->assertOk()->assertSee('Carteirinha válida')->assertSee('2010-99')->assertDontSee('52998224725');
         $this->get(route('card.validate', $first->token))->assertOk()->assertSee('revogada');
         $this->get(route('card.validate', 'nada'))->assertOk()->assertSee('não encontrada');
     }

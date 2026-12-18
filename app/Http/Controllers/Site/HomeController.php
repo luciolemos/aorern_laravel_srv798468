@@ -8,6 +8,7 @@ use App\Models\GalleryAlbum;
 use App\Models\Member;
 use App\Models\Post;
 use App\Models\Sponsor;
+use App\Support\MilitaryDates;
 use App\Enums\MemberStatus;
 use Illuminate\View\View;
 
@@ -24,6 +25,7 @@ class HomeController extends Controller
             'sponsors' => Sponsor::active()->orderBy('sort')->get(),
             'term' => BoardTerm::current()?->load(['memberships' => fn ($q) => $q->with('position', 'member')->take(6)]),
             'membersCount' => Member::where('status', MemberStatus::Ativo)->count(),
+            'militaryDates' => MilitaryDates::upcoming(4),
         ]);
     }
 }

@@ -48,7 +48,10 @@
                     @foreach (['current_password' => 'Senha atual', 'password' => 'Nova senha', 'password_confirmation' => 'Confirme a nova senha'] as $field => $label)
                         <div>
                             <label class="form-label" for="{{ $field }}">{{ $label }}</label>
-                            <input class="form-input" id="{{ $field }}" name="{{ $field }}" type="password" required autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}">
+                            <div class="relative">
+                                <input class="form-input pr-11" id="{{ $field }}" name="{{ $field }}" type="password" required autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}">
+                                <x-password-toggle :for="$field" />
+                            </div>
                             @error($field, 'password')<p class="form-error">{{ $message }}</p>@enderror
                         </div>
                     @endforeach

@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('members', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->unique()->constrained()->nullOnDelete();
-            // Matrícula: SE-<ano NPOR><nº> quando há dados militares; senão ASSOC-<sequência>.
+            // Matrícula: <ano NPOR>-<nº> (ex.: 2010-10) quando há dados militares; senão ASSOC-<sequência>.
             $table->string('registration', 30)->unique();
             $table->string('name', 160);
             $table->string('war_name', 60)->nullable();

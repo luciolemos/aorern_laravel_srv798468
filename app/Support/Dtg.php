@@ -11,7 +11,7 @@ use Carbon\CarbonInterface;
  */
 class Dtg
 {
-    private const MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+    public const MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 
     /** Letras dos fusos horários militares, pelo deslocamento em horas em relação ao UTC. */
     private const ZONES = [

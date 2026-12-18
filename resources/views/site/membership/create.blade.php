@@ -31,7 +31,7 @@
             <fieldset class="card p-6 sm:p-8">
                 <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Dados pessoais</legend>
                 <div class="clear-both grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    <x-field name="name" label="Nome completo" required span="sm:col-span-2" autocomplete="name" maxlength="160" />
+                    <x-field name="name" label="Nome completo" data-uppercase autocapitalize="characters" required span="sm:col-span-2" autocomplete="name" maxlength="160" />
                     <x-field name="birth_date" label="Data de nascimento" type="date" required />
                     <x-field name="cpf" label="CPF" required data-mask="cpf" inputmode="numeric" placeholder="000.000.000-00" />
                     <x-field name="rg" label="RG" required maxlength="40" />
@@ -39,8 +39,8 @@
                     <x-field name="phone" label="Celular (WhatsApp)" required data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="(84) 99999-9999" />
                     <x-field name="state" label="UF" required :options="$states" value="RN" data-cities-source="f-city" :data-cities-url="route('membership.cities', '__UF__')" />
                     <x-field name="city" label="Cidade" required :options="[]" :data-selected="old('city', 'Natal')" />
-                    <x-field name="mother_name" label="Nome da mãe" maxlength="160" />
-                    <x-field name="father_name" label="Nome do pai" maxlength="160" />
+                    <x-field name="mother_name" label="Nome da mãe" data-uppercase autocapitalize="characters" maxlength="160" />
+                    <x-field name="father_name" label="Nome do pai" data-uppercase autocapitalize="characters" maxlength="160" />
                 </div>
             </fieldset>
 
@@ -58,7 +58,7 @@
                     <x-field name="npor_class" label="Turma" maxlength="80" hint="Opcional. Ex.: Turma Correia Lima" />
                     <x-field name="military_number" label="Número (de aluno)" required maxlength="10" inputmode="numeric" />
                     <x-field name="rank" label="Posto/graduação" required :options="$ranks" :value="config('site.default_rank')" />
-                    <x-field name="war_name" label="Nome de guerra" required maxlength="60" />
+                    <x-field name="war_name" label="Nome de guerra" data-uppercase autocapitalize="characters" hint="Como no NPOR, por exemplo L. LEMOS." required maxlength="60" />
                     <x-field name="branch" label="Arma/quadro/serviço" required :options="$branches" value="Infantaria" />
                     <x-field name="military_situation" label="Situação militar atual" maxlength="120" span="sm:col-span-2 lg:col-span-3" hint="Opcional. Ex.: reserva não remunerada, convocado, licenciado." />
                 </div>
