@@ -26,8 +26,17 @@
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image" content="{{ $image ?? asset('images/brand/aorern-medalhao-aorer6-oficial-1600.png') }}">
+    {{-- Prévia de links: capa da notícia, se houver; senão a imagem com a identidade (AORE/RN, sem medalhão). --}}
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $image ?? asset('images/brand/aorern-compartilhamento-1200x630.jpg') }}">
+    @unless ($image)
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+    @endunless
+    <meta property="og:image:alt" content="{{ $image ? $fullTitle : 'AORE/RN · Associação dos Oficiais da Reserva do Exército · Natal, Rio Grande do Norte' }}">
     <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2c361b">
     @unless (app()->isProduction())
         <meta name="robots" content="noindex, nofollow">
@@ -59,10 +68,7 @@
             <div class="flex shrink-0 items-center gap-2">
                 {{-- Logado: um só botão para a área (associado) ou o painel (equipe); "Filie-se" não faz sentido. --}}
                 @auth
-                    @php($panel = auth()->user()->role?->canAccessPanel())
-                    <a href="{{ $panel ? url('/painel') : route('member.area') }}" class="btn-gold hidden whitespace-nowrap sm:inline-flex">
-                        @svg($panel ? 'heroicon-o-squares-2x2' : 'heroicon-o-user-circle', 'size-5') {{ $panel ? 'Painel' : 'Minha área' }}
-                    </a>
+                    <x-account-button class="hidden whitespace-nowrap sm:inline-flex" />
                 @else
                     <a href="{{ route('login') }}" class="hidden font-display text-sm font-semibold tracking-[0.14em] whitespace-nowrap text-sand-200 uppercase hover:text-white sm:inline">Entrar</a>
                     <a href="{{ route('membership.create') }}" class="btn-gold hidden whitespace-nowrap sm:inline-flex">Filie-se</a>
@@ -82,10 +88,7 @@
                 @endforeach
                 <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
                     @auth
-                        @php($panel = auth()->user()->role?->canAccessPanel())
-                        <a href="{{ $panel ? url('/painel') : route('member.area') }}" class="btn-gold flex-1">
-                            @svg($panel ? 'heroicon-o-squares-2x2' : 'heroicon-o-user-circle', 'size-5') {{ $panel ? 'Painel' : 'Minha área' }}
-                        </a>
+                        <x-account-button class="flex-1" />
                     @else
                         <a href="{{ route('membership.create') }}" class="btn-gold flex-1">Filie-se</a>
                         <a href="{{ route('login') }}" class="btn-ghost-light flex-1">Entrar</a>

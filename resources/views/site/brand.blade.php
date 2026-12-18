@@ -73,8 +73,8 @@
                     <p class="mt-2 text-sm text-stone-600">Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.</p>
                 </div>
                 <div class="card p-6">
-                    <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Brasão e medalhão</p>
-                    <p class="mt-2 text-sm text-stone-600">Símbolos institucionais: documentos oficiais, timbre, diplomas e a página "Selo institucional". Não usar como logotipo no topo de telas e e-mails.</p>
+                    <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Símbolo: em definição</p>
+                    <p class="mt-2 text-sm text-stone-600">Ainda não há consenso sobre a marca gráfica. Até lá, use só o nome AORE/RN; não aplique o antigo selo ou medalhão como marca.</p>
                 </div>
                 <div class="card p-6">
                     <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Distintivo do NPOR</p>
@@ -476,7 +476,6 @@
                         ['Saira', 'https://fonts.google.com/specimen/Saira'],
                         ['Share Tech Mono', 'https://fonts.google.com/specimen/Share+Tech+Mono'],
                         ['Textura topográfica (SVG)', asset('images/textura-topografica.svg')],
-                        ['Brasão e medalhão (pasta da marca)', route('institutional.show', 'selo')],
                     ] as [$label, $href])
                         <a href="{{ $href }}" target="_blank" rel="noopener" class="card flex items-center justify-between gap-4 p-5 transition hover:shadow-md">
                             <span class="font-display text-base font-bold tracking-[0.08em] text-olive-900 uppercase">{{ $label }}</span>

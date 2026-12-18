@@ -32,6 +32,14 @@ final class Cpf
         return true;
     }
 
+    /** Para listas: "52998224725" → "***.982.247-**" (só os dígitos do meio, como no gov.br). */
+    public static function mask(?string $value): string
+    {
+        $cpf = self::digits($value);
+
+        return strlen($cpf) === 11 ? '***.'.substr($cpf, 3, 3).'.'.substr($cpf, 6, 3).'-**' : '—';
+    }
+
     public static function format(?string $value): string
     {
         $cpf = self::digits($value);

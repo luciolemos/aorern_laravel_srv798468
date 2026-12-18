@@ -22,9 +22,9 @@ No site, no painel e nos e-mails, a marca é **só o texto "AORE/RN" em Saira St
 |---|---|
 | "AORE/RN" em **branco** | "AORE/RN" em **verde-oliva 950** |
 
-### Brasão e medalhão
+### Símbolo: em definição
 
-O brasão (elmo, escudo "NATAL", faixa "1993") e o medalhão circular são **símbolos institucionais**. Use-os em documentos oficiais, timbre, diplomas e na página "Selo institucional". **Não** use como logotipo no topo de telas e e-mails: os arquivos atuais são ilustrações detalhadas e perdem qualidade quando pequenos.
+**Ainda não há consenso sobre a marca gráfica da AORE/RN.** Até a Diretoria aprovar um símbolo, a associação se apresenta só pelo nome **AORE/RN**. O antigo brasão (elmo, escudo "NATAL", faixa "1993") e o medalhão circular **não** devem ser usados como marca: não aparecem no site, na carteirinha, na prévia de links nem nos cartões de notícia. A página "Selo institucional" está fora do ar (o endereço leva a /identidade-visual); o texto dela foi mantido em `config/institutional.php` com `'hidden' => true`, para revisão e reativação se o selo for aprovado.
 
 > **Recomendação:** encomendar a um designer uma versão vetorial simplificada do brasão (poucas cores, traço limpo). Com ela, o símbolo pode voltar a acompanhar a marca.
 
@@ -197,6 +197,10 @@ Fundo areia, cabeçalho e rodapé verde-oliva 950 com filete dourado, títulos e
 
 Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em dourado, títulos em Condensed maiúsculo e cartões com cantoneiras.
 
+### Prévia de links (compartilhamento)
+
+Imagem de 1200 × 630 px (`public/images/brand/aorern-compartilhamento-1200x630.jpg`): fundo verde-oliva 950 com carta topográfica, grade tática e brilho dourado ao centro; cantoneiras douradas; "// NATAL · RIO GRANDE DO NORTE" (mono, dourado), **AORE/RN** em Stencil branco, filete dourado com losango, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, areia) e, no rodapé, "DESDE 1993" e as coordenadas de Natal. Sem medalhão. Notícias com capa usam a própria capa. A fonte para gerar de novo está em `tools/imagem-compartilhamento/`.
+
 ### Carteirinha digital
 
 Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 com a carta topográfica e a grade tática: no topo, centralizado, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, branco) e "RIO GRANDE DO NORTE" (mono, dourado); logo abaixo, foto, chip dourado decorativo à direita, matrícula em mono espaçada, nome completo em branco e categoria num selo dourado; no canto inferior direito, o número da carteirinha ("Nº 000002-AORE/RN", mono pequeno) sobre "Válida até MM/AA". **Verso** em areia, com tarja escura, turma do NPOR, datas, número da carteirinha, QR code e o aviso de que não substitui documento oficial. Sem medalhão enquanto a marca gráfica não for definida, e nunca com brasões oficiais. Há um contorno do Rio Grande do Norte pronto para uso futuro (`<x-contorno-rn/>`, malha do IBGE, com um ponto em Natal), fora da carteirinha por enquanto. Os dados exibidos e o motivo de cada um estão no manual do administrador (5.5).
@@ -231,4 +235,4 @@ Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 co
 | Datas militares do início | `config/military_dates.php` |
 | Insígnias de posto, DTG e mira | `resources/views/components/insignia.blade.php`, `dtg.blade.php`, `icon/mira.blade.php` |
 | Fontes para e-mail | `public/fonts/email/` |
-| Brasão, medalhão, timbre e manual antigo | `public/images/brand/` |
+| Brasão, medalhão, timbre e manual antigo (fora de uso; guardados) | `public/images/brand/` |

@@ -5,6 +5,20 @@
 
     <div class="container-site mt-10 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div class="space-y-8">
+            @if ($member?->isBirthday())
+                <div class="relative overflow-hidden rounded-xl bg-olive-950 p-6 text-white ring-1 ring-gold-500/40 sm:p-8">
+                    <div class="bg-topo absolute inset-0 opacity-60"></div>
+                    <div class="relative flex items-center gap-4">
+                        @svg('heroicon-o-cake', 'size-10 shrink-0 text-gold-400')
+                        <div>
+                            <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">{{ now()->format('d/m') }} · Hoje</p>
+                            <p class="mt-1 font-display text-2xl font-bold tracking-wide uppercase">Feliz aniversário, {{ $member->displayName() }}!</p>
+                            <p class="mt-1 text-sm text-sand-200">A AORE/RN deseja saúde, paz e muitas conquistas.</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             @if ($member)
                 <section class="card p-6 sm:p-8">
                     <div class="flex flex-col gap-6 sm:flex-row">
@@ -26,6 +40,12 @@
                     </div>
                     <p class="mt-6 text-xs text-stone-500">Para corrigir nome, CPF, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
                 </section>
+
+                @include('site.member._card-box', ['class' => 'lg:hidden'])
+
+                @if ($community)
+                    @include('site.member._community')
+                @endif
 
                 <section class="card p-6 sm:p-8">
                     <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Meus contatos</h2>
@@ -61,19 +81,7 @@
         </div>
 
         <aside class="space-y-6">
-            <div class="card overflow-hidden">
-                <div class="bg-olive-800 p-5 text-white">
-                    <p class="text-xs font-semibold tracking-[0.2em] text-gold-400 uppercase">Carteirinha digital</p>
-                </div>
-                <div class="p-5">
-                    @if ($member?->activeCard)
-                        <p class="text-sm text-stone-600">Válida até <strong>{{ $member->activeCard->valid_until?->format('d/m/Y') ?? 'sem validade' }}</strong>.</p>
-                        <a href="{{ route('member.card') }}" class="btn-primary mt-4 w-full">Abrir carteirinha</a>
-                    @else
-                        <p class="text-sm text-stone-600">Sua carteirinha ainda não foi emitida. A secretaria emite após a conferência do cadastro.</p>
-                    @endif
-                </div>
-            </div>
+            @include('site.member._card-box', ['class' => 'hidden lg:block'])
             <div class="card p-5 text-sm">
                 <p class="font-semibold text-stone-800">Atalhos</p>
                 <ul class="mt-3 grid gap-2">

@@ -5,6 +5,8 @@
  * Cada página: title, badge, tagline, lead e blocos opcionais (hero_highlights, sections,
  * value_cards, timeline, spotlight, media, lyrics, audio_url, links, resources).
  * Endereços sem http são relativos ao site (url()).
+ * 'hidden' => true tira a página do ar (o endereço redireciona para /identidade-visual)
+ * sem apagar o texto, para reativar depois.
  */
 
 return [
@@ -240,7 +242,11 @@ return [
         ],
         'group' => 'AORE/RN',
     ],
+    // FORA DO AR: ainda não há consenso sobre a marca gráfica da AORE/RN. Antes de reativar,
+    // revisar os textos: "+40 anos" (fundada em 1993), "uniformes, viaturas", "Diretoria de
+    // Comunicação Social", "uso controlado por atos normativos" e os rótulos de download (PNG/WEBP).
     'selo' => [
+        'hidden' => true,
         'title' => 'AORE/RN - Selo Institucional',
         'badge' => 'Identidade Visual da AORE/RN',
         'tagline' => 'Descrição heráldica, esmaltes e interpretação simbólica oficial.',
@@ -495,40 +501,35 @@ return [
     ],
     'identidade-visual' => [
         'title' => 'Identidade Visual',
-        'badge' => 'Marca oficial',
-        'tagline' => 'Selo, timbres e peças institucionais da AORE/RN.',
-        'lead' => 'A identidade visual da AORE/RN foi organizada em um acervo oficial para uso consistente em materiais digitais, documentos, comunicações e aplicações institucionais.',
-        'media' => [
-            'type' => 'image',
-            'src' => 'images/brand/aore1.webp',
-            'alt' => 'Selo institucional da AORE/RN',
-            'caption' => 'Arquivo principal da marca institucional em uso no portal.',
-        ],
+        'badge' => 'Marca',
+        'tagline' => 'Como a AORE/RN se apresenta enquanto a marca gráfica não é definida.',
+        'lead' => 'A marca gráfica da AORE/RN (símbolo ou selo) ainda está em discussão e não foi aprovada. Até lá, a associação se apresenta pelo nome AORE/RN, escrito em letras de estêncil, com as cores verde-oliva, dourado e areia.',
         'spotlight' => [
-            'title' => 'Uso orientado da marca',
-            'description' => 'As peças abaixo concentram as versões oficiais da identidade visual, incluindo selo, cabeçalho de e-mail e timbre A4.',
+            'title' => 'Enquanto a marca não é definida',
+            'description' => 'Use apenas o nome AORE/RN e o nome completo da associação. Não aplique selos, medalhões ou brasões como marca da AORE/RN, nem os símbolos oficiais do Exército ou do Estado.',
             'chips' => [
-                'Selo oficial',
-                'Cabeçalhos',
-                'Timbres',
+                'AORE/RN',
+                'Verde-oliva, dourado e areia',
+                'Sem selo por enquanto',
             ],
         ],
         'sections' => [
             [
-                'title' => 'Peças oficiais disponíveis',
-                'description' => 'O acervo foi estruturado para atender necessidades de web, comunicação institucional e documentos formais.',
+                'title' => 'O que já está definido',
+                'description' => 'O guia completo, com exemplos, está na página Identidade visual do portal.',
                 'items' => [
-                    'Arquivos vetoriais e raster do selo institucional.',
-                    'Cabeçalhos oficiais para e-mail institucional.',
-                    'Timbres A4 preparados para documentos e expedientes formais.',
+                    'Nome: AORE/RN e, por extenso, Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.',
+                    'Cores: verde-oliva, dourado e areia.',
+                    'Letras: Saira Stencil One no nome AORE/RN; Saira Condensed nos títulos; Saira nos textos; Share Tech Mono em códigos e datas.',
+                    'Elementos: carta topográfica, grade tática, cantoneiras e filetes dourados.',
                 ],
             ],
         ],
         'resources' => [
             [
-                'label' => 'Abrir manual visual em PDF',
-                'type' => 'PDF oficial',
-                'url' => 'images/brand/aorern-manual-identidade-visual.pdf',
+                'label' => 'Guia de identidade visual',
+                'type' => 'Página do portal',
+                'url' => 'identidade-visual',
                 'external' => false,
             ],
             [
@@ -672,12 +673,6 @@ return [
             'caption' => 'Fonte: Exército Brasileiro (Flickr oficial) - Tenente Coronel Correia Lima.',
         ],
         'resources' => [
-            [
-                'label' => 'Selo Institucional',
-                'type' => 'Página institucional',
-                'url' => 'institucional/selo',
-                'external' => false,
-            ],
             [
                 'label' => 'Canção da AORE/RN',
                 'type' => 'Página institucional',

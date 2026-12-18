@@ -206,7 +206,7 @@
     <section class="container-site mt-20">
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ([
-                ['slug' => 'selo', 'icon' => 'heroicon-o-shield-check', 'label' => 'Selo institucional'],
+                ['slug' => 'npor-patrono', 'icon' => 'heroicon-o-star', 'label' => 'Patrono do NPOR'],
                 ['slug' => 'cancao-aorern', 'icon' => 'heroicon-o-musical-note', 'label' => 'Canção da AORE/RN'],
                 ['slug' => 'npor-historico', 'icon' => 'heroicon-o-book-open', 'label' => 'História do NPOR'],
             ] as $item)

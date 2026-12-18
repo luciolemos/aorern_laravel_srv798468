@@ -57,6 +57,22 @@ class PanelActionsTest extends TestCase
         $this->get('/painel/galeria/'.$album->id)->assertOk();
     }
 
+    public function test_lista_de_associados_mostra_contato_e_nao_expoe_cpf(): void
+    {
+        $this->actingAs($this->staff(UserRole::Admin));
+        Member::create(['registration' => '2010-10', 'name' => 'Ana', 'cpf' => '52998224725', 'email' => 'ana@x.com', 'phone' => '84999998888', 'status' => 'ativo']);
+
+        $this->get('/painel/associados')->assertOk()
+            ->assertSee('(84) 99999-8888')->assertSee('https://wa.me/5584999998888')
+            ->assertSee('mailto:ana@x.com')
+            ->assertDontSee('52998224725')->assertDontSee('529.982.247-25');
+
+        // Com a coluna CPF ligada, aparece só mascarado.
+        Livewire::test(\App\Filament\Resources\Members\Pages\ListMembers::class)
+            ->toggleAllTableColumns()
+            ->assertSee('***.982.247-**')->assertDontSee('529.982.247-25');
+    }
+
     public function test_manuals_page_shows_both_documents(): void
     {
         $this->actingAs($this->staff(UserRole::Operador));

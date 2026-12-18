@@ -4,8 +4,17 @@
         @if ($post->coverUrl())
             <img src="{{ $post->coverUrl() }}" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
         @else
-            <div class="flex size-full items-center justify-center bg-gradient-to-br from-olive-700 to-olive-900">
-                <img src="{{ asset('images/brand/medalhao-800.webp') }}" alt="" class="size-24 opacity-40 grayscale">
+            {{-- Sem capa: AORE/RN em Stencil sobre a carta topográfica (sem medalhão, como na prévia de links). --}}
+            <div class="relative flex size-full flex-col items-center justify-center bg-olive-950 transition duration-500 group-hover:scale-105">
+                <div class="bg-topo absolute inset-0 opacity-70"></div>
+                <div class="bg-tactical-grid absolute inset-0"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(70%_90%_at_50%_45%,rgb(201_162_39/0.16),transparent_70%)]"></div>
+                <span class="stencil relative text-4xl text-white/90">AORE/RN</span>
+                <span class="relative mt-3 flex items-center" aria-hidden="true">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-500"></span>
+                    <span class="mx-2 size-1.5 rotate-45 bg-gold-500"></span>
+                    <span class="h-px w-12 bg-gradient-to-r from-gold-500 to-transparent"></span>
+                </span>
             </div>
         @endif
     </a>

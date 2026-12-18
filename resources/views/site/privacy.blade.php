@@ -14,19 +14,21 @@
         <li>responder às mensagens enviadas à AORE/RN;</li>
         <li>analisar a filiação, comprovar a formação no NPOR do 16º BI Mtz e manter o quadro social;</li>
         <li>emitir e validar a carteirinha digital;</li>
+        <li>mostrar, só aos associados logados e só de quem autorizou na própria área, os aniversariantes do mês (dia e mês, nunca o ano) e os colegas da mesma turma do NPOR;</li>
         <li>comunicar decisões, avisos e atividades da associação ao associado;</li>
         <li>proteger o portal contra spam, fraude e incidentes de segurança;</li>
         <li>cumprir obrigações legais e estatutárias.</li>
     </ul>
 
     <h2>3. Bases legais</h2>
-    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato), legítimo interesse (segurança do portal) e cumprimento de obrigação legal ou regulatória.</p>
+    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato e listas de aniversariantes e de turma), legítimo interesse (segurança do portal) e cumprimento de obrigação legal ou regulatória.</p>
 
     <h2>4. Quem tem acesso</h2>
     <p>Somente a secretaria e os membros da diretoria com acesso ao painel, protegido por senha e verificação em duas etapas. Os documentos de comprovação não ficam em área pública do site. A AORE/RN não vende dados pessoais. Podem ter acesso técnico os prestadores essenciais (hospedagem e envio de e-mail) e autoridades, quando houver obrigação legal.</p>
 
     <h2>5. O que é público</h2>
     <p>A página de validação da carteirinha (acessada pelo QR code) mostra apenas nome, matrícula, categoria e validade. Membros da diretoria têm nome, cargo e foto publicados na página Diretoria.</p>
+    <p>As listas de aniversariantes e de "Minha turma" não são públicas: aparecem só para associados ativos logados, e só com quem ativou essa opção na área do associado (foto, posto e nome de guerra, arma, número de aluno e dia e mês do aniversário). A opção vem desligada e pode ser desligada a qualquer momento.</p>
 
     <h2>6. Por quanto tempo guardamos</h2>
     <p>Mensagens de contato: pelo tempo necessário ao atendimento. Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei. Depois disso, os dados são eliminados ou anonimizados.</p>

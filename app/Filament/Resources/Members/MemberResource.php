@@ -8,6 +8,7 @@ use App\Filament\Concerns\ManagersWrite;
 use App\Filament\Concerns\UploadsImages;
 use App\Models\Member;
 use App\Support\Cpf;
+use App\Support\Phone;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
@@ -115,6 +116,12 @@ class MemberResource extends Resource
                                     ? "{$record->user->email} ({$record->user->role->getLabel()})"
                                     : 'Sem conta. Use "Criar acesso" no topo da página.')
                                 ->visibleOn('edit'),
+                            // Consentimento do próprio associado (LGPD): só ele liga ou desliga, na área dele.
+                            Placeholder::make('share_with_members')->label('Aparece para os associados')
+                                ->content(fn (?Member $record) => $record?->share_with_members
+                                    ? 'Sim, desde '.$record->share_with_members_at?->format('d/m/Y').' (aniversariantes e Minha turma).'
+                                    : 'Não. Só o associado ativa, na área dele.')
+                                ->visibleOn('edit'),
                         ]),
                     Section::make('Observações internas')
                         ->schema([
@@ -134,11 +141,28 @@ class MemberResource extends Resource
                     ->description(fn (Member $record) => trim("{$record->rank} {$record->war_name}")),
                 TextColumn::make('registration')->label('Matrícula')->searchable()->sortable()->copyable(),
                 TextColumn::make('npor_year')->label('NPOR')->sortable(),
+                // Contato: telefone abre o WhatsApp; e-mail abre o programa de e-mail.
+                TextColumn::make('phone')->label('Telefone')
+                    ->formatStateUsing(fn (?string $state) => Phone::format($state))
+                    ->url(fn (Member $record) => Phone::whatsappUrl($record->phone), shouldOpenInNewTab: true)
+                    ->icon(Heroicon::OutlinedChatBubbleLeftEllipsis)->iconColor('success')
+                    ->tooltip('Conversar no WhatsApp')->placeholder('—')->toggleable(),
+                TextColumn::make('email')->label('E-mail')
+                    ->url(fn (Member $record) => $record->email ? 'mailto:'.$record->email : null)
+                    ->icon(Heroicon::OutlinedEnvelope)->placeholder('—')->copyable()->toggleable(),
                 TextColumn::make('category')->label('Categoria')->badge(),
                 TextColumn::make('status')->label('Situação')->badge(),
-                TextColumn::make('city')->label('Cidade')->formatStateUsing(fn ($state, Member $record) => $record->location())->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('phone')->label('Telefone')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('user.role')->label('Acesso')->badge()->placeholder('Sem conta')->toggleable(),
+                // Opcionais (ícone de colunas). CPF mascarado na lista (LGPD): o completo fica na ficha;
+                // a busca por CPF completo continua funcionando.
+                TextColumn::make('cpf')->label('CPF')->formatStateUsing(fn (?string $state) => Cpf::mask($state))
+                    ->fontFamily('mono')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('branch')->label('Arma')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('city')->label('Cidade')->formatStateUsing(fn ($state, Member $record) => $record->location())->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('joined_on')->label('Adesão')->date('d/m/Y')->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('activeCard.valid_until')->label('Carteirinha até')->date('d/m/Y')->placeholder('Sem carteirinha')
+                    ->color(fn (Member $record) => $record->activeCard?->valid_until?->endOfDay()->isPast() ? 'danger' : null)
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('category')->label('Categoria')->options(MemberCategory::class),

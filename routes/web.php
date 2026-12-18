@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/associado', [Site\MemberAreaController::class, 'show'])->name('member.area');
     Route::put('/associado/dados', [Site\MemberAreaController::class, 'update'])->name('member.update');
     Route::put('/associado/senha', [Site\MemberAreaController::class, 'password'])->name('member.password');
+    Route::put('/associado/privacidade', [Site\MemberAreaController::class, 'privacy'])->name('member.privacy');
     Route::get('/associado/carteirinha', [Site\MemberAreaController::class, 'card'])->name('member.card');
 
     Route::get('/painel-arquivos/filiacao/{application}/{index}', ApplicationDocumentController::class)

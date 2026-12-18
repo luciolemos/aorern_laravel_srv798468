@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Enums\DocumentType;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,20 +15,31 @@ class InstitutionalController extends Controller
     public function index(): View
     {
         return view('site.institutional.index', [
-            'groups' => collect(config('institutional'))->groupBy('group', preserveKeys: true),
+            'groups' => static::visible()->groupBy('group', preserveKeys: true),
         ]);
     }
 
-    public function show(string $page): View
+    public function show(string $page): View|RedirectResponse
     {
         $content = config("institutional.{$page}");
         abort_if(! is_array($content), 404);
 
+        // Página fora do ar (ex.: selo, enquanto a marca não é definida): leva ao guia de identidade.
+        if ($content['hidden'] ?? false) {
+            return redirect()->route('brand');
+        }
+
         return view('site.institutional.show', [
             'slug' => $page,
             'page' => $content,
-            'siblings' => collect(config('institutional'))->where('group', $content['group']),
+            'siblings' => static::visible()->where('group', $content['group']),
         ]);
+    }
+
+    /** Páginas no ar (sem as marcadas com 'hidden'). */
+    private static function visible(): \Illuminate\Support\Collection
+    {
+        return collect(config('institutional'))->reject(fn (array $p) => $p['hidden'] ?? false);
     }
 
     public function documents(Request $request): View

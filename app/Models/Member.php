@@ -9,6 +9,8 @@ use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\UppercasesNames;
 use App\Models\Concerns\OptimizesUploads;
 use App\Support\Cpf;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -37,6 +39,8 @@ class Member extends Model
         return [
             'birth_date' => 'date',
             'joined_on' => 'date',
+            'share_with_members' => 'boolean',
+            'share_with_members_at' => 'datetime',
             'category' => MemberCategory::class,
             'status' => MemberStatus::class,
         ];
@@ -83,6 +87,21 @@ class Member extends Model
         return filled($this->war_name) && filled($this->rank)
             ? "{$this->rank} {$this->war_name}"
             : $this->name;
+    }
+
+    /** Associados ativos que aceitaram aparecer aos outros associados (aniversariantes, Minha turma). */
+    public function scopeSharedWithMembers(Builder $query): void
+    {
+        $query->where('status', MemberStatus::Ativo)->where('share_with_members', true);
+    }
+
+    public function isBirthday(?CarbonInterface $today = null): bool
+    {
+        $today ??= now();
+
+        return $this->birth_date !== null
+            && $this->birth_date->month === $today->month
+            && $this->birth_date->day === $today->day;
     }
 
     public function location(): ?string

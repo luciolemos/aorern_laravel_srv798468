@@ -8,7 +8,8 @@ use Illuminate\Support\Collection;
 
 /**
  * Próximas datas militares a partir de config/military_dates.php.
- * Cada item volta com a data da próxima ocorrência (hoje incluso) e os dias que faltam.
+ * Cada item volta com a data da próxima ocorrência (hoje incluso) e os dias que faltam;
+ * com 'since', o ":anos" do texto vira a idade da data naquela ocorrência.
  */
 class MilitaryDates
 {
@@ -24,9 +25,14 @@ class MilitaryDates
                     $date = $date->addYear();
                 }
 
+                $text = $item['text'] ?? '';
+                if (isset($item['since'])) {
+                    $text = str_replace(':anos', (string) ($date->year - $item['since']), $text);
+                }
+
                 return [
                     'name' => $item['name'],
-                    'text' => $item['text'] ?? '',
+                    'text' => $text,
                     'date' => $date,
                     'days' => (int) $today->diffInDays($date),
                 ];

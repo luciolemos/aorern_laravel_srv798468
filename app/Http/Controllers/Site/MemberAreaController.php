@@ -3,14 +3,19 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Enums\MemberStatus;
+use App\Models\Member;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 /**
- * Área do associado: dados de contato, troca de senha e carteirinha digital.
+ * Área do associado: dados de contato, troca de senha, carteirinha digital e, para associados
+ * ativos, aniversariantes do mês e "Minha turma". Nessas listas só entra quem aceitou aparecer
+ * (share_with_members), e do aniversário só se mostra dia e mês, nunca o ano.
  * Dados de cadastro (nome, CPF, NPOR, categoria) só a secretaria altera.
  */
 class MemberAreaController extends Controller
@@ -20,8 +25,74 @@ class MemberAreaController extends Controller
         /** @var User $user */
         $user = $request->user();
         $member = $user->member?->load('activeCard', 'boardMemberships.position', 'boardMemberships.term');
+        $active = $member?->status === MemberStatus::Ativo;
 
-        return view('site.member.area', ['user' => $user, 'member' => $member]);
+        return view('site.member.area', [
+            'user' => $user,
+            'member' => $member,
+            'community' => $active,
+            'birthdays' => $active ? $this->birthdaysOfMonth() : collect(),
+            'classmates' => $active ? $this->classmates($member) : collect(),
+            'cardAlert' => $this->cardAlert($member),
+        ]);
+    }
+
+    /** Aniversariantes do mês corrente, em ordem de dia. */
+    private function birthdaysOfMonth(): Collection
+    {
+        return Member::query()->sharedWithMembers()
+            ->whereNotNull('birth_date')->whereMonth('birth_date', now()->month)
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'birth_date'])
+            ->sortBy(fn (Member $m) => [$m->birth_date->day, $m->name])->values();
+    }
+
+    /** Colegas da mesma turma do NPOR que também são associados, pelo número de aluno. */
+    private function classmates(Member $member): Collection
+    {
+        if (blank($member->npor_year)) {
+            return collect();
+        }
+
+        return Member::query()->sharedWithMembers()
+            ->where('npor_year', $member->npor_year)->whereKeyNot($member->id)
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'branch', 'military_number'])
+            ->sortBy(fn (Member $m) => [(int) $m->military_number ?: PHP_INT_MAX, $m->name])->values();
+    }
+
+    /** Aviso de carteirinha vencida ou a vencer em até 60 dias. */
+    private function cardAlert(?Member $member): ?array
+    {
+        $until = $member?->activeCard?->valid_until?->copy()->endOfDay();
+        if (! $until) {
+            return null;
+        }
+
+        if ($until->isPast()) {
+            return ['tone' => 'danger', 'text' => 'Sua carteirinha venceu em '.$until->format('d/m/Y').'.'];
+        }
+
+        $days = (int) now()->startOfDay()->diffInDays($until->copy()->startOfDay());
+
+        return $days <= 60
+            ? ['tone' => 'warning', 'text' => $days === 0 ? 'Sua carteirinha vence hoje.' : "Sua carteirinha vence em {$days} ".($days === 1 ? 'dia' : 'dias').'.']
+            : null;
+    }
+
+    /** Liga ou desliga a participação nas listas para associados (consentimento, LGPD). */
+    public function privacy(Request $request): RedirectResponse
+    {
+        $member = $request->user()->member;
+        abort_unless($member, 404);
+
+        $share = $request->boolean('share_with_members');
+        $member->update([
+            'share_with_members' => $share,
+            'share_with_members_at' => $share ? now() : null,
+        ]);
+
+        return back()->with('status', $share
+            ? 'Pronto: você aparece para os outros associados.'
+            : 'Pronto: você não aparece mais nas listas dos associados.');
     }
 
     public function update(Request $request): RedirectResponse

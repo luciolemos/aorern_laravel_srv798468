@@ -121,6 +121,14 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 
 > A lista abre mostrando **só os associados ativos**. Para ver licenciados, desligados ou falecidos, mude o filtro **Situação**.
 
+**Colunas.** A lista mostra foto, nome (com posto e nome de guerra), matrícula, ano do NPOR, **telefone**, **e-mail**, categoria, situação e acesso.
+
+- Clique no **telefone** para abrir uma conversa no WhatsApp.
+- Clique no **e-mail** para escrever pelo seu programa de e-mail. O ícone ao lado copia o endereço.
+- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **CPF**, **Arma**, **Cidade**, **Adesão** e **Carteirinha até**. Esta última mostra a validade da carteirinha ativa e fica em vermelho quando vencida.
+
+> O **CPF aparece mascarado** na lista (\*\*\*.982.247-\*\*), porque a lista é uma tela de passar o olho e pode estar à vista de outras pessoas (LGPD, princípio da necessidade). O CPF completo fica na ficha do associado. A busca pelo CPF completo continua funcionando.
+
 ### 5.2 Cadastrar um associado sem pedido de filiação
 
 Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo. Se deixar a **matrícula** em branco, o sistema gera uma automaticamente a partir do ano do NPOR.
@@ -177,6 +185,19 @@ Ela tem o formato de cartão de crédito (85,6 × 54 mm), com frente e verso, e 
 **Opcionais, ainda não incluídos:** assinatura do associado (comum só em carteira impressa) e tipo sanguíneo (útil em eventos e atividades de campo, mas é dado de saúde, sensível na LGPD, e exigiria um campo novo no cadastro com o consentimento do associado).
 
 Os dados são os do momento da emissão. Se o associado mudar de nome, categoria ou foto, **emita uma carteirinha nova** para que ela mostre os dados atualizados. A nova recebe outro número e a anterior é revogada, mas continua registrada com o número dela. Assim dá para dizer, por exemplo, que a matrícula 2010-10 possui a carteirinha nº 000002 e que a nº 000001 foi revogada.
+
+Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
+
+### 5.6 Aniversariantes e Minha turma (área do associado)
+
+Os associados **ativos** veem, na área deles, duas listas:
+
+- **Aniversariantes do mês:** foto, posto e nome de guerra e o **dia e mês** do aniversário. O ano e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
+- **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
+
+**Só entra nas listas quem autorizou.** A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
+
+As listas não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
 
 ---
 
@@ -277,7 +298,7 @@ Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do 
 
 ### 7.8 Datas militares
 
-O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas datas, com a contagem de dias. A lista tem o Dia do Exército, os dias das Armas e Serviços com seus patronos (Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações, Intendência, Saúde, Material Bélico, QEM), o Dia do Soldado, o do Reservista e datas cívicas como a Independência e a Proclamação da República. A lista não fica no painel: está no arquivo `config/military_dates.php`. Para incluir uma data (por exemplo o aniversário da AORE/RN ou do 16º BI Mtz), peça ao responsável técnico que acrescente uma linha com mês, dia, nome e uma frase curta.
+O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas datas, com a contagem de dias. A lista tem o Dia do Exército, os dias das Armas e Serviços com seus patronos (Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações, Intendência, Saúde, Material Bélico, QEM), o Dia do Soldado, o do Reservista, o **Dia do Oficial da Reserva** (4 de novembro, Ten Cel Correia Lima), a Patrona da Família Militar (Dona Rosa da Fonseca, 18 de setembro), o **aniversário da AORE/RN** (10 de dezembro, fundada em 1993, com a contagem de anos feita sozinha) e datas cívicas como a Independência e a Proclamação da República. A lista não fica no painel: está no arquivo `config/military_dates.php`. Para incluir uma data (por exemplo o aniversário do 16º BI Mtz), peça ao responsável técnico que acrescente uma linha com mês, dia, nome e uma frase curta.
 
 ## 8. Imagens: dicas rápidas
 
