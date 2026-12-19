@@ -6,6 +6,7 @@ use App\Filament\Support\BrandButtonComponent;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\SiteAssistant;
+use BladeUI\Icons\Factory as IconFactory;
 use Filament\Support\View\Components\ButtonComponent;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -23,6 +24,13 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ButtonComponent::class, BrandButtonComponent::class);
+
+        // Ícones das redes sociais (Font Awesome Free, CC BY 4.0): @svg('rede-instagram') etc.
+        // Só os poucos que o site usa, copiados para resources/svg/redes.
+        $this->callAfterResolving(IconFactory::class, fn (IconFactory $icons) => $icons->add('redes', [
+            'path' => resource_path('svg/redes'),
+            'prefix' => 'rede',
+        ]));
     }
 
     public function boot(): void

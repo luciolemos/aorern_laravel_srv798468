@@ -40,6 +40,9 @@ class SponsorResource extends Resource
 
     protected static ?int $navigationSort = 5;
 
+    /** Perfil de rede social: @nome, nome ou endereço https completo. */
+    protected const PROFILE = '~^(https?://\S+|@?[A-Za-z0-9._-]{1,100})$~';
+
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
@@ -49,14 +52,25 @@ class SponsorResource extends Resource
             static::imageUpload('logo', 'Logo', 'patrocinadores')->required()
                 ->helperText('Fundo transparente (PNG ou WebP) fica melhor.'),
             static::imageUpload('banner', 'Banner (opcional)', 'patrocinadores')
-                ->imageEditor()->imageEditorAspectRatioOptions(['3:1']),
-            Section::make('Contatos')->columns(2)->columnSpanFull()->compact()->schema([
-                TextInput::make('website')->label('Site')->url()->maxLength(255)->placeholder('https://'),
-                TextInput::make('instagram')->label('Instagram')->maxLength(160)->placeholder('@perfil'),
-                TextInput::make('whatsapp')->label('WhatsApp')->tel()->mask('(99) 99999-9999')->maxLength(24),
-                TextInput::make('phone')->label('Telefone')->tel()->maxLength(32),
-                TextInput::make('email')->label('E-mail')->email()->maxLength(160),
-            ]),
+                ->imageEditor()->imageEditorAspectRatioOptions(['3:1'])
+                ->helperText('Horizontal, 3:1. Aparece na ficha que abre ao clicar na logo, no site.'),
+            Section::make('Contatos e redes sociais')->columns(2)->columnSpanFull()->compact()
+                ->description('Cada campo preenchido vira um botão sob a logo, no site. Deixe em branco o que o patrocinador não tem.')
+                ->schema([
+                    TextInput::make('website')->label('Site')->url()->maxLength(255)->placeholder('https://'),
+                    TextInput::make('instagram')->label('Instagram')->maxLength(160)->placeholder('@perfil')
+                        ->regex(static::PROFILE)->validationMessages(['regex' => 'Use @perfil ou o endereço completo (https://...).']),
+                    TextInput::make('facebook')->label('Facebook')->maxLength(255)->placeholder('nome da página ou https://facebook.com/...')
+                        ->regex(static::PROFILE)->validationMessages(['regex' => 'Use o nome da página ou o endereço completo (https://...).']),
+                    TextInput::make('whatsapp')->label('WhatsApp')->tel()->mask('(99) 99999-9999')->maxLength(24),
+                    TextInput::make('tiktok')->label('TikTok')->maxLength(255)->placeholder('@perfil')
+                        ->regex(static::PROFILE)->validationMessages(['regex' => 'Use @perfil ou o endereço completo (https://...).']),
+                    TextInput::make('youtube')->label('YouTube')->maxLength(255)->placeholder('@canal ou https://youtube.com/...')
+                        ->regex(static::PROFILE)->validationMessages(['regex' => 'Use @canal ou o endereço completo (https://...).']),
+                    TextInput::make('linkedin')->label('LinkedIn')->url()->maxLength(255)->placeholder('https://www.linkedin.com/...'),
+                    TextInput::make('phone')->label('Telefone')->tel()->maxLength(32),
+                    TextInput::make('email')->label('E-mail')->email()->maxLength(160),
+                ]),
         ]);
     }
 

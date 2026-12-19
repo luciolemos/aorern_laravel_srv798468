@@ -51,12 +51,50 @@ class Sponsor extends Model
 
     public function instagramUrl(): ?string
     {
-        $handle = ltrim(trim((string) $this->instagram), '@');
+        return static::profileUrl($this->instagram, 'https://www.instagram.com/');
+    }
 
-        if ($handle === '') {
-            return null;
+    /**
+     * Botões de contato do patrocinador no site, na ordem de exibição, só os preenchidos.
+     *
+     * @return list<array{key: string, label: string, url: string, icon: string}>
+     */
+    public function links(): array
+    {
+        $phone = preg_replace('/\D/', '', (string) $this->phone);
+
+        return array_values(array_filter([
+            ['key' => 'website', 'label' => 'Site', 'url' => static::webUrl($this->website), 'icon' => 'heroicon-o-globe-alt'],
+            ['key' => 'instagram', 'label' => 'Instagram', 'url' => $this->instagramUrl(), 'icon' => 'rede-instagram'],
+            ['key' => 'facebook', 'label' => 'Facebook', 'url' => static::profileUrl($this->facebook, 'https://www.facebook.com/'), 'icon' => 'rede-facebook'],
+            ['key' => 'whatsapp', 'label' => 'WhatsApp', 'url' => $this->whatsappUrl(), 'icon' => 'rede-whatsapp'],
+            ['key' => 'tiktok', 'label' => 'TikTok', 'url' => static::profileUrl($this->tiktok, 'https://www.tiktok.com/@'), 'icon' => 'rede-tiktok'],
+            ['key' => 'youtube', 'label' => 'YouTube', 'url' => static::profileUrl($this->youtube, 'https://www.youtube.com/@'), 'icon' => 'rede-youtube'],
+            ['key' => 'linkedin', 'label' => 'LinkedIn', 'url' => static::webUrl($this->linkedin), 'icon' => 'rede-linkedin'],
+            ['key' => 'phone', 'label' => 'Telefone', 'url' => $phone !== '' ? 'tel:+'.(strlen($phone) <= 11 ? '55'.$phone : $phone) : null, 'icon' => 'heroicon-o-phone'],
+            ['key' => 'email', 'label' => 'E-mail', 'url' => filter_var($this->email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$this->email : null, 'icon' => 'heroicon-o-envelope'],
+        ], fn (array $link) => $link['url'] !== null));
+    }
+
+    /** Endereço completo (só http/https: nada de javascript: e afins). */
+    protected static function webUrl(?string $value): ?string
+    {
+        $value = trim((string) $value);
+
+        return preg_match('~^https?://[^\s]+$~i', $value) ? $value : null;
+    }
+
+    /** Endereço completo ou só o perfil (@nome, nome): vira o endereço da rede. */
+    protected static function profileUrl(?string $value, string $base): ?string
+    {
+        $value = trim((string) $value);
+
+        if (static::webUrl($value) !== null) {
+            return $value;
         }
 
-        return str_starts_with($handle, 'http') ? $handle : 'https://instagram.com/'.$handle;
+        $handle = ltrim($value, '@');
+
+        return preg_match('/^[A-Za-z0-9._-]{1,100}$/', $handle) ? $base.$handle : null;
     }
 }
