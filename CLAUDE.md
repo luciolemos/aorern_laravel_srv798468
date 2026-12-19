@@ -1,47 +1,110 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# AORE/RN: site e painel (Laravel)
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Site e painel da Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.
+Laravel 13, painel Filament 5 em `/painel`, site em Blade com Tailwind 4, MySQL.
+Converse e escreva textos (interface, documentos, commits) em **português**.
 
-## Prerequisites
+## Ambientes
 
-Verify that PHP and Composer are available:
+| | Desenvolvimento | Produção |
+|---|---|---|
+| Endereço | https://srv798468.hstgr.cloud/aorern-laravel | https://aorern.org (no ar desde 19/12/2026) |
+| Onde | esta VPS, esta pasta | Hostinger compartilhada, conta `u586998430`, SSH `46.202.145.253:65002`, pasta `domains/aorern.org/public_html` |
+| Banco | `aorern_laravel` (MySQL da VPS) | `u586998430_aore` |
+| Branch | `main` | `producao` (cópia de cada pacote em `producao-deploy`) |
+
+- **Os bancos são independentes.** O conteúdo lançado na produção (galeria, turmas, notícias,
+  associados) não existe aqui, e vice-versa. **Nunca** importe o banco do desenvolvimento na
+  produção: apagaria o que foi lançado lá. Migrações que apagam ou transformam dados pedem cuidado
+  redobrado.
+- Fotos e arquivos enviados pelo painel (`public/uploads/`) e documentos de filiação
+  (`storage/app/private/`) existem só no servidor de cada ambiente, fora do Git. O envio da
+  produção os protege.
+- Não há acesso SSH à produção por aqui: a chave do deploy só existe no GitHub (ambiente
+  `producao`, restrito à branch `producao`). Comandos no servidor são rodados pelo usuário.
+  A mesma pessoa tem outra conta Hostinger (`u372181157`, de outro projeto): ao passar comandos
+  SSH, peça para conferir que o prompt mostra `u586998430`.
+
+## Como publicar
+
+1. Commit na `main` e push (só quando o usuário pedir).
+2. Pull request `main` → `producao` e merge (também só quando pedido). A Action
+   "Deploy produção" testa, monta o pacote com `vendor/` e `public/build/`, roda o pré-voo,
+   envia por rsync só o que mudou e roda `php artisan deploy:concluir` (migrações e caches).
+3. Conferir a execução (`gh run list --workflow=deploy-production.yml`) e o site.
+
+**Nunca** faça push direto na `producao` nem rode a Action sem "Só verificar" sem pedido: qualquer
+push nela publica de verdade. Roteiro completo, histórico da publicação e pendências:
+`docs/deploy-producao.md`. Scripts: `deploy/hostinger/`.
+
+## Comandos
+
+- Depois de mudar CSS/JS/Blade: `npm run build` e `php artisan view:clear`.
+- Depois de mudar rotas: `php artisan route:cache` (as rotas ficam em cache aqui).
+- `php artisan filament:optimize-clear` quando o painel não refletir mudanças.
+- Testes: `php artisan test` (SQLite em memória, pelo `phpunit.xml`).
+- **Nunca** `php artisan config:cache`: com a configuração em cache, os testes passam a usar o
+  MySQL real e o `RefreshDatabase` apaga o banco do desenvolvimento. Na produção também não: o
+  `bootstrap/app.php` lê `TRUSTED_PROXIES` direto do `.env`.
+- O Pint aponta formatação em ~30 arquivos antigos; não reformate o projeto sem pedido.
+- Migrações novas: rode `php artisan migrate --force` no desenvolvimento; na produção elas rodam
+  sozinhas na publicação.
+
+## Testes
+
+- Usuário da equipe nos testes do painel precisa de `'app_authentication_secret' => 'JBSWY3DPEHPK3PXP'`.
+- Campos de imagem obrigatórios: `Storage::fake('site')` com um arquivo falso.
+- Ações de tabela e modais aninhados: `mountAction(TestAction::make('view')->table($record))`, depois
+  `mountAction(TestAction::make('...')->table($record))`, `setActionData([...])`, `callMountedAction()`.
+
+## Capturas de tela do painel
+
+Não crie usuários no MySQL real. Use uma cópia isolada:
 
 ```sh
-php -v
-composer -V
+export DB_CONNECTION=sqlite DB_DATABASE=<scratchpad>/painel.sqlite
+php artisan tinker --execute='echo config("database.default");' < /dev/null   # deve ser sqlite
+php artisan migrate --force   # e crie um usuário de teste com forceCreate e o segredo 2FA acima
+cd public && DB_CONNECTION=sqlite DB_DATABASE=... APP_URL=http://127.0.0.1:8123 ASSET_URL=http://127.0.0.1:8123 \
+  SESSION_DRIVER=file SESSION_SECURE_COOKIE=false CACHE_STORE=array QUEUE_CONNECTION=sync MAIL_MAILER=log \
+  php -S 127.0.0.1:8123 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
 ```
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+- Não use `artisan serve` (pode perder as variáveis e cair no MySQL).
+- O Playwright fica em `/var/www/aorern/node_modules`: rode o script a partir de `/var/www/aorern` e apague-o depois.
+- O código 2FA é calculado em Node a partir do segredo de teste.
+- No fim, pare o servidor e apague o SQLite. Não apague `storage/framework/sessions` (derrubaria usuários reais).
+- Scripts no tinker: `php artisan tinker --execute='require "arquivo.php";' < /dev/null`.
 
-macOS:
+## Dados pessoais (LGPD)
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
+- Capturas e exemplos só com dados fictícios.
+- Ao mostrar registros do banco, mascare CPF, RG, CAM, telefone, e-mail, nascimento e filiação.
+- Nunca mostre senhas nem segredos do `.env` (`DB_PASSWORD`, `MAIL_PASSWORD`, `APP_KEY`). O `.env` nunca vai para o Git.
+- O desenvolvimento ainda tem dados reais de associados: trocar por dados fictícios é uma pendência.
 
-Windows PowerShell:
+## Identidade visual ("militar moderno")
 
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
+- **Fontes:** Saira Stencil One (marca e títulos), Saira Condensed (display), Saira (texto) e Share Tech Mono.
+- **Cores:** olive-950 `#14180c`, olive-700 `#435325`, gold-500 `#c9a227`, gold-400 `#dfbd4f`, gold-300 `#ecd486`, sand-300 `#cfc29c`.
+- **Elementos:** cantoneiras, fundo topográfico e grade tática.
+- **Marca:** "A" com cantoneiras (`public/images/brand/aorern-icone.svg`), componente `<x-brand-lockup>` e kit em `public/images/brand/`. Detalhes em `docs/identidade-visual.md`.
+- Não use o selo/medalhão antigo da AORE como marca nem o cite nas páginas de identidade.
+- Não reproduza símbolos oficiais: brasão do Exército, "Braço Forte, Mão Amiga", brasão do estado, marca do Governo.
+- Não invente fatos em textos de notícias.
 
-Linux:
+## Armadilhas conhecidas
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- **Blade:** num arquivo que usa `@php($x = ...)` em linha, um bloco `@php ... @endphp` quebra a
+  compilação ("unexpected endif"). Use só a forma em linha.
+- **Filament e as fontes Stencil/Mono:** elas só têm peso 400. O `.fi-logo` e outros elementos
+  aplicam negrito, e o navegador o simula. Use `font-weight: 400; font-synthesis: none`.
+- **Texto com quebras de linha em `TextEntry`:** use `->html()->formatStateUsing(fn ($s) => nl2br(e(trim($s))))`.
+  O `whitespace-pre-line` deixa uma linha em branco no começo.
+- **Ícones:** usam `?v=2` para furar o cache do navegador. Mude a versão se trocar os ícones.
+- **Histórico de atividades** (`AuditLog`, trait `RecordsActivity`):
+  - registra só a equipe do painel;
+  - campos pessoais entram só pelo nome, sem valor;
+  - ações com texto próprio vão em `AuditLog::LABELS`;
+  - nome dos campos em `AuditLog::FIELDS`.
+- **Documentação para a equipe:** `docs/manual-do-administrador.md`. Atualize-o quando o painel mudar.
