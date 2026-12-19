@@ -110,10 +110,14 @@ jobs:
             --exclude='/.phpunit.result.cache' --exclude='/.vscode' --exclude='/.npmrc'
           # Exclusões com "/" no início valem só para a raiz: sem ela, --exclude='docs' também
           # tiraria public/docs/ (hino em PDF) e pastas de mesmo nome dentro do vendor/.
+          # Manuais que o painel mostra (Administração → Manuais, app/Filament/Pages/Manual.php).
+          # Só eles: o resto de docs/ (roteiro de deploy, planos) não vai para o servidor.
+          mkdir -p "$RUNNER_TEMP/build/docs"
+          cp docs/manual-do-administrador.md docs/identidade-visual.md "$RUNNER_TEMP/build/docs/"
           cp deploy/hostinger/root.htaccess "$RUNNER_TEMP/build/.htaccess"
           cp deploy/hostinger/deploy.gitignore "$RUNNER_TEMP/build/.gitignore"
           printf '%s\n%s\n%s\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "production" > "$RUNNER_TEMP/build/REVISION"
-          for f in public/build/manifest.json public/docs/hino-aorern.pdf vendor/autoload.php; do
+          for f in public/build/manifest.json public/docs/hino-aorern.pdf vendor/autoload.php docs/manual-do-administrador.md docs/identidade-visual.md; do
             test -f "$RUNNER_TEMP/build/$f" || { echo "Pacote incompleto: falta $f."; exit 1; }
           done
 

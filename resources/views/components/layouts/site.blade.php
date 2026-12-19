@@ -211,8 +211,11 @@
         </div>
         <div class="relative border-t border-white/10">
             {{-- Com o Guardião no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
-            <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 xl:pr-8' => $assistantOn])>
-                <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos.</p>
+            <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 2xl:pr-8' => $assistantOn])>
+                <div class="grid gap-1">
+                    <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos.</p>
+                    <p class="text-sand-400/80">Desenvolvido por <a class="text-sand-300 hover:text-white" href="https://natalcode.com.br" target="_blank" rel="noopener">NatalCode - Soluções Digitais</a></p>
+                </div>
                 <p class="flex gap-4">
                     <a class="hover:text-white" href="{{ route('privacy') }}">Privacidade</a>
                     <a class="hover:text-white" href="{{ route('terms') }}">Termos de uso</a>

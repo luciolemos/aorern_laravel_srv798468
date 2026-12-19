@@ -321,6 +321,35 @@ Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do 
 
 O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas datas, com a contagem de dias. A lista tem o Dia do Exército, os dias das Armas e Serviços com seus patronos (Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações, Intendência, Saúde, Material Bélico, QEM), o Dia do Soldado, o do Reservista, o **Dia do Oficial da Reserva** (4 de novembro, Ten Cel Correia Lima), a Patrona da Família Militar (Dona Rosa da Fonseca, 18 de setembro), o **aniversário da AORE/RN** (10 de dezembro, fundada em 1993, com a contagem de anos feita sozinha) e datas cívicas como a Independência e a Proclamação da República. A lista não fica no painel: está no arquivo `config/military_dates.php`. Para incluir uma data (por exemplo o aniversário do 16º BI Mtz), peça ao responsável técnico que acrescente uma linha com mês, dia, nome e uma frase curta.
 
+### 7.9 Guardião, o assistente virtual do site
+
+No canto de baixo de todas as páginas do site aparece o botão **"Dúvidas? Fale com o Guardião"**. O Guardião é uma **inteligência artificial** (da empresa Anthropic) que responde, por escrito, dúvidas gerais de visitantes sobre a AORE/RN. Ele não é uma pessoa da associação e diz isso quando perguntam.
+
+**Ele só sabe o que está publicado no site.** O conteúdo que ele usa é atualizado sozinho, a cada pergunta, a partir do que a equipe lança no painel:
+
+| O Guardião conhece | De onde vem |
+|---|---|
+| A diretoria em exercício (cargo, posto e nome de guerra) | **Diretoria → Mandatos**, o mandato **Em exercício** |
+| As turmas do NPOR | **Turmas do NPOR**, só as marcadas **Publicada no site** |
+| As 15 notícias mais recentes (título, data e resumo) | **Notícias** com situação **Publicada** |
+| Os documentos oficiais (título, tipo e resumo) | **Documentos** com situação **Publicado** |
+| Os patrocinadores | **Patrocinadores** com **Exibir no site** ligado |
+| Missão, valores, visão, NPOR, canções, links, como se filiar e contatos | Textos fixos do site (mudam só com o responsável técnico) |
+
+Rascunhos, notícias agendadas para o futuro e conteúdo despublicado ficam de fora. **Manter o site em dia é manter o Guardião em dia:** se ele não sabe responder algo que deveria saber, o caminho é publicar essa informação no site.
+
+**O que ele não faz, de propósito:**
+- **Não tem acesso ao painel:** cadastros, pedidos de filiação, carteirinhas e mensagens. Para saber a situação de um pedido, ele indica a página **Acompanhar filiação**; para o resto, o contato da secretaria.
+- **Não informa valores** (anuidade, contribuições) nem prazos que não estejam no site.
+- **Não fala em nome do Exército nem da diretoria**, não dá orientação jurídica nem sobre convocação ou situação militar de alguém, e **não opina sobre política**.
+- **Não guarda dados pessoais:** se o visitante escrever CPF, telefone ou senha, ele pede para não enviar por ali e indica o formulário de contato ou o WhatsApp.
+
+**As conversas não ficam guardadas.** Duram só enquanto o visitante está no site e **não aparecem no painel**: a equipe não lê o que foi perguntado. A Política de Privacidade explica isso ao visitante.
+
+**Limites contra abuso e gasto:** cada visitante pode fazer até 6 perguntas por minuto e 40 por dia, e o site todo responde até 300 perguntas por dia. Passado o limite, o Guardião pede que a pessoa use o formulário de contato ou o WhatsApp.
+
+**Ligar, desligar e custo:** o Guardião não tem configuração no painel. Quem liga, desliga e acompanha o gasto (há um teto mensal definido na conta da Anthropic) é o **responsável técnico**.
+
 ## 8. Imagens: dicas rápidas
 
 - **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
@@ -401,6 +430,9 @@ Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lix
 | A imagem não sobe | Confira o tamanho: até 4 MB por foto. Tente uma foto menor. |
 | O painel pede login toda hora | Marque **"Lembre de mim"** na tela de login (não faça isso em computador compartilhado). |
 | Saí sem salvar | As alterações se perdem. Sempre clique em **Salvar**. |
+| O Guardião deu uma informação errada ou desatualizada | Confira no site a página do assunto (diretoria, turmas, notícias, documentos): ele repete o que está publicado. Corrija ou publique no painel e ele passa a responder certo na hora. Se o site estiver certo e ele continuar errando, avise o responsável técnico. |
+| O Guardião responde "Não consegui responder agora" | Pode ser o limite diário do site (300 perguntas) ou uma falha passageira do serviço de IA. Se durar mais de um dia, avise o responsável técnico. |
+| O botão do Guardião sumiu do site | Ele foi desligado. Fale com o responsável técnico. |
 
 ---
 
