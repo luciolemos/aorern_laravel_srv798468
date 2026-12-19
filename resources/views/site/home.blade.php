@@ -226,12 +226,65 @@
         <section class="container-site mt-20">
             <p class="kicker text-center">// 06 · Apoio</p>
             <h2 class="section-title mt-2 text-center">Patrocinadores e parceiros</h2>
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-8">
+            {{-- Cada patrocinador: logo (abre a ficha com banner, descrição e contatos) e, embaixo,
+                 um botão para cada rede ou contato preenchido no painel. --}}
+            <div class="mt-8 flex flex-wrap items-stretch justify-center gap-6">
                 @foreach ($sponsors as $sponsor)
-                    <a href="{{ $sponsor->website ?: $sponsor->instagramUrl() ?: '#' }}" target="_blank" rel="noopener sponsored" title="{{ $sponsor->name }}"
-                       class="flex h-20 w-40 items-center justify-center rounded-lg bg-white p-3 shadow-sm ring-1 ring-stone-200 transition hover:shadow-md">
-                        <img src="{{ $sponsor->logoUrl() }}" alt="{{ $sponsor->name }}" class="max-h-full max-w-full object-contain" loading="lazy">
-                    </a>
+                    @php($links = $sponsor->links())
+                    <div class="card group flex w-52 flex-col items-center p-4">
+                        <button type="button" data-sponsor-open="patrocinador-{{ $sponsor->id }}" aria-haspopup="dialog"
+                            title="Conhecer {{ $sponsor->name }}" class="flex h-20 w-full cursor-pointer items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-olive-600">
+                            <img src="{{ $sponsor->logoUrl() }}" alt="{{ $sponsor->name }}" class="max-h-full max-w-full object-contain" loading="lazy">
+                        </button>
+                        @if ($links)
+                            <ul class="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Contatos de {{ $sponsor->name }}">
+                                @foreach ($links as $link)
+                                    <li>
+                                        <a href="{{ $link['url'] }}" @if (str_starts_with($link['url'], 'http')) target="_blank" rel="noopener sponsored" @endif
+                                            title="{{ $link['label'] }}" aria-label="{{ $sponsor->name }}: {{ $link['label'] }}"
+                                            class="grid size-8 place-items-center rounded-sm text-olive-700 ring-1 ring-sand-200 transition hover:bg-olive-700 hover:text-white hover:ring-olive-700">
+                                            @svg($link['icon'], 'size-4')
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+
+                    <dialog id="patrocinador-{{ $sponsor->id }}" aria-labelledby="patrocinador-{{ $sponsor->id }}-nome"
+                        class="m-auto w-[min(32rem,calc(100%-2rem))] overflow-hidden rounded-sm bg-white p-0 text-stone-800 shadow-2xl backdrop:bg-olive-950/75">
+                        <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
+                        @if ($sponsor->bannerUrl())
+                            <img src="{{ $sponsor->bannerUrl() }}" alt="" class="aspect-[3/1] w-full object-cover" loading="lazy">
+                        @endif
+                        <div class="p-6">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-14 w-24 shrink-0 items-center justify-center rounded-sm bg-white p-1 ring-1 ring-sand-200">
+                                    <img src="{{ $sponsor->logoUrl() }}" alt="" class="max-h-full max-w-full object-contain" loading="lazy">
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="kicker">Patrocinador</p>
+                                    <h3 id="patrocinador-{{ $sponsor->id }}-nome" class="mt-1 font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">{{ $sponsor->name }}</h3>
+                                </div>
+                            </div>
+                            @if (filled($sponsor->description))
+                                <p class="mt-4 text-sm leading-relaxed text-stone-600">{{ $sponsor->description }}</p>
+                            @endif
+                            @if ($links)
+                                <div class="mt-5 flex flex-wrap gap-2">
+                                    @foreach ($links as $link)
+                                        <a href="{{ $link['url'] }}" @if (str_starts_with($link['url'], 'http')) target="_blank" rel="noopener sponsored" @endif
+                                            class="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-olive-800 ring-1 ring-sand-200 transition hover:bg-olive-700 hover:text-white hover:ring-olive-700">
+                                            @svg($link['icon'], 'size-4') {{ $link['label'] }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+                            <form method="dialog" class="mt-6 flex justify-end">
+                                <button class="btn-outline">Fechar</button>
+                            </form>
+                        </div>
+                    </dialog>
                 @endforeach
             </div>
         </section>
