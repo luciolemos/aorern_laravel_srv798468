@@ -223,7 +223,7 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
   (`deploy/backup/backup-banco.sh` + cron na VPS). O plano da Hostinger só faz backup semanal.
   Também copiar `public/uploads/` (fotos) e `storage/app/private/` (documentos de filiação), que
   não estão no Git.
-- **Sentinela (assistente virtual com IA):** o código já vai no pacote, mas ela só aparece com
+- **Guardião (assistente virtual com IA):** o código já vai no pacote, mas ele só aparece com
   `ANTHROPIC_API_KEY` no `.env` de produção. Criar a chave em console.anthropic.com, definir lá um
   limite de gasto mensal e colar no `.env` (por SSH, conferindo o prompt `u586998430`). Não precisa
   publicar de novo: vale no próximo acesso. Para desligar, apagar a linha.

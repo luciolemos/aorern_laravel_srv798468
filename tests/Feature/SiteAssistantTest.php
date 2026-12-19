@@ -41,7 +41,7 @@ class SiteAssistantTest extends TestCase
         foreach (['/', '/sobre', '/diretoria', '/turmas', '/noticias', '/institucional', '/contato', '/filiacao'] as $page) {
             $this->get($page)->assertOk()
                 ->assertSee('data-assistant-open', false)
-                ->assertSee('Dúvidas? Fale com a Sentinela');
+                ->assertSee('Dúvidas? Fale com o Guardião');
         }
 
         $this->get('/privacidade')->assertOk()
@@ -127,7 +127,7 @@ class SiteAssistantTest extends TestCase
 
         $instructions = (new SiteAssistant)->instructions();
 
-        $this->assertStringContainsString('Você é a Sentinela', $instructions);
+        $this->assertStringContainsString('Você é o Guardião', $instructions);
         $this->assertStringContainsString('Não opine sobre política partidária', $instructions);
         $this->assertStringContainsString(config('site.contact.phone_display'), $instructions);
         $this->assertStringContainsString('exclusivo para oficiais e ex-alunos formados pelo NPOR', $instructions);

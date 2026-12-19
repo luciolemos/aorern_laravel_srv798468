@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Sentinela, o assistente virtual do site
+| Guardião, o assistente virtual do site
 |--------------------------------------------------------------------------
 |
 | Responde dúvidas gerais sobre a AORE/RN (história, missão, filiação,
@@ -16,7 +16,7 @@
 
 return [
 
-    'name' => 'Sentinela',
+    'name' => 'Guardião',
 
     'api_key' => env('ANTHROPIC_API_KEY'),
 
