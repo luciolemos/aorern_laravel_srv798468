@@ -7,6 +7,8 @@
  * Endereços sem http são relativos ao site (url()).
  * 'hidden' => true tira a página do ar (o endereço redireciona para /identidade-visual)
  * sem apagar o texto, para reativar depois.
+ * 'route' => nome de uma rota: a página continua no menu, mas os links levam a essa rota e o
+ * endereço /institucional/{página} redireciona para ela (o texto ainda serve ao assistente virtual).
  */
 
 return [
@@ -505,6 +507,8 @@ return [
         'group' => 'Símbolos',
     ],
     'identidade-visual' => [
+        // Um guia só: o menu leva ao manual completo (/identidade-visual), que tem tudo o que esta página resumia.
+        'route' => 'brand',
         'menu' => 'Identidade visual',
         'title' => 'Identidade Visual',
         'badge' => 'Marca',

@@ -45,7 +45,7 @@
     <section class="container-site mt-16 grid gap-6 md:grid-cols-3">
         @foreach (['missao', 'valores', 'visao'] as $slug)
             @php($page = config("institutional.$slug"))
-            <a href="{{ route('institutional.show', $slug) }}" class="card group p-6 transition hover:border-olive-300 hover:shadow-md">
+            <a href="{{ \App\Support\InstitutionalMenu::url($slug) }}" class="card group p-6 transition hover:border-olive-300 hover:shadow-md">
                 <p class="kicker">{{ $page['badge'] }}</p>
                 <p class="mt-2 font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">{{ $page['title'] }}</p>
                 <p class="mt-2 text-sm text-stone-600">{{ $page['tagline'] }}</p>
