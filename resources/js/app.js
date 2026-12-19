@@ -1,5 +1,7 @@
 // Menu do celular, abas e máscaras simples: JavaScript mínimo, sem dependências.
 
+import { initAssistant } from './assistant';
+
 // Menus recolhíveis ([data-toggle="id"]): abrem no botão e fecham no próprio botão,
 // num clique fora, na tecla Esc, ao escolher um link ou ao passar para a tela larga.
 const setOpen = (toggle, open) => {
@@ -321,3 +323,6 @@ if (card) {
     });
     document.querySelector('[data-card-flip]')?.addEventListener('click', flip);
 }
+
+// Sentinela, o assistente virtual (só existe na página quando ANTHROPIC_API_KEY está no .env).
+initAssistant();
