@@ -226,30 +226,14 @@
         <section class="container-site mt-20">
             <p class="kicker text-center">// 06 · Apoio</p>
             <h2 class="section-title mt-2 text-center">Patrocinadores e parceiros</h2>
-            {{-- Cada patrocinador: logo (abre a ficha com banner, descrição e contatos) e, embaixo,
-                 um botão para cada rede ou contato preenchido no painel. --}}
+            {{-- Cada patrocinador: a logo abre a ficha com banner, descrição e contatos. --}}
             <div class="mt-8 flex flex-wrap items-stretch justify-center gap-6">
                 @foreach ($sponsors as $sponsor)
                     @php($links = $sponsor->links())
-                    <div class="card group flex w-52 flex-col items-center p-4">
-                        <button type="button" data-sponsor-open="patrocinador-{{ $sponsor->id }}" aria-haspopup="dialog"
-                            title="Conhecer {{ $sponsor->name }}" class="flex h-20 w-full cursor-pointer items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-olive-600">
-                            <img src="{{ $sponsor->logoUrl() }}" alt="{{ $sponsor->name }}" class="max-h-full max-w-full object-contain" loading="lazy">
-                        </button>
-                        @if ($links)
-                            <ul class="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Contatos de {{ $sponsor->name }}">
-                                @foreach ($links as $link)
-                                    <li>
-                                        <a href="{{ $link['url'] }}" @if (str_starts_with($link['url'], 'http')) target="_blank" rel="noopener sponsored" @endif
-                                            title="{{ $link['label'] }}" aria-label="{{ $sponsor->name }}: {{ $link['label'] }}"
-                                            class="grid size-8 place-items-center rounded-sm text-olive-700 ring-1 ring-sand-200 transition hover:bg-olive-700 hover:text-white hover:ring-olive-700">
-                                            @svg($link['icon'], 'size-4')
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </div>
+                    <button type="button" data-sponsor-open="patrocinador-{{ $sponsor->id }}" aria-haspopup="dialog"
+                        title="Conhecer {{ $sponsor->name }}" class="card group flex h-28 w-52 cursor-pointer items-center justify-center p-5 focus-visible:outline-2 focus-visible:outline-olive-600">
+                        <img src="{{ $sponsor->logoUrl() }}" alt="{{ $sponsor->name }}" class="max-h-full max-w-full object-contain" loading="lazy">
+                    </button>
 
                     <dialog id="patrocinador-{{ $sponsor->id }}" aria-labelledby="patrocinador-{{ $sponsor->id }}-nome"
                         class="m-auto w-[min(32rem,calc(100%-2rem))] overflow-hidden rounded-sm bg-white p-0 text-stone-800 shadow-2xl backdrop:bg-olive-950/75">

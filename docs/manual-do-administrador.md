@@ -290,13 +290,13 @@ Menu **Conteúdo do site → Documentos**. Estatuto, atas, regimentos etc. Envie
 
 Menu **Conteúdo do site → Patrocinadores**. Nome, descrição, logotipo e banner. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
 
-Na página inicial, cada patrocinador aparece num cartão com a logo e, embaixo, um botão para cada contato preenchido em **Contatos e redes sociais**: site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
+Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
 
 - **Instagram, Facebook, TikTok e YouTube:** pode pôr só o perfil (`@padaria` ou `padaria`) ou o endereço completo.
 - **Site e LinkedIn:** endereço completo, começando com `https://`.
 - **WhatsApp e telefone:** com DDD; o site acrescenta o +55.
 
-Clicar na logo abre a **ficha do patrocinador**: o banner no alto (horizontal, 3:1), a logo, o nome, a descrição e os mesmos contatos com o nome de cada rede. Sem banner, a ficha abre sem ele.
+A **ficha do patrocinador** mostra o banner no alto (horizontal, 3:1), a logo, o nome, a descrição e os botões de contato com o nome de cada rede. Sem banner, a ficha abre sem ele.
 
 ### 7.6 Mensagens do formulário de contato
 
