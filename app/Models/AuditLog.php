@@ -1,0 +1,249 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use LogicException;
+
+/**
+ * Histórico de atividades administrativas. Grave com AuditLog::record() (ou deixe o
+ * RecordsActivity dos modelos gravar sozinho); as linhas não são editadas nem apagadas
+ * pela aplicação. Os administradores consultam em Administração → Histórico de atividades.
+ */
+class AuditLog extends Model
+{
+    public const UPDATED_AT = null;
+
+    /**
+     * Grupos do filtro: rótulo e prefixos (terminados em ponto) ou ações exatas.
+     *
+     * @var array<string, array{label: string, actions: list<string>}>
+     */
+    public const CATEGORIES = [
+        'entradas' => ['label' => 'Entradas no painel', 'actions' => ['login.', 'logout']],
+        'associados' => ['label' => 'Associados, filiações e carteirinhas', 'actions' => ['member.', 'membership_application.', 'digital_card.']],
+        'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
+        'conteudo' => ['label' => 'Conteúdo do site', 'actions' => ['post.', 'post_category.', 'gallery_album.', 'gallery_photo.', 'document.', 'npor_class.', 'sponsor.', 'contact_message.']],
+        'contas' => ['label' => 'Usuários e perfis', 'actions' => ['user.']],
+    ];
+
+    /** Aparecem em destaque: tentativas recusadas e exclusões de cadastro. */
+    public const ALERT_ACTIONS = ['login.failed', 'member.deleted', 'user.deleted', 'user.two_factor_reset', 'membership_application.deleted'];
+
+    /** Nome de cada tipo de registro, para montar "Alterou notícia", "Excluiu foto da galeria"... */
+    public const SUBJECTS = [
+        'member' => 'associado',
+        'membership_application' => 'filiação',
+        'digital_card' => 'carteirinha',
+        'board_term' => 'mandato',
+        'board_position' => 'cargo da diretoria',
+        'board_membership' => 'integrante da diretoria',
+        'post' => 'notícia',
+        'post_category' => 'categoria de notícia',
+        'gallery_album' => 'álbum da galeria',
+        'gallery_photo' => 'foto da galeria',
+        'document' => 'documento',
+        'npor_class' => 'turma do NPOR',
+        'sponsor' => 'patrocinador',
+        'contact_message' => 'mensagem do site',
+        'user' => 'usuário',
+    ];
+
+    /** Ações com texto próprio; as demais saem de verbo + tipo ("Alterou associado"). */
+    private const LABELS = [
+        'login.success' => 'Entrou no painel',
+        'login.failed' => 'Tentativa de entrada recusada',
+        'logout' => 'Saiu do painel',
+        'member.viewed' => 'Abriu a ficha do associado',
+        'member.registration_refreshed' => 'Refez a matrícula do associado',
+        'member.access_created' => 'Criou o acesso do associado ao site',
+        'membership_application.viewed' => 'Abriu o pedido de filiação',
+        'membership_application.approved' => 'Aprovou a filiação',
+        'membership_application.rejected' => 'Recusou a filiação',
+        'membership_application.complement_requested' => 'Pediu complemento da filiação',
+        'digital_card.issued' => 'Emitiu carteirinha',
+        'digital_card.revoked' => 'Revogou carteirinha',
+        'post.published' => 'Publicou notícia',
+        'post.unpublished' => 'Tirou notícia do ar',
+        'post.submitted' => 'Enviou notícia para revisão',
+        'post.returned' => 'Devolveu notícia ao autor',
+        'user.password_changed' => 'Trocou a senha do usuário',
+        'user.two_factor_reset' => 'Zerou a verificação em duas etapas do usuário',
+        'user.role_changed' => 'Mudou o perfil do usuário',
+    ];
+
+    private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];
+
+    /** Nome dos campos, para mostrar o que mudou. */
+    public const FIELDS = [
+        'name' => 'nome', 'title' => 'título', 'status' => 'situação', 'is_published' => 'publicado', 'is_active' => 'ativo',
+        'role' => 'perfil', 'category' => 'categoria', 'registration' => 'matrícula', 'war_name' => 'nome de guerra',
+        'cpf' => 'CPF', 'rg' => 'RG', 'cam' => 'CAM', 'birth_date' => 'nascimento', 'email' => 'e-mail', 'phone' => 'telefone',
+        'city' => 'cidade', 'state' => 'UF', 'mother_name' => 'nome da mãe', 'father_name' => 'nome do pai', 'photo' => 'foto',
+        'npor_year' => 'ano do NPOR', 'npor_class' => 'turma', 'military_number' => 'número de aluno', 'rank' => 'posto',
+        'branch' => 'arma', 'military_situation' => 'situação militar', 'share_with_members' => 'visível para associados',
+        'joined_on' => 'data de filiação', 'notes' => 'observações', 'admin_notes' => 'notas internas', 'documents' => 'documentos',
+        'password' => 'senha', 'app_authentication_secret' => 'verificação em duas etapas', 'avatar' => 'foto da conta',
+        'post_category_id' => 'categoria', 'excerpt' => 'resumo', 'body' => 'texto', 'cover' => 'capa', 'review_note' => 'nota de revisão',
+        'is_featured' => 'destaque', 'published_at' => 'data de publicação', 'description' => 'descrição', 'color' => 'cor',
+        'event_date' => 'data do evento', 'image' => 'imagem', 'caption' => 'legenda', 'type' => 'tipo', 'summary' => 'resumo',
+        'file' => 'arquivo', 'external_url' => 'link', 'published_on' => 'data do documento', 'starts_on' => 'início',
+        'ends_on' => 'fim', 'group' => 'grupo', 'seats' => 'vagas', 'board_position_id' => 'cargo', 'member_id' => 'associado',
+        'panel_role' => 'acesso ao painel', 'year' => 'ano', 'gallery_album_id' => 'álbum', 'logo' => 'logotipo', 'banner' => 'banner',
+        'whatsapp' => 'WhatsApp', 'website' => 'site', 'instagram' => 'Instagram', 'valid_until' => 'validade',
+        'revoked_at' => 'revogada em', 'revoke_reason' => 'motivo da revogação', 'read_at' => 'lida', 'user_id' => 'conta',
+    ];
+
+    protected static function booted(): void
+    {
+        static::updating(fn (): never => throw new LogicException('O histórico de atividades não é editado.'));
+        static::deleting(fn (): never => throw new LogicException('O histórico de atividades não é apagado.'));
+    }
+
+    protected $fillable = ['user_id', 'action', 'subject_type', 'subject_id', 'subject_label', 'details', 'ip_address', 'user_agent'];
+
+    protected function casts(): array
+    {
+        return ['details' => 'array', 'created_at' => 'datetime'];
+    }
+
+    /**
+     * @param  array<string, mixed>  $details
+     */
+    public static function record(string $action, ?Model $subject = null, array $details = [], ?User $user = null, ?string $subjectLabel = null): self
+    {
+        $request = request();
+
+        if ($subject && $subjectLabel === null && method_exists($subject, 'activitySubjectLabel')) {
+            $subjectLabel = $subject->activitySubjectLabel();
+        }
+
+        return self::create([
+            'user_id' => $user?->id ?? Auth::id(),
+            'action' => $action,
+            'subject_type' => $subject?->getMorphClass(),
+            'subject_id' => $subject?->getKey(),
+            'subject_label' => $subjectLabel ? Str::limit($subjectLabel, 197) : null,
+            'details' => $details ?: null,
+            'ip_address' => $request->ip(),
+            'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
+        ]);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function subject(): MorphTo
+    {
+        return $this->morphTo();
+    }
+
+    public function label(): string
+    {
+        if (isset(self::LABELS[$this->action])) {
+            return self::LABELS[$this->action];
+        }
+
+        [$subject, $event] = array_pad(explode('.', $this->action, 2), 2, '');
+
+        return isset(self::VERBS[$event], self::SUBJECTS[$subject])
+            ? self::VERBS[$event].' '.self::SUBJECTS[$subject]
+            : $this->action;
+    }
+
+    public function isAlert(): bool
+    {
+        return in_array($this->action, self::ALERT_ACTIONS, true);
+    }
+
+    /**
+     * O que mudou, em texto: "situação: Pendente → Aprovada", "CPF" (sem valor, por ser dado pessoal).
+     *
+     * @return list<string>
+     */
+    public function changeLines(): array
+    {
+        $lines = [];
+
+        foreach ($this->details['changes'] ?? [] as $field => $change) {
+            $name = self::FIELDS[$field] ?? $field;
+            $lines[] = is_array($change)
+                ? $name.': '.($change['from'] ?? '—').' → '.($change['to'] ?? '—')
+                : $name;
+        }
+
+        foreach (array_diff_key($this->details ?? [], ['changes' => true]) as $key => $value) {
+            $lines[] = match ($key) {
+                'email' => 'e-mail informado: '.$value,
+                'reason' => 'motivo: '.$value,
+                default => $key.': '.(is_scalar($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE)),
+            };
+        }
+
+        return $lines;
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    public function scopeInCategory(Builder $query, string $category): void
+    {
+        $actions = self::CATEGORIES[$category]['actions'] ?? null;
+
+        if ($actions === null) {
+            return;
+        }
+
+        $query->where(function ($query) use ($actions): void {
+            foreach ($actions as $action) {
+                str_ends_with($action, '.')
+                    ? $query->orWhere('action', 'like', $action.'%')
+                    : $query->orWhere('action', $action);
+            }
+        });
+    }
+
+    /** Aparelho em linguagem simples ("Chrome no Android"). */
+    public function device(): ?string
+    {
+        $agent = (string) $this->user_agent;
+
+        if ($agent === '') {
+            return null;
+        }
+
+        if (str_contains($agent, 'Symfony') || str_starts_with($agent, 'curl')) {
+            return 'Servidor (linha de comando)';
+        }
+
+        $browser = match (true) {
+            str_contains($agent, 'Edg/') => 'Edge',
+            str_contains($agent, 'OPR/') => 'Opera',
+            str_contains($agent, 'SamsungBrowser') => 'Samsung Internet',
+            str_contains($agent, 'Firefox/'), str_contains($agent, 'FxiOS') => 'Firefox',
+            str_contains($agent, 'Chrome/'), str_contains($agent, 'CriOS') => 'Chrome',
+            str_contains($agent, 'Safari/') => 'Safari',
+            default => 'Navegador',
+        };
+
+        $system = match (true) {
+            str_contains($agent, 'iPhone') => 'iPhone',
+            str_contains($agent, 'iPad') => 'iPad',
+            str_contains($agent, 'Android') => 'Android',
+            str_contains($agent, 'Windows') => 'Windows',
+            str_contains($agent, 'Mac OS') => 'Mac',
+            str_contains($agent, 'CrOS') => 'Chromebook',
+            str_contains($agent, 'Linux') => 'Linux',
+            default => null,
+        };
+
+        return $system ? "{$browser} no {$system}" : $browser;
+    }
+}

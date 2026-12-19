@@ -1,0 +1,58 @@
+<?php
+
+use App\Http\Controllers\Panel\ApplicationDocumentController;
+use App\Http\Controllers\Site;
+use Illuminate\Support\Facades\Route;
+
+/*
+ * Site público. O painel (Filament) fica em /painel e registra as próprias rotas.
+ */
+
+Route::get('/', Site\HomeController::class)->name('home');
+Route::get('/sobre', [Site\PageController::class, 'about'])->name('about');
+Route::get('/diretoria', [Site\PageController::class, 'board'])->name('board');
+Route::get('/turmas', [Site\NporClassController::class, 'index'])->name('npor-classes');
+Route::get('/privacidade', [Site\PageController::class, 'privacy'])->name('privacy');
+Route::get('/termos', [Site\PageController::class, 'terms'])->name('terms');
+Route::view('/identidade-visual', 'site.brand')->name('brand');
+
+Route::get('/noticias', [Site\NewsController::class, 'index'])->name('news.index');
+Route::get('/noticias/{slug}', [Site\NewsController::class, 'show'])->name('news.show');
+
+Route::get('/galeria', [Site\GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/galeria/{album:slug}', [Site\GalleryController::class, 'show'])->name('gallery.show');
+
+Route::get('/institucional', [Site\InstitutionalController::class, 'index'])->name('institutional.index');
+Route::get('/institucional/documentos', [Site\InstitutionalController::class, 'documents'])->name('institutional.documents');
+Route::get('/institucional/{page}', [Site\InstitutionalController::class, 'show'])->name('institutional.show');
+
+Route::get('/contato', [Site\ContactController::class, 'create'])->name('contact');
+Route::post('/contato', [Site\ContactController::class, 'store'])->middleware('throttle:forms')->name('contact.store');
+
+// Filiação: pedido público, acompanhamento e complementação (sem conta: e-mail + CPF).
+Route::get('/filiacao', [Site\MembershipController::class, 'create'])->name('membership.create');
+Route::post('/filiacao', [Site\MembershipController::class, 'store'])->middleware('throttle:forms')->name('membership.store');
+Route::get('/filiacao/acompanhar', [Site\MembershipController::class, 'status'])->name('membership.status');
+Route::post('/filiacao/acompanhar', [Site\MembershipController::class, 'lookup'])->middleware('throttle:forms')->name('membership.lookup');
+Route::post('/filiacao/complementar', [Site\MembershipController::class, 'complement'])->middleware('throttle:forms')->name('membership.complement');
+Route::get('/filiacao/municipios/{uf}', [Site\MembershipController::class, 'cities'])->name('membership.cities');
+
+Route::get('/carteirinha/validar/{token}', [Site\CardController::class, 'validate'])->name('card.validate');
+
+// Área do associado.
+Route::middleware('guest')->group(function () {
+    Route::get('/entrar', [Site\AuthController::class, 'create'])->name('login');
+    Route::post('/entrar', [Site\AuthController::class, 'store'])->middleware('throttle:login')->name('login.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/sair', [Site\AuthController::class, 'destroy'])->name('logout');
+    Route::get('/associado', [Site\MemberAreaController::class, 'show'])->name('member.area');
+    Route::put('/associado/dados', [Site\MemberAreaController::class, 'update'])->name('member.update');
+    Route::put('/associado/senha', [Site\MemberAreaController::class, 'password'])->name('member.password');
+    Route::put('/associado/privacidade', [Site\MemberAreaController::class, 'privacy'])->name('member.privacy');
+    Route::get('/associado/carteirinha', [Site\MemberAreaController::class, 'card'])->name('member.card');
+
+    Route::get('/painel-arquivos/filiacao/{application}/{index}', ApplicationDocumentController::class)
+        ->whereNumber('index')->name('panel.application-document');
+});

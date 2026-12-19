@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Filament\Resources\GalleryAlbums\Pages;
+
+use App\Filament\Resources\GalleryAlbums\GalleryAlbumResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditGalleryAlbum extends EditRecord
+{
+    protected static string $resource = GalleryAlbumResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [DeleteAction::make()->modalDescription('Apaga o álbum e todas as fotos dele.')];
+    }
+}

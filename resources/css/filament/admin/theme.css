@@ -1,0 +1,523 @@
+/*
+ * Tema do painel (Filament) com a identidade "militar moderno" do site:
+ * mesmas fontes (Saira / Saira Condensed / Saira Stencil One / Share Tech Mono),
+ * verde-oliva de campanha, dourado de insígnia e cantos retos.
+ */
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@import '@fontsource/saira-stencil-one/400.css';
+@import '@fontsource/saira-condensed/500.css';
+@import '@fontsource/saira-condensed/600.css';
+@import '@fontsource/saira-condensed/700.css';
+@import '@fontsource-variable/saira';
+@import '@fontsource/share-tech-mono/400.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@theme {
+    --radius-sm: 0.125rem;
+    --radius-md: 0.1875rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.3125rem;
+    --radius-2xl: 0.375rem;
+}
+
+:root {
+    --font-family: 'Saira Variable';
+    --aore-mono: 'Share Tech Mono', ui-monospace, monospace;
+    --aore-display: 'Saira Condensed', 'Saira Variable', sans-serif;
+    --aore-stencil: 'Saira Stencil One', 'Saira Condensed', sans-serif;
+    --aore-olive-950: #14180c;
+    --aore-olive-900: #262e17;
+    --aore-sand-50: #f8f6ef;
+    --aore-gold: #c9a227;
+    --aore-gold-light: #ecd486;
+}
+
+/* ---------- Base ---------- */
+.fi-body {
+    background-color: var(--aore-sand-50);
+}
+.dark .fi-body {
+    background-color: #12150d;
+}
+
+/* ---------- Marca ---------- */
+.aore-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    /* O .fi-logo do Filament põe negrito; a Stencil e a Mono só têm peso 400 e o
+       navegador "engrossaria" as letras (fechando os cortes do estêncil). */
+    font-weight: 400;
+    font-synthesis: none;
+}
+.aore-brand-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+.aore-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    white-space: nowrap;
+}
+.aore-brand-name {
+    font-family: var(--aore-stencil);
+    font-size: 1.45rem;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--aore-olive-950);
+}
+.aore-brand-full {
+    margin-top: 0.25rem;
+    font-family: var(--aore-display);
+    font-weight: 600;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #435325;
+}
+.aore-brand-sub {
+    margin-top: 0.15rem;
+    font-family: var(--aore-mono);
+    font-size: 0.52rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #a7841a;
+}
+.dark .aore-brand-name,
+.fi-topbar .aore-brand-name,
+.fi-sidebar .aore-brand-name {
+    color: #fff;
+}
+.dark .aore-brand-full,
+.fi-topbar .aore-brand-full,
+.fi-sidebar .aore-brand-full {
+    color: #cfc29c;
+}
+.dark .aore-brand-sub,
+.fi-topbar .aore-brand-sub,
+.fi-sidebar .aore-brand-sub {
+    color: #dfbd4f;
+}
+
+/* ---------- Barra superior: verde de campanha com filete dourado ---------- */
+.fi-topbar {
+    background-color: var(--aore-olive-950) !important;
+    box-shadow: inset 0 3px 0 var(--aore-gold);
+    --tw-ring-color: rgb(0 0 0 / 0.3);
+
+    & .fi-icon-btn {
+        color: #d9d3bf;
+    }
+    & .fi-icon-btn:hover {
+        color: #fff;
+        background-color: rgb(255 255 255 / 0.06);
+    }
+    & .fi-global-search-field .fi-input-wrp {
+        background-color: rgb(255 255 255 / 0.06);
+        --tw-ring-color: rgb(255 255 255 / 0.15);
+    }
+    & .fi-global-search-field input {
+        color: #fff;
+    }
+}
+
+/* ---------- Menu lateral escuro ---------- */
+.fi-sidebar {
+    background-color: var(--aore-olive-900) !important;
+    background-image:
+        linear-gradient(rgb(201 162 39 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(201 162 39 / 0.05) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+}
+.fi-sidebar-header {
+    background-color: var(--aore-olive-950) !important;
+}
+.fi-sidebar-nav {
+    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+.fi-sidebar-group-label {
+    font-family: var(--aore-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--aore-gold) !important;
+}
+.fi-sidebar-group-label::before {
+    content: '// ';
+    opacity: 0.6;
+}
+.fi-sidebar-group-btn > .fi-icon,
+.fi-sidebar-group-collapse-btn {
+    color: rgb(255 255 255 / 0.4) !important;
+}
+.fi-sidebar-item-btn {
+    border-left: 2px solid transparent;
+
+    & > .fi-icon {
+        color: #a6b27a !important;
+    }
+}
+.fi-sidebar-item-label {
+    font-family: var(--aore-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e8e3d3 !important;
+}
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+    background-color: rgb(255 255 255 / 0.06) !important;
+}
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: rgb(201 162 39 / 0.12) !important;
+    border-left-color: var(--aore-gold);
+
+    & > .fi-icon,
+    & > .fi-sidebar-item-label {
+        color: var(--aore-gold-light) !important;
+    }
+}
+.fi-sidebar-item-grouped-border-part,
+.fi-sidebar-item-grouped-border-part-not-first,
+.fi-sidebar-item-grouped-border-part-not-last {
+    background-color: rgb(255 255 255 / 0.2) !important;
+}
+.fi-sidebar .fi-badge {
+    --tw-ring-color: rgb(201 162 39 / 0.4);
+}
+
+/* ---------- Títulos ---------- */
+.fi-header-heading {
+    font-family: var(--aore-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--aore-olive-950);
+}
+.dark .fi-header-heading {
+    color: #fff;
+}
+.fi-header-heading::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    margin-top: 0.5rem;
+    background: var(--aore-gold);
+}
+.fi-breadcrumbs {
+    font-family: var(--aore-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.fi-section-header-heading,
+.fi-modal-heading,
+.fi-wi-stats-overview-stat-value,
+.fi-ta-header-heading {
+    font-family: var(--aore-display);
+    letter-spacing: 0.06em;
+}
+.fi-section-header-heading,
+.fi-modal-heading,
+.fi-ta-header-heading {
+    text-transform: uppercase;
+}
+.fi-wi-stats-overview-stat-label {
+    font-family: var(--aore-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.fi-ta-header-cell-label {
+    font-family: var(--aore-display);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.fi-tabs-item-label {
+    font-family: var(--aore-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.fi-fo-field-label-content {
+    font-family: var(--aore-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Botões em caixa alta condensada, como no site */
+.fi-btn {
+    font-family: var(--aore-display);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Cantoneiras nas seções e widgets */
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-simple-main {
+    /* mesma cantoneira do utilitário .card do site (resources/css/app.css) */
+    --corner: #6a7a3b;
+    background-image:
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+        linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner));
+    background-repeat: no-repeat;
+    background-size:
+        12px 2px, 2px 12px, 12px 2px, 2px 12px,
+        12px 2px, 2px 12px, 12px 2px, 2px 12px;
+    background-position:
+        top left, top left, top right, top right,
+        bottom left, bottom left, bottom right, bottom right;
+}
+
+/* ---------- Telas simples (login, 2FA, recuperar senha) ---------- */
+.fi-simple-layout {
+    background-color: var(--aore-olive-950);
+    background-image:
+        url('../../../images/textura-topografica.svg'),
+        linear-gradient(rgb(201 162 39 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(201 162 39 / 0.05) 1px, transparent 1px);
+    background-size: cover, 2.5rem 2.5rem, 2.5rem 2.5rem;
+    background-position: center;
+}
+.fi-simple-header-heading {
+    font-family: var(--aore-stencil);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--aore-olive-950);
+}
+.dark .fi-simple-header-heading {
+    color: #fff;
+}
+
+/* Cartão do login igual ao .card do site: canto reto e borda areia fina */
+.fi-simple-main {
+    border-radius: 2px !important;
+    border: 1px solid #e2dac2;
+    --tw-ring-color: transparent;
+}
+
+/* ---------- Telas simples sem cartão: campos direto sobre a carta topográfica
+   (mesmo visual de /entrar no site, .form-on-dark em resources/css/app.css) ---------- */
+.fi-simple-layout .fi-simple-main {
+    background: transparent !important;
+    border: 0;
+    box-shadow: none !important;
+    --tw-ring-color: transparent;
+}
+.fi-simple-layout .fi-simple-header .fi-logo {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.fi-simple-layout .aore-brand {
+    flex-direction: column;
+    gap: 1rem;
+}
+.fi-simple-layout .aore-brand-text {
+    align-items: center;
+}
+.fi-simple-layout .aore-brand-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+}
+.fi-simple-layout .aore-brand-name {
+    color: #fff;
+    font-size: 2.25rem;
+}
+.fi-simple-layout .aore-brand-full {
+    margin-top: 0.55rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: #cfc29c;
+}
+.fi-simple-layout .aore-brand-sub {
+    margin-top: 0.4rem;
+    font-size: 0.68rem;
+    color: #dfbd4f;
+}
+.fi-simple-layout .fi-simple-header .fi-logo::after {
+    /* divisor dourado: linha · losango · linha */
+    content: '';
+    display: block;
+    width: 8rem;
+    height: 8px;
+    margin: 1.75rem auto 0.5rem;
+    background:
+        linear-gradient(var(--aore-gold), var(--aore-gold)) left center / 3rem 1px no-repeat,
+        linear-gradient(var(--aore-gold), var(--aore-gold)) right center / 3rem 1px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z' fill='%23c9a227'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
+}
+.fi-simple-layout .fi-simple-header-heading,
+.fi-simple-layout .fi-simple-header-heading * {
+    color: #fff;
+}
+.fi-simple-layout .fi-simple-header-subheading {
+    color: #cfc29c;
+}
+.fi-simple-layout .fi-fo-field-label-content,
+.fi-simple-layout .fi-fo-field-label,
+.fi-simple-layout .fi-checkbox-input + span,
+.fi-simple-layout label {
+    color: #e2dac2;
+}
+.fi-simple-layout .fi-fo-field-label-required-mark,
+.fi-simple-layout .fi-fo-field-wrp-error-message,
+.fi-simple-layout .fi-fo-field-error-message {
+    color: #fca5a5 !important;
+}
+.fi-simple-layout .fi-input-wrp {
+    background-color: rgb(20 24 12 / 0.55) !important;
+    --tw-ring-color: rgb(207 194 156 / 0.35);
+    box-shadow: 0 0 0 1px rgb(207 194 156 / 0.35) !important;
+    border-radius: 2px;
+    backdrop-filter: blur(2px);
+}
+.fi-simple-layout .fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px var(--aore-gold) !important;
+}
+.fi-simple-layout .fi-input-wrp.fi-invalid {
+    box-shadow: 0 0 0 1px #fca5a5 !important;
+}
+.fi-simple-layout .fi-input {
+    color: #fff;
+}
+.fi-simple-layout .fi-input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #1f2612 inset;
+    caret-color: #fff;
+}
+.fi-simple-layout .fi-input-wrp .fi-icon-btn {
+    color: #cfc29c;
+}
+.fi-simple-layout .fi-checkbox-input {
+    background-color: rgb(20 24 12 / 0.55);
+    --tw-ring-color: rgb(207 194 156 / 0.5);
+}
+.fi-simple-layout .fi-checkbox-input:checked {
+    background-color: var(--aore-gold);
+}
+.fi-simple-layout .fi-link,
+.fi-simple-layout .fi-link .fi-link-label,
+.fi-simple-layout .fi-link .fi-icon {
+    color: #dfbd4f !important;
+}
+.fi-simple-layout .fi-sc-text,
+.fi-simple-layout .fi-sc-text * {
+    color: #cfc29c;
+}
+/* Botão principal dourado, como o .btn-gold do site */
+.fi-simple-layout .fi-btn.fi-color-primary {
+    background-color: var(--aore-gold) !important;
+    color: var(--aore-olive-950) !important;
+    border-radius: 2px;
+}
+.fi-simple-layout .fi-btn.fi-color-primary:hover {
+    background-color: #dfbd4f !important;
+}
+.fi-simple-layout .fi-btn.fi-color-primary .fi-icon,
+.fi-simple-layout .fi-btn.fi-color-primary .fi-loading-indicator {
+    color: var(--aore-olive-950) !important;
+}
+
+/* Página de manuais (docs/*.md) */
+.aore-manual h1,
+.aore-manual h2,
+.aore-manual h3 {
+    font-family: var(--aore-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--aore-olive-950);
+}
+.dark .aore-manual h1,
+.dark .aore-manual h2,
+.dark .aore-manual h3 {
+    color: #fff;
+}
+.aore-manual h2 {
+    border-bottom: 2px solid var(--aore-gold);
+    padding-bottom: 0.35rem;
+}
+.aore-manual table {
+    width: 100%;
+    font-size: 0.875rem;
+}
+.aore-manual th {
+    font-family: var(--aore-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+}
+.aore-manual blockquote {
+    border-left: 4px solid var(--aore-gold);
+    background: var(--aore-sand-50);
+    padding: 0.5rem 1rem;
+    font-style: normal;
+}
+.dark .aore-manual blockquote {
+    background: rgb(255 255 255 / 0.04);
+}
+
+/* Menu do usuário na barra superior: nome e função ao lado da foto */
+.aore-um-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    border-radius: 2px;
+    transition: background-color 0.15s;
+}
+.aore-um-trigger:hover {
+    background-color: rgb(255 255 255 / 0.06);
+}
+.aore-um-text {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    line-height: 1.1;
+    text-align: right;
+    max-width: 16rem;
+}
+@media (min-width: 640px) {
+    .aore-um-text {
+        display: flex;
+    }
+}
+.aore-um-name {
+    font-family: var(--aore-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+.aore-um-role {
+    font-family: var(--aore-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aore-gold-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}

@@ -1,0 +1,5 @@
+# Fontes usadas nos e-mails: permitir que programas de e-mail e webmails de outros domínios as carreguem.
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=31536000"
+</IfModule>

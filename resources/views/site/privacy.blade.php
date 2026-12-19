@@ -1,0 +1,44 @@
+<x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="16/12/2026">
+    <p>Este documento explica como o portal da AORE/RN trata dados pessoais de visitantes, interessados, solicitantes de filiação e associados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
+
+    <h2>1. Quais dados tratamos</h2>
+    <ul>
+        <li><strong>Formulário de contato:</strong> nome, e-mail, telefone (opcional), assunto e mensagem.</li>
+        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, CAM, data de nascimento, filiação, telefone, cidade), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
+        <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a matrícula e a carteirinha digital.</li>
+        <li><strong>Dados técnicos:</strong> endereço IP, data e hora de acesso, para segurança e prevenção de abuso.</li>
+    </ul>
+
+    <h2>2. Para que usamos</h2>
+    <ul>
+        <li>responder às mensagens enviadas à AORE/RN;</li>
+        <li>analisar a filiação, comprovar a formação no NPOR do 16º BI Mtz e manter o quadro social;</li>
+        <li>emitir e validar a carteirinha digital;</li>
+        <li>mostrar, só aos associados logados e só de quem autorizou na própria área, os aniversariantes do mês (dia e mês, nunca o ano) e os colegas da mesma turma do NPOR;</li>
+        <li>comunicar decisões, avisos e atividades da associação ao associado;</li>
+        <li>proteger o portal contra spam, fraude e incidentes de segurança;</li>
+        <li>cumprir obrigações legais e estatutárias.</li>
+    </ul>
+
+    <h2>3. Bases legais</h2>
+    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato e listas de aniversariantes e de turma), legítimo interesse (segurança do portal) e cumprimento de obrigação legal ou regulatória.</p>
+
+    <h2>4. Quem tem acesso</h2>
+    <p>Somente a secretaria e os membros da diretoria com acesso ao painel, protegido por senha e verificação em duas etapas. Os documentos de comprovação não ficam em área pública do site. A AORE/RN não vende dados pessoais. Podem ter acesso técnico os prestadores essenciais (hospedagem e envio de e-mail) e autoridades, quando houver obrigação legal.</p>
+
+    <h2>5. O que é público</h2>
+    <p>A página de validação da carteirinha (acessada pelo QR code) mostra apenas nome, matrícula, categoria e validade. Membros da diretoria têm nome, cargo e foto publicados na página Diretoria.</p>
+    <p>As listas de aniversariantes e de "Minha turma" não são públicas: aparecem só para associados ativos logados, e só com quem ativou essa opção na área do associado (foto, posto e nome de guerra, arma, número de aluno e dia e mês do aniversário). A opção vem desligada e pode ser desligada a qualquer momento.</p>
+
+    <h2>6. Por quanto tempo guardamos</h2>
+    <p>Mensagens de contato: pelo tempo necessário ao atendimento. Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei. Depois disso, os dados são eliminados ou anonimizados.</p>
+
+    <h2>7. Seus direitos</h2>
+    <p>Você pode pedir confirmação do tratamento, acesso, correção, eliminação, informação sobre compartilhamento e revogação do consentimento (art. 18 da LGPD), escrevendo para <a href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a>. Para sua segurança, podemos pedir informações que confirmem sua identidade.</p>
+
+    <h2>8. Cookies</h2>
+    <p>O portal usa apenas cookies essenciais (sessão e proteção de formulários). Não usamos cookies de publicidade nem de rastreamento.</p>
+
+    <h2>9. Alterações</h2>
+    <p>Esta política pode ser atualizada. A versão vigente é sempre a publicada nesta página.</p>
+</x-legal>

@@ -1,0 +1,155 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\RecordsActivity;
+use App\Enums\DigitalCardStatus;
+use App\Enums\MemberCategory;
+use App\Enums\MemberStatus;
+use App\Models\Concerns\DeletesReplacedUploads;
+use App\Models\Concerns\UppercasesNames;
+use App\Models\Concerns\OptimizesUploads;
+use App\Support\Cpf;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
+
+/** Associado da AORE/RN (quadro social). */
+class Member extends Model
+{
+    use DeletesReplacedUploads, OptimizesUploads, UppercasesNames, RecordsActivity;
+
+    /** @var list<string> */
+    protected array $uppercaseColumns = ['name', 'mother_name', 'father_name', 'war_name'];
+
+    protected $guarded = ['id'];
+
+    /** @var list<string> */
+    protected array $uploadColumns = ['photo'];
+
+    /** @var array<string, array{0:int,1:?int,2:bool}> */
+    protected array $uploadSizes = ['photo' => [480, 480, true]];
+
+    protected function casts(): array
+    {
+        return [
+            'birth_date' => 'date',
+            'joined_on' => 'date',
+            'share_with_members' => 'boolean',
+            'share_with_members_at' => 'datetime',
+            'category' => MemberCategory::class,
+            'status' => MemberStatus::class,
+        ];
+    }
+
+    protected function cpf(): Attribute
+    {
+        return Attribute::set(fn (?string $value) => Cpf::digits($value));
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function application(): HasOne
+    {
+        return $this->hasOne(MembershipApplication::class)->latestOfMany();
+    }
+
+    public function boardMemberships(): HasMany
+    {
+        return $this->hasMany(BoardMembership::class);
+    }
+
+    public function digitalCards(): HasMany
+    {
+        return $this->hasMany(DigitalCard::class);
+    }
+
+    public function activeCard(): HasOne
+    {
+        return $this->hasOne(DigitalCard::class)
+            ->ofMany(['issued_at' => 'max'], fn ($q) => $q->where('status', DigitalCardStatus::Ativa));
+    }
+
+    public function photoUrl(): ?string
+    {
+        return filled($this->photo) ? Storage::disk('site')->url($this->photo) : null;
+    }
+
+    public function displayName(): string
+    {
+        return filled($this->war_name) && filled($this->rank)
+            ? "{$this->rank} {$this->war_name}"
+            : $this->name;
+    }
+
+    /** Associados ativos que aceitaram aparecer aos outros associados (aniversariantes, Minha turma). */
+    public function scopeSharedWithMembers(Builder $query): void
+    {
+        $query->where('status', MemberStatus::Ativo)->where('share_with_members', true);
+    }
+
+    public function isBirthday(?CarbonInterface $today = null): bool
+    {
+        $today ??= now();
+
+        return $this->birth_date !== null
+            && $this->birth_date->month === $today->month
+            && $this->birth_date->day === $today->day;
+    }
+
+    public function location(): ?string
+    {
+        return collect([$this->city, $this->state])->filter()->implode('/') ?: null;
+    }
+
+    /** Base da matrícula (AAAA-NN) ou null se faltar o ano (4 dígitos) ou o número (até 3 dígitos). */
+    public static function registrationBase(?string $nporYear, ?string $militaryNumber): ?string
+    {
+        $year = preg_replace('/\D/', '', (string) $nporYear);
+        $number = preg_replace('/\D/', '', (string) $militaryNumber);
+
+        return strlen($year) === 4 && $number !== '' && strlen($number) <= 3
+            ? $year.'-'.str_pad($number, 2, '0', STR_PAD_LEFT)
+            : null;
+    }
+
+    /** A matrícula não bate com o ano e o número atuais (ex.: dados corrigidos depois do cadastro). */
+    public function registrationIsOutdated(): bool
+    {
+        $base = static::registrationBase($this->npor_year, $this->military_number);
+
+        return $base !== null && $this->registration !== $base && ! str_starts_with((string) $this->registration, $base.'/');
+    }
+
+    /**
+     * Matrícula: <ano NPOR>-<nº com 2 dígitos>, ex.: 2010-10 (com sufixo /2, /3... se repetir).
+     * Não leva a categoria: ela muda com o tempo e a matrícula é permanente.
+     * Sem esses dados, ASSOC-<ano corrente>-<sequência>.
+     */
+    public static function nextRegistration(?string $nporYear, ?string $militaryNumber): string
+    {
+        if ($base = static::registrationBase($nporYear, $militaryNumber)) {
+            $candidate = $base;
+
+            for ($seq = 2; static::where('registration', $candidate)->exists(); $seq++) {
+                $candidate = $base.'/'.$seq;
+            }
+
+            return $candidate;
+        }
+
+        $prefix = 'ASSOC-'.now()->format('Y').'-';
+        $last = static::where('registration', 'like', $prefix.'%')->orderByDesc('registration')->value('registration');
+        $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
+
+        return $prefix.str_pad((string) $next, 4, '0', STR_PAD_LEFT);
+    }
+}

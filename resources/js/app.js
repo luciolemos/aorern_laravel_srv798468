@@ -1,0 +1,323 @@
+// Menu do celular, abas e máscaras simples: JavaScript mínimo, sem dependências.
+
+// Menus recolhíveis ([data-toggle="id"]): abrem no botão e fecham no próprio botão,
+// num clique fora, na tecla Esc, ao escolher um link ou ao passar para a tela larga.
+const setOpen = (toggle, open) => {
+    document.getElementById(toggle.dataset.toggle)?.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open) delete toggle.dataset.hoverOpenedAt;
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+    const label = toggle.querySelector('.sr-only');
+    if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+};
+const openToggles = () => [...document.querySelectorAll('[data-toggle][aria-expanded="true"]')];
+
+document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-toggle]');
+    if (toggle) {
+        // Aberto há pouco pelo mouse: o clique que vem logo em seguida não deve fechá-lo.
+        if (Date.now() - (Number(toggle.dataset.hoverOpenedAt) || 0) < 600) return;
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        openToggles().filter((t) => t !== toggle).forEach((t) => setOpen(t, false));
+        setOpen(toggle, open);
+        return;
+    }
+    for (const t of openToggles()) {
+        const panel = document.getElementById(t.dataset.toggle);
+        // clique fora do menu, ou num link dentro dele: fecha
+        if (!panel?.contains(event.target) || event.target.closest('a')) setOpen(t, false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const t of openToggles()) {
+        setOpen(t, false);
+        t.focus();
+    }
+});
+
+// Ao girar o celular ou alargar a janela até o menu de desktop (lg = 1024px), recolhe.
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) openToggles().forEach((t) => setOpen(t, false));
+});
+
+// Megamenu ([data-hover-menu]): com mouse, abre ao passar por cima e fecha ao sair do botão e do painel.
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const toggle of document.querySelectorAll('[data-hover-menu]')) {
+        const panel = document.getElementById(toggle.dataset.toggle);
+        let timer;
+        const enter = () => {
+            clearTimeout(timer);
+            if (toggle.getAttribute('aria-expanded') === 'true') return;
+            timer = setTimeout(() => {
+                if (toggle.getAttribute('aria-expanded') === 'true') return;
+                toggle.dataset.hoverOpenedAt = String(Date.now());
+                setOpen(toggle, true);
+            }, 120);
+        };
+        const leave = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => setOpen(toggle, false), 250);
+        };
+        for (const el of [toggle, panel]) {
+            el?.addEventListener('mouseenter', enter);
+            el?.addEventListener('mouseleave', leave);
+        }
+    }
+}
+
+// Máscaras: data-mask="cpf" | "phone"
+const masks = {
+    cpf: (v) => v.replace(/\D/g, '').slice(0, 11)
+        .replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
+    phone: (v) => {
+        const d = v.replace(/\D/g, '').slice(0, 11);
+        if (d.length <= 10) return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
+        return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+    },
+};
+
+document.addEventListener('input', (event) => {
+    const mask = masks[event.target.dataset?.mask];
+    if (mask) event.target.value = mask(event.target.value);
+});
+
+// UF → municípios (formulário de filiação).
+const uf = document.querySelector('[data-cities-source]');
+if (uf) {
+    const city = document.getElementById(uf.dataset.citiesSource);
+    const load = async () => {
+        if (!uf.value) return;
+        const selected = city.dataset.selected || city.value;
+        city.disabled = true;
+        try {
+            const res = await fetch(uf.dataset.citiesUrl.replace('__UF__', uf.value));
+            const names = await res.json();
+            city.innerHTML = '<option value="">Selecione</option>' + names
+                .map((n) => `<option${n === selected ? ' selected' : ''}>${n.replace(/</g, '&lt;')}</option>`).join('');
+        } finally {
+            city.disabled = false;
+        }
+    };
+    uf.addEventListener('change', () => { city.dataset.selected = ''; load(); });
+    load();
+}
+
+// Galeria: visualizador com legenda e miniaturas; "Ampliar" (Z ou duplo clique)
+// mostra só a foto, com zoom por clique, roda do mouse ou pinça, e arrasto.
+// O endereço acompanha a foto aberta (#foto-3), para compartilhar a foto certa.
+const lightbox = document.getElementById('lightbox');
+if (lightbox) {
+    const photos = [...document.querySelectorAll('[data-lightbox]')];
+    const stage = lightbox.querySelector('[data-stage]');
+    const img = lightbox.querySelector('[data-photo]');
+    const caption = lightbox.querySelector('[data-caption]');
+    const counter = lightbox.querySelector('[data-counter]');
+    const thumbs = [...lightbox.querySelectorAll('[data-goto]')];
+    const zoomToggle = lightbox.querySelector('[data-zoom-toggle]');
+    const pad = (n) => String(n).padStart(2, '0');
+    let index = 0;
+
+    // Zoom: escala e deslocamento aplicados por transform na foto.
+    let scale = 1, tx = 0, ty = 0;
+    const clamp = () => {
+        const limitX = Math.max(0, (img.offsetWidth * scale - stage.clientWidth) / 2);
+        const limitY = Math.max(0, (img.offsetHeight * scale - stage.clientHeight) / 2);
+        tx = Math.min(limitX, Math.max(-limitX, tx));
+        ty = Math.min(limitY, Math.max(-limitY, ty));
+    };
+    const apply = () => {
+        clamp();
+        img.style.transform = scale === 1 ? '' : `translate(${tx}px, ${ty}px) scale(${scale})`;
+        img.toggleAttribute('data-zoomed', scale > 1);
+    };
+    const resetZoom = () => { scale = 1; tx = 0; ty = 0; apply(); };
+    // Aproxima/afasta mantendo parado o ponto (clientX, clientY) sob o cursor.
+    const zoomAt = (next, clientX, clientY) => {
+        next = Math.min(4, Math.max(1, next));
+        const r = stage.getBoundingClientRect();
+        const dx = clientX - (r.left + r.width / 2);
+        const dy = clientY - (r.top + r.height / 2);
+        tx = dx - ((dx - tx) / scale) * next;
+        ty = dy - ((dy - ty) / scale) * next;
+        scale = next;
+        apply();
+    };
+    const isZoom = () => lightbox.hasAttribute('data-zoom');
+    const setZoomMode = (on) => {
+        lightbox.toggleAttribute('data-zoom', on);
+        zoomToggle.setAttribute('aria-pressed', String(on));
+        zoomToggle.title = on ? 'Voltar à legenda (Z)' : 'Ampliar (Z)';
+        resetZoom();
+    };
+
+    const show = (i) => {
+        index = (i + photos.length) % photos.length;
+        const link = photos[index];
+        resetZoom();
+        if (img.getAttribute('src') !== link.href) {
+            img.setAttribute('data-loading', '');
+            img.src = link.href;
+        }
+        img.alt = link.dataset.caption || `Foto ${index + 1} de ${photos.length}`;
+        caption.textContent = link.dataset.caption || '';
+        caption.parentElement.hidden = !link.dataset.caption;
+        counter.textContent = `${pad(index + 1)} / ${pad(photos.length)}`;
+        thumbs.forEach((t, n) => t.setAttribute('aria-current', String(n === index)));
+        thumbs[index]?.scrollIntoView({ block: 'nearest', inline: 'center' });
+        history.replaceState(null, '', `#foto-${index + 1}`);
+        // Já carrega as vizinhas, para a troca ser instantânea.
+        [index - 1, index + 1].forEach((n) => { new Image().src = photos[(n + photos.length) % photos.length].href; });
+    };
+    img.addEventListener('load', () => img.removeAttribute('data-loading'));
+
+    const open = (i) => {
+        show(i);
+        if (!lightbox.open) {
+            lightbox.showModal();
+            document.documentElement.style.overflow = 'hidden';
+        }
+    };
+    lightbox.addEventListener('close', () => {
+        setZoomMode(false);
+        document.documentElement.style.overflow = '';
+        history.replaceState(null, '', location.pathname + location.search);
+        photos[index]?.focus({ preventScroll: true });
+    });
+
+    photos.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); open(i); }));
+    lightbox.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => show(index - 1)));
+    lightbox.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => show(index + 1)));
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.goto))));
+    zoomToggle.addEventListener('click', () => setZoomMode(!isZoom()));
+    img.addEventListener('dblclick', () => { if (!isZoom()) setZoomMode(true); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.open) return;
+        if (e.key === 'ArrowLeft') show(index - 1);
+        else if (e.key === 'ArrowRight') show(index + 1);
+        else if (e.key === 'z' || e.key === 'Z') setZoomMode(!isZoom());
+        else if (e.key === 'Escape' && isZoom()) { e.preventDefault(); setZoomMode(false); }
+        else return;
+        e.preventDefault();
+    });
+
+    // Gestos: deslizar troca de foto; no modo ampliado, toque aproxima,
+    // arrastar move e dois dedos fazem pinça.
+    const pointers = new Map();
+    let start = null, pinch = null, moved = false;
+    stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        pointers.set(e.pointerId, e);
+        try { stage.setPointerCapture(e.pointerId); } catch {}
+        moved = false;
+        start = { x: e.clientX, y: e.clientY, tx, ty, onPhoto: e.target === img };
+        if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            pinch = { dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale };
+        }
+    });
+    stage.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId) || !start) return;
+        pointers.set(e.pointerId, e);
+        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) moved = true;
+        if (!isZoom()) return;
+        if (pinch && pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+            zoomAt(pinch.scale * (dist / pinch.dist), (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        } else if (scale > 1 && !pinch) {
+            tx = start.tx + (e.clientX - start.x);
+            ty = start.ty + (e.clientY - start.y);
+            apply();
+        }
+    });
+    const end = (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.delete(e.pointerId);
+        if (pinch) { if (pointers.size === 0) pinch = null; start = null; return; }
+        if (!start) return;
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!isZoom()) {
+            if (e.type === 'pointerup' && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+        } else if (e.type === 'pointerup' && !moved && start.onPhoto) {
+            scale > 1 ? resetZoom() : zoomAt(2.5, e.clientX, e.clientY);
+        }
+        start = null;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', (e) => {
+        if (!isZoom()) return;
+        e.preventDefault();
+        zoomAt(scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+    }, { passive: false });
+    window.addEventListener('resize', () => { if (lightbox.open) apply(); });
+
+    // Link direto: /galeria/album#foto-3 já abre a terceira foto.
+    const fromHash = location.hash.match(/^#foto-(\d+)$/);
+    if (fromHash && photos[fromHash[1] - 1]) open(fromHash[1] - 1);
+}
+
+// Nomes de pessoas em MAIÚSCULAS enquanto se digita (o servidor também grava assim).
+document.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement) || !field.hasAttribute('data-uppercase') || event.isComposing) {
+        return;
+    }
+    const upper = field.value.toLocaleUpperCase('pt-BR');
+    if (upper !== field.value) {
+        const { selectionStart, selectionEnd } = field;
+        field.value = upper;
+        field.setSelectionRange(selectionStart, selectionEnd);
+    }
+});
+
+// "Olhinho" dos campos de senha: alterna entre mostrar e esconder o texto digitado.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-reveal]');
+    if (!button) {
+        return;
+    }
+    const input = document.getElementById(button.dataset.reveal);
+    if (!input) {
+        return;
+    }
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(show));
+    button.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    button.title = button.getAttribute('aria-label');
+    button.querySelector('[data-icon-show]')?.classList.toggle('hidden', show);
+    button.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
+});
+
+// Ao enviar o formulário, as senhas voltam a ficar ocultas (o navegador não as guarda como texto).
+document.addEventListener('submit', (event) => {
+    event.target.querySelectorAll('[data-reveal]').forEach((button) => {
+        const input = document.getElementById(button.dataset.reveal);
+        if (input && input.type === 'text') {
+            button.click();
+        }
+    });
+});
+
+// Carteirinha digital: clique (ou Enter/Espaço) no cartão ou no botão "Virar" mostra o verso.
+const card = document.querySelector('[data-card]');
+if (card) {
+    const flip = () => {
+        const flipped = card.toggleAttribute('data-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+        card.setAttribute('aria-label', `Carteirinha digital. Clique para ver ${flipped ? 'a frente' : 'o verso'}.`);
+    };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            flip();
+        }
+    });
+    document.querySelector('[data-card-flip]')?.addEventListener('click', flip);
+}
