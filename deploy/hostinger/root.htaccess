@@ -1,0 +1,25 @@
+# Raiz do pacote de deploy na Hostinger (vira o .htaccess de public_html).
+# O domínio aponta para public_html, e não para public/: esta regra encaminha tudo para
+# public/ e nada fora dela fica acessível (.env, código, vendor, storage).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Validação do certificado SSL (Let's Encrypt) continua funcionando.
+    RewriteRule ^\.well-known/ - [L]
+    # Endereço único para o Google: www.aorern.org → aorern.org
+    # (o http já vai para https pela Hostinger).
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+    # Arquivos e pastas ocultos (.env, .git, .htaccess...) vão para o Laravel, que responde
+    # com a 404 do site: sem a página "403 Forbidden" do servidor e sem confirmar que existem.
+    RewriteRule (^|/)\. public/index.php [L]
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Reserva: sem o mod_rewrite, os arquivos ocultos ficam bloqueados pelo servidor. Com ele, essa
+# regra não pode valer: o bloqueio vem antes do redirecionamento e mostraria o 403 do servidor.
+<IfModule !mod_rewrite.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>

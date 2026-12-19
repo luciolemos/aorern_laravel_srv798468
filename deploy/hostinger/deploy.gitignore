@@ -1,0 +1,11 @@
+# .gitignore da branch de deploy (producao-deploy). Diferente do projeto: aqui vendor/ e
+# public/build/ vão junto, porque a Hostinger só recebe os arquivos e não roda composer nem npm.
+# public/uploads/ (fotos e arquivos enviados pelo painel) nunca entra no pacote: fica só no servidor.
+/.env
+/.env.backup
+/.phpunit.result.cache
+/public/hot
+/public/storage
+/public/uploads
+/database/*.sqlite
+/database/*.sqlite-journal

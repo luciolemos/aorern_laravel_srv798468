@@ -1,0 +1,178 @@
+name: Deploy produção
+
+# A cada merge na branch producao (pull request main → producao): testa, monta o pacote com
+# vendor/ e public/build/, guarda o pacote na branch producao-deploy e envia por SSH (rsync)
+# para https://aorern.org só o que mudou, com o REVISION por último, e roda o
+# "php artisan deploy:concluir" (migrações e caches) na hora; o cron fica como reserva.
+# public/uploads/ (fotos e arquivos enviados pelo painel) nunca vai no pacote nem é apagado.
+# Roteiro: docs/deploy-producao.md.
+
+on:
+  push:
+    branches: [producao]
+  workflow_dispatch:
+    inputs:
+      so_verificar:
+        description: "Só verificar (roda o pré-voo e não envia nada)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    name: testes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, sodium, gd, intl, zip
+          tools: composer:v2
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+
+      - run: npm ci && npm run build
+
+      - name: Ambiente
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: PHPUnit
+        run: php artisan test
+
+  build:
+    name: pacote e envio para a Hostinger
+    needs: tests
+    runs-on: ubuntu-24.04
+    # A chave do deploy (secret SSH_PRIVATE_KEY) fica no ambiente "producao" do repositório
+    # (Settings → Environments), que só aceita deploy a partir da branch producao.
+    environment:
+      name: producao
+      url: https://aorern.org
+    env:
+      SSH_HOST: ${{ vars.SSH_HOST || '46.202.145.253' }}
+      SSH_PORT: ${{ vars.SSH_PORT || '65002' }}
+      SSH_USER: ${{ vars.SSH_USER || 'u586998430' }}
+      SSH_DEPLOY_PATH: ${{ vars.SSH_DEPLOY_PATH || '/home/u586998430/domains/aorern.org/public_html' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://aorern.org' }}
+      SSH_KEY_FILE: /home/runner/.ssh/deploy_key
+      SSH_KNOWN_HOSTS_FILE: ${{ github.workspace }}/deploy/hostinger/known_hosts
+    # O primeiro envio leva vários minutos (milhares de arquivos do vendor/).
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, sodium, gd, intl, zip
+          tools: composer:v2
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Dependências de produção
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      # CSS e JS do site e do painel (public/build não vai para o Git).
+      - name: CSS e JS
+        run: npm ci && npm run build
+
+      - name: Montar o pacote
+        run: |
+          mkdir -p "$RUNNER_TEMP/build"
+          rsync -a ./ "$RUNNER_TEMP/build/" \
+            --exclude='/.git' --exclude='/.github' --exclude='/tests' --exclude='/node_modules' \
+            --exclude='/docs' --exclude='/deploy' --exclude='/tools' \
+            --exclude='/phpunit.xml' --exclude='/package*.json' --exclude='/vite.config.js' \
+            --exclude='/.env' --exclude='/.env.*' --exclude='/database/*.sqlite' \
+            --exclude='/public/uploads' --exclude='/public/hot' \
+            --exclude='/bootstrap/cache/*.php' --exclude='/CLAUDE.md' --exclude='/AGENTS.md' \
+            --exclude='/.phpunit.result.cache' --exclude='/.vscode' --exclude='/.npmrc'
+          # Exclusões com "/" no início valem só para a raiz: sem ela, --exclude='docs' também
+          # tiraria public/docs/ (hino em PDF) e pastas de mesmo nome dentro do vendor/.
+          cp deploy/hostinger/root.htaccess "$RUNNER_TEMP/build/.htaccess"
+          cp deploy/hostinger/deploy.gitignore "$RUNNER_TEMP/build/.gitignore"
+          printf '%s\n%s\n%s\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "production" > "$RUNNER_TEMP/build/REVISION"
+          for f in public/build/manifest.json public/docs/hino-aorern.pdf vendor/autoload.php; do
+            test -f "$RUNNER_TEMP/build/$f" || { echo "Pacote incompleto: falta $f."; exit 1; }
+          done
+
+      - name: Publicar na branch producao-deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin producao-deploy >/dev/null; then
+            git fetch origin producao-deploy
+            git worktree add "$RUNNER_TEMP/deploy" origin/producao-deploy
+          else
+            git worktree add --detach "$RUNNER_TEMP/deploy"
+            git -C "$RUNNER_TEMP/deploy" checkout --orphan producao-deploy
+            git -C "$RUNNER_TEMP/deploy" rm -rfq .
+          fi
+          # --checksum: compara o conteúdo (o REVISION tem sempre o mesmo tamanho).
+          rsync -a --checksum --delete --exclude='.git' "$RUNNER_TEMP/build/" "$RUNNER_TEMP/deploy/"
+          cd "$RUNNER_TEMP/deploy"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Pacote igual ao já guardado na producao-deploy; segue para o envio."
+          else
+            git commit -q -m "Deploy ${GITHUB_SHA::7} (production)"
+            git push origin HEAD:refs/heads/producao-deploy
+          fi
+
+      # SSH: chave privada no secret SSH_PRIVATE_KEY do ambiente; impressões digitais do
+      # servidor em deploy/hostinger/known_hosts. Servidor, usuário, pasta e endereço têm
+      # padrão aqui e podem ser trocados por variables do ambiente.
+      - name: Preparar SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "Secret SSH_PRIVATE_KEY não configurado no ambiente producao."; exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+      # Confere pasta real, PHP do site, .env, banco e HTTPS antes de enviar qualquer arquivo.
+      - name: Pré-voo
+        run: bash deploy/hostinger/preflight.sh "$RUNNER_TEMP/deploy"
+
+      # rsync só da diferença, REVISION por último e deploy:concluir na hora
+      # (deploy/hostinger/ssh-deploy.sh).
+      - name: Enviar por SSH e concluir
+        if: ${{ !inputs.so_verificar }}
+        run: bash deploy/hostinger/ssh-deploy.sh "$RUNNER_TEMP/deploy"
+
+      - name: Apagar a chave do runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Resumo
+        if: ${{ !inputs.so_verificar }}
+        run: |
+          {
+            echo "### Deploy enviado para https://aorern.org"
+            echo ""
+            echo "Versão \`${GITHUB_SHA::7}\`, com migrações e caches já concluídos no servidor."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,46 @@
+name: CI
+
+# Testes a cada push (qualquer branch) e a cada pull request, como o "main → producao".
+
+on:
+  push:
+    branches:
+      - "**"
+      - "!producao-deploy"
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: phpunit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, sodium, gd, intl, zip
+          tools: composer:v2
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+
+      # As páginas carregam o CSS e o JS pelo manifest do Vite (public/build).
+      - run: npm ci && npm run build
+
+      - name: Ambiente
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: PHPUnit
+        run: php artisan test
