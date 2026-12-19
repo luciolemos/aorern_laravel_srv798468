@@ -41,12 +41,14 @@ REQ="$((REQ_ID / 10000)).$((REQ_ID / 100 % 100)).$((REQ_ID % 100))"
 echo "Pré-voo: ${SITE} → ${SSH_USER:-local}@${SSH_HOST:-local}:${DEST} (PHP mínimo ${REQ})"
 
 # 1. SSH
-# A Hostinger às vezes não responde às conexões vindas do GitHub (timeout na porta), e minutos
-# depois responde. Falha de rede tenta de novo com esperas crescentes (PREFLIGHT_SSH_WAITS, em
-# segundos); chave recusada ou impressão digital diferente não melhoram com o tempo e param na hora.
+# O firewall automático da Hostinger bloqueia alguns IPs de máquinas do GitHub (timeout na porta).
+# O bloqueio vale para o IP, então insistir da mesma máquina pouco adianta: tenta poucas vezes
+# (PREFLIGHT_SSH_WAITS, em segundos) e, se não conectar, mostra o IP público desta máquina e o
+# horário, para pedir a liberação ao suporte da Hostinger. Chave recusada ou impressão digital
+# diferente não melhoram com o tempo e param na hora.
 echo "1. Conexão"
 SSH_OK=0
-WAITS=(${PREFLIGHT_SSH_WAITS-20 40 60 90})
+WAITS=(${PREFLIGHT_SSH_WAITS-20 40})
 for attempt in $(seq 1 $(( ${#WAITS[@]} + 1 ))); do
   if remote <<< 'true' 2> /tmp/preflight-ssh.err; then
     SSH_OK=1
@@ -68,7 +70,14 @@ else
   elif grep -qi 'permission denied' /tmp/preflight-ssh.err; then
     fail "A chave SSH foi recusada" "cadastre a chave pública no hPanel (Acesso SSH) e confira o secret SSH_PRIVATE_KEY"
   else
-    fail "Sem conexão SSH depois de $attempt tentativas: $(head -c 200 /tmp/preflight-ssh.err)" "confira servidor, porta (65002) e se o SSH está ativo no hPanel; se o servidor estiver no ar, use Re-run jobs mais tarde"
+    fail "Sem conexão SSH depois de $attempt tentativas: $(head -c 200 /tmp/preflight-ssh.err)" "use Re-run jobs (outra máquina, outro IP) e peça ao suporte da Hostinger a liberação do IP abaixo"
+    RUNNER_IP="$(curl -s --max-time 10 https://api.ipify.org || true)"
+    echo "  IP público desta máquina do GitHub: ${RUNNER_IP:-não foi possível descobrir}"
+    echo "  Horário: $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M:%S') (Brasília)"
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      printf '### Sem conexão SSH com a Hostinger\n\nIP de origem bloqueado: `%s`  \nHorário: %s (Brasília)\n\nPeça a liberação desse IP ao suporte da Hostinger e use **Re-run jobs**.\n' \
+        "${RUNNER_IP:-desconhecido}" "$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M:%S')" >> "$GITHUB_STEP_SUMMARY"
+    fi
   fi
   echo "Pré-voo interrompido: sem SSH não há como verificar o resto."
   exit 1
