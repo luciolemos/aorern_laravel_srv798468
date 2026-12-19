@@ -41,16 +41,34 @@ REQ="$((REQ_ID / 10000)).$((REQ_ID / 100 % 100)).$((REQ_ID % 100))"
 echo "Pré-voo: ${SITE} → ${SSH_USER:-local}@${SSH_HOST:-local}:${DEST} (PHP mínimo ${REQ})"
 
 # 1. SSH
+# A Hostinger às vezes não responde às conexões vindas do GitHub (timeout na porta), e minutos
+# depois responde. Falha de rede tenta de novo com esperas crescentes (PREFLIGHT_SSH_WAITS, em
+# segundos); chave recusada ou impressão digital diferente não melhoram com o tempo e param na hora.
 echo "1. Conexão"
-if remote <<< 'true' 2> /tmp/preflight-ssh.err; then
-  ok "SSH conecta e o servidor tem a impressão digital esperada"
+SSH_OK=0
+WAITS=(${PREFLIGHT_SSH_WAITS-20 40 60 90})
+for attempt in $(seq 1 $(( ${#WAITS[@]} + 1 ))); do
+  if remote <<< 'true' 2> /tmp/preflight-ssh.err; then
+    SSH_OK=1
+    break
+  fi
+  if grep -qi -e 'host key' -e 'permission denied' /tmp/preflight-ssh.err || [ "$attempt" -gt "${#WAITS[@]}" ]; then
+    break
+  fi
+  wait_s="${WAITS[$((attempt - 1))]}"
+  printf '  … tentativa %d sem conexão (%s); nova tentativa em %ss\n' "$attempt" "$(head -c 120 /tmp/preflight-ssh.err | tr '\n' ' ')" "$wait_s"
+  sleep "$wait_s"
+done
+
+if [ "$SSH_OK" = 1 ]; then
+  ok "SSH conecta e o servidor tem a impressão digital esperada$([ "$attempt" -gt 1 ] && echo " (na tentativa $attempt)")"
 else
   if grep -qi 'host key' /tmp/preflight-ssh.err; then
     fail "O servidor apresentou outra impressão digital" "confirme com a Hostinger e atualize deploy/hostinger/known_hosts (ssh-keyscan)"
   elif grep -qi 'permission denied' /tmp/preflight-ssh.err; then
     fail "A chave SSH foi recusada" "cadastre a chave pública no hPanel (Acesso SSH) e confira o secret SSH_PRIVATE_KEY"
   else
-    fail "Sem conexão SSH: $(head -c 200 /tmp/preflight-ssh.err)" "confira servidor, porta (65002) e se o SSH está ativo no hPanel"
+    fail "Sem conexão SSH depois de $attempt tentativas: $(head -c 200 /tmp/preflight-ssh.err)" "confira servidor, porta (65002) e se o SSH está ativo no hPanel; se o servidor estiver no ar, use Re-run jobs mais tarde"
   fi
   echo "Pré-voo interrompido: sem SSH não há como verificar o resto."
   exit 1
