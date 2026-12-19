@@ -1,0 +1,439 @@
+# Manual do painel da AORE/RN
+
+Este manual explica, passo a passo, como usar o painel administrativo do site da AORE/RN. Não é preciso saber nada de informática além de usar um navegador e o celular.
+
+> **Endereço do painel:** `https://srv798468.hstgr.cloud/aorern-laravel/painel`
+> O site público fica no mesmo endereço, sem o `/painel` no fim.
+
+---
+
+## 1. Primeiro acesso
+
+### 1.1 O que você precisa
+
+- O **e-mail** e a **senha** da sua conta. Quem cria as contas é o administrador.
+- Um **celular** com um aplicativo autenticador instalado: **Google Authenticator**, **Microsoft Authenticator** ou **Authy**. São gratuitos na loja de aplicativos.
+
+### 1.2 Entrando pela primeira vez
+
+1. Abra o endereço do painel e digite seu e-mail e senha.
+2. O painel mostra um **QR code**, o quadrado de pontinhos.
+3. No celular, abra o aplicativo autenticador, toque em **"+"** ou **"Adicionar conta"** e aponte a câmera para o QR code.
+4. O aplicativo passa a mostrar um **código de 6 números**, que muda a cada 30 segundos. Digite esse código no painel.
+5. O painel mostra os **códigos de recuperação**. **Guarde-os em lugar seguro**: imprima ou anote num caderno. Eles servem para entrar se você perder o celular.
+
+### 1.3 Nas próximas vezes
+
+Digite e-mail e senha. Depois, abra o aplicativo no celular e digite o código de 6 números que aparece para "AORE/RN".
+
+> **Por que esse código?** O painel guarda dados pessoais e documentos dos associados. O código no celular garante que, mesmo que alguém descubra sua senha, não conseguirá entrar sem o seu aparelho.
+
+### 1.4 Perdi o celular ou troquei de aparelho
+
+- Use um dos **códigos de recuperação** no lugar do código de 6 números. Cada código só funciona uma vez.
+- Sem os códigos, peça ao **administrador** para **zerar a verificação em duas etapas** da sua conta (seção 10). No próximo acesso o painel mostra um novo QR code.
+
+### 1.5 Esqueci a senha
+
+Na tela de login do painel, clique em **"Esqueceu sua senha?"** e informe seu e-mail. Chega uma mensagem com um link para criar uma nova senha.
+
+### 1.6 Atenção: dois logins diferentes
+
+| Endereço | Para quem | Leva para |
+|---|---|---|
+| `/painel/login` | Diretoria e equipe | Este painel |
+| `/entrar` | Associados | Área do associado e carteirinha digital |
+
+Se alguém da equipe usar o login do site (`/entrar`), o sistema mostra o aviso **"Equipe da diretoria: entre pelo painel"** e manda a pessoa para o login do painel.
+
+---
+
+## 2. Perfis de acesso
+
+Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
+
+| Perfil | O que pode fazer |
+|---|---|
+| **Administrador** | Tudo, inclusive criar contas, trocar perfis e zerar a verificação em duas etapas. |
+| **Gerente** | Conteúdo do site, associados, filiações e diretoria. Publica notícias. |
+| **Operador** | Escreve notícias e cuida da galeria, documentos e patrocinadores. Só **consulta** associados e filiações. As notícias dele passam pela revisão de um gerente. |
+| **Associado** | Não entra no painel. Usa apenas a área do associado no site. |
+
+> **Diretoria ganha acesso automaticamente.** Quando um associado ocupa um cargo da diretoria num mandato **em exercício**, ele recebe o perfil definido para o cargo (gerente ou operador). Quando o mandato termina, a conta volta a ser de associado. O perfil de administrador nunca é alterado automaticamente.
+
+---
+
+## 3. Conhecendo a tela
+
+- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Conteúdo do site** e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
+- **Barra superior:** a busca rápida e, no canto direito, o seu **avatar**. Clicando nele: **Meu perfil e segurança**, **Ver o site** e **Sair**.
+- **Página inicial do painel:** quatro números de resumo e a lista dos aniversariantes do mês:
+  - **Filiações em análise:** pedidos esperando decisão.
+  - **Associados ativos.**
+  - **Notícias em revisão:** textos de operadores esperando publicação.
+  - **Mensagens não lidas:** recebidas pelo formulário de contato.
+
+### Botões e símbolos comuns
+
+- **Nova / Novo** (canto superior direito de uma lista): cria um registro.
+- **Lápis ou "Editar":** abre o registro para alterar.
+- **Três pontinhos (⋮):** mais ações daquela linha, como publicar, devolver ou apagar.
+- **Funil:** filtros da lista.
+- **Lupa:** busca por nome, título etc.
+- **Salvar:** grava as alterações. **Sempre clique em Salvar antes de sair da página.**
+
+---
+
+## 4. Filiações (pedidos de novos associados)
+
+Menu **Associados → Filiações**.
+
+A filiação é **exclusiva para formados no NPOR do 16º BI Mtz**. Quem quer se associar preenche o formulário **"Filie-se"** no site, com dados pessoais, dados militares e documentos, e marca obrigatoriamente a declaração de que se formou nesse NPOR. O pedido chega aqui e a secretaria recebe um e-mail **"Nova solicitação de filiação"**.
+
+### 4.1 As abas
+
+- **Em análise:** pedidos pendentes ou aguardando complementação. **É aqui que se trabalha.**
+- **Aprovadas**, **Rejeitadas** e **Todas:** histórico.
+
+### 4.2 Analisando um pedido
+
+1. Clique no nome do solicitante para abrir o pedido.
+2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido.
+3. No alto da página, escolha uma das três decisões:
+
+| Botão | Quando usar | O que acontece |
+|---|---|---|
+| **Aprovar** | Está tudo certo. | Escolha a **categoria de sócio**. Se quiser, escreva uma mensagem de boas-vindas. O sistema **cria o associado** com matrícula no formato **AAAA-NN** (ano do NPOR e número do aluno, ex.: 2010-10; a matrícula não muda quando a categoria muda), **cria a conta** dele com a senha que ele escolheu no formulário e manda o **e-mail de boas-vindas**. |
+| **Pedir complementação** | Falta algum documento ou dado. | Escreva **o que falta**. O solicitante recebe um e-mail e completa pelo site, em "Acompanhar filiação". Quando ele responde, o pedido volta para "Em análise" e a secretaria recebe o e-mail **"Filiação complementada"**. |
+| **Rejeitar** | O pedido não pode ser aceito. | Se quiser, escreva o **motivo**, que vai no e-mail ao solicitante. |
+
+> Só **gerentes** e **administradores** veem esses botões. Operadores apenas consultam.
+
+---
+
+## 5. Associados
+
+Menu **Associados → Associados**.
+
+### 5.1 Lista e busca
+
+Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Provisório, Efetivo, Honorário, Fundador, Benemérito, Veterano, Aluno), **situação** (Ativo, Licenciado, Desligado, Falecido) e **ano do NPOR**.
+
+> A lista abre mostrando **só os associados ativos**. Para ver licenciados, desligados ou falecidos, mude o filtro **Situação**.
+
+**Colunas.** A lista mostra foto, nome (com posto e nome de guerra), matrícula, ano do NPOR, **telefone**, **e-mail**, categoria, situação e acesso.
+
+- Clique no **telefone** para abrir uma conversa no WhatsApp.
+- Clique no **e-mail** para escrever pelo seu programa de e-mail. O ícone ao lado copia o endereço.
+- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **CPF**, **Arma**, **Cidade**, **Adesão** e **Carteirinha até**. Esta última mostra a validade da carteirinha ativa e fica em vermelho quando vencida.
+
+> O **CPF aparece mascarado** na lista (\*\*\*.982.247-\*\*), porque a lista é uma tela de passar o olho e pode estar à vista de outras pessoas (LGPD, princípio da necessidade). O CPF completo fica na ficha do associado. A busca pelo CPF completo continua funcionando.
+
+### 5.2 Cadastrar um associado sem pedido de filiação
+
+Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo.
+
+**Matrícula: nunca é digitada.** O sistema a gera do **ano do NPOR** e do **número de aluno** (ex.: 2010 e 10 → **2010-10**), e o formulário mostra a matrícula que vai sair enquanto você preenche. O número de aluno aceita só dígitos (até 3). Se a matrícula já existir, ganha um sufixo (2010-10/2).
+
+**Corrigir ano ou número depois do cadastro:** salve a correção e clique em **Refazer matrícula**, no alto da ficha. O botão só aparece quando a matrícula não bate com o ano e o número. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.5).
+
+> **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.4).
+
+A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
+
+> **Nomes em maiúsculas.** Nome completo, nome da mãe, nome do pai e nome de guerra são gravados sempre em MAIÚSCULAS, como nos documentos militares, mesmo que sejam digitados em minúsculas. Abreviações ficam como digitadas: "L. Lemos" vira **L. LEMOS**. O mesmo vale para o formulário de filiação do site.
+
+### 5.3 Mudar a categoria
+
+As mudanças de categoria seguem uma regra:
+
+- **Provisório** pode ir para qualquer categoria.
+- **Efetivo** pode ir para Honorário, Fundador, Benemérito ou Veterano.
+- **Aluno** só pode ir para Efetivo.
+
+### 5.4 Dar acesso ao site a um associado antigo
+
+Associados cadastrados à mão não têm conta. Abra o associado e clique em **Criar acesso**. Informe o e-mail e uma **senha provisória** de pelo menos 8 caracteres, e passe esses dados ao associado.
+
+### 5.5 Carteirinha digital
+
+Dentro do cadastro do associado, na parte **Carteirinhas**:
+
+- **Emitir carteirinha:** gera uma carteirinha nova com **QR code** de validação. Se havia uma anterior, ela é revogada automaticamente.
+- **Revogar:** cancela a carteirinha, por exemplo em caso de desligamento. É preciso informar o motivo.
+- **Abrir validação:** mostra a página pública que aparece quando alguém lê o QR code.
+
+O associado vê e baixa a carteirinha na área dele no site.
+
+#### O que a carteirinha mostra, e por quê
+
+A carteirinha é uma **identificação de associado**, não um documento de identidade. Documento de identificação oficial (carteira de identidade, carteira funcional ou profissional, passaporte) só pode ser emitido por órgão público ou conselho de classe (Lei 12.037/2009 e Decreto 10.977/2022). A carteirinha serve para identificar o associado perante a AORE/RN e para qualquer pessoa conferir se ela é válida.
+
+Ela tem o formato de cartão de crédito (85,6 × 54 mm), com frente e verso, e mostra:
+
+| Informação | Para quê |
+|---|---|
+| Nome da entidade: Associação dos Oficiais da Reserva do Exército, Rio Grande do Norte | Quem emite |
+| Foto | Reconhecer o portador |
+| Nome completo | Identificar |
+| Matrícula | Número único na associação |
+| Categoria | Direitos do sócio (efetivo, honorário etc.) |
+| Turma do NPOR e arma (verso) | O vínculo que dá direito à filiação |
+| Emissão e validade | Saber se está em dia |
+| Nº da carteirinha, ex.: 000002-AORE/RN (frente e verso) | Identificar o documento. A matrícula identifica a pessoa; cada emissão recebe o próximo número, que nunca é reaproveitado |
+| QR code de validação (verso) | Conferir na hora, na página oficial |
+| Aviso "Não substitui documento oficial de identidade" (verso) | Evitar uso indevido como RG |
+
+**O que fica de fora, de propósito:** CPF, RG, data de nascimento, nome dos pais e endereço. A carteirinha é mostrada a qualquer pessoa, e esses dados não são necessários para a finalidade dela (LGPD, princípio da necessidade). Se for preciso confirmar a identidade, peça também um documento oficial. Também não use brasão das Armas da República, brasão do Exército nem dizeres como "identidade militar", para a carteirinha não se passar por documento oficial.
+
+**Opcionais, ainda não incluídos:** assinatura do associado (comum só em carteira impressa) e tipo sanguíneo (útil em eventos e atividades de campo, mas é dado de saúde, sensível na LGPD, e exigiria um campo novo no cadastro com o consentimento do associado).
+
+Os dados são os do momento da emissão. Se o associado mudar de nome, categoria ou foto, **emita uma carteirinha nova** para que ela mostre os dados atualizados. A nova recebe outro número e a anterior é revogada, mas continua registrada com o número dela. Assim dá para dizer, por exemplo, que a matrícula 2010-10 possui a carteirinha nº 000002 e que a nº 000001 foi revogada.
+
+Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
+
+### 5.6 Aniversariantes e Minha turma (área do associado)
+
+Os associados **ativos** veem, na área deles, duas listas:
+
+- **Aniversariantes do mês:** foto, posto e nome de guerra e o **dia e mês** do aniversário. O ano e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
+- **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
+
+**Só entra nas listas quem autorizou.** A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
+
+As listas não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
+
+---
+
+## 6. Diretoria
+
+### 6.1 Cargos
+
+Menu **Diretoria → Cargos**. Lista os cargos (Presidente, Vice-presidente, Secretário, Conselho Fiscal etc.), o **grupo** de cada um (Diretoria executiva, Conselho fiscal) e as **vagas**.
+
+**Vagas** é quantas pessoas ocupam o cargo no mesmo mandato. O padrão é 1. Para cargos com mais de uma pessoa, como conselheiros fiscais e suplentes, informe o número previsto no estatuto.
+
+A ordem da lista (arraste pelo ícone de reordenar) é a ordem em que os cargos aparecem na página **Diretoria** do site.
+
+### 6.2 Mandatos
+
+Menu **Diretoria → Mandatos**.
+
+1. Clique em **Novo mandato** e informe o nome e o período (início e fim).
+2. Na parte **Composição**, clique em **Adicionar à diretoria** e escolha o **cargo** e o **associado**. Repita para cada cargo.
+3. Marque o mandato como **em exercício**. **Só um mandato fica em exercício por vez**: marcar um novo encerra o anterior.
+
+**Regras da composição:**
+
+- Os cargos aparecem separados por grupo. Um cargo sem vaga livre aparece como **(ocupado)** e não pode ser escolhido. Cargos com mais de uma vaga mostram quantas ainda estão livres.
+- Só aparecem **associados ativos**. Cada associado ocupa **um cargo por mandato**: quem já está na composição aparece desabilitado.
+- **Acesso ao painel pelo cargo:** escolha **gerente**, **operador** ou nenhum. O acesso vale enquanto o mandato estiver em exercício. Se o associado ainda não tiver conta no site, o formulário avisa: o acesso só passa a valer quando ele tiver uma. Administradores não mudam de perfil.
+
+A página **Diretoria** do site mostra automaticamente o mandato em exercício, na ordem dos cargos. Enquanto o mandato não tiver ninguém, a página avisa que a composição será publicada em breve. Os acessos ao painel são ajustados sozinhos (seção 2).
+
+---
+
+## 7. Conteúdo do site
+
+### 7.1 Notícias
+
+Menu **Conteúdo do site → Notícias**.
+
+**Escrever uma notícia:**
+
+1. Clique em **Nova notícia**.
+2. Preencha o **título** e o **texto**. O texto aceita negrito, listas, links e imagens.
+3. Se quiser, escreva um **resumo**, que aparece na lista de notícias e quando o link é compartilhado. Em branco, o sistema usa o começo do texto.
+4. Envie uma **imagem de capa** horizontal (formato 16:9, com pelo menos 1200 pixels de largura).
+5. Escolha a **categoria** e a **situação**, e clique em **Salvar**.
+
+**Situações de uma notícia:**
+
+| Situação | Significado |
+|---|---|
+| **Rascunho** | Ainda em edição. Não aparece no site. |
+| **Em revisão** | O autor (operador) terminou. Espera um gerente publicar. |
+| **Publicada** | Está no site. |
+| **Devolvida** | O gerente pediu ajustes. A observação aparece na notícia. |
+
+**Para operadores:** quando terminar, mude a situação para **"Em revisão"** e salve. Um gerente vai publicar ou devolver com observações.
+
+**Para gerentes e administradores**, pelo menu **⋮** da linha:
+
+- **Publicar:** coloca no ar. Uma **data de publicação futura** agenda a notícia.
+- **Devolver ao autor:** escreva o que ajustar.
+- **Despublicar:** tira do site e a notícia volta a rascunho.
+- **Destaque na página inicial:** a notícia aparece com destaque no início do site.
+
+> Depois de publicada, **evite mudar o endereço (identificador)** da notícia: links já compartilhados no WhatsApp deixam de funcionar.
+
+### 7.2 Categorias de notícias
+
+Menu **Conteúdo do site → Categorias**. Crie ou renomeie as categorias, como "Eventos" ou "Comunicados", e escolha a cor da etiqueta. Também é possível criar uma categoria direto na tela da notícia.
+
+### 7.3 Galeria de fotos
+
+Menu **Conteúdo do site → Galeria**.
+
+1. **Novo álbum:** informe o nome, a data do evento e uma descrição curta.
+2. Salve e, na parte **Fotos**, clique em **Enviar fotos**. Dá para mandar **até 40 fotos de uma vez**, com até 4 MB cada. O sistema reduz e otimiza as imagens sozinho.
+3. Em cada foto, você pode escrever uma **legenda** de até 1.000 caracteres. Use **Enter** para separar o contexto da lista de nomes, por exemplo "Da esquerda para a direita: …". O site respeita essas quebras de linha.
+4. A opção **Publicado no site** já vem ligada. Desligue enquanto o álbum não estiver pronto. Na lista de álbuns, a chave **No site** liga e desliga rapidamente.
+
+No site, cada foto abre num visualizador com a legenda embaixo e as miniaturas do álbum. O botão **Ampliar** mostra só a foto, com zoom para ver detalhes. O endereço indica a foto aberta, por exemplo `…/galeria/acervo-historico#foto-3`. Mande esse link para abrir direto aquela foto, com a legenda.
+
+### 7.4 Documentos oficiais
+
+Menu **Conteúdo do site → Documentos**. Estatuto, atas, regimentos etc. Envie o **arquivo** (PDF, imagem ou Word, até 20 MB) **ou** informe um **link externo**. Escolha o **tipo** e a **data do documento**. Os documentos aparecem em **Institucional → Documentos** no site.
+
+### 7.5 Patrocinadores e apoiadores
+
+Menu **Conteúdo do site → Patrocinadores**. Nome, logotipo e site. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
+
+### 7.6 Mensagens do formulário de contato
+
+Menu **Conteúdo do site → Mensagens**.
+
+- As mensagens **não lidas** aparecem em **negrito**. Ao abrir, passam a lidas.
+- **Responder por e-mail** (no rodapé da mensagem aberta) abre um formulário com o assunto já preenchido ("Re: …") e um começo de texto com a sua assinatura. Escreva a resposta e clique em **Enviar resposta**.
+  - A resposta sai pelo **e-mail do site** (o mesmo dos avisos de filiação), com a mensagem original citada embaixo. Uma cópia fica na pasta **Enviados** desse e-mail, e a pessoa responde direto para ele.
+  - Funciona em qualquer computador ou celular: não precisa de programa de e-mail instalado.
+  - A mensagem passa a mostrar **Respondida** na lista; ao abri-la, aparecem a data, quem respondeu e o texto enviado. O envio também entra no **Histórico de atividades**.
+  - Se o servidor de e-mail recusar o envio, aparece um aviso e o formulário continua aberto com o seu texto: tente de novo em alguns minutos.
+  - Para responder de novo, use **Responder de novo**: o painel guarda só a última resposta.
+- Os filtros **Lidas / Não lidas** e **Respondidas / Sem resposta** ajudam a organizar.
+
+### 7.7 Turmas do NPOR
+
+Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do site, uma linha do tempo com as turmas formadas pelo NPOR do 16º BI Mtz.
+
+1. **Nova turma:** informe o **ano de formação** e, se houver, a **denominação ou o patrono** (ex.: Turma Tiradentes).
+2. Envie uma **foto da turma** (de preferência na horizontal) e escreva um **texto** curto: comandante, número de formandos, fatos marcantes.
+3. Se a turma tiver um álbum na galeria, escolha-o em **Álbum da galeria**. O site mostra o link **Fotos da turma**.
+
+**A contagem de associados é automática.** O sistema conta os associados **ativos** cujo **Ano do NPOR**, no cadastro, é igual ao ano da turma. O site mostra só **quantos** são, nunca os nomes.
+
+**Anos sem turma cadastrada também aparecem.** Se houver associados ativos de um ano sem turma cadastrada, o ano aparece mesmo assim, só com a contagem. Para esconder um ano, cadastre a turma e desligue **Publicada no site**.
+
+---
+
+### 7.8 Datas militares
+
+O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas datas, com a contagem de dias. A lista tem o Dia do Exército, os dias das Armas e Serviços com seus patronos (Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações, Intendência, Saúde, Material Bélico, QEM), o Dia do Soldado, o do Reservista, o **Dia do Oficial da Reserva** (4 de novembro, Ten Cel Correia Lima), a Patrona da Família Militar (Dona Rosa da Fonseca, 18 de setembro), o **aniversário da AORE/RN** (10 de dezembro, fundada em 1993, com a contagem de anos feita sozinha) e datas cívicas como a Independência e a Proclamação da República. A lista não fica no painel: está no arquivo `config/military_dates.php`. Para incluir uma data (por exemplo o aniversário do 16º BI Mtz), peça ao responsável técnico que acrescente uma linha com mês, dia, nome e uma frase curta.
+
+### 7.9 Guardião, o assistente virtual do site
+
+No canto de baixo de todas as páginas do site aparece o botão **"Dúvidas? Fale com o Guardião"**. O Guardião é uma **inteligência artificial** (da empresa Anthropic) que responde, por escrito, dúvidas gerais de visitantes sobre a AORE/RN. Ele não é uma pessoa da associação e diz isso quando perguntam.
+
+**Ele só sabe o que está publicado no site.** O conteúdo que ele usa é atualizado sozinho, a cada pergunta, a partir do que a equipe lança no painel:
+
+| O Guardião conhece | De onde vem |
+|---|---|
+| A diretoria em exercício (cargo, posto e nome de guerra) | **Diretoria → Mandatos**, o mandato **Em exercício** |
+| As turmas do NPOR | **Turmas do NPOR**, só as marcadas **Publicada no site** |
+| As 15 notícias mais recentes (título, data e resumo) | **Notícias** com situação **Publicada** |
+| Os documentos oficiais (título, tipo e resumo) | **Documentos** com situação **Publicado** |
+| Os patrocinadores | **Patrocinadores** com **Exibir no site** ligado |
+| Missão, valores, visão, NPOR, canções, links, como se filiar e contatos | Textos fixos do site (mudam só com o responsável técnico) |
+
+Rascunhos, notícias agendadas para o futuro e conteúdo despublicado ficam de fora. **Manter o site em dia é manter o Guardião em dia:** se ele não sabe responder algo que deveria saber, o caminho é publicar essa informação no site.
+
+**O que ele não faz, de propósito:**
+- **Não tem acesso ao painel:** cadastros, pedidos de filiação, carteirinhas e mensagens. Para saber a situação de um pedido, ele indica a página **Acompanhar filiação**; para o resto, o contato da secretaria.
+- **Não informa valores** (anuidade, contribuições) nem prazos que não estejam no site.
+- **Não fala em nome do Exército nem da diretoria**, não dá orientação jurídica nem sobre convocação ou situação militar de alguém, e **não opina sobre política**.
+- **Não guarda dados pessoais:** se o visitante escrever CPF, telefone ou senha, ele pede para não enviar por ali e indica o formulário de contato ou o WhatsApp.
+
+**As conversas não ficam guardadas.** Duram só enquanto o visitante está no site e **não aparecem no painel**: a equipe não lê o que foi perguntado. A Política de Privacidade explica isso ao visitante.
+
+**Limites contra abuso e gasto:** cada visitante pode fazer até 6 perguntas por minuto e 40 por dia, e o site todo responde até 300 perguntas por dia. Passado o limite, o Guardião pede que a pessoa use o formulário de contato ou o WhatsApp.
+
+**Ligar, desligar e custo:** o Guardião não tem configuração no painel. Quem liga, desliga e acompanha o gasto (há um teto mensal definido na conta da Anthropic) é o **responsável técnico**.
+
+## 8. Imagens: dicas rápidas
+
+- **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
+- **Foto de associado:** quadrada, rosto no centro, fundo neutro.
+- **Logotipo de patrocinador:** fundo transparente.
+- **Não use fotos de internet sem permissão.** Fotos de tropa devem ser do **Exército Brasileiro**, com licença livre (veja o manual de identidade visual).
+- O sistema converte e reduz as imagens automaticamente. Não é preciso editar antes.
+- **Para trocar uma imagem**, remova a atual no campo (botão **×**), envie a nova e clique em **Salvar**. A imagem antiga é apagada sozinha depois que a nova é gravada. Se a prévia não aparecer, recarregue a página (F5).
+
+---
+
+## 9. Meu perfil e segurança
+
+Clique no seu avatar (canto superior direito) → **Meu perfil e segurança**. Ali você:
+
+- muda **nome**, **e-mail** e **foto**;
+- troca a **senha** (digite a atual e a nova duas vezes);
+- vê ou gera novos **códigos de recuperação** da verificação em duas etapas.
+
+---
+
+## 10. Usuários (somente administrador)
+
+Menu **Administração → Usuários**.
+
+- **Novo usuário:** nome, e-mail, senha e **perfil** (seção 2).
+- **Conta ativa:** desligue para **bloquear** o acesso de alguém sem apagar a conta. A pessoa deixa de entrar no site e no painel.
+- **Zerar 2FA:** use quando a pessoa perdeu o celular e os códigos de recuperação. No próximo acesso, ela cadastra o aplicativo de novo.
+- A coluna **Último acesso** mostra quando a pessoa entrou pela última vez.
+
+> **Lembre-se:** membros da diretoria em exercício recebem o perfil do cargo automaticamente. Não é preciso mudar o perfil deles à mão.
+
+### 10.1 Histórico de atividades
+
+Menu **Administração → Histórico de atividades** (só administradores). Mostra **quem fez o quê no painel**, do mais recente para o mais antigo:
+
+- **Entradas:** quem entrou e saiu do painel, e as **tentativas de entrada recusadas** (com o e-mail digitado; a senha nunca é guardada).
+- **Cadastros:** o que a equipe **criou, alterou ou excluiu** em associados, filiações, carteirinhas, diretoria, notícias, galeria, documentos, turmas, patrocinadores, mensagens e usuários.
+- **Ações com nome próprio:** aprovar, recusar ou pedir complemento de filiação; emitir e revogar carteirinha; publicar, tirar do ar e devolver notícia; trocar senha, mudar perfil e zerar 2FA de usuário.
+- **Consultas a dados pessoais:** abrir a ficha de um associado ou um pedido de filiação.
+
+Cada linha traz **quando**, **quem** (com o perfil), **o que** (e em qual registro), os **detalhes** e a **origem** (IP e aparelho, como "Chrome no Android").
+
+- Em **Detalhes**, situação, perfil, publicação, categoria, matrícula, datas e vagas aparecem com **antes → depois**. **Dados pessoais** (CPF, RG, telefone, e-mail, nomes dos pais, textos, fotos) aparecem só pelo nome do campo, **sem o conteúdo** (LGPD).
+- Em **vermelho**, os alertas: tentativa de entrada recusada, 2FA zerado e exclusão de associado, de filiação ou de usuário.
+- **Filtros:** período (padrão: últimos 30 dias), tipo (entradas, associados, diretoria, conteúdo, usuários), pessoa e "só alertas".
+- Ficam de fora as ações do **público** (pedido de filiação e mensagens pelo site) e as do **associado** na área dele.
+- Os registros **não podem ser editados nem apagados** pelo sistema.
+
+---
+
+## 11. E-mails que o sistema envia
+
+Todos saem do endereço oficial **aorern.oficial@gmail.com**, com a identidade visual da AORE/RN.
+
+| Quando | Para quem | Assunto |
+|---|---|---|
+| Alguém pede filiação | Solicitante | Confirmação de recebimento |
+| Alguém pede filiação | Secretaria | Nova solicitação de filiação |
+| A secretaria pede complementação | Solicitante | O que falta enviar |
+| O solicitante complementa | Secretaria | Filiação complementada |
+| A filiação é aprovada | Novo associado | Boas-vindas, matrícula e como entrar |
+| A filiação é rejeitada | Solicitante | Comunicação da decisão |
+| Alguém usa "Esqueceu sua senha?" | A própria pessoa | Link para nova senha |
+
+Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lixo eletrônico**.
+
+---
+
+## 12. Problemas comuns
+
+| Problema | O que fazer |
+|---|---|
+| "Código inválido" ao entrar | Confira se a **hora do celular** está automática (Configurações → Data e hora). Digite o código antes que ele mude. |
+| Não vejo um menu que outra pessoa vê | Seu perfil não dá acesso. Fale com o administrador. |
+| Não consigo editar um associado ou filiação | Operadores só consultam. Peça a um gerente. |
+| A notícia não aparece no site | Confira se a situação é **Publicada** e se a data de publicação não está no futuro. |
+| A imagem não sobe | Confira o tamanho: até 4 MB por foto. Tente uma foto menor. |
+| O painel pede login toda hora | Marque **"Lembre de mim"** na tela de login (não faça isso em computador compartilhado). |
+| Saí sem salvar | As alterações se perdem. Sempre clique em **Salvar**. |
+| O Guardião deu uma informação errada ou desatualizada | Confira no site a página do assunto (diretoria, turmas, notícias, documentos): ele repete o que está publicado. Corrija ou publique no painel e ele passa a responder certo na hora. Se o site estiver certo e ele continuar errando, avise o responsável técnico. |
+| O Guardião responde "Não consegui responder agora" | Pode ser o limite diário do site (300 perguntas) ou uma falha passageira do serviço de IA. Se durar mais de um dia, avise o responsável técnico. |
+| O botão do Guardião sumiu do site | Ele foi desligado. Fale com o responsável técnico. |
+
+---
+
+*Dúvidas que este manual não responde: fale com o administrador do sistema.*
