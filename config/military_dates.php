@@ -8,6 +8,8 @@
  */
 
 return [
+    ['month' => 2, 'day' => 8, 'name' => 'Dia do Magistério Militar', 'text' => 'Nascimento do Marechal Trompowsky, patrono do Magistério do Exército.'],
+    ['month' => 2, 'day' => 21, 'name' => 'Tomada de Monte Castello', 'text' => 'Vitória da FEB na Itália, 1945.'],
     ['month' => 4, 'day' => 10, 'name' => 'Dia da Engenharia', 'text' => 'Ten Cel Villagran Cabrita, patrono da Arma.'],
     ['month' => 4, 'day' => 12, 'name' => 'Dia da Intendência', 'text' => 'Nascimento do Marechal Bitencourt, patrono do Serviço.'],
     ['month' => 4, 'day' => 19, 'name' => 'Dia do Exército', 'text' => 'Primeira Batalha dos Guararapes, 1648.'],
