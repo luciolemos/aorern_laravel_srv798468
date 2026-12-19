@@ -326,3 +326,13 @@ if (card) {
 
 // Guardião, o assistente virtual (só existe na página quando ANTHROPIC_API_KEY está no .env).
 initAssistant();
+
+// Patrocinadores: a logo abre a ficha (banner, descrição e contatos); clicar fora fecha.
+document.querySelectorAll('[data-sponsor-open]').forEach((button) => {
+    const dialog = document.getElementById(button.dataset.sponsorOpen);
+    if (!dialog) return;
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+});
