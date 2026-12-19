@@ -295,8 +295,13 @@ Menu **Conteúdo do site → Patrocinadores**. Nome, logotipo e site. **Logotipo
 Menu **Conteúdo do site → Mensagens**.
 
 - As mensagens **não lidas** aparecem em **negrito**. Ao abrir, passam a lidas.
-- **Responder por e-mail** abre o seu programa de e-mail já com o destinatário e o assunto preenchidos.
-- O filtro **Lidas / Não lidas** ajuda a organizar.
+- **Responder por e-mail** (no rodapé da mensagem aberta) abre um formulário com o assunto já preenchido ("Re: …") e um começo de texto com a sua assinatura. Escreva a resposta e clique em **Enviar resposta**.
+  - A resposta sai pelo **e-mail do site** (o mesmo dos avisos de filiação), com a mensagem original citada embaixo. Uma cópia fica na pasta **Enviados** desse e-mail, e a pessoa responde direto para ele.
+  - Funciona em qualquer computador ou celular: não precisa de programa de e-mail instalado.
+  - A mensagem passa a mostrar **Respondida** na lista; ao abri-la, aparecem a data, quem respondeu e o texto enviado. O envio também entra no **Histórico de atividades**.
+  - Se o servidor de e-mail recusar o envio, aparece um aviso e o formulário continua aberto com o seu texto: tente de novo em alguns minutos.
+  - Para responder de novo, use **Responder de novo**: o painel guarda só a última resposta.
+- Os filtros **Lidas / Não lidas** e **Respondidas / Sem resposta** ajudam a organizar.
 
 ### 7.7 Turmas do NPOR
 
