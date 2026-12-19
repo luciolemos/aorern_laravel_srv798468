@@ -173,7 +173,7 @@ class SiteAssistant
     private function institutionalPages(): string
     {
         return InstitutionalMenu::pages()->map(function (array $page, string $slug): string {
-            $lines = ['### '.$page['title'], 'Página: '.route('institutional.show', $slug)];
+            $lines = ['### '.$page['title'], 'Página: '.InstitutionalMenu::url($slug)];
 
             foreach (['tagline', 'lead'] as $key) {
                 if (filled($page[$key] ?? null)) {

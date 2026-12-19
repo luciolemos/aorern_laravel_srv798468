@@ -30,6 +30,11 @@ class InstitutionalController extends Controller
             return redirect()->route('brand');
         }
 
+        // Página que aponta para outra do site (ex.: identidade visual → guia completo).
+        if (filled($content['route'] ?? null)) {
+            return redirect()->route($content['route'], status: 301);
+        }
+
         return view('site.institutional.show', [
             'slug' => $page,
             'page' => $content,

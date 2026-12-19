@@ -16,11 +16,15 @@ class InstitutionalPagesTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('institucional/selo')->assertDontSee('aore1.webp');
     }
 
-    public function test_pagina_identidade_visual_nao_mostra_o_selo(): void
+    public function test_identidade_visual_tem_uma_pagina_so(): void
     {
-        $this->get('/institucional/identidade-visual')->assertOk()
-            ->assertSee('Sem selo por enquanto')
-            ->assertDontSee('aore1.webp')->assertDontSee('aorern-manual-identidade-visual.pdf');
+        // O endereço do menu institucional leva ao guia completo, o mesmo do rodapé.
+        $this->get('/institucional/identidade-visual')->assertStatus(301)->assertRedirect(route('brand'));
+
+        $this->get('/identidade-visual')->assertOk()
+            ->assertDontSee('aore1.webp')->assertDontSee('aorern-manual-identidade-visual.pdf')
+            // No megamenu, "Identidade visual" fica marcada e aponta para o guia.
+            ->assertSee('href="'.route('brand').'" class="-mx-2 block rounded-sm border-l-2 px-2 py-1.5 transition border-gold-500', false);
     }
 
     public function test_cancoes_continuam_no_ar(): void
@@ -36,9 +40,11 @@ class InstitutionalPagesTest extends TestCase
             ->assertSee('aria-controls="menu-institucional"', false)
             ->getContent();
 
-        foreach (['missao', 'valores', 'visao', 'links', 'cancao-aorern', 'identidade-visual', 'npor-historico', 'npor-patrono', 'npor-brasao', 'npor-cancao'] as $slug) {
+        foreach (['missao', 'valores', 'visao', 'links', 'cancao-aorern', 'npor-historico', 'npor-patrono', 'npor-brasao', 'npor-cancao'] as $slug) {
             $this->assertStringContainsString(route('institutional.show', $slug), $html, $slug);
         }
+        $this->assertStringContainsString('href="'.route('brand').'"', $html);
+        $this->assertStringNotContainsString(route('institutional.show', 'identidade-visual'), $html);
         $this->assertStringContainsString(route('institutional.documents'), $html);
         $this->assertStringNotContainsString('institucional/selo', $html);
     }
