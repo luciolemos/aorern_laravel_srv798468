@@ -67,7 +67,8 @@ class SponsorLinksTest extends TestCase
             ->assertSee('<dialog id="patrocinador-'.$sponsor->id.'"', false)
             ->assertSee('href="https://www.instagram.com/padariaexemplo"', false)
             ->assertSee('href="https://wa.me/5584999990000"', false)
-            ->assertSee('aria-label="Padaria Exemplo: Instagram"', false)
+            // Os contatos ficam só na ficha, não sob a logo.
+            ->assertDontSee('aria-label="Contatos de Padaria Exemplo"', false)
             ->assertSee('sponsors/banner.webp')
             ->assertSee('Pães e bolos desde 1990.');
     }
