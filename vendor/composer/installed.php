@@ -3,7 +3,7 @@
         'name' => 'laravel/laravel',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '0ac2e54b78a4c3df024cfbc3eeabdf29c16f23e1',
+        'reference' => '3fbb8c235127aea9c34c19fc82f50f7d14263581',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -16,6 +16,15 @@
             'reference' => 'b480e14806d7628f7de714a0ec995f087d6ab27e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../anourvalar/eloquent-serialize',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'anthropic-ai/sdk' => array(
+            'pretty_version' => 'v1.23.0',
+            'version' => '1.23.0.0',
+            'reference' => '6ed93c731698f8c7a971c85ef832e6093e631a3f',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../anthropic-ai/sdk',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -559,7 +568,7 @@
         'laravel/laravel' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '0ac2e54b78a4c3df024cfbc3eeabdf29c16f23e1',
+            'reference' => '3fbb8c235127aea9c34c19fc82f50f7d14263581',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -760,6 +769,24 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'open-telemetry/api' => array(
+            'pretty_version' => '1.14.0',
+            'version' => '1.14.0.0',
+            'reference' => 'e42f595438fee20ab1a8db97982d399093a5bd21',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../open-telemetry/api',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'open-telemetry/context' => array(
+            'pretty_version' => '1.7.0',
+            'version' => '1.7.0.0',
+            'reference' => '7105441b23cfa89fed4c701465648db7a973d945',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../open-telemetry/context',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'openspout/openspout' => array(
             'pretty_version' => 'v4.33.0',
             'version' => '4.33.0.0',
@@ -775,6 +802,27 @@
             'reference' => 'ceed38ba49d98b85808edfc4f04750ff61eb9739',
             'type' => 'library',
             'install_path' => __DIR__ . '/../paragonie/constant_time_encoding',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'php-http/async-client-implementation' => array(
+            'dev_requirement' => false,
+            'provided' => array(
+                0 => '*',
+            ),
+        ),
+        'php-http/client-implementation' => array(
+            'dev_requirement' => false,
+            'provided' => array(
+                0 => '*',
+            ),
+        ),
+        'php-http/discovery' => array(
+            'pretty_version' => '1.21.0',
+            'version' => '1.21.0.0',
+            'reference' => 'ada129ac8a187eadcd9ebaaa48ff6f989bd179f6',
+            'type' => 'composer-plugin',
+            'install_path' => __DIR__ . '/../php-http/discovery',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -862,7 +910,8 @@
         'psr/http-client-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '1.0',
+                0 => '*',
+                1 => '1.0',
             ),
         ),
         'psr/http-factory' => array(
@@ -877,7 +926,8 @@
         'psr/http-factory-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '1.1',
+                0 => '*',
+                1 => '1.1',
             ),
         ),
         'psr/http-message' => array(
@@ -892,7 +942,8 @@
         'psr/http-message-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '2.0',
+                0 => '*',
+                1 => '2.0',
             ),
         ),
         'psr/log' => array(
@@ -1008,6 +1059,15 @@
             'reference' => 'b8b0ca32d3a82bc5c533e68ffab96c5d4ec1b9ba',
             'type' => 'library',
             'install_path' => __DIR__ . '/../spatie/shiki-php',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'standard-webhooks/standard-webhooks' => array(
+            'pretty_version' => 'v1.4.2',
+            'version' => '1.4.2.0',
+            'reference' => 'd897a9ffdcbb694d8b7fcfbbe18aba43fe0dbddf',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../standard-webhooks/standard-webhooks',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
