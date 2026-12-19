@@ -1,4 +1,4 @@
-/* Sentinela, o assistente virtual: abre a janela, envia as perguntas e mostra as respostas. */
+/* Guardião, o assistente virtual: abre a janela, envia as perguntas e mostra as respostas. */
 
 const MESSAGE_CLASSES = {
     assistant: 'assistant-message mr-8 rounded-sm border-l-2 border-gold-500 bg-white px-4 py-2.5 text-stone-800 shadow-sm whitespace-pre-line',
@@ -8,7 +8,7 @@ const MESSAGE_CLASSES = {
 const FALLBACK_ANSWER = 'Não consegui responder agora. Tente de novo em instantes ou fale com a AORE/RN pelo WhatsApp.';
 
 /* Depois de rolar a página (ou com o rodapé à vista, em páginas curtas) o botão flutuante vira só o
-   ícone da Sentinela: continua à mão, mas não cobre o conteúdo nem os links do rodapé. */
+   rosto do Guardião: continua à mão, mas não cobre o conteúdo nem os links do rodapé. */
 const COMPACT_AFTER = 200;
 
 function compactLauncher(launcher) {

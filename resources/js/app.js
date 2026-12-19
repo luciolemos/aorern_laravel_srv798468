@@ -324,5 +324,5 @@ if (card) {
     document.querySelector('[data-card-flip]')?.addEventListener('click', flip);
 }
 
-// Sentinela, o assistente virtual (só existe na página quando ANTHROPIC_API_KEY está no .env).
+// Guardião, o assistente virtual (só existe na página quando ANTHROPIC_API_KEY está no .env).
 initAssistant();

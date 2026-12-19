@@ -64,7 +64,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perDay(30)->by('day:'.$request->ip()),
         ]);
 
-        // Sentinela, o assistente virtual: limites por visitante e do site inteiro, contra abuso e gasto inesperado.
+        // Guardião, o assistente virtual: limites por visitante e do site inteiro, contra abuso e gasto inesperado.
         RateLimiter::for('assistant', function (Request $request): array {
             $tooMany = fn (string $answer) => fn () => response()->json(['answer' => $answer], 429);
             $limits = config('assistant.limits');

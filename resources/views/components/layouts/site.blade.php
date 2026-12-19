@@ -210,7 +210,7 @@
             </div>
         </div>
         <div class="relative border-t border-white/10">
-            {{-- Com a Sentinela no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
+            {{-- Com o Guardião no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
             <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 xl:pr-8' => $assistantOn])>
                 <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos.</p>
                 <p class="flex gap-4">
