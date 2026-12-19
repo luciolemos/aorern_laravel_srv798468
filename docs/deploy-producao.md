@@ -131,89 +131,82 @@ Copiado do emotion-laravel e adaptado:
 Com o `.env` criado em `public_html/.env`, rodar a Action com **"Só verificar"** e corrigir o que o
 pré-voo apontar (pasta real do site, PHP do site, `.env`, banco, HTTPS).
 
-## Fase 3: dia da publicação
+## Fase 3: dia da publicação — feita em 19/12/2026
 
-Tempo estimado: 30 a 45 minutos. Até o passo 4, o endereço continua mostrando "Em breve".
+Ordem usada (diferente do primeiro rascunho): **banco e arquivos importados antes do primeiro
+envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o banco vazio.
 
 **Na VPS:**
 
-1. Cópia do banco do desenvolvimento, sem as tabelas de sessão, cache e fila:
+1. Cópia do banco do desenvolvimento, em dois passos: todos os dados, menos `sessions`, `cache`,
+   `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `password_reset_tokens` e `audit_logs`; e
+   a **estrutura** dessas tabelas, sem dados (sem ela o site quebra: as migrações constam como
+   feitas). No fim do arquivo, os ajustes da produção:
 
    ```
-   mysqldump --single-transaction --no-tablespaces aorern_laravel \
-     --ignore-table=aorern_laravel.sessions --ignore-table=aorern_laravel.cache \
-     --ignore-table=aorern_laravel.cache_locks --ignore-table=aorern_laravel.jobs \
-     --ignore-table=aorern_laravel.job_batches --ignore-table=aorern_laravel.failed_jobs \
-     | gzip > ~/aorern-para-producao.sql.gz
-   tar czf ~/aorern-uploads.tar.gz -C /var/www/aorern-laravel/public uploads
-   sudo tar czf ~/aorern-filiacao.tar.gz -C /var/www/aorern-laravel/storage/app/private filiacao
-   sudo chown "$USER" ~/aorern-filiacao.tar.gz
+   UPDATE users SET app_authentication_secret = NULL, app_authentication_recovery_codes = NULL;
+   UPDATE posts SET body = REPLACE(body, 'https://srv798468.hstgr.cloud/aorern-laravel', 'https://aorern.org');
    ```
 
-   O terceiro arquivo leva os documentos enviados nos pedidos de filiação
-   (`storage/app/private/filiacao`, só o painel abre). A pasta é do `www-data`, por isso o `sudo`.
+   (o 2FA zerado por causa da `APP_KEY` nova; o endereço do desenvolvimento só aparecia no texto
+   de 4 notícias, no link de filiação). O histórico de atividades começa vazio na produção.
+   Tabelas em `utf8mb4_unicode_ci`, compatível com MySQL e MariaDB.
 
-2. Enviar os três arquivos para a Hostinger:
+   Mais dois arquivos: `public/uploads` (fotos) e `storage/app/private/filiacao` (documentos dos
+   pedidos de filiação, pasta do `www-data`, copiada com `sudo`).
+
+2. Os três arquivos enviados por `scp -P 65002 ... u586998430@46.202.145.253:~/`.
+
+**Por SSH na Hostinger** (`ssh -p 65002 u586998430@46.202.145.253`; confira que o prompt mostra
+`u586998430`, e não outra conta):
+
+3. Em `~/domains/aorern.org/public_html` (até então só com o `.env`):
 
    ```
-   scp -P 65002 ~/aorern-para-producao.sql.gz ~/aorern-uploads.tar.gz ~/aorern-filiacao.tar.gz u586998430@46.202.145.253:~/
+   gunzip < ~/aorern-para-producao.sql.gz | mysql -u u586998430_aore -p u586998430_aore
+   mkdir -p storage/app/private && tar xzf ~/aorern-filiacao.tar.gz -C storage/app/private
+   mkdir -p public && tar xzf ~/aorern-uploads.tar.gz -C public
+   chmod 600 .env
    ```
+
+   Conferido: 4 notícias, 4 associados, 22 fotos, nenhuma conta com 2FA, nenhum link antigo.
+   As fotos só podem ir antes do envio se a pasta **não** tiver `.htaccess`: com ele, o pré-voo
+   procura o arquivo de teste em `public/` e barra o envio.
 
 **No GitHub:**
 
-3. Pull request **`main` → `producao`** e merge. A Action testa, monta o pacote, roda o pré-voo,
-   envia e roda o `deploy:concluir` (migrações no banco vazio). O primeiro envio leva alguns
-   minutos.
+4. Como `main` e `producao` estavam no mesmo commit, a publicação foi pelo botão **Run workflow**
+   da Action "Deploy produção" (branch `producao`, sem "Só verificar"). Envio de 18.931 arquivos,
+   nenhum apagado; `deploy:concluir` sem migrações pendentes; caches refeitos; site no ar.
 
-**Por SSH na Hostinger** (`ssh -p 65002 u586998430@46.202.145.253`):
-
-4. Importar o banco e as fotos, zerar o 2FA (chave nova) e limpar os caches:
-
-   ```
-   cd ~/domains/aorern.org/public_html
-   /opt/alt/php84/usr/bin/php artisan down
-   gunzip < ~/aorern-para-producao.sql.gz | mysql -u u586998430_aore -p u586998430_aore
-   tar xzf ~/aorern-uploads.tar.gz -C public
-   mkdir -p storage/app/private && tar xzf ~/aorern-filiacao.tar.gz -C storage/app/private
-   /opt/alt/php84/usr/bin/php artisan migrate --force
-   /opt/alt/php84/usr/bin/php artisan tinker --execute='DB::table("users")->update(["app_authentication_secret" => null, "app_authentication_recovery_codes" => null]);'
-   /opt/alt/php84/usr/bin/php artisan tinker --execute='DB::table("posts")->update(["body" => DB::raw("REPLACE(body, \"https://srv798468.hstgr.cloud/aorern-laravel\", \"https://aorern.org\")")]);'
-   /opt/alt/php84/usr/bin/php artisan optimize:clear && /opt/alt/php84/usr/bin/php artisan up
-   rm ~/aorern-para-producao.sql.gz ~/aorern-uploads.tar.gz ~/aorern-filiacao.tar.gz
-   ```
-
-   O dump vem com o `DROP TABLE` de cada tabela e substitui o que o primeiro deploy criou.
-   A segunda linha do `tinker` troca, no texto das notícias, os links que apontam para o
-   endereço do desenvolvimento (hoje, 3 notícias com o link de filiação).
-
-5. **Cron** no hPanel, a cada minuto (`* * * * *`):
+5. **Cron** no hPanel da conta `u586998430`, a cada minuto (`* * * * *`):
 
    ```
    cd /home/u586998430/domains/aorern.org/public_html && /opt/alt/php84/usr/bin/php artisan schedule:run >> /dev/null 2>&1
    ```
 
-6. Apagar da VPS as cópias do passo 1 (`~/aorern-para-producao.sql.gz`, `~/aorern-uploads.tar.gz`
-   e `~/aorern-filiacao.tar.gz`).
+6. Cópias apagadas da VPS e da Hostinger.
 
 ## Fase 4: conferência logo após a publicação
 
-- [ ] `https://aorern.org` abre com o site novo: marca, notícias, galeria, turmas e diretoria.
-- [ ] Fotos aparecem (notícias, galeria, turmas, fotos dos associados no painel).
+- [x] `https://aorern.org` abre com o site novo: marca, notícias, galeria, turmas e diretoria.
+- [x] Fotos aparecem (notícias, galeria, turmas, fotos dos associados no painel).
 - [ ] No painel, um pedido de filiação abre os documentos enviados.
-- [ ] O hino em PDF (`/docs/hino-aorern.pdf`) abre.
-- [ ] `https://www.aorern.org` redireciona (301) para `https://aorern.org`.
-- [ ] Código-fonte **sem** `noindex`; `robots.txt` liberado.
-- [ ] `/.env`, `/vendor/`, `/storage/` e `/artisan` respondem com a página 404 do site.
+- [x] O hino em PDF (`/docs/hino-aorern.pdf`) abre.
+- [x] `https://www.aorern.org` redireciona (301) para `https://aorern.org`.
+- [x] Código-fonte **sem** `noindex`; `robots.txt` liberado.
+- [x] `/vendor/`, `/storage/`, `/artisan`, `/composer.json` e `/REVISION` respondem 404; `/.env`
+      responde 403 (bloqueio da própria Hostinger), sem mostrar o conteúdo.
 - [ ] Painel `https://aorern.org/painel`: entrar, configurar o 2FA de novo, abrir um associado e o
       **Histórico de atividades**.
 - [ ] Formulário de contato e pedido de filiação de teste: os e-mails chegam; depois, excluir o
       pedido de teste no painel.
 - [ ] Carteirinha: o QR code abre a validação em `aorern.org` (ele é gerado na hora, com o
       `APP_URL`).
-- [ ] Links dentro das notícias apontam para `aorern.org`, e não para o desenvolvimento.
+- [x] Links dentro das notícias apontam para `aorern.org`, e não para o desenvolvimento.
 - [ ] Prévia de link (WhatsApp/Instagram) com a imagem da marca.
-- [ ] `storage/app/deploy/state.json` com `ok` e o commit certo.
-- [ ] Ícone do site e kit de marca (`/images/brand/aorern-kit-de-marca.zip`) baixam.
+- [x] `deploy:concluir` com "Deploy concluído" no log da Action (state.json `ok`).
+- [x] Ícone do site e kit de marca (`/images/brand/aorern-kit-de-marca.zip`) baixam.
 
 ## Se der errado
 
