@@ -96,7 +96,7 @@ class AuditLog extends Model
         'file' => 'arquivo', 'external_url' => 'link', 'published_on' => 'data do documento', 'starts_on' => 'início',
         'ends_on' => 'fim', 'group' => 'grupo', 'seats' => 'vagas', 'board_position_id' => 'cargo', 'member_id' => 'associado',
         'panel_role' => 'acesso ao painel', 'year' => 'ano', 'gallery_album_id' => 'álbum', 'logo' => 'logotipo', 'banner' => 'banner',
-        'whatsapp' => 'WhatsApp', 'website' => 'site', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'tiktok' => 'TikTok', 'youtube' => 'YouTube', 'valid_until' => 'validade',
+        'whatsapp' => 'WhatsApp', 'whatsapp_message' => 'mensagem do WhatsApp', 'website' => 'site', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'tiktok' => 'TikTok', 'youtube' => 'YouTube', 'valid_until' => 'validade',
         'revoked_at' => 'revogada em', 'revoke_reason' => 'motivo da revogação', 'read_at' => 'lida', 'user_id' => 'conta',
         'reply_body' => 'resposta', 'replied_at' => 'respondida em', 'replied_by' => 'respondida por',
     ];

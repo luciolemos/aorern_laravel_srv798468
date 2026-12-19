@@ -55,7 +55,7 @@ class SponsorResource extends Resource
                 ->imageEditor()->imageEditorAspectRatioOptions(['3:1'])
                 ->helperText('Horizontal, 3:1. Aparece na ficha que abre ao clicar na logo, no site.'),
             Section::make('Contatos e redes sociais')->columns(2)->columnSpanFull()->compact()
-                ->description('Cada campo preenchido vira um botão sob a logo, no site. Deixe em branco o que o patrocinador não tem.')
+                ->description('Cada campo preenchido vira um botão na ficha que abre ao clicar na logo, no site. Deixe em branco o que o patrocinador não tem.')
                 ->schema([
                     TextInput::make('website')->label('Site')->url()->maxLength(255)->placeholder('https://'),
                     TextInput::make('instagram')->label('Instagram')->maxLength(160)->placeholder('@perfil')
@@ -70,6 +70,9 @@ class SponsorResource extends Resource
                     TextInput::make('linkedin')->label('LinkedIn')->url()->maxLength(255)->placeholder('https://www.linkedin.com/...'),
                     TextInput::make('phone')->label('Telefone')->tel()->maxLength(32),
                     TextInput::make('email')->label('E-mail')->email()->maxLength(160),
+                    Textarea::make('whatsapp_message')->label('Mensagem do WhatsApp')->rows(2)->maxLength(300)->columnSpanFull()
+                        ->placeholder(Sponsor::WHATSAPP_MESSAGE)
+                        ->helperText('Texto que já vem escrito quando o visitante abre o WhatsApp; ele pode mudar antes de enviar. Em branco, vale o texto padrão acima. {nome} vira o nome do patrocinador.'),
                 ]),
         ]);
     }
