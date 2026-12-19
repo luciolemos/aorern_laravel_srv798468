@@ -295,6 +295,7 @@ Na página inicial, cada patrocinador aparece num cartão só com a logo. Os con
 - **Instagram, Facebook, TikTok e YouTube:** pode pôr só o perfil (`@padaria` ou `padaria`) ou o endereço completo.
 - **Site e LinkedIn:** endereço completo, começando com `https://`.
 - **WhatsApp e telefone:** com DDD; o site acrescenta o +55.
+- **Mensagem do WhatsApp:** texto que já vem escrito quando o visitante abre a conversa (ele pode mudar antes de enviar). Em branco, vale o padrão: *"Olá! Encontrei {nome} no site da AORE/RN e gostaria de mais informações."* Escreva `{nome}` onde quiser o nome do patrocinador.
 
 A **ficha do patrocinador** mostra o banner no alto (horizontal, 3:1), a logo, o nome, a descrição e os botões de contato com o nome de cada rede. Sem banner, a ficha abre sem ele.
 

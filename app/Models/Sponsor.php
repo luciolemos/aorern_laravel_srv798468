@@ -42,11 +42,23 @@ class Sponsor extends Model
         return filled($this->banner) ? Storage::disk('site')->url($this->banner) : null;
     }
 
+    /** Texto usado quando o patrocinador não tem mensagem própria; {nome} vira o nome dele. */
+    public const WHATSAPP_MESSAGE = 'Olá! Encontrei {nome} no site da AORE/RN e gostaria de mais informações.';
+
+    public function whatsappMessage(): string
+    {
+        $message = trim((string) $this->whatsapp_message);
+
+        return str_replace('{nome}', (string) $this->name, $message !== '' ? $message : static::WHATSAPP_MESSAGE);
+    }
+
     public function whatsappUrl(): ?string
     {
         $digits = preg_replace('/\D/', '', (string) $this->whatsapp);
 
-        return $digits ? 'https://wa.me/'.(strlen($digits) <= 11 ? '55'.$digits : $digits) : null;
+        return $digits
+            ? 'https://wa.me/'.(strlen($digits) <= 11 ? '55'.$digits : $digits).'?text='.rawurlencode($this->whatsappMessage())
+            : null;
     }
 
     public function instagramUrl(): ?string
