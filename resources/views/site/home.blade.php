@@ -210,7 +210,7 @@
                 ['slug' => 'cancao-aorern', 'icon' => 'heroicon-o-musical-note', 'label' => 'Canção da AORE/RN'],
                 ['slug' => 'npor-historico', 'icon' => 'heroicon-o-book-open', 'label' => 'História do NPOR'],
             ] as $item)
-                <a href="{{ route('institutional.show', $item['slug']) }}" class="card group flex items-center gap-5 p-5 transition hover:border-olive-300 hover:shadow-md">
+                <a href="{{ \App\Support\InstitutionalMenu::url($item['slug']) }}" class="card group flex items-center gap-5 p-5 transition hover:border-olive-300 hover:shadow-md">
                     <span class="flex size-14 shrink-0 items-center justify-center rounded-sm bg-olive-800 text-gold-400 ring-1 ring-gold-500/30 transition group-hover:bg-olive-700">@svg($item['icon'], 'size-7')</span>
                     <span>
                         <span class="block font-display text-xl font-bold tracking-[0.12em] text-olive-900 uppercase">{{ $item['label'] }}</span>

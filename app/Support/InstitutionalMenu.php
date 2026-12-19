@@ -10,6 +10,27 @@ use Illuminate\Support\Collection;
  */
 class InstitutionalMenu
 {
+    /**
+     * Endereço de uma página do config. Com 'route', a página aponta para outra do site (ex.:
+     * identidade visual → guia completo em /identidade-visual) e o endereço dela redireciona para lá.
+     */
+    public static function url(string $slug): string
+    {
+        $route = config("institutional.{$slug}.route");
+
+        return $route ? route($route) : route('institutional.show', $slug);
+    }
+
+    /** Página aberta agora (pelo endereço próprio ou pela rota para a qual aponta). */
+    public static function isActive(string $slug): bool
+    {
+        $route = config("institutional.{$slug}.route");
+
+        return $route
+            ? request()->routeIs($route)
+            : request()->routeIs('institutional.show') && request()->route('page') === $slug;
+    }
+
     /** Páginas no ar (sem as marcadas com 'hidden'), com a chave = slug. */
     public static function pages(): Collection
     {
@@ -30,8 +51,8 @@ class InstitutionalMenu
                 'label' => $page['menu'] ?? $page['title'],
                 'title' => $page['title'],
                 'tagline' => $page['tagline'] ?? '',
-                'url' => route('institutional.show', $slug),
-                'active' => request()->routeIs('institutional.show') && request()->route('page') === $slug,
+                'url' => static::url($slug),
+                'active' => static::isActive($slug),
             ];
         }
 
