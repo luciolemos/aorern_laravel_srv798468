@@ -9,7 +9,7 @@
         <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, CAM, data de nascimento, filiação, telefone, cidade), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
         <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a matrícula e a carteirinha digital.</li>
         @if ($hasAssistant)
-            <li id="assistente"><strong>Perguntas feitas à {{ $assistantName }}</strong>, a assistente virtual do site: o texto que você escreve e as respostas. A {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
+            <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
         @endif
         <li><strong>Dados técnicos:</strong> endereço IP, data e hora de acesso, para segurança e prevenção de abuso.</li>
     </ul>
@@ -18,7 +18,7 @@
     <ul>
         <li>responder às mensagens enviadas à AORE/RN;</li>
         @if ($hasAssistant)
-            <li>responder, pela {{ $assistantName }}, às dúvidas gerais de quem visita o portal;</li>
+            <li>responder, pelo {{ $assistantName }}, às dúvidas gerais de quem visita o portal;</li>
         @endif
         <li>analisar a filiação, comprovar a formação no NPOR do 16º BI Mtz e manter o quadro social;</li>
         <li>emitir e validar a carteirinha digital;</li>
@@ -29,12 +29,12 @@
     </ul>
 
     <h2>3. Bases legais</h2>
-    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato e listas de aniversariantes e de turma), legítimo interesse (segurança do portal{{ $hasAssistant ? ' e respostas da '.$assistantName.', a assistente virtual' : '' }}) e cumprimento de obrigação legal ou regulatória.</p>
+    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato e listas de aniversariantes e de turma), legítimo interesse (segurança do portal{{ $hasAssistant ? ' e respostas do '.$assistantName.', o assistente virtual' : '' }}) e cumprimento de obrigação legal ou regulatória.</p>
 
     <h2>4. Quem tem acesso</h2>
     <p>Somente a secretaria e os membros da diretoria com acesso ao painel, protegido por senha e verificação em duas etapas. Os documentos de comprovação não ficam em área pública do site. A AORE/RN não vende dados pessoais. Podem ter acesso técnico os prestadores essenciais (hospedagem e envio de e-mail) e autoridades, quando houver obrigação legal.</p>
     @if ($hasAssistant)
-        <p>As perguntas digitadas na {{ $assistantName }} são enviadas à <strong>Anthropic</strong>, que gera as respostas com o seu modelo de inteligência artificial.</p>
+        <p>As perguntas digitadas no {{ $assistantName }} são enviadas à <strong>Anthropic</strong>, que gera as respostas com o seu modelo de inteligência artificial.</p>
     @endif
 
     <h2>5. O que é público</h2>
@@ -42,7 +42,7 @@
     <p>As listas de aniversariantes e de "Minha turma" não são públicas: aparecem só para associados ativos logados, e só com quem ativou essa opção na área do associado (foto, posto e nome de guerra, arma, número de aluno e dia e mês do aniversário). A opção vem desligada e pode ser desligada a qualquer momento.</p>
 
     <h2>6. Por quanto tempo guardamos</h2>
-    <p>Mensagens de contato: pelo tempo necessário ao atendimento.{{ $hasAssistant ? ' Conversa com a '.$assistantName.': só enquanto durar a sua sessão no portal; na Anthropic, pelo prazo da política de dados dela para o uso da API.' : '' }} Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei. Depois disso, os dados são eliminados ou anonimizados.</p>
+    <p>Mensagens de contato: pelo tempo necessário ao atendimento.{{ $hasAssistant ? ' Conversa com o '.$assistantName.': só enquanto durar a sua sessão no portal; na Anthropic, pelo prazo da política de dados dela para o uso da API.' : '' }} Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei. Depois disso, os dados são eliminados ou anonimizados.</p>
 
     <h2>7. Seus direitos</h2>
     <p>Você pode pedir confirmação do tratamento, acesso, correção, eliminação, informação sobre compartilhamento e revogação do consentimento (art. 18 da LGPD), escrevendo para <a href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a>. Para sua segurança, podemos pedir informações que confirmem sua identidade.</p>

@@ -1,9 +1,11 @@
-{{-- Sentinela, o assistente virtual: botão flutuante e janela de conversa (resources/js/assistant.js). --}}
+{{-- Guardião, o assistente virtual: botão flutuante e janela de conversa (resources/js/assistant.js). --}}
 @php($name = config('assistant.name'))
-@php($avatar = asset('images/brand/aorern-icone.svg').'?v=2')
+{{-- Rosto do Guardião: imagem gerada por IA, recortada só no rosto e na gola (public/images/assistente/guardiao.webp).
+     O recorte deixa de fora bandeira, tarjas, insígnias e distintivos: não use a imagem inteira. --}}
+@php($avatar = asset('images/assistente/guardiao.webp').'?v=1')
 
-{{-- Pílula com texto no topo da página; depois de rolar (ou com o rodapé à vista) vira só o ícone (data-compact).
-     Com o mouse em cima (ou foco pelo teclado), o ícone abre a pílula de novo. O selo "IA" fica sempre no canto. --}}
+{{-- Pílula com texto no topo da página; depois de rolar (ou com o rodapé à vista) vira só o rosto (data-compact).
+     Com o mouse em cima (ou foco pelo teclado), o rosto abre a pílula de novo. O selo "IA" fica sempre no canto. --}}
 <button type="button" data-assistant-open data-assistant-launcher aria-haspopup="dialog" aria-controls="assistente"
     class="group fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-sm border border-gold-500/40 bg-olive-950 py-2 pr-5 pl-2 text-left text-white shadow-xl shadow-black/30 transition-all duration-300 hover:border-gold-500 data-compact:gap-0 data-compact:pr-2 data-compact:hover:gap-3 data-compact:hover:pr-5 data-compact:focus-visible:gap-3 data-compact:focus-visible:pr-5 motion-reduce:transition-none sm:right-6 sm:bottom-6">
     <span class="relative shrink-0">
@@ -12,7 +14,7 @@
     </span>
     {{-- O nome do botão para leitores de tela é este texto (visível ou não, no modo compacto), para bater com o que se vê. --}}
     <span class="max-w-64 overflow-hidden leading-tight whitespace-nowrap transition-all duration-300 group-data-compact:max-w-0 group-data-compact:opacity-0 group-data-compact:group-hover:max-w-64 group-data-compact:group-hover:opacity-100 group-data-compact:group-focus-visible:max-w-64 group-data-compact:group-focus-visible:opacity-100 motion-reduce:transition-none">
-        <strong class="block font-display text-sm font-semibold tracking-[0.08em] uppercase">Dúvidas? Fale com a {{ $name }}</strong>
+        <strong class="block font-display text-sm font-semibold tracking-[0.08em] uppercase">Dúvidas? Fale com o {{ $name }}</strong>
         <small class="block font-mono text-[0.6875rem] tracking-wider text-sand-300">Assistente virtual · IA</small>
     </span>
 </button>
@@ -39,7 +41,7 @@
         </div>
 
         <div data-assistant-log aria-live="polite" class="min-h-48 flex-1 space-y-3 overflow-y-auto bg-sand-50 px-4 py-4 text-sm leading-relaxed">
-            <p class="assistant-message mr-8 rounded-sm border-l-2 border-gold-500 bg-white px-4 py-2.5 text-stone-800 shadow-sm">Olá! Sou a {{ $name }}, assistente virtual da {{ config('site.short_name') }}. Posso explicar o que é a associação, como funciona a filiação e contar sobre a diretoria, as turmas do NPOR, as notícias e os documentos. Qual é a sua dúvida?</p>
+            <p class="assistant-message mr-8 rounded-sm border-l-2 border-gold-500 bg-white px-4 py-2.5 text-stone-800 shadow-sm">Olá! Sou o {{ $name }}, assistente virtual da {{ config('site.short_name') }}. Posso explicar o que é a associação, como funciona a filiação e contar sobre a diretoria, as turmas do NPOR, as notícias e os documentos. Qual é a sua dúvida?</p>
         </div>
 
         <form data-assistant-form class="border-t border-sand-200 bg-white px-3 pt-3">

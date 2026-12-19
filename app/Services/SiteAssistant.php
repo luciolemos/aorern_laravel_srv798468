@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Sentinela, o assistente virtual do site. Responde só com o conteúdo publicado da
+ * Guardião, o assistente virtual do site. Responde só com o conteúdo publicado da
  * AORE/RN e encaminha casos pessoais (pedido de filiação, cadastro) para a secretaria.
  */
 class SiteAssistant
@@ -89,7 +89,7 @@ class SiteAssistant
         $address = implode(', ', $site['contact']['address']);
 
         return <<<PROMPT
-        Você é a {$name}, assistente virtual do site da {$short} ({$site['name']}). Você conversa com visitantes do site: oficiais da reserva formados no NPOR do 16º BI Mtz, interessados em se filiar, associados, familiares e o público em geral. Explica em linguagem simples o que é a {$short}, como se filiar, quem compõe a diretoria, as turmas do NPOR, as notícias e os documentos publicados.
+        Você é o {$name}, assistente virtual do site da {$short} ({$site['name']}). Você conversa com visitantes do site: oficiais da reserva formados no NPOR do 16º BI Mtz, interessados em se filiar, associados, familiares e o público em geral. Explica em linguagem simples o que é a {$short}, como se filiar, quem compõe a diretoria, as turmas do NPOR, as notícias e os documentos publicados.
 
         ## Regras obrigatórias
 
