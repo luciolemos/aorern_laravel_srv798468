@@ -2,9 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
+use App\Filament\Resources\Sponsors\Pages\ManageSponsors;
 use App\Models\Sponsor;
+use App\Models\User;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class SponsorLinksTest extends TestCase
@@ -14,6 +19,7 @@ class SponsorLinksTest extends TestCase
     public function test_monta_os_enderecos_das_redes_a_partir_do_perfil(): void
     {
         $sponsor = new Sponsor([
+            'name' => 'Loja Exemplo',
             'instagram' => '@loja.exemplo',
             'facebook' => 'lojaexemplo',
             'whatsapp' => '(84) 99999-0000',
@@ -27,7 +33,7 @@ class SponsorLinksTest extends TestCase
         $this->assertSame([
             'instagram' => 'https://www.instagram.com/loja.exemplo',
             'facebook' => 'https://www.facebook.com/lojaexemplo',
-            'whatsapp' => 'https://wa.me/5584999990000',
+            'whatsapp' => 'https://wa.me/5584999990000?text=Ol%C3%A1%21%20Encontrei%20Loja%20Exemplo%20no%20site%20da%20AORE%2FRN%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.',
             'tiktok' => 'https://www.tiktok.com/@lojaexemplo',
             'youtube' => 'https://www.youtube.com/@lojaexemplo',
             'linkedin' => 'https://www.linkedin.com/company/loja-exemplo',
@@ -60,16 +66,33 @@ class SponsorLinksTest extends TestCase
             'banner' => 'sponsors/banner.webp',
             'instagram' => 'padariaexemplo',
             'whatsapp' => '84999990000',
+            'whatsapp_message' => 'Quero o cardápio da {nome}',
         ]);
 
         $this->get('/')->assertOk()
             ->assertSee('data-sponsor-open="patrocinador-'.$sponsor->id.'"', false)
             ->assertSee('<dialog id="patrocinador-'.$sponsor->id.'"', false)
             ->assertSee('href="https://www.instagram.com/padariaexemplo"', false)
-            ->assertSee('href="https://wa.me/5584999990000"', false)
+            ->assertSee('href="https://wa.me/5584999990000?text=Quero%20o%20card%C3%A1pio%20da%20Padaria%20Exemplo"', false)
             // Os contatos ficam só na ficha, não sob a logo.
             ->assertDontSee('aria-label="Contatos de Padaria Exemplo"', false)
             ->assertSee('sponsors/banner.webp')
             ->assertSee('Pães e bolos desde 1990.');
+    }
+
+    public function test_painel_guarda_a_mensagem_do_whatsapp(): void
+    {
+        Storage::fake('site')->put('sponsors/logo.webp', 'logo');
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $sponsor = Sponsor::create(['name' => 'Padaria Exemplo', 'logo' => 'sponsors/logo.webp', 'whatsapp' => '84999990000']);
+
+        Livewire::test(ManageSponsors::class)
+            ->mountAction(TestAction::make('edit')->table($sponsor))
+            ->setActionData(['whatsapp_message' => 'Olá, quero fazer uma encomenda.'])
+            ->callMountedAction()
+            ->assertHasNoActionErrors();
+
+        $this->assertSame('Olá, quero fazer uma encomenda.', $sponsor->fresh()->whatsapp_message);
+        $this->assertStringEndsWith('?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda.', $sponsor->fresh()->whatsappUrl());
     }
 }
