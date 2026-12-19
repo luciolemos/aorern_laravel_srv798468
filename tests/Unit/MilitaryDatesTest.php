@@ -12,9 +12,9 @@ class MilitaryDatesTest extends TestCase
     {
         $dates = MilitaryDates::upcoming(3, CarbonImmutable::parse('2026-12-17 10:00', 'America/Fortaleza'));
 
-        $this->assertSame(['Dia da Engenharia', 'Dia da Intendência', 'Dia do Exército'], $dates->pluck('name')->all());
-        $this->assertSame('2027-04-10', $dates[0]['date']->toDateString());
-        $this->assertSame(114, $dates[0]['days']);
+        $this->assertSame(['Dia do Magistério Militar', 'Tomada de Monte Castello', 'Dia da Engenharia'], $dates->pluck('name')->all());
+        $this->assertSame('2027-02-08', $dates[0]['date']->toDateString());
+        $this->assertSame(53, $dates[0]['days']);
     }
 
     public function test_aniversario_da_aore_conta_os_anos_da_ocorrencia(): void
