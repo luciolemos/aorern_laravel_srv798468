@@ -23,6 +23,25 @@
         </aside>
     </section>
 
+    {{-- Faixa da sede: vista aérea do 16º BI Mtz, de ponta a ponta, com o título sobre a foto. --}}
+    <figure class="relative mt-16 overflow-hidden bg-olive-950">
+        <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
+        <div class="relative h-64 sm:h-80 lg:h-96">
+            <img src="{{ asset('images/om-1600.webp') }}" alt="Vista aérea do 16º Batalhão de Infantaria Motorizado, no bairro Tirol, em Natal/RN"
+                width="1600" height="318" loading="lazy" class="absolute inset-0 size-full object-cover">
+            {{-- Escurece a esquerda e a base para o título ficar legível sobre a foto. --}}
+            <div class="absolute inset-0 bg-gradient-to-r from-olive-950/90 via-olive-950/45 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-olive-950/70 via-transparent to-transparent"></div>
+            <figcaption class="container-site relative flex h-full flex-col justify-end pb-8 text-white sm:pb-10">
+                <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Nossa sede · Tirol, Natal/RN</p>
+                <p class="stencil mt-3 text-4xl leading-none sm:text-6xl">16º BI Mtz</p>
+                <p class="mt-2 font-display text-xl font-semibold tracking-[0.12em] text-sand-100 uppercase sm:text-2xl">Casa do Oficial R/2 Potiguar</p>
+                <div class="gold-rule mt-5"></div>
+            </figcaption>
+        </div>
+        <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
+    </figure>
+
     <section class="container-site mt-16">
         <p class="kicker">Nossa essência</p>
         <h2 class="section-title mt-2">Frentes de atuação</h2>
