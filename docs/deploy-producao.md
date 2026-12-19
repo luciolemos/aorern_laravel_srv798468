@@ -211,6 +211,10 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
 ## Se der errado
 
 - **Pré-voo com ✗:** nada foi enviado. Corrija o que ele apontar e use **Re-run jobs**.
+- **"Sem conexão SSH" (timeout na porta 65002):** às vezes a Hostinger não responde às
+  conexões vindas do GitHub e volta minutos depois (aconteceu nos PRs #3 e #4). O pré-voo já
+  tenta 5 vezes, esperando 20, 40, 60 e 90 s entre elas (cerca de 5 min no pior caso). Se
+  mesmo assim falhar e o site estiver no ar, espere alguns minutos e use **Re-run jobs**.
 - **Migração falhou:** o site volta ao ar e o `state.json` mostra o erro. Corrija e rode
   `php artisan deploy:concluir --force` por SSH (ou **Re-run jobs**).
 - **"Em manutenção" por mais de 2 minutos:** `php artisan up` por SSH.
