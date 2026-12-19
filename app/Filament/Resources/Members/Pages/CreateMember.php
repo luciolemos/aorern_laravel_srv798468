@@ -12,9 +12,8 @@ class CreateMember extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        if (blank($data['registration'] ?? null)) {
-            $data['registration'] = Member::nextRegistration($data['npor_year'] ?? null, $data['military_number'] ?? null);
-        }
+        // A matrícula nunca é digitada: sai do ano do NPOR + número de aluno.
+        $data['registration'] = Member::nextRegistration($data['npor_year'] ?? null, $data['military_number'] ?? null);
 
         return $data;
     }

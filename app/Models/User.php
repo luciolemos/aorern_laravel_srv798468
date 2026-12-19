@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\BoardTermStatus;
 use App\Enums\UserRole;
 use App\Models\Concerns\DeletesReplacedUploads;
@@ -29,7 +30,7 @@ use SensitiveParameter;
 #[Hidden(['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'])]
 class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAvatar
 {
-    use DeletesReplacedUploads;
+    use DeletesReplacedUploads, RecordsActivity;
 
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -200,5 +201,20 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     {
         $this->app_authentication_recovery_codes = $codes;
         $this->save();
+    }
+
+    /** Histórico: troca de senha, 2FA zerado e mudança de perfil têm nome próprio. */
+    protected function activityAction(string $event, array $changes): string
+    {
+        if ($event !== 'updated') {
+            return 'user.'.$event;
+        }
+
+        return match (true) {
+            array_key_exists('app_authentication_secret', $changes) && blank($this->app_authentication_secret) => 'user.two_factor_reset',
+            isset($changes['role']) => 'user.role_changed',
+            array_keys($changes) === ['password'] => 'user.password_changed',
+            default => 'user.updated',
+        };
     }
 }

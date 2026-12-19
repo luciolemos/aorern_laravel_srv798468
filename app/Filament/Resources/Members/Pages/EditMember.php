@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Members\Pages;
 
+use App\Models\AuditLog;
 use App\Enums\UserRole;
 use App\Filament\Resources\Members\MemberResource;
 use App\Models\Member;
@@ -18,13 +19,12 @@ class EditMember extends EditRecord
 {
     protected static string $resource = MemberResource::class;
 
-    protected function mutateFormDataBeforeSave(array $data): array
+    /** Histórico de atividades: a ficha tem dados pessoais, então abrir também fica registrado. */
+    public function mount(int|string $record): void
     {
-        if (blank($data['registration'] ?? null)) {
-            $data['registration'] = $this->getRecord()->registration;
-        }
+        parent::mount($record);
 
-        return $data;
+        AuditLog::record('member.viewed', $this->getRecord());
     }
 
     protected function getHeaderActions(): array
@@ -33,6 +33,24 @@ class EditMember extends EditRecord
         $member = $this->getRecord();
 
         return [
+            // Ano do NPOR ou número de aluno corrigidos depois do cadastro: refaz a matrícula a partir deles.
+            Action::make('refreshRegistration')
+                ->label('Refazer matrícula')
+                ->icon(Heroicon::OutlinedArrowPath)
+                ->color('warning')
+                ->visible(fn () => $member->registrationIsOutdated())
+                ->requiresConfirmation()
+                ->modalHeading('Refazer a matrícula')
+                ->modalDescription(fn () => "A matrícula {$member->registration} não corresponde ao ano do NPOR e ao número de aluno salvos. "
+                    .'Ela passará a ser '.Member::nextRegistration($member->npor_year, $member->military_number)
+                    .'. A carteirinha já emitida guarda a matrícula antiga: depois, emita uma nova na aba Carteirinhas.')
+                ->modalSubmitActionLabel('Refazer')
+                ->action(function () use ($member) {
+                    $old = $member->registration;
+                    $member->update(['registration' => Member::nextRegistration($member->npor_year, $member->military_number)]);
+                    $this->refreshFormData(['registration']);
+                    Notification::make()->success()->title("Matrícula refeita: {$old} → {$member->registration}")->send();
+                }),
             // Associado cadastrado direto no painel (sem pedido pelo site) não tem conta.
             Action::make('createAccess')
                 ->label('Criar acesso')

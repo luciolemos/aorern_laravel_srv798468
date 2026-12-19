@@ -124,7 +124,7 @@
                 <p class="text-xs font-semibold tracking-[0.2em] text-olive-600 uppercase">{{ $page['group'] }}</p>
                 <ul class="mt-3 grid gap-1 text-sm">
                     @foreach ($siblings as $s => $sibling)
-                        <li><a href="{{ route('institutional.show', $s) }}" @class(['block rounded px-2 py-1.5', 'bg-olive-100 font-semibold text-olive-900' => $s === $slug, 'text-stone-700 hover:bg-stone-100' => $s !== $slug])>{{ $sibling['title'] }}</a></li>
+                        <li><a href="{{ route('institutional.show', $s) }}" @class(['block rounded px-2 py-1.5', 'bg-olive-100 font-semibold text-olive-900' => $s === $slug, 'text-stone-700 hover:bg-stone-100' => $s !== $slug])>{{ $sibling['menu'] ?? $sibling['title'] }}</a></li>
                     @endforeach
                 </ul>
             </nav>

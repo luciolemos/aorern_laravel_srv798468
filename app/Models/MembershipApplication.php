@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\ApplicationStatus;
 use App\Enums\MemberCategory;
 use App\Models\Concerns\DeletesReplacedUploads;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class MembershipApplication extends Model
 {
-    use DeletesReplacedUploads, UppercasesNames;
+    use DeletesReplacedUploads, UppercasesNames, RecordsActivity;
 
     /** @var list<string> */
     protected array $uppercaseColumns = ['name', 'mother_name', 'father_name', 'war_name'];
@@ -89,5 +90,20 @@ class MembershipApplication extends Model
     public function photoUrl(): ?string
     {
         return filled($this->photo) ? Storage::disk('site')->url($this->photo) : null;
+    }
+
+    /** Histórico: aprovar, recusar e pedir complemento têm nome próprio. */
+    protected function activityAction(string $event, array $changes): string
+    {
+        if ($event === 'updated' && isset($changes['status'])) {
+            return match ($this->status) {
+                \App\Enums\ApplicationStatus::Aprovada => 'membership_application.approved',
+                \App\Enums\ApplicationStatus::Rejeitada => 'membership_application.rejected',
+                \App\Enums\ApplicationStatus::Complementacao => 'membership_application.complement_requested',
+                default => 'membership_application.updated',
+            };
+        }
+
+        return 'membership_application.'.$event;
     }
 }

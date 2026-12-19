@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\OptimizesUploads;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 
 class GalleryPhoto extends Model
 {
-    use DeletesReplacedUploads, OptimizesUploads;
+    use DeletesReplacedUploads, OptimizesUploads, RecordsActivity;
 
     protected $guarded = ['id'];
 
@@ -33,5 +34,12 @@ class GalleryPhoto extends Model
     public function url(): string
     {
         return Storage::disk('site')->url($this->image);
+    }
+
+    public function activitySubjectLabel(): ?string
+    {
+        return filled($this->caption)
+            ? \Illuminate\Support\Str::limit($this->caption, 80)
+            : 'Foto do álbum '.($this->album?->name ?? '#'.$this->gallery_album_id);
     }
 }

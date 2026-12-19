@@ -48,7 +48,7 @@ class AdminPanelProvider extends PanelProvider
             // Fontes servidas pelo próprio tema (resources/css/filament/admin/theme.css), sem CDN.
             ->font('Saira Variable', provider: LocalFontProvider::class)
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->favicon(asset('favicon-32x32.png'))
+            ->favicon(asset('favicon.svg').'?v=2')
             ->sidebarCollapsibleOnDesktop()
             // Sininho na barra superior (avisos em App\Support\PanelNotifier), atualizado a cada 30 s.
             ->databaseNotifications()

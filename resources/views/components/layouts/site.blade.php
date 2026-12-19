@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'image' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'type' => 'website'])
 @php
     $siteName = config('site.short_name');
     $fullTitle = $title ? "{$title} · {$siteName}" : "{$siteName} · ".config('site.tagline');
@@ -6,13 +6,14 @@
     $nav = [
         ['label' => 'Início', 'route' => 'home', 'active' => 'home'],
         ['label' => 'Sobre', 'route' => 'about', 'active' => 'about'],
-        ['label' => 'Institucional', 'route' => 'institutional.index', 'active' => 'institutional.*'],
+        ['label' => 'Institucional', 'route' => 'institutional.index', 'active' => 'institutional.*', 'mega' => true],
         ['label' => 'Diretoria', 'route' => 'board', 'active' => 'board'],
         ['label' => 'Turmas', 'route' => 'npor-classes', 'active' => 'npor-classes'],
         ['label' => 'Notícias', 'route' => 'news.index', 'active' => 'news.*'],
         ['label' => 'Galeria', 'route' => 'gallery.index', 'active' => 'gallery.*'],
         ['label' => 'Contato', 'route' => 'contact', 'active' => 'contact'],
     ];
+    $institutional = \App\Support\InstitutionalMenu::groups();
 @endphp
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-pt-20">
@@ -22,7 +23,7 @@
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $description }}">
@@ -41,9 +42,11 @@
     @unless (app()->isProduction())
         <meta name="robots" content="noindex, nofollow">
     @endunless
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    {{-- Ícone: monograma "A" com cantoneiras (provisório até a Diretoria aprovar uma marca gráfica). ?v força a troca no cache. --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -53,15 +56,27 @@
     <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950/95 text-white backdrop-blur">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="container-site flex h-16 items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3">
-                <span class="font-stencil text-2xl tracking-wider">AORE/RN</span>
+            {{-- Marca: completa no celular, tablet e telas largas; só o ícone em 1024 px, onde o menu ocupa a largura toda. --}}
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="AORE/RN · Associação dos Oficiais da Reserva do Exército · Rio Grande do Norte · Início">
+                <x-brand-lockup class="lg:hidden xl:inline-flex" />
+                <img src="{{ asset('images/brand/aorern-icone.svg') }}" alt="" class="hidden size-11 lg:block xl:hidden">
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
                 @foreach ($nav as $item)
-                    <a href="{{ route($item['route']) }}"
-                       @class(['relative px-2 py-2 font-display whitespace-nowrap text-[0.95rem] font-semibold tracking-[0.1em] uppercase xl:px-3 xl:tracking-[0.14em] transition after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => request()->routeIs($item['active']), 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100' => ! request()->routeIs($item['active'])])
-                       @if (request()->routeIs($item['active'])) aria-current="page" @endif>{{ $item['label'] }}</a>
+                    @php
+                        $current = request()->routeIs($item['active']);
+                        $linkClass = ['relative px-2 py-2 font-display whitespace-nowrap text-[0.95rem] font-semibold tracking-[0.1em] uppercase xl:px-3 xl:tracking-[0.14em] transition after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500 after:transition', 'text-gold-300 after:scale-x-100' => $current, 'text-sand-100 after:scale-x-0 hover:text-white hover:after:scale-x-100 aria-expanded:text-white aria-expanded:after:scale-x-100' => ! $current];
+                    @endphp
+                    @if ($item['mega'] ?? false)
+                        {{-- Abre o megamenu (clique, teclado ou mouse por cima); a página-índice fica no rodapé do painel. --}}
+                        <button type="button" @class(array_merge($linkClass, ['inline-flex items-center gap-1 cursor-pointer'])) data-toggle="menu-institucional" data-hover-menu aria-expanded="false" aria-controls="menu-institucional">
+                            {{ $item['label'] }}
+                            @svg('heroicon-m-chevron-down', 'size-4 transition [[aria-expanded=true]>&]:rotate-180')
+                        </button>
+                    @else
+                        <a href="{{ route($item['route']) }}" @class($linkClass) @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
+                    @endif
                 @endforeach
             </nav>
 
@@ -81,10 +96,60 @@
             </div>
         </div>
 
+        {{-- Megamenu "Institucional" (desktop): grupos de config/institutional.php + Documentos oficiais. --}}
+        <div id="menu-institucional" class="absolute inset-x-0 top-full hidden border-t border-white/10 bg-olive-950 shadow-2xl shadow-black/40 max-lg:!hidden" data-hover-menu-panel>
+            <div class="bg-topo">
+                <div class="container-site grid grid-cols-[repeat(3,minmax(0,1fr))_15rem] gap-10 py-8">
+                    @foreach ($institutional as $group => $items)
+                        <div>
+                            <p class="font-display text-lg font-semibold tracking-wide text-white uppercase">{{ $group }}</p>
+                            <div class="mt-1.5 h-0.5 w-8 bg-gold-500"></div>
+                            <ul class="mt-3 grid gap-0.5">
+                                @foreach ($items as $link)
+                                    <li>
+                                        <a href="{{ $link['url'] }}" @class(['-mx-2 block rounded-sm border-l-2 px-2 py-1.5 transition', 'border-gold-500 bg-white/5 text-gold-300' => $link['active'], 'border-transparent text-sand-100 hover:border-gold-500/60 hover:bg-white/5 hover:text-white' => ! $link['active']]) @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+                    <div class="border-l border-white/10 pl-8">
+                        <p class="font-display text-lg font-semibold tracking-wide text-white uppercase">Institucional</p>
+                        <p class="mt-2 text-sm text-sand-200/80">Missão, valores, símbolos e a memória do NPOR.</p>
+                        <a href="{{ route('institutional.index') }}" class="mt-4 inline-flex items-center gap-1 font-display text-sm font-semibold tracking-[0.14em] text-gold-300 uppercase hover:text-gold-200">Ver tudo @svg('heroicon-m-arrow-right', 'size-4')</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <nav id="menu-mobile" class="hidden border-t border-white/10 lg:hidden" aria-label="Principal (celular)">
             <div class="container-site grid gap-1 py-3">
                 @foreach ($nav as $item)
-                    <a href="{{ route($item['route']) }}" @class(['border-l-2 px-3 py-2 font-display font-semibold tracking-[0.14em] uppercase', 'border-gold-500 bg-white/5 text-gold-300' => request()->routeIs($item['active']), 'border-transparent text-sand-100' => ! request()->routeIs($item['active'])])>{{ $item['label'] }}</a>
+                    @php $current = request()->routeIs($item['active']); @endphp
+                    @if ($item['mega'] ?? false)
+                        {{-- Celular: acordeão, já aberto quando se está numa página institucional. --}}
+                        <details class="group/acc" @if ($current) open @endif>
+                            <summary @class(['flex cursor-pointer list-none items-center justify-between border-l-2 px-3 py-2 font-display font-semibold tracking-[0.14em] uppercase [&::-webkit-details-marker]:hidden', 'border-gold-500 bg-white/5 text-gold-300' => $current, 'border-transparent text-sand-100' => ! $current])>
+                                {{ $item['label'] }}
+                                @svg('heroicon-m-chevron-down', 'size-5 transition group-open/acc:rotate-180')
+                            </summary>
+                            <div class="mt-1 mb-2 ml-3 grid gap-3 border-l border-white/10 py-1 pl-4">
+                                @foreach ($institutional as $group => $items)
+                                    <div>
+                                        <p class="font-display text-sm font-semibold tracking-[0.12em] text-gold-300 uppercase">{{ $group }}</p>
+                                        <ul class="mt-1 grid">
+                                            @foreach ($items as $link)
+                                                <li><a href="{{ $link['url'] }}" @class(['block py-1.5', 'text-gold-300' => $link['active'], 'text-sand-100' => ! $link['active']]) @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                                <a href="{{ route('institutional.index') }}" class="inline-flex items-center gap-1 font-display text-sm font-semibold tracking-[0.14em] text-gold-300 uppercase">Ver tudo @svg('heroicon-m-arrow-right', 'size-4')</a>
+                            </div>
+                        </details>
+                    @else
+                        <a href="{{ route($item['route']) }}" @class(['border-l-2 px-3 py-2 font-display font-semibold tracking-[0.14em] uppercase', 'border-gold-500 bg-white/5 text-gold-300' => $current, 'border-transparent text-sand-100' => ! $current])>{{ $item['label'] }}</a>
+                    @endif
                 @endforeach
                 <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
                     @auth
@@ -116,12 +181,7 @@
         <div class="h-1 bg-gradient-to-r from-olive-700 via-gold-500 to-olive-700"></div>
         <div class="container-site relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
             <div class="lg:col-span-2">
-                <div class="flex items-center gap-4">
-                    <div>
-                        <p class="font-stencil text-3xl tracking-wider text-white">AORE/RN</p>
-                        <p class="max-w-sm text-sm text-sand-300">{{ config('site.name') }}</p>
-                    </div>
-                </div>
+                <x-brand-lockup size="lg" class="max-w-full" />
                 <p class="mt-5 max-w-md text-sm leading-relaxed text-sand-300/80">{{ config('site.description') }}</p>
             </div>
 
@@ -142,9 +202,9 @@
                 <h2 class="font-mono text-xs tracking-[0.25em] text-gold-400 uppercase">// Contato</h2>
                 <ul class="mt-4 grid gap-3 text-sm">
                     <li class="flex gap-2">@svg('heroicon-o-map-pin', 'mt-0.5 size-4 shrink-0 text-gold-400')<span>{{ config('site.contact.address.0') }}<br>{{ config('site.contact.address.1') }}</span></li>
-                    <li class="flex gap-2">@svg('heroicon-o-envelope', 'mt-0.5 size-4 shrink-0 text-gold-400')<a class="break-all hover:text-white" href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a></li>
                     <li class="flex gap-2">@svg('heroicon-o-chat-bubble-left-right', 'mt-0.5 size-4 shrink-0 text-gold-400')<a class="hover:text-white" href="https://wa.me/{{ config('site.contact.whatsapp') }}?text={{ rawurlencode(config('site.contact.whatsapp_message')) }}" target="_blank" rel="noopener">{{ config('site.contact.phone_display') }}</a></li>
-                    <li class="flex gap-2">@svg('heroicon-o-camera', 'mt-0.5 size-4 shrink-0 text-gold-400')<a class="hover:text-white" href="{{ config('site.contact.instagram') }}" target="_blank" rel="noopener">@aore.rn</a></li>
+                    <li class="flex gap-2">@svg('heroicon-o-envelope', 'mt-0.5 size-4 shrink-0 text-gold-400')<a class="break-all hover:text-white" href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a></li>
+                    <li class="flex gap-2">@svg('heroicon-o-camera', 'mt-0.5 size-4 shrink-0 text-gold-400')<a class="hover:text-white" href="{{ config('site.contact.instagram') }}" target="_blank" rel="noopener">{{ config('site.contact.instagram_handle') }}</a></li>
                 </ul>
             </div>
         </div>

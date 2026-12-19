@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 /** Álbum da galeria (um evento, uma solenidade, um encontro de turma). */
 class GalleryAlbum extends Model
 {
+    use RecordsActivity;
+
     protected $guarded = ['id'];
 
     protected function casts(): array

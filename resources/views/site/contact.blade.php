@@ -42,7 +42,7 @@
                 ['heroicon-o-map-pin', 'Endereço', e(config('site.contact.address.0')).'<br>'.e(config('site.contact.address.1')), null],
                 ['heroicon-o-envelope', 'E-mail', config('site.contact.email'), 'mailto:'.config('site.contact.email')],
                 ['heroicon-o-chat-bubble-left-right', 'WhatsApp', config('site.contact.phone_display'), 'https://wa.me/'.config('site.contact.whatsapp').'?text='.rawurlencode(config('site.contact.whatsapp_message'))],
-                ['heroicon-o-camera', 'Instagram', '@aore.rn', config('site.contact.instagram')],
+                ['heroicon-o-camera', 'Instagram', config('site.contact.instagram_handle'), config('site.contact.instagram')],
             ] as [$icon, $label, $value, $href])
                 <div class="card flex gap-4 p-5">
                     <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-olive-600 text-gold-300">@svg($icon, 'size-5')</span>

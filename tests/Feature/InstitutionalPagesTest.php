@@ -28,4 +28,37 @@ class InstitutionalPagesTest extends TestCase
         $this->get('/institucional/cancao-aorern')->assertOk()->assertSee('Reserva atenta e forte!');
         $this->get('/institucional/npor-cancao')->assertOk()->assertSee('Afiemos nossa espada!');
     }
+
+    public function test_menu_institucional_no_cabecalho_leva_a_todas_as_paginas(): void
+    {
+        $html = $this->get('/')->assertOk()
+            ->assertSee('id="menu-institucional"', false)
+            ->assertSee('aria-controls="menu-institucional"', false)
+            ->getContent();
+
+        foreach (['missao', 'valores', 'visao', 'links', 'cancao-aorern', 'identidade-visual', 'npor-historico', 'npor-patrono', 'npor-brasao', 'npor-cancao'] as $slug) {
+            $this->assertStringContainsString(route('institutional.show', $slug), $html, $slug);
+        }
+        $this->assertStringContainsString(route('institutional.documents'), $html);
+        $this->assertStringNotContainsString('institucional/selo', $html);
+    }
+
+    public function test_pagina_atual_fica_marcada_no_menu(): void
+    {
+        $this->get('/institucional/npor-patrono')->assertOk()
+            ->assertSee('href="'.route('institutional.show', 'npor-patrono').'" class="-mx-2 block rounded-sm border-l-2 px-2 py-1.5 transition border-gold-500', false);
+    }
+
+    public function test_manual_de_marca_oferece_kit_e_icone_para_baixar(): void
+    {
+        $this->get('/identidade-visual')->assertOk()
+            ->assertSee('images/brand/aorern-kit-de-marca.zip', false)
+            ->assertSee('images/brand/aorern-icone.svg', false);
+
+        $this->assertFileExists(public_path('images/brand/aorern-kit-de-marca.zip'));
+        foreach (['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'images/brand/kit/02-horizontal/aorern-horizontal-completo-positivo.svg'] as $file) {
+            $this->assertFileExists(public_path($file), $file);
+        }
+        $this->assertStringContainsString('#14180c', file_get_contents(public_path('site.webmanifest')));
+    }
 }

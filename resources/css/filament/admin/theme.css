@@ -44,28 +44,66 @@
 }
 
 /* ---------- Marca ---------- */
+.aore-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    /* O .fi-logo do Filament põe negrito; a Stencil e a Mono só têm peso 400 e o
+       navegador "engrossaria" as letras (fechando os cortes do estêncil). */
+    font-weight: 400;
+    font-synthesis: none;
+}
+.aore-brand-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+}
+.aore-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    white-space: nowrap;
+}
 .aore-brand-name {
     font-family: var(--aore-stencil);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     line-height: 1;
-    letter-spacing: 0.06em;
+    font-weight: 400;
+    letter-spacing: 0.05em;
     color: var(--aore-olive-950);
 }
-.aore-brand-sub {
-    font-family: var(--aore-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.2em;
+.aore-brand-full {
+    margin-top: 0.25rem;
+    font-family: var(--aore-display);
+    font-weight: 600;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #6a7a3b;
+    color: #435325;
+}
+.aore-brand-sub {
+    margin-top: 0.15rem;
+    font-family: var(--aore-mono);
+    font-size: 0.52rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #a7841a;
 }
 .dark .aore-brand-name,
 .fi-topbar .aore-brand-name,
 .fi-sidebar .aore-brand-name {
     color: #fff;
 }
+.dark .aore-brand-full,
+.fi-topbar .aore-brand-full,
+.fi-sidebar .aore-brand-full {
+    color: #cfc29c;
+}
+.dark .aore-brand-sub,
 .fi-topbar .aore-brand-sub,
 .fi-sidebar .aore-brand-sub {
-    color: var(--aore-gold-light);
+    color: #dfbd4f;
 }
 
 /* ---------- Barra superior: verde de campanha com filete dourado ---------- */
@@ -286,18 +324,31 @@
     flex-direction: column;
     align-items: center;
 }
-.fi-simple-layout .fi-simple-header .fi-logo > span {
+.fi-simple-layout .aore-brand {
+    flex-direction: column;
+    gap: 1rem;
+}
+.fi-simple-layout .aore-brand-text {
     align-items: center;
-    gap: 0.6rem;
+}
+.fi-simple-layout .aore-brand-icon {
+    width: 4.5rem;
+    height: 4.5rem;
 }
 .fi-simple-layout .aore-brand-name {
     color: #fff;
     font-size: 2.25rem;
-    text-align: center;
+}
+.fi-simple-layout .aore-brand-full {
+    margin-top: 0.55rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: #cfc29c;
 }
 .fi-simple-layout .aore-brand-sub {
-    color: var(--aore-gold-light);
-    text-align: center;
+    margin-top: 0.4rem;
+    font-size: 0.68rem;
+    color: #dfbd4f;
 }
 .fi-simple-layout .fi-simple-header .fi-logo::after {
     /* divisor dourado: linha · losango · linha */

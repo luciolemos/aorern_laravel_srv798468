@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\Filament\Support\BrandButtonComponent;
+use App\Models\AuditLog;
 use App\Models\User;
 use Filament\Support\View\Components\ButtonComponent;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -35,6 +38,23 @@ class AppServiceProvider extends ServiceProvider
             if ($event->user instanceof User) {
                 $event->user->recordLogin(request()->ip());
             }
+        });
+
+        // Histórico de atividades: entradas e saídas da equipe do painel e tentativas recusadas.
+        $isStaff = fn ($user) => $user instanceof User && ($user->role?->canAccessPanel() ?? false);
+        Event::listen(Login::class, function (Login $event) use ($isStaff) {
+            if ($isStaff($event->user)) {
+                AuditLog::record('login.success', user: $event->user);
+            }
+        });
+        Event::listen(Logout::class, function (Logout $event) use ($isStaff) {
+            if ($isStaff($event->user)) {
+                AuditLog::record('logout', user: $event->user);
+            }
+        });
+        Event::listen(Failed::class, function (Failed $event) {
+            $email = (string) ($event->credentials['email'] ?? '');
+            AuditLog::record('login.failed', details: array_filter(['email' => \Illuminate\Support\Str::limit($email, 120)]), user: $event->user instanceof User ? $event->user : null);
         });
 
         // Formulários públicos: contra robôs e abuso.

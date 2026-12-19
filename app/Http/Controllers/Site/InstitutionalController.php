@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Enums\DocumentType;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Support\InstitutionalMenu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,7 +16,7 @@ class InstitutionalController extends Controller
     public function index(): View
     {
         return view('site.institutional.index', [
-            'groups' => static::visible()->groupBy('group', preserveKeys: true),
+            'groups' => InstitutionalMenu::groups(),
         ]);
     }
 
@@ -32,14 +33,8 @@ class InstitutionalController extends Controller
         return view('site.institutional.show', [
             'slug' => $page,
             'page' => $content,
-            'siblings' => static::visible()->where('group', $content['group']),
+            'siblings' => InstitutionalMenu::pages()->where('group', $content['group']),
         ]);
-    }
-
-    /** Páginas no ar (sem as marcadas com 'hidden'). */
-    private static function visible(): \Illuminate\Support\Collection
-    {
-        return collect(config('institutional'))->reject(fn (array $p) => $p['hidden'] ?? false);
     }
 
     public function documents(Request $request): View

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\MemberStatus;
 use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\OptimizesUploads;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 /** Turma do NPOR do 16º BI Mtz (um ano de formação). Os associados se ligam a ela pelo npor_year. */
 class NporClass extends Model
 {
-    use DeletesReplacedUploads, OptimizesUploads;
+    use DeletesReplacedUploads, OptimizesUploads, RecordsActivity;
 
     protected $guarded = ['id'];
 

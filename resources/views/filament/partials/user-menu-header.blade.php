@@ -8,6 +8,8 @@
         .dark .nc-um-name { color: #fff; }
         .nc-um-email { font-size: .75rem; color: var(--gray-500); overflow-wrap: anywhere; }
         .nc-um-meta { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .35rem; font-size: .7rem; color: var(--gray-500); }
+        .nc-um-last { min-width: 0; max-width: 100%; }
+        .nc-um-ip { display: block; font-family: var(--aore-mono, ui-monospace, monospace); letter-spacing: .02em; overflow-wrap: anywhere; }
         .nc-um-badge { display: inline-flex; align-items: center; gap: .25rem; border-radius: 9999px; padding: .05rem .45rem; font-weight: 600; }
         .nc-um-ok { background: var(--success-50); color: var(--success-700); }
         .nc-um-warn { background: var(--warning-50); color: var(--warning-700); }
@@ -26,8 +28,14 @@
                     <span class="nc-um-badge nc-um-warn">2FA pendente</span>
                 @endif
                 @if ($user->previous_login_at)
-                    <span title="Se não foi você, troque a senha em Meu perfil.">
-                        Acesso anterior: {{ $user->previous_login_at->timezone('America/Fortaleza')->format('d/m H:i') }}@if ($user->previous_login_ip) · {{ $user->previous_login_ip }}@endif
+                    {{-- IPv6 completo (até 39 caracteres, sem espaço) estourava o menu: mostra só a parte da rede (4 primeiros blocos); o endereço inteiro fica no título. --}}
+                    @php($ip = $user->previous_login_ip)
+                    @php($ipShort = $ip && substr_count($ip, ':') > 4 ? implode(':', array_slice(explode(':', $ip), 0, 4)).':…' : $ip)
+                    <span class="nc-um-last" title="{{ $ip ? 'IP: '.$ip.' · ' : '' }}Se não foi você, troque a senha em Meu perfil.">
+                        Acesso anterior: {{ $user->previous_login_at->timezone('America/Fortaleza')->format('d/m H:i') }}
+                        @if ($ip)
+                            <span class="nc-um-ip">IP {{ $ipShort }}</span>
+                        @endif
                     </span>
                 @endif
             </div>

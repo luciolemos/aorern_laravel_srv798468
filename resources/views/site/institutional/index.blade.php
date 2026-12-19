@@ -2,29 +2,25 @@
     <x-page-header title="Institucional" kicker="AORE/RN" :crumbs="['Institucional' => null]"
         lead="Missão, valores, símbolos e referências que orientam a atuação associativa da AORE/RN e a memória do NPOR." />
 
-    <div class="container-site mt-12 grid gap-14">
-        @foreach ($groups as $group => $pages)
-            <section>
-                <h2 class="section-title text-2xl sm:text-3xl">{{ $group }}</h2>
+    {{-- Índice compacto: um quadro por grupo, páginas em lista (os mesmos itens do menu "Institucional"). --}}
+    <div class="container-site mt-12 grid items-start gap-6 lg:grid-cols-3">
+        @foreach ($groups as $group => $items)
+            <section class="card p-6" aria-labelledby="grupo-{{ $loop->index }}">
+                <h2 id="grupo-{{ $loop->index }}" class="section-title text-2xl">{{ $group }}</h2>
                 <div class="gold-rule mt-3"></div>
-                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($pages as $slug => $page)
-                        <a href="{{ route('institutional.show', $slug) }}" class="card group flex flex-col p-6 transition hover:border-olive-300 hover:shadow-md">
-                            <p class="kicker">{{ $page['badge'] ?? $group }}</p>
-                            <h3 class="mt-2 font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">{{ $page['title'] }}</h3>
-                            <p class="mt-2 flex-1 text-sm text-stone-600">{{ $page['tagline'] ?? '' }}</p>
-                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-olive-700 group-hover:underline">Abrir @svg('heroicon-m-arrow-right', 'size-4')</span>
-                        </a>
+                <ul class="mt-3 divide-y divide-stone-200">
+                    @foreach ($items as $item)
+                        <li>
+                            <a href="{{ $item['url'] }}" class="group flex items-start gap-3 py-3.5">
+                                <span class="min-w-0 flex-1">
+                                    <span class="block font-display text-lg font-semibold tracking-wide text-olive-900 uppercase group-hover:text-olive-700">{{ $item['label'] }}</span>
+                                    <span class="mt-0.5 block text-sm text-stone-600">{{ $item['tagline'] }}</span>
+                                </span>
+                                @svg('heroicon-m-chevron-right', 'mt-1 size-5 shrink-0 text-gold-600 transition group-hover:translate-x-0.5')
+                            </a>
+                        </li>
                     @endforeach
-                    @if ($group === 'Símbolos')
-                        <a href="{{ route('institutional.documents') }}" class="card group flex flex-col bg-olive-50 p-6 transition hover:border-olive-300 hover:shadow-md">
-                            <p class="kicker">Acervo</p>
-                            <h3 class="mt-2 font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Documentos oficiais</h3>
-                            <p class="mt-2 flex-1 text-sm text-stone-600">Estatuto, atas, formulários e arquivos da marca.</p>
-                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-olive-700 group-hover:underline">Abrir @svg('heroicon-m-arrow-right', 'size-4')</span>
-                        </a>
-                    @endif
-                </div>
+                </ul>
             </section>
         @endforeach
     </div>

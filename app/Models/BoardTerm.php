@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\BoardTermStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** Mandato da diretoria. Só um mandato fica "em exercício" por vez. */
 class BoardTerm extends Model
 {
+    use RecordsActivity;
+
     protected $guarded = ['id'];
 
     protected function casts(): array
@@ -47,7 +50,7 @@ class BoardTerm extends Model
 
     public function memberships(): HasMany
     {
-        return $this->hasMany(BoardMembership::class)->orderBy('sort');
+        return $this->hasMany(BoardMembership::class)->orderBy('sort')->orderBy('id');
     }
 
     public function period(): string

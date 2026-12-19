@@ -57,6 +57,12 @@ class MembershipFlowTest extends TestCase
         ], $overrides);
     }
 
+    public function test_numero_de_aluno_precisa_ser_so_digitos(): void
+    {
+        $this->post(route('membership.store'), $this->payload(['military_number' => '7º']))
+            ->assertSessionHasErrors(['military_number' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).']);
+    }
+
     public function test_application_requires_npor_16bi_declaration(): void
     {
         $this->post(route('membership.store'), $this->payload(['npor_16bi' => null]))

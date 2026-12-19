@@ -2,7 +2,7 @@
 
 /*
  * Páginas de /institucional/{página}: textos trazidos do portal antigo.
- * Cada página: title, badge, tagline, lead e blocos opcionais (hero_highlights, sections,
+ * Cada página: title, menu (rótulo curto do menu), badge, tagline, lead e blocos opcionais (hero_highlights, sections,
  * value_cards, timeline, spotlight, media, lyrics, audio_url, links, resources).
  * Endereços sem http são relativos ao site (url()).
  * 'hidden' => true tira a página do ar (o endereço redireciona para /identidade-visual)
@@ -11,6 +11,7 @@
 
 return [
     'missao' => [
+        'menu' => 'Missão',
         'title' => 'Missão Institucional',
         'badge' => 'Missão',
         'tagline' => 'Congregar, representar e preservar os valores dos oficiais da reserva.',
@@ -84,6 +85,7 @@ return [
         'group' => 'AORE/RN',
     ],
     'valores' => [
+        'menu' => 'Valores',
         'title' => 'Valores Institucionais',
         'badge' => 'Valores',
         'tagline' => 'Princípios que sustentam a vida associativa e a conduta dos oficiais da reserva.',
@@ -165,6 +167,7 @@ return [
         'group' => 'AORE/RN',
     ],
     'visao' => [
+        'menu' => 'Visão de futuro',
         'title' => 'Visão de Futuro',
         'badge' => 'Planejamento 2030',
         'tagline' => 'Consolidar a AORE/RN como referência associativa da reserva no Rio Grande do Norte.',
@@ -246,6 +249,7 @@ return [
     // revisar os textos: "+40 anos" (fundada em 1993), "uniformes, viaturas", "Diretoria de
     // Comunicação Social", "uso controlado por atos normativos" e os rótulos de download (PNG/WEBP).
     'selo' => [
+        'menu' => 'Selo institucional',
         'hidden' => true,
         'title' => 'AORE/RN - Selo Institucional',
         'badge' => 'Identidade Visual da AORE/RN',
@@ -332,9 +336,10 @@ return [
         'group' => 'Símbolos',
     ],
     'cancao-aorern' => [
+        'menu' => 'Canção da AORE/RN',
         'title' => 'Canção da AORE/RN',
         'badge' => 'Memória e Cultura',
-        'tagline' => 'Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte',
+        'tagline' => 'A canção da associação, com letra e versão em PDF para impressão.',
         'lead' => 'Composição institucional concebida para execução em contexto marcial, solene e progressivo, adequada a solenidades, formaturas, encontros associativos e atos cívicos da AORE/RN.',
         'hero_highlights' => [
             [
@@ -500,15 +505,23 @@ return [
         'group' => 'Símbolos',
     ],
     'identidade-visual' => [
+        'menu' => 'Identidade visual',
         'title' => 'Identidade Visual',
         'badge' => 'Marca',
-        'tagline' => 'Como a AORE/RN se apresenta enquanto a marca gráfica não é definida.',
-        'lead' => 'A marca gráfica da AORE/RN (símbolo ou selo) ainda está em discussão e não foi aprovada. Até lá, a associação se apresenta pelo nome AORE/RN, escrito em letras de estêncil, com as cores verde-oliva, dourado e areia.',
+        'tagline' => 'Marca, ícone, cores e kit para baixar: como a AORE/RN se apresenta.',
+        'lead' => 'A AORE/RN se apresenta pelo nome, AORE/RN, em letras de estêncil, nas cores verde-oliva, dourado e areia. Onde o nome inteiro não cabe (ícone do site, celular e foto de perfil nas redes), usa o "A" com cantoneiras de mira. O símbolo da associação (selo ou brasão) continua em discussão e ainda não foi aprovado pela Diretoria.',
+        'media' => [
+            'type' => 'image',
+            'src' => 'images/brand/kit/02-horizontal/aorern-horizontal-completo-positivo.svg',
+            'alt' => 'Marca horizontal da AORE/RN: ícone A com cantoneiras, AORE/RN e o nome por extenso',
+            'caption' => 'Marca horizontal completa: ícone, AORE/RN e o nome por extenso. Há também versões só com o nome, empilhadas, em preto e em branco, todas no kit de marca.',
+        ],
         'spotlight' => [
-            'title' => 'Enquanto a marca não é definida',
-            'description' => 'Use apenas o nome AORE/RN e o nome completo da associação. Não aplique selos, medalhões ou brasões como marca da AORE/RN, nem os símbolos oficiais do Exército ou do Estado.',
+            'title' => 'Como usar',
+            'description' => 'Use a marca AORE/RN, com ou sem o ícone, sempre a partir dos arquivos do kit, sem redesenhar, distorcer ou trocar as cores. Não junte a marca a símbolos oficiais do Exército ou do Estado.',
             'chips' => [
                 'AORE/RN',
+                'Ícone "A" com cantoneiras',
                 'Verde-oliva, dourado e areia',
                 'Sem selo por enquanto',
             ],
@@ -519,13 +532,31 @@ return [
                 'description' => 'O guia completo, com exemplos, está na página Identidade visual do portal.',
                 'items' => [
                     'Nome: AORE/RN e, por extenso, Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.',
+                    'Marca: AORE/RN em Saira Stencil One, sozinha ou com o ícone; versões horizontal e empilhada, com ou sem o nome por extenso.',
+                    'Ícone: o "A" da marca, dourado, num quadrado verde-oliva com cantoneiras de mira. É usado na aba do navegador, na tela do celular e como foto de perfil nas redes sociais.',
                     'Cores: verde-oliva, dourado e areia.',
                     'Letras: Saira Stencil One no nome AORE/RN; Saira Condensed nos títulos; Saira nos textos; Share Tech Mono em códigos e datas.',
                     'Elementos: carta topográfica, grade tática, cantoneiras e filetes dourados.',
                 ],
             ],
+            [
+                'title' => 'Kit de marca',
+                'description' => 'Um arquivo único para gráficas, parceiros e quem cuida das redes sociais.',
+                'items' => [
+                    'Todas as versões da marca em SVG (para gráfica) e PNG com fundo transparente, em positivo, negativo, preto e branco.',
+                    'Ícone de 64 a 1024 px.',
+                    'Foto de perfil para Instagram, WhatsApp e Facebook, e capas para Facebook, X, LinkedIn e YouTube.',
+                    'Um LEIA-ME explica qual versão usar em cada caso.',
+                ],
+            ],
         ],
         'resources' => [
+            [
+                'label' => 'Baixar o kit de marca (ZIP, 2,2 MB)',
+                'type' => 'SVG e PNG',
+                'url' => 'images/brand/aorern-kit-de-marca.zip',
+                'external' => false,
+            ],
             [
                 'label' => 'Guia de identidade visual',
                 'type' => 'Página do portal',
@@ -548,6 +579,7 @@ return [
         'group' => 'Símbolos',
     ],
     'npor-historico' => [
+        'menu' => 'Histórico de criação',
         'title' => 'NPOR - Histórico de Criação',
         'badge' => 'NPOR',
         'tagline' => 'Referências de criação, missão e organização do Núcleo de Preparação de Oficiais da Reserva.',
@@ -621,6 +653,7 @@ return [
         'group' => 'NPOR',
     ],
     'npor-patrono' => [
+        'menu' => 'Patrono',
         'title' => 'NPOR - Patrono',
         'badge' => 'NPOR',
         'tagline' => 'Tenente-Coronel Correia Lima e o legado da formação de Oficiais da Reserva (R/2).',
@@ -683,6 +716,7 @@ return [
         'group' => 'NPOR',
     ],
     'npor-brasao' => [
+        'menu' => 'Distintivo',
         'title' => 'NPOR - Distintivo de Órgão de Formação',
         'badge' => 'NPOR',
         'tagline' => 'Distintivo e simbologia institucional vinculados à tradição de formação do Oficial da Reserva.',
@@ -736,9 +770,10 @@ return [
         'group' => 'NPOR',
     ],
     'npor-cancao' => [
+        'menu' => 'Canção do NPOR',
         'title' => 'Canção do NPOR',
         'badge' => 'NPOR',
-        'tagline' => 'A “Canção do NPOR/16º BI Mtz” ressalta o papel essencial da reserva militar como uma força ativa e vigilante, indo além do simples apoio à tropa regular.',
+        'tagline' => 'A canção do NPOR/16º BI Mtz, com letra e áudio para ouvir.',
         'lead' => 'O verso “Reforçando os da ativa na batalha Com glória, com orgulho excelso e ledo” mostra que os oficiais da reserva compartilham o mesmo compromisso e honra dos militares da ativa, reforçando a ideia de unidade e prontidão entre todos que servem ao Exército Brasileiro.',
         'audio_label' => 'Ouça a Canção do NPOR',
         'audio_type' => 'audio/mpeg',
@@ -813,6 +848,7 @@ return [
         'group' => 'NPOR',
     ],
     'links' => [
+        'menu' => 'Links úteis',
         'title' => 'Links Úteis',
         'badge' => 'Serviços e Portais',
         'tagline' => 'Acesso rápido a portais, referências militares e canais institucionais relacionados à AORE/RN.',

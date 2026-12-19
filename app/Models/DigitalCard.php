@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\DigitalCardStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,8 @@ use Illuminate\Support\Str;
  */
 class DigitalCard extends Model
 {
+    use RecordsActivity;
+
     protected $guarded = ['id'];
 
     public const NUMBER_SUFFIX = '-AORE/RN';
@@ -107,5 +110,20 @@ class DigitalCard extends Model
             'revoked_at' => now(),
             'revoke_reason' => $reason,
         ]);
+    }
+
+    /** Histórico: "Emitiu carteirinha" e "Revogou carteirinha". */
+    protected function activityAction(string $event, array $changes): string
+    {
+        return match (true) {
+            $event === 'created' => 'digital_card.issued',
+            $event === 'updated' && $this->status === DigitalCardStatus::Revogada && isset($changes['status']) => 'digital_card.revoked',
+            default => 'digital_card.'.$event,
+        };
+    }
+
+    public function activitySubjectLabel(): ?string
+    {
+        return trim(($this->code ?: '#'.$this->getKey()).' · '.($this->member?->name ?? ''), ' ·');
     }
 }

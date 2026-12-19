@@ -14,19 +14,60 @@ Guia de referência para quem produz material da AORE/RN: site, painel, e-mails,
 - **Nome completo:** Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte.
 - **Fundação:** 1993.
 
-### Marca nominal (preferencial)
+### Marca
 
-No site, no painel e nos e-mails, a marca é **só o texto "AORE/RN" em Saira Stencil One**, sem símbolo e sem frase de apoio embaixo. Assim fica limpa e legível em qualquer tamanho.
+A marca é o nome **"AORE/RN" em Saira Stencil One**, acompanhado do **ícone "A" com cantoneiras de mira** e, quando houver espaço, do nome por extenso ("ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" em Saira Condensed e "RIO GRANDE DO NORTE" em Share Tech Mono dourada).
 
-| Fundo escuro (verde) | Fundo claro (branco ou areia) |
+| Versão | Uso |
 |---|---|
-| "AORE/RN" em **branco** | "AORE/RN" em **verde-oliva 950** |
+| **Horizontal completa** (principal) | Cabeçalho e rodapé do site, documentos, capas de redes sociais |
+| Horizontal | Faixas, rodapés e espaços baixos |
+| Empilhada | Cartazes, camisetas, espaços quadrados |
+| Só o nome | Títulos, e-mails e textos |
+| Ícone | Só onde o nome não cabe: aba do navegador, celular, foto de perfil |
 
-### Símbolo: em definição
+| Fundo escuro (verde) | Fundo claro (branco ou areia) | Uma cor |
+|---|---|---|
+| **Negativo**: nome em branco | **Positivo**: nome em verde-oliva 950 | Preto ou branco, para carimbo, gravação e bordado |
 
-**Ainda não há consenso sobre a marca gráfica da AORE/RN.** Até a Diretoria aprovar um símbolo, a associação se apresenta só pelo nome **AORE/RN**. O antigo brasão (elmo, escudo "NATAL", faixa "1993") e o medalhão circular **não** devem ser usados como marca: não aparecem no site, na carteirinha, na prévia de links nem nos cartões de notícia. A página "Selo institucional" está fora do ar (o endereço leva a /identidade-visual); o texto dela foi mantido em `config/institutional.php` com `'hidden' => true`, para revisão e reativação se o selo for aprovado.
+Deixe em volta da marca uma margem livre de pelo menos a altura do ícone. Use sempre os arquivos do kit, sem redesenhar, esticar, girar ou trocar as cores.
 
-> **Recomendação:** encomendar a um designer uma versão vetorial simplificada do brasão (poucas cores, traço limpo). Com ela, o símbolo pode voltar a acompanhar a marca.
+### Ícone do site (favicon)
+
+Na aba do navegador, nos favoritos e na tela inicial do celular, a AORE/RN aparece como um **"A" em Saira Stencil One, dourado-claro (`#ECD486`), num quadrado verde-oliva 950, com as quatro cantoneiras de mira em dourado (`#C9A227`)**.
+
+- Arquivo-mestre: `public/images/brand/aorern-icone.svg` (o "A" está em contorno, sem depender da fonte). Para 16, 32 e 48 px há uma versão com traço mais grosso e "A" um pouco maior, para continuar legível.
+- Arquivos: `favicon.ico` (16, 32 e 48 px), `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180 px), `android-chrome-192x192.png` e `-512x512.png`. O painel usa o mesmo ícone.
+- Ao trocar o ícone, aumente o `?v=` nos links do `<head>` (layout do site e painel), senão os navegadores continuam mostrando o antigo.
+
+### Onde cada versão aparece no site
+
+- **Cabeçalho:** marca horizontal completa (ícone + AORE/RN + nome por extenso + RIO GRANDE DO NORTE) no celular, no tablet e no computador a partir de 1280 px. Entre 1024 e 1279 px, onde o menu ocupa a largura toda, fica só o ícone.
+- **Rodapé:** a mesma marca, maior.
+- **Painel:** ícone + AORE/RN + "Painel administrativo"; na tela de entrada, o ícone fica em cima do nome.
+- No site a marca é montada em HTML (componente `<x-brand-lockup>`), com texto de verdade, para ficar nítida nos tamanhos pequenos. O desenho é o mesmo do arquivo `aorern-horizontal-completo-negativo.svg` do kit.
+
+### Kit de marca (para baixar)
+
+Em **/identidade-visual → Arquivos → Kit de marca** há um ZIP (`public/images/brand/aorern-kit-de-marca.zip`, 2,2 MB) para gráficas, parceiros e redes sociais:
+
+| Pasta | Conteúdo |
+|---|---|
+| `01-marca-nominal` | Só "AORE/RN" (a marca preferencial) |
+| `02-horizontal` | Ícone + nome lado a lado; a versão **completo** traz o nome por extenso e "RIO GRANDE DO NORTE" |
+| `03-empilhado` | Ícone sobre o nome, com e sem nome por extenso |
+| `04-icone` | O "A" com cantoneiras, de 64 a 1024 px, e versões preta e branca |
+| `05-redes-sociais` | Fotos de perfil 400 e 1080 px (cabem no recorte redondo) e capas: Facebook 1640×624, X 1500×500, LinkedIn 1584×396, YouTube 2560×1440, além da prévia de links 1200×630 |
+
+- Cada marca vem em **positivo** (fundo claro), **negativo** (fundo escuro), **preto** e **branco** (uma cor só, para carimbo, gravação e bordado).
+- **SVG** com o texto já em curvas, sem precisar instalar fontes, e **PNG transparente** em três larguras (positivo e negativo) ou uma (preto e branco).
+- O `LEIA-ME.txt` do kit diz qual versão usar, as cores, as fontes e o que não fazer.
+- Os SVG também ficam soltos em `public/images/brand/kit/`, usados nas prévias da página.
+- **Foto de perfil recomendada:** `aorern-avatar-monograma-1080px.png`. A versão com o nome fica ilegível nas listas de conversa.
+
+### Outros símbolos
+
+A página "Selo institucional" está fora do ar (o endereço leva a /identidade-visual); o texto dela continua em `config/institutional.php` com `'hidden' => true`.
 
 O **distintivo do NPOR** pertence ao NPOR, não à AORE/RN. Use-o só em conteúdos sobre o NPOR, como a página "História do NPOR".
 
@@ -131,7 +172,7 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 
 ### Toques militares
 
-- **Data-hora-grupo (DTG):** notícias mostram a data também no formato militar, por exemplo `171430P DEZ 26` (dia, hora e minuto, fuso P de Natal, mês e ano), em fonte mono. Componente `<x-dtg :at="..."/>`.
+- **Data-hora-grupo (DTG):** os cards da lista de notícias mostram a data também no formato militar, por exemplo `171430P DEZ 26` (dia, hora e minuto, fuso P de Natal, mês e ano), em fonte mono. Componente `<x-dtg :at="..."/>`. Na página da notícia, o cabeçalho traz só "Publicada em 17 de dezembro de 2026, às 14h30", para não repetir a mesma data em dois formatos.
 - **Cantoneiras que travam no alvo:** nos cartões clicáveis, ao passar o mouse, as cantoneiras avançam para dentro e ficam douradas, como um retículo travando.
 - **Ícones de mira e mapa** nos botões principais do início: "Quero me filiar" e "Conheça a associação".
 - **Insígnias de posto na Diretoria:** ao lado da foto de cada membro, a platina do posto, do Aspirante ao Coronel, na disposição oficial do Exército: estrelas com o Cruzeiro do Sul, e estrelas compostas (com resplendor dourado) para os oficiais superiores. Generais e praças não têm platina. Componente `<x-insignia :rank="..."/>`.
@@ -199,11 +240,11 @@ Mesma paleta: barra superior e menu lateral em verde escuro, item ativo em doura
 
 ### Prévia de links (compartilhamento)
 
-Imagem de 1200 × 630 px (`public/images/brand/aorern-compartilhamento-1200x630.jpg`): fundo verde-oliva 950 com carta topográfica, grade tática e brilho dourado ao centro; cantoneiras douradas; "// NATAL · RIO GRANDE DO NORTE" (mono, dourado), **AORE/RN** em Stencil branco, filete dourado com losango, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, areia) e, no rodapé, "DESDE 1993" e as coordenadas de Natal. Sem medalhão. Notícias com capa usam a própria capa. A fonte para gerar de novo está em `tools/imagem-compartilhamento/`.
+Imagem de 1200 × 630 px (`public/images/brand/aorern-compartilhamento-1200x630.jpg`): fundo verde-oliva 950 com carta topográfica, grade tática e brilho dourado ao centro; cantoneiras douradas; "// NATAL · RIO GRANDE DO NORTE" (mono, dourado), **AORE/RN** em Stencil branco, filete dourado com losango, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, areia) e, no rodapé, "DESDE 1993" e as coordenadas de Natal. Notícias com capa usam a própria capa. A fonte para gerar de novo está em `tools/imagem-compartilhamento/`.
 
 ### Carteirinha digital
 
-Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 com a carta topográfica e a grade tática: no topo, centralizado, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, branco) e "RIO GRANDE DO NORTE" (mono, dourado); logo abaixo, foto, chip dourado decorativo à direita, matrícula em mono espaçada, nome completo em branco e categoria num selo dourado; no canto inferior direito, o número da carteirinha ("Nº 000002-AORE/RN", mono pequeno) sobre "Válida até MM/AA". **Verso** em areia, com tarja escura, turma do NPOR, datas, número da carteirinha, QR code e o aviso de que não substitui documento oficial. Sem medalhão enquanto a marca gráfica não for definida, e nunca com brasões oficiais. Há um contorno do Rio Grande do Norte pronto para uso futuro (`<x-contorno-rn/>`, malha do IBGE, com um ponto em Natal), fora da carteirinha por enquanto. Os dados exibidos e o motivo de cada um estão no manual do administrador (5.5).
+Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 com a carta topográfica e a grade tática: no topo, centralizado, "ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" (Condensed, branco) e "RIO GRANDE DO NORTE" (mono, dourado); logo abaixo, foto, chip dourado decorativo à direita, matrícula em mono espaçada, nome completo em branco e categoria num selo dourado; no canto inferior direito, o número da carteirinha ("Nº 000002-AORE/RN", mono pequeno) sobre "Válida até MM/AA". **Verso** em areia, com tarja escura, turma do NPOR, datas, número da carteirinha, QR code e o aviso de que não substitui documento oficial. Nunca com brasões oficiais. Há um contorno do Rio Grande do Norte pronto para uso futuro (`<x-contorno-rn/>`, malha do IBGE, com um ponto em Natal), fora da carteirinha por enquanto. Os dados exibidos e o motivo de cada um estão no manual do administrador (5.5).
 
 ### E-mails
 

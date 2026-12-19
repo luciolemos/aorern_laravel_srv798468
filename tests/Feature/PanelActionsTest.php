@@ -149,4 +149,16 @@ class PanelActionsTest extends TestCase
         auth()->logout();
         $this->get(route('news.show', $post->slug))->assertNotFound();
     }
+
+    public function test_menu_do_usuario_abrevia_ipv6_do_acesso_anterior(): void
+    {
+        $user = $this->staff(UserRole::Admin);
+        $user->forceFill(['previous_login_at' => now()->subDay(), 'previous_login_ip' => '2804:2140:da86:aa00:b9eb:2f0a:56ae:dc9b'])->save();
+        $this->actingAs($user);
+
+        $this->get('/painel')->assertOk()
+            ->assertSee('IP 2804:2140:da86:aa00:…')
+            ->assertSee('title="IP: 2804:2140:da86:aa00:b9eb:2f0a:56ae:dc9b', false)
+            ->assertDontSee('IP 2804:2140:da86:aa00:b9eb');
+    }
 }

@@ -42,6 +42,8 @@ class BoardPositionResource extends Resource
             TextInput::make('group')->label('Grupo')->maxLength(120)
                 ->placeholder('Ex.: Diretoria executiva, Conselho fiscal')
                 ->datalist(fn () => BoardPosition::query()->whereNotNull('group')->distinct()->pluck('group')->all()),
+            TextInput::make('seats')->label('Vagas')->numeric()->integer()->minValue(1)->maxValue(20)->default(1)->required()
+                ->helperText('Quantas pessoas ocupam este cargo no mesmo mandato (ex.: conselheiros fiscais e suplentes, conforme o estatuto).'),
         ]);
     }
 
@@ -53,6 +55,7 @@ class BoardPositionResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Cargo')->searchable()->weight('medium'),
                 TextColumn::make('group')->label('Grupo')->placeholder('—'),
+                TextColumn::make('seats')->label('Vagas')->alignCenter(),
                 TextColumn::make('memberships_count')->label('Ocupações')->counts('memberships'),
             ])
             ->recordActions([

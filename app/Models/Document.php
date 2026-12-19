@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\DocumentType;
 use App\Enums\PublicationStatus;
 use App\Models\Concerns\DeletesReplacedUploads;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 /** Documento institucional (estatuto, atas, ofícios, formulários, marca...). */
 class Document extends Model
 {
-    use DeletesReplacedUploads;
+    use DeletesReplacedUploads, RecordsActivity;
 
     protected $guarded = ['id'];
 

@@ -2,6 +2,12 @@
     <x-page-header title="Diretoria" kicker="Governança" :crumbs="['Diretoria' => null]"
         :lead="$term ? $term->name.' · mandato '.$term->period() : 'A composição da diretoria em exercício será publicada em breve.'" />
 
+    @if ($term?->memberships->isEmpty())
+        <section class="container-site mt-14">
+            <div class="card p-8 text-center text-stone-600">A composição deste mandato será publicada em breve.</div>
+        </section>
+    @endif
+
     @if ($term)
         @foreach ($term->memberships->groupBy(fn ($m) => $m->position->group ?: 'Diretoria') as $group => $seats)
             <section class="container-site mt-14">

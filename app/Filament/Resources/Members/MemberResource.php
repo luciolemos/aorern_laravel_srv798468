@@ -19,6 +19,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
@@ -85,9 +86,12 @@ class MemberResource extends Resource
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)
                         ->schema([
-                            TextInput::make('npor_year')->label('Ano do NPOR')->numeric()->minValue(1940)->maxValue((int) date('Y'))->length(4),
+                            TextInput::make('npor_year')->label('Ano do NPOR')->numeric()->minValue(1940)->maxValue((int) date('Y'))->length(4)
+                                ->live(onBlur: true),
                             TextInput::make('npor_class')->label('Turma')->maxLength(80),
-                            TextInput::make('military_number')->label('Número')->maxLength(10),
+                            TextInput::make('military_number')->label('Número de aluno')
+                                ->regex('/^\d{1,3}$/')->validationMessages(['regex' => 'Só o número de aluno, com até 3 dígitos (ex.: 10).'])
+                                ->extraInputAttributes(['inputmode' => 'numeric'])->live(onBlur: true),
                             Select::make('rank')->label('Posto/graduação')->options(array_combine(config('site.ranks'), config('site.ranks')))->searchable(),
                             TextInput::make('war_name')->label('Nome de guerra')->maxLength(60)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             Select::make('branch')->label('Arma/quadro/serviço')->options(array_combine(config('site.branches'), config('site.branches')))->searchable(),
@@ -100,9 +104,13 @@ class MemberResource extends Resource
                             static::imageUpload('photo', 'Foto', 'associados')
                                 ->avatar()->imageEditor()->imageEditorAspectRatioOptions(['1:1'])
                                 ->helperText('Usada na carteirinha. Quadrada, rosto centralizado.'),
-                            TextInput::make('registration')->label('Matrícula')
-                                ->helperText('Em branco: gerada do ano do NPOR e do número (AAAA-NN, ex.: 2010-10).')
-                                ->maxLength(30)->unique(ignoreRecord: true),
+                            // Matrícula: nunca digitada. Gerada do ano do NPOR + número de aluno ao salvar o cadastro.
+                            Placeholder::make('registration')->label('Matrícula')
+                                ->content(fn (?Member $record, Get $get) => $record?->registration
+                                    ?? Member::nextRegistration($get('npor_year'), $get('military_number')))
+                                ->helperText(fn (?Member $record) => $record
+                                    ? 'Permanente. Se o ano ou o número estavam errados, corrija-os e use "Refazer matrícula", no alto da página.'
+                                    : 'Gerada automaticamente do ano do NPOR e do número de aluno (AAAA-NN). Sem esses dados: ASSOC-ano-sequência.'),
                             Select::make('category')->label('Categoria')
                                 ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::class)
                                 ->default(MemberCategory::Provisorio->value)

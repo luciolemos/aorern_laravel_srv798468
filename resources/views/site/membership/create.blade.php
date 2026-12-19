@@ -56,7 +56,7 @@
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <x-field name="npor_year" label="Ano de formação no NPOR" required :options="$years" />
                     <x-field name="npor_class" label="Turma" maxlength="80" hint="Opcional. Ex.: Turma Correia Lima" />
-                    <x-field name="military_number" label="Número (de aluno)" required maxlength="10" inputmode="numeric" />
+                    <x-field name="military_number" label="Número (de aluno)" required maxlength="3" inputmode="numeric" pattern="[0-9]{1,3}" hint="Com o ano do NPOR, forma a sua matrícula (ex.: 2010-10)." />
                     <x-field name="rank" label="Posto/graduação" required :options="$ranks" :value="config('site.default_rank')" />
                     <x-field name="war_name" label="Nome de guerra" data-uppercase autocapitalize="characters" hint="Como no NPOR, por exemplo L. LEMOS." required maxlength="60" />
                     <x-field name="branch" label="Arma/quadro/serviço" required :options="$branches" value="Infantaria" />

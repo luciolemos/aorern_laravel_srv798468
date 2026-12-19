@@ -22,8 +22,11 @@ class MilitaryTouchesTest extends TestCase
             'published_at' => CarbonImmutable::parse('2026-12-16 09:05', 'America/Fortaleza'),
         ]);
 
+        // DTG nos cards da lista; na página da notícia, só a data por extenso (sem repetir a mesma data).
         $this->get(route('news.index'))->assertOk()->assertSee('160905P DEZ 26');
-        $this->get(route('news.show', $post->slug))->assertOk()->assertSee('160905P DEZ 26');
+        $this->get(route('news.show', $post->slug))->assertOk()
+            ->assertSee('Publicada em')->assertSee('16 de dezembro de 2026, às 09h05')
+            ->assertDontSee('160905P DEZ 26');
     }
 
     public function test_pagina_404_tatica(): void

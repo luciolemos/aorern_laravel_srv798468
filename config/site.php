@@ -11,8 +11,8 @@ return [
     'description' => 'A AORE/RN congrega os Oficiais da Reserva do Exército formados pelo NPOR do 16º Batalhão de Infantaria Motorizado, em Natal, preservando tradições, fortalecendo a camaradagem e promovendo a valorização cívica dos oficiais R/2.',
 
     'contact' => [
-        'phone_display' => env('SITE_PHONE_DISPLAY', '+55 84 98806-1000'),
-        'whatsapp' => env('SITE_WHATSAPP', '5584988061000'),
+        'phone_display' => env('SITE_PHONE_DISPLAY', '+55 84 99903-1906'),
+        'whatsapp' => env('SITE_WHATSAPP', '5584999031906'),
         'whatsapp_message' => env('SITE_WHATSAPP_MESSAGE', 'Olá! Como faço para me filiar à AORE/RN?'),
         'email' => env('SITE_EMAIL', 'aorern.comunicacao@gmail.com'),
         'email_secondary' => env('SITE_EMAIL_SECONDARY', 'aorern.oficial@gmail.com'),
@@ -20,7 +20,8 @@ return [
             env('SITE_ADDRESS_LINE_1', '16º Batalhão de Infantaria Motorizado'),
             env('SITE_ADDRESS_LINE_2', 'Bairro Tirol, Natal/RN'),
         ],
-        'instagram' => env('SITE_INSTAGRAM', 'https://www.instagram.com/aore.rn/'),
+        'instagram' => env('SITE_INSTAGRAM', 'https://www.instagram.com/aorern.oficial/'),
+        'instagram_handle' => env('SITE_INSTAGRAM_HANDLE', '@aorern.oficial'),
     ],
 
     // Quem recebe o aviso de cada nova solicitação de filiação e de cada mensagem de contato.

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\OptimizesUploads;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 /** Patrocinador/apoiador exibido no site. */
 class Sponsor extends Model
 {
-    use DeletesReplacedUploads, OptimizesUploads;
+    use DeletesReplacedUploads, OptimizesUploads, RecordsActivity;
 
     protected $guarded = ['id'];
 

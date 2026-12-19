@@ -131,7 +131,11 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 
 ### 5.2 Cadastrar um associado sem pedido de filiação
 
-Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo. Se deixar a **matrícula** em branco, o sistema gera uma automaticamente a partir do ano do NPOR.
+Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo.
+
+**Matrícula: nunca é digitada.** O sistema a gera do **ano do NPOR** e do **número de aluno** (ex.: 2010 e 10 → **2010-10**), e o formulário mostra a matrícula que vai sair enquanto você preenche. O número de aluno aceita só dígitos (até 3). Se a matrícula já existir, ganha um sufixo (2010-10/2).
+
+**Corrigir ano ou número depois do cadastro:** salve a correção e clique em **Refazer matrícula**, no alto da ficha. O botão só aparece quando a matrícula não bate com o ano e o número. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.5).
 
 > **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.4).
 
@@ -205,17 +209,27 @@ As listas não aparecem no site público, nem para associados licenciados, desli
 
 ### 6.1 Cargos
 
-Menu **Diretoria → Cargos**. Lista os cargos (Presidente, Vice-presidente, Secretário, Conselho Fiscal etc.) e, para cada um, **qual perfil do painel** quem o ocupa recebe (**gerente**, **operador** ou nenhum).
+Menu **Diretoria → Cargos**. Lista os cargos (Presidente, Vice-presidente, Secretário, Conselho Fiscal etc.), o **grupo** de cada um (Diretoria executiva, Conselho fiscal) e as **vagas**.
+
+**Vagas** é quantas pessoas ocupam o cargo no mesmo mandato. O padrão é 1. Para cargos com mais de uma pessoa, como conselheiros fiscais e suplentes, informe o número previsto no estatuto.
+
+A ordem da lista (arraste pelo ícone de reordenar) é a ordem em que os cargos aparecem na página **Diretoria** do site.
 
 ### 6.2 Mandatos
 
 Menu **Diretoria → Mandatos**.
 
-1. Clique em **Novo mandato** e informe o período (início e fim).
-2. Na parte **Membros**, inclua quem ocupa cada cargo, escolhendo o associado e o cargo.
+1. Clique em **Novo mandato** e informe o nome e o período (início e fim).
+2. Na parte **Composição**, clique em **Adicionar à diretoria** e escolha o **cargo** e o **associado**. Repita para cada cargo.
 3. Marque o mandato como **em exercício**. **Só um mandato fica em exercício por vez**: marcar um novo encerra o anterior.
 
-A página **Diretoria** do site mostra automaticamente o mandato em exercício, e os acessos ao painel são ajustados sozinhos (seção 2).
+**Regras da composição:**
+
+- Os cargos aparecem separados por grupo. Um cargo sem vaga livre aparece como **(ocupado)** e não pode ser escolhido. Cargos com mais de uma vaga mostram quantas ainda estão livres.
+- Só aparecem **associados ativos**. Cada associado ocupa **um cargo por mandato**: quem já está na composição aparece desabilitado.
+- **Acesso ao painel pelo cargo:** escolha **gerente**, **operador** ou nenhum. O acesso vale enquanto o mandato estiver em exercício. Se o associado ainda não tiver conta no site, o formulário avisa: o acesso só passa a valer quando ele tiver uma. Administradores não mudam de perfil.
+
+A página **Diretoria** do site mostra automaticamente o mandato em exercício, na ordem dos cargos. Enquanto o mandato não tiver ninguém, a página avisa que a composição será publicada em breve. Os acessos ao painel são ajustados sozinhos (seção 2).
 
 ---
 
@@ -263,8 +277,10 @@ Menu **Conteúdo do site → Galeria**.
 
 1. **Novo álbum:** informe o nome, a data do evento e uma descrição curta.
 2. Salve e, na parte **Fotos**, clique em **Enviar fotos**. Dá para mandar **até 40 fotos de uma vez**, com até 4 MB cada. O sistema reduz e otimiza as imagens sozinho.
-3. Em cada foto, você pode escrever uma **legenda**.
+3. Em cada foto, você pode escrever uma **legenda** de até 1.000 caracteres. Use **Enter** para separar o contexto da lista de nomes, por exemplo "Da esquerda para a direita: …". O site respeita essas quebras de linha.
 4. A opção **Publicado no site** já vem ligada. Desligue enquanto o álbum não estiver pronto. Na lista de álbuns, a chave **No site** liga e desliga rapidamente.
+
+No site, cada foto abre num visualizador com a legenda embaixo e as miniaturas do álbum. O botão **Ampliar** mostra só a foto, com zoom para ver detalhes. O endereço indica a foto aberta, por exemplo `…/galeria/acervo-historico#foto-3`. Mande esse link para abrir direto aquela foto, com a legenda.
 
 ### 7.4 Documentos oficiais
 
@@ -331,6 +347,23 @@ Menu **Administração → Usuários**.
 - A coluna **Último acesso** mostra quando a pessoa entrou pela última vez.
 
 > **Lembre-se:** membros da diretoria em exercício recebem o perfil do cargo automaticamente. Não é preciso mudar o perfil deles à mão.
+
+### 10.1 Histórico de atividades
+
+Menu **Administração → Histórico de atividades** (só administradores). Mostra **quem fez o quê no painel**, do mais recente para o mais antigo:
+
+- **Entradas:** quem entrou e saiu do painel, e as **tentativas de entrada recusadas** (com o e-mail digitado; a senha nunca é guardada).
+- **Cadastros:** o que a equipe **criou, alterou ou excluiu** em associados, filiações, carteirinhas, diretoria, notícias, galeria, documentos, turmas, patrocinadores, mensagens e usuários.
+- **Ações com nome próprio:** aprovar, recusar ou pedir complemento de filiação; emitir e revogar carteirinha; publicar, tirar do ar e devolver notícia; trocar senha, mudar perfil e zerar 2FA de usuário.
+- **Consultas a dados pessoais:** abrir a ficha de um associado ou um pedido de filiação.
+
+Cada linha traz **quando**, **quem** (com o perfil), **o que** (e em qual registro), os **detalhes** e a **origem** (IP e aparelho, como "Chrome no Android").
+
+- Em **Detalhes**, situação, perfil, publicação, categoria, matrícula, datas e vagas aparecem com **antes → depois**. **Dados pessoais** (CPF, RG, telefone, e-mail, nomes dos pais, textos, fotos) aparecem só pelo nome do campo, **sem o conteúdo** (LGPD).
+- Em **vermelho**, os alertas: tentativa de entrada recusada, 2FA zerado e exclusão de associado, de filiação ou de usuário.
+- **Filtros:** período (padrão: últimos 30 dias), tipo (entradas, associados, diretoria, conteúdo, usuários), pessoa e "só alertas".
+- Ficam de fora as ações do **público** (pedido de filiação e mensagens pelo site) e as do **associado** na área dele.
+- Os registros **não podem ser editados nem apagados** pelo sistema.
 
 ---
 

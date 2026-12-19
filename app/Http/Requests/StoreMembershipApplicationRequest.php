@@ -54,7 +54,8 @@ class StoreMembershipApplicationRequest extends FormRequest
             'father_name' => ['nullable', 'string', 'max:160'],
             'npor_year' => ['required', 'integer', 'between:1940,'.date('Y')],
             'npor_class' => ['nullable', 'string', 'max:80'],
-            'military_number' => ['required', 'string', 'max:10'],
+            // Só dígitos: forma a matrícula (ano do NPOR + número de aluno, ex.: 2010-10).
+            'military_number' => ['required', 'regex:/^\d{1,3}$/'],
             'war_name' => ['required', 'string', 'max:60'],
             'rank' => ['required', Rule::in(config('site.ranks'))],
             'branch' => ['required', Rule::in(config('site.branches'))],
@@ -84,6 +85,7 @@ class StoreMembershipApplicationRequest extends FormRequest
     {
         return [
             'birth_date.before' => 'Confira a data de nascimento.',
+            'military_number.regex' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).',
             'documents.required' => 'Envie pelo menos um documento (foto do CAM ou do RG).',
         ];
     }

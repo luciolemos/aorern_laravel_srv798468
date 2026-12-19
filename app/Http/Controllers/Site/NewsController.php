@@ -42,11 +42,25 @@ class NewsController extends Controller
             404,
         );
 
+        // Leia também: primeiro da mesma categoria; completa com as mais recentes até 3.
+        $related = Post::published()->whereKeyNot($post->id)
+            ->when($post->post_category_id, fn ($q) => $q->where('post_category_id', $post->post_category_id))
+            ->latest('published_at')->take(3)->get();
+        if ($related->count() < 3) {
+            $related = $related->concat(Post::published()->whereKeyNot($post->id)->whereKeyNot($related->modelKeys())
+                ->latest('published_at')->take(3 - $related->count())->get());
+        }
+
+        // Anterior (mais antiga) e próxima (mais nova), pela data de publicação. Prévia de rascunho não tem.
+        $at = $post->published_at;
+
         return view('site.news.show', [
             'post' => $post,
-            'related' => Post::published()->whereKeyNot($post->id)
-                ->when($post->post_category_id, fn ($q) => $q->where('post_category_id', $post->post_category_id))
-                ->latest('published_at')->take(3)->get(),
+            'related' => $related,
+            'previous' => $at ? Post::published()->whereKeyNot($post->id)->where('published_at', '<=', $at)
+                ->orderByDesc('published_at')->orderByDesc('id')->first() : null,
+            'next' => $at ? Post::published()->whereKeyNot($post->id)->where('published_at', '>', $at)
+                ->orderBy('published_at')->orderBy('id')->first() : null,
         ]);
     }
 }

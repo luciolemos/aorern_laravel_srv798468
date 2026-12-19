@@ -9,7 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -39,7 +39,8 @@ class PhotosRelationManager extends RelationManager
     {
         return $schema->columns(1)->components([
             static::imageUpload('image', 'Foto', 'galeria')->required(),
-            TextInput::make('caption')->label('Legenda')->maxLength(255),
+            Textarea::make('caption')->label('Legenda')->rows(4)->maxLength(1000)->autosize()
+                ->helperText('Até 1.000 caracteres. Use Enter para separar o contexto da lista de nomes (ex.: "Da esquerda para a direita: …").'),
             Toggle::make('is_published')->label('Publicada')->default(true),
         ]);
     }
@@ -53,7 +54,7 @@ class PhotosRelationManager extends RelationManager
             ->columns([
                 ImageColumn::make('image')->label('')->disk('site')->imageHeight(150)->imageWidth('100%')
                     ->extraImgAttributes(['class' => 'object-cover rounded-lg w-full']),
-                TextColumn::make('caption')->label('Legenda')->placeholder('Sem legenda')->color('gray'),
+                TextColumn::make('caption')->label('Legenda')->placeholder('Sem legenda')->color('gray')->lineClamp(3)->wrap(),
                 ToggleColumn::make('is_published')->label('Publicada'),
             ])
             ->headerActions([

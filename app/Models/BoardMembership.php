@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class BoardMembership extends Model
 {
+    use RecordsActivity;
+
     protected $guarded = ['id'];
 
     protected function casts(): array
@@ -45,5 +48,10 @@ class BoardMembership extends Model
     public function member(): BelongsTo
     {
         return $this->belongsTo(Member::class);
+    }
+
+    public function activitySubjectLabel(): ?string
+    {
+        return trim(($this->member?->name ?? '').' · '.($this->position?->name ?? ''), ' ·') ?: '#'.$this->getKey();
     }
 }
