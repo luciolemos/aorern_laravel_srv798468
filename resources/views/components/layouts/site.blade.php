@@ -54,7 +54,7 @@
 <body class="flex min-h-screen flex-col">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Pular para o conteúdo</a>
 
-    <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950/95 text-white backdrop-blur">
+    <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950 text-white">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="container-site flex h-16 items-center justify-between gap-4">
             {{-- Marca: completa no celular, tablet e telas largas; só o ícone em 1024 px, onde o menu ocupa a largura toda. --}}
