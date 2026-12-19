@@ -37,6 +37,10 @@ Route::post('/filiacao/acompanhar', [Site\MembershipController::class, 'lookup']
 Route::post('/filiacao/complementar', [Site\MembershipController::class, 'complement'])->middleware('throttle:forms')->name('membership.complement');
 Route::get('/filiacao/municipios/{uf}', [Site\MembershipController::class, 'cities'])->name('membership.cities');
 
+// Sentinela, o assistente virtual (só responde com ANTHROPIC_API_KEY no .env).
+Route::post('/assistente', [Site\AssistantController::class, 'ask'])->middleware('throttle:assistant')->name('assistant.ask');
+Route::get('/assistente', [Site\AssistantController::class, 'history'])->name('assistant.history');
+
 Route::get('/carteirinha/validar/{token}', [Site\CardController::class, 'validate'])->name('card.validate');
 
 // Área do associado.

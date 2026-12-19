@@ -14,6 +14,7 @@
         ['label' => 'Contato', 'route' => 'contact', 'active' => 'contact'],
     ];
     $institutional = \App\Support\InstitutionalMenu::groups();
+    $assistantOn = app(\App\Services\SiteAssistant::class)->isEnabled();
 @endphp
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-pt-20">
@@ -209,7 +210,8 @@
             </div>
         </div>
         <div class="relative border-t border-white/10">
-            <div class="container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between">
+            {{-- Com a Sentinela no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
+            <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 xl:pr-8' => $assistantOn])>
                 <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos.</p>
                 <p class="flex gap-4">
                     <a class="hover:text-white" href="{{ route('privacy') }}">Privacidade</a>
@@ -220,6 +222,9 @@
             </div>
         </div>
     </footer>
+    @if ($assistantOn)
+        <x-assistant />
+    @endif
     @stack('scripts')
 </body>
 </html>

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Filament\Support\BrandButtonComponent;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\SiteAssistant;
 use Filament\Support\View\Components\ButtonComponent;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -62,6 +63,21 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('min:'.$request->ip()),
             Limit::perDay(30)->by('day:'.$request->ip()),
         ]);
+
+        // Sentinela, o assistente virtual: limites por visitante e do site inteiro, contra abuso e gasto inesperado.
+        RateLimiter::for('assistant', function (Request $request): array {
+            $tooMany = fn (string $answer) => fn () => response()->json(['answer' => $answer], 429);
+            $limits = config('assistant.limits');
+
+            return [
+                Limit::perMinute($limits['per_minute_per_visitor'])->by('assistant-min:'.$request->ip())
+                    ->response($tooMany('Você enviou muitas perguntas seguidas. Aguarde um minuto e tente de novo.')),
+                Limit::perDay($limits['per_day_per_visitor'])->by('assistant-day:'.$request->ip())
+                    ->response($tooMany('Você chegou ao limite de perguntas de hoje. Para continuar, fale com a AORE/RN pelo formulário de contato ou pelo WhatsApp.')),
+                Limit::perDay($limits['per_day_total'])->by('assistant-site')
+                    ->response($tooMany(SiteAssistant::UNAVAILABLE_ANSWER)),
+            ];
+        });
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
     }
