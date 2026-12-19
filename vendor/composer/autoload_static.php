@@ -793,6 +793,7 @@ class ComposerStaticInit97a26ac1f50f685f8929a9e556cc37df
         'App\\Http\\Controllers\\Site\\NporClassController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/NporClassController.php',
         'App\\Http\\Controllers\\Site\\PageController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/PageController.php',
         'App\\Http\\Requests\\StoreMembershipApplicationRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreMembershipApplicationRequest.php',
+        'App\\Mail\\ContactReply' => __DIR__ . '/../..' . '/app/Mail/ContactReply.php',
         'App\\Mail\\MembershipUpdate' => __DIR__ . '/../..' . '/app/Mail/MembershipUpdate.php',
         'App\\Models\\AuditLog' => __DIR__ . '/../..' . '/app/Models/AuditLog.php',
         'App\\Models\\BoardMembership' => __DIR__ . '/../..' . '/app/Models/BoardMembership.php',

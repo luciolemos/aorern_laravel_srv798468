@@ -75,6 +75,7 @@ class AuditLog extends Model
         'user.password_changed' => 'Trocou a senha do usuário',
         'user.two_factor_reset' => 'Zerou a verificação em duas etapas do usuário',
         'user.role_changed' => 'Mudou o perfil do usuário',
+        'contact_message.replied' => 'Respondeu a mensagem do site',
     ];
 
     private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];
@@ -97,6 +98,7 @@ class AuditLog extends Model
         'panel_role' => 'acesso ao painel', 'year' => 'ano', 'gallery_album_id' => 'álbum', 'logo' => 'logotipo', 'banner' => 'banner',
         'whatsapp' => 'WhatsApp', 'website' => 'site', 'instagram' => 'Instagram', 'valid_until' => 'validade',
         'revoked_at' => 'revogada em', 'revoke_reason' => 'motivo da revogação', 'read_at' => 'lida', 'user_id' => 'conta',
+        'reply_body' => 'resposta', 'replied_at' => 'respondida em', 'replied_by' => 'respondida por',
     ];
 
     protected static function booted(): void

@@ -87,6 +87,7 @@ return array(
     'App\\Http\\Controllers\\Site\\NporClassController' => $baseDir . '/app/Http/Controllers/Site/NporClassController.php',
     'App\\Http\\Controllers\\Site\\PageController' => $baseDir . '/app/Http/Controllers/Site/PageController.php',
     'App\\Http\\Requests\\StoreMembershipApplicationRequest' => $baseDir . '/app/Http/Requests/StoreMembershipApplicationRequest.php',
+    'App\\Mail\\ContactReply' => $baseDir . '/app/Mail/ContactReply.php',
     'App\\Mail\\MembershipUpdate' => $baseDir . '/app/Mail/MembershipUpdate.php',
     'App\\Models\\AuditLog' => $baseDir . '/app/Models/AuditLog.php',
     'App\\Models\\BoardMembership' => $baseDir . '/app/Models/BoardMembership.php',
