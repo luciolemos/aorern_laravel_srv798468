@@ -5036,6 +5036,7 @@ return array(
     'App\\Http\\Requests\\StoreMembershipApplicationRequest' => $baseDir . '/app/Http/Requests/StoreMembershipApplicationRequest.php',
     'App\\Mail\\ContactReply' => $baseDir . '/app/Mail/ContactReply.php',
     'App\\Mail\\MembershipUpdate' => $baseDir . '/app/Mail/MembershipUpdate.php',
+    'App\\Mail\\NewContactMessage' => $baseDir . '/app/Mail/NewContactMessage.php',
     'App\\Models\\AuditLog' => $baseDir . '/app/Models/AuditLog.php',
     'App\\Models\\BoardMembership' => $baseDir . '/app/Models/BoardMembership.php',
     'App\\Models\\BoardPosition' => $baseDir . '/app/Models/BoardPosition.php',
