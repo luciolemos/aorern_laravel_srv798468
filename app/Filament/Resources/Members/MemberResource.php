@@ -145,7 +145,7 @@ class MemberResource extends Resource
                                 ->content(fn (?Member $record, Get $get) => $record?->registration
                                     ?? Member::nextRegistration($get('npor_year'), $get('military_number')))
                                 ->helperText(fn (?Member $record) => $record
-                                    ? 'Permanente. Se o ano ou o número estavam errados, corrija-os e use "Refazer matrícula", no alto da página.'
+                                    ? 'Gerada do ano do NPOR e do número de aluno. Se eles forem corrigidos, a matrícula é refeita ao salvar.'
                                     : 'Gerada automaticamente do ano do NPOR e do número de aluno (AAAA-NN). Sem esses dados: ASSOC-ano-sequência.'),
                             Select::make('category')->label('Categoria')
                                 ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::class)

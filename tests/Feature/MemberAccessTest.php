@@ -66,4 +66,36 @@ class MemberAccessTest extends TestCase
         $member->refresh();
         $this->assertSame(['PB', 'Campina Grande', 'RN', 'Natal'], [$member->birth_state, $member->birth_city, $member->state, $member->city]);
     }
+
+    public function test_corrigir_ano_do_npor_refaz_a_matricula_e_leva_para_a_turma_certa(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $member = Member::create(['registration' => '1987-09', 'name' => 'Fulano de Tal', 'cpf' => '52998224725', 'status' => 'ativo', 'category' => 'efetivo',
+            'npor_year' => '1987', 'military_number' => '9', 'war_name' => 'FULANO', 'rank' => 'Asp Of', 'share_with_members' => true]);
+
+        Livewire::test(EditMember::class, ['record' => $member->getKey()])
+            ->fillForm(['npor_year' => '2010'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertNotified('Matrícula atualizada: 1987-09 → 2010-09');
+
+        $this->assertSame('2010-09', $member->refresh()->registration);
+
+        $colega = User::factory()->create(['role' => UserRole::Associado]);
+        Member::create(['user_id' => $colega->id, 'registration' => '2010-10', 'name' => 'Colega', 'cpf' => '11144477735', 'status' => 'ativo', 'category' => 'efetivo', 'npor_year' => '2010', 'military_number' => '10']);
+        $this->actingAs($colega)->get(route('member.area'))->assertOk()->assertSee('FULANO');
+    }
+
+    public function test_salvar_sem_mudar_ano_nem_numero_nao_mexe_na_matricula(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $member = Member::create(['registration' => '2010-09', 'name' => 'Fulano de Tal', 'cpf' => '52998224725', 'status' => 'ativo', 'category' => 'efetivo', 'npor_year' => '2010', 'military_number' => '9']);
+
+        Livewire::test(EditMember::class, ['record' => $member->getKey()])
+            ->fillForm(['war_name' => 'OUTRO'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('2010-09', $member->refresh()->registration);
+    }
 }
