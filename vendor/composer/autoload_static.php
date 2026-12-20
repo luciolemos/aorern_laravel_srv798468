@@ -5803,6 +5803,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'App\\Support\\Dtg' => __DIR__ . '/../..' . '/app/Support/Dtg.php',
         'App\\Support\\InstitutionalMenu' => __DIR__ . '/../..' . '/app/Support/InstitutionalMenu.php',
         'App\\Support\\MilitaryDates' => __DIR__ . '/../..' . '/app/Support/MilitaryDates.php',
+        'App\\Support\\Municipalities' => __DIR__ . '/../..' . '/app/Support/Municipalities.php',
         'App\\Support\\PanelNotifier' => __DIR__ . '/../..' . '/app/Support/PanelNotifier.php',
         'App\\Support\\Phone' => __DIR__ . '/../..' . '/app/Support/Phone.php',
         'App\\Support\\QrCode' => __DIR__ . '/../..' . '/app/Support/QrCode.php',

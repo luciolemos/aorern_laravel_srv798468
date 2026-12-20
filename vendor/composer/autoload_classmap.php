@@ -5066,6 +5066,7 @@ return array(
     'App\\Support\\Dtg' => $baseDir . '/app/Support/Dtg.php',
     'App\\Support\\InstitutionalMenu' => $baseDir . '/app/Support/InstitutionalMenu.php',
     'App\\Support\\MilitaryDates' => $baseDir . '/app/Support/MilitaryDates.php',
+    'App\\Support\\Municipalities' => $baseDir . '/app/Support/Municipalities.php',
     'App\\Support\\PanelNotifier' => $baseDir . '/app/Support/PanelNotifier.php',
     'App\\Support\\Phone' => $baseDir . '/app/Support/Phone.php',
     'App\\Support\\QrCode' => $baseDir . '/app/Support/QrCode.php',
