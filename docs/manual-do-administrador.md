@@ -153,7 +153,17 @@ As mudanças de categoria seguem uma regra:
 
 ### 5.4 Dar acesso ao site a um associado antigo
 
-Associados cadastrados à mão não têm conta. Abra o associado e clique em **Criar acesso**. Informe o e-mail e uma **senha provisória** de pelo menos 8 caracteres, e passe esses dados ao associado.
+A conta de acesso à área do associado nasce de dois jeitos:
+
+| Como o associado entrou | Conta de acesso |
+|---|---|
+| **Pedido de filiação pelo site** | **Automática.** A pessoa escolhe a senha no formulário; ao **aprovar** o pedido, o sistema cria o associado e a conta juntos. Não há nada a fazer. |
+| **Cadastro direto no painel** (Associados → Novo: honorários, convidados, ex-presidentes, quem não usa o site) | **Manual**, pelo botão **Criar acesso**, porque o painel não sabe a senha que a pessoa quer. É opcional: um ex-presidente falecido, por exemplo, não precisa de conta. |
+
+Para criar: abra o associado e clique em **Criar acesso** (o botão só aparece para quem ainda não tem conta). Confira o e-mail e a **senha provisória** sugerida (pelo menos 8 caracteres) e passe esses dados ao associado. Ele entra pelo site, em **Entrar**, e troca a senha na área do associado.
+
+- A conta criada tem o perfil **Associado**: dá acesso só à área do associado, **nunca ao painel**.
+- Se o e-mail já pertencer a outra conta, aparece o aviso *"Já existe uma conta com este e-mail"*. Use outro e-mail ou, se a conta for da mesma pessoa, ligue-a ao associado em **Usuários e perfis**.
 
 ### 5.5 Carteirinha digital
 
