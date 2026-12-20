@@ -14,6 +14,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class EditMember extends EditRecord
 {
@@ -60,7 +61,11 @@ class EditMember extends EditRecord
                 ->modalDescription('Cria a conta da área do associado. Informe a senha provisória ao associado; ele pode trocá-la depois.')
                 ->fillForm(['email' => $member->email, 'password' => Str::password(10, symbols: false)])
                 ->schema([
-                    TextInput::make('email')->label('E-mail de acesso')->email()->required()->unique(User::class, 'email'),
+                    // Regra do Laravel, não ->unique() do Filament: nesta página ele somava "members.id <> ficha aberta"
+                    // à consulta na tabela users, e o banco recusava (coluna inexistente).
+                    TextInput::make('email')->label('E-mail de acesso')->email()->required()
+                        ->rule(Rule::unique('users', 'email'))
+                        ->validationMessages(['unique' => 'Já existe uma conta com este e-mail. Ligue o associado a ela em Usuários e perfis, ou use outro e-mail.']),
                     TextInput::make('password')->label('Senha provisória')->required()->minLength(8),
                 ])
                 ->action(function (array $data) use ($member) {
