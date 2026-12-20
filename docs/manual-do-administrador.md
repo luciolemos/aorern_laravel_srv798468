@@ -212,7 +212,17 @@ Os dados são os do momento da emissão. Se o associado mudar de nome, categoria
 
 Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
 
-### 5.6 Aniversariantes e Minha turma (área do associado)
+### 5.6 O que o associado vê na área dele
+
+Na área do associado, o próprio associado confere o cadastro completo, em três partes:
+
+- **Topo:** nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
+- **Dados pessoais:** CPF, RG e CAM (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
+- **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
+
+O associado só altera, ele mesmo, celular, cidade e UF (em **Meus contatos**) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
+
+#### Aniversariantes e Minha turma
 
 Os associados **ativos** veem, na área deles, duas listas:
 

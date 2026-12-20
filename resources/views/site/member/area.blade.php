@@ -25,20 +25,74 @@
                         <div class="size-28 shrink-0 overflow-hidden rounded-xl bg-olive-100">
                             @if ($member->photoUrl())<img src="{{ $member->photoUrl() }}" alt="" class="size-full object-cover">@endif
                         </div>
-                        <dl class="grid flex-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-                            <div><dt class="text-stone-500">Nome</dt><dd class="font-semibold">{{ $member->name }}</dd></div>
-                            <div><dt class="text-stone-500">Matrícula</dt><dd class="font-semibold">{{ $member->registration }}</dd></div>
-                            <div><dt class="text-stone-500">Categoria</dt><dd class="font-semibold">{{ $member->category->getLabel() }}</dd></div>
-                            <div><dt class="text-stone-500">Situação</dt><dd class="font-semibold">{{ $member->status->getLabel() }}</dd></div>
-                            <div><dt class="text-stone-500">NPOR</dt><dd class="font-semibold">{{ $member->npor_year ?? '—' }}@if ($member->npor_class) · {{ $member->npor_class }}@endif</dd></div>
-                            <div><dt class="text-stone-500">Arma/quadro</dt><dd class="font-semibold">{{ $member->branch ?? '—' }}</dd></div>
-                            <div><dt class="text-stone-500">Associado desde</dt><dd class="font-semibold">{{ $member->joined_on?->format('d/m/Y') ?? '—' }}</dd></div>
-                            @foreach ($member->boardMemberships->filter(fn ($m) => $m->term?->status === \App\Enums\BoardTermStatus::Active) as $seat)
-                                <div><dt class="text-stone-500">Diretoria</dt><dd class="font-semibold">{{ $seat->position->name }}</dd></div>
+                        <div class="flex-1">
+                            <p class="font-display text-2xl font-semibold tracking-wide text-olive-900 uppercase">{{ $member->name }}</p>
+                            <p class="mt-1 text-sm text-stone-600">{{ collect([$member->rank, $member->war_name])->filter()->implode(' ') ?: '—' }}</p>
+                            <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                                <div><dt class="text-stone-500">Matrícula</dt><dd class="font-semibold">{{ $member->registration }}</dd></div>
+                                <div><dt class="text-stone-500">Categoria</dt><dd class="font-semibold">{{ $member->category->getLabel() }}</dd></div>
+                                <div><dt class="text-stone-500">Situação</dt><dd class="font-semibold">{{ $member->status->getLabel() }}</dd></div>
+                                <div><dt class="text-stone-500">Associado desde</dt><dd class="font-semibold">{{ $member->joined_on?->format('d/m/Y') ?? '—' }}</dd></div>
+                                @foreach ($member->boardMemberships->filter(fn ($m) => $m->term?->status === \App\Enums\BoardTermStatus::Active) as $seat)
+                                    <div><dt class="text-stone-500">Diretoria</dt><dd class="font-semibold">{{ $seat->position->name }}</dd></div>
+                                @endforeach
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 border-t border-stone-200 pt-6" data-sensitive-group>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="font-display text-base font-semibold tracking-wide text-olive-900 uppercase">Dados pessoais</h3>
+                            <button type="button" data-sensitive-toggle aria-pressed="false" class="inline-flex items-center gap-1.5 text-xs font-semibold text-olive-700 hover:underline">
+                                <span data-icon-show>@svg('heroicon-o-eye', 'size-4')</span><span data-icon-hide class="hidden">@svg('heroicon-o-eye-slash', 'size-4')</span>
+                                <span data-label>Mostrar documentos</span>
+                            </button>
+                        </div>
+                        <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ([
+                                'CPF' => [\App\Support\Cpf::mask($member->cpf), $member->cpf ? \App\Support\Cpf::format($member->cpf) : null],
+                                'RG' => [$member->rg ? '•••••'.mb_substr($member->rg, -2) : null, $member->rg],
+                                'CAM' => [$member->cam ? '•••••'.mb_substr($member->cam, -2) : null, $member->cam],
+                            ] as $label => [$masked, $full])
+                                <div>
+                                    <dt class="text-stone-500">{{ $label }}</dt>
+                                    @if ($full)
+                                        <dd class="font-mono font-semibold" data-sensitive data-masked="{{ $masked }}" data-full="{{ $full }}">{{ $masked }}</dd>
+                                    @else
+                                        <dd class="font-semibold">—</dd>
+                                    @endif
+                                </div>
                             @endforeach
+                            <div><dt class="text-stone-500">Data de nascimento</dt><dd class="font-semibold">{{ $member->birth_date?->format('d/m/Y') ?? '—' }}</dd></div>
+                            <div class="sm:col-span-2"><dt class="text-stone-500">E-mail do cadastro</dt><dd class="font-semibold break-all">{{ $member->email ?: '—' }}</dd></div>
+                            @if ($user->email && $user->email !== $member->email)
+                                <div class="sm:col-span-2 lg:col-span-3"><dt class="text-stone-500">E-mail de acesso ao site</dt><dd class="font-semibold break-all">{{ $user->email }}</dd></div>
+                            @endif
+                            <div class="sm:col-span-2 lg:col-span-3"><dt class="text-stone-500">Filiação</dt>
+                                <dd class="font-semibold">
+                                    @if ($member->mother_name || $member->father_name)
+                                        @if ($member->mother_name)<span class="block">{{ $member->mother_name }}</span>@endif
+                                        @if ($member->father_name)<span class="block">{{ $member->father_name }}</span>@endif
+                                    @else
+                                        —
+                                    @endif
+                                </dd>
+                            </div>
                         </dl>
                     </div>
-                    <p class="mt-6 text-xs text-stone-500">Para corrigir nome, CPF, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
+
+                    <div class="mt-8 border-t border-stone-200 pt-6">
+                        <h3 class="font-display text-base font-semibold tracking-wide text-olive-900 uppercase">Dados militares</h3>
+                        <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                            <div><dt class="text-stone-500">Posto/graduação</dt><dd class="font-semibold">{{ $member->rank ?: '—' }}</dd></div>
+                            <div><dt class="text-stone-500">Nome de guerra</dt><dd class="font-semibold">{{ $member->war_name ?: '—' }}</dd></div>
+                            <div><dt class="text-stone-500">Arma/quadro</dt><dd class="font-semibold">{{ $member->branch ?: '—' }}</dd></div>
+                            <div><dt class="text-stone-500">NPOR</dt><dd class="font-semibold">{{ $member->npor_year ?? '—' }}@if ($member->npor_class) · {{ $member->npor_class }}@endif</dd></div>
+                            <div><dt class="text-stone-500">Número de aluno</dt><dd class="font-semibold">{{ $member->military_number ?: '—' }}</dd></div>
+                            <div><dt class="text-stone-500">Situação militar</dt><dd class="font-semibold">{{ $member->military_situation ?: '—' }}</dd></div>
+                        </dl>
+                    </div>
+                    <p class="mt-6 text-xs text-stone-500">Para corrigir nome, documentos, nascimento, filiação, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
                 </section>
 
                 @include('site.member._card-box', ['class' => 'lg:hidden'])
