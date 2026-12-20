@@ -44,7 +44,7 @@ class MemberAreaController extends Controller
     {
         return Member::query()->sharedWithMembers()
             ->whereNotNull('birth_date')->whereMonth('birth_date', now()->month)
-            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'birth_date'])
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'birth_date', 'phone', 'share_with_members', 'share_phone_with_members'])
             ->sortBy(fn (Member $m) => [$m->birth_date->day, $m->name])->values();
     }
 
@@ -57,7 +57,7 @@ class MemberAreaController extends Controller
 
         return Member::query()->sharedWithMembers()
             ->where('npor_year', $member->npor_year)->whereKeyNot($member->id)
-            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'branch', 'military_number'])
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'branch', 'military_number', 'phone', 'share_with_members', 'share_phone_with_members'])
             ->sortBy(fn (Member $m) => [(int) $m->military_number ?: PHP_INT_MAX, $m->name])->values();
     }
 
@@ -80,17 +80,32 @@ class MemberAreaController extends Controller
             : null;
     }
 
-    /** Liga ou desliga a participação nas listas para associados (consentimento, LGPD). */
+    /**
+     * Liga ou desliga, por consentimento (LGPD), a participação nas listas para associados ou,
+     * separadamente, o WhatsApp nessas listas. Sair das listas desliga também o WhatsApp.
+     */
     public function privacy(Request $request): RedirectResponse
     {
         $member = $request->user()->member;
         abort_unless($member, 404);
 
+        if ($request->has('share_phone_with_members')) {
+            $phone = $request->boolean('share_phone_with_members') && $member->share_with_members;
+            $member->update([
+                'share_phone_with_members' => $phone,
+                'share_phone_with_members_at' => $phone ? now() : null,
+            ]);
+
+            return back()->with('status', $phone
+                ? 'Pronto: os associados podem chamar você no WhatsApp pelas listas.'
+                : 'Pronto: seu WhatsApp não aparece mais nas listas.');
+        }
+
         $share = $request->boolean('share_with_members');
         $member->update([
             'share_with_members' => $share,
             'share_with_members_at' => $share ? now() : null,
-        ]);
+        ] + ($share ? [] : ['share_phone_with_members' => false, 'share_phone_with_members_at' => null]));
 
         return back()->with('status', $share
             ? 'Pronto: você aparece para os outros associados.'

@@ -234,6 +234,8 @@ Os associados **ativos** veem, na área deles, duas listas:
 
 **Só entra nas listas quem autorizou.** A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
 
+**WhatsApp nas listas: outra autorização.** Quem aparece nas listas pode, além disso, ligar **Mostrar meu WhatsApp**. Aí surge um ícone do WhatsApp ao lado do nome dele: em **Aniversariantes**, a mensagem de parabéns já vai escrita; em **Minha turma**, um "Olá". Como o ícone revela o número do celular, essa autorização é separada, vem **desligada** e só o próprio associado liga ou desliga. Quem sai das listas tem o WhatsApp desligado junto. Na ficha, a linha **WhatsApp para os associados** mostra se ele autorizou e desde quando.
+
 As listas não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
 
 ---

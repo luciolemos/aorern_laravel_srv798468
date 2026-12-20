@@ -41,6 +41,7 @@
     <h2>5. O que é público</h2>
     <p>A página de validação da carteirinha (acessada pelo QR code) mostra apenas nome, matrícula, categoria e validade. Membros da diretoria têm nome, cargo e foto publicados na página Diretoria.</p>
     <p>As listas de aniversariantes e de "Minha turma" não são públicas: aparecem só para associados ativos logados, e só com quem ativou essa opção na área do associado (foto, posto e nome de guerra, arma, número de aluno e dia e mês do aniversário). A opção vem desligada e pode ser desligada a qualquer momento.</p>
+    <p>Em separado, quem aparece nessas listas pode escolher mostrar o próprio <strong>WhatsApp</strong>: os associados logados passam a ver um botão para chamá-lo, e por ele ficam sabendo o número do celular. Essa opção também vem desligada, é ligada só pelo próprio associado e se desliga a qualquer momento (e junto com a outra).</p>
 
     <h2>6. Por quanto tempo guardamos</h2>
     <p>Mensagens de contato: pelo tempo necessário ao atendimento.{{ $hasAssistant ? ' Conversa com o '.$assistantName.': só enquanto durar a sua sessão no portal; na Anthropic, pelo prazo da política de dados dela para o uso da API.' : '' }} Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei. Depois disso, os dados são eliminados ou anonimizados.</p>
