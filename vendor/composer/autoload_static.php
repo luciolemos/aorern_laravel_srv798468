@@ -5798,6 +5798,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'App\\Providers\\Filament\\AdminPanelProvider' => __DIR__ . '/../..' . '/app/Providers/Filament/AdminPanelProvider.php',
         'App\\Services\\MembershipWorkflow' => __DIR__ . '/../..' . '/app/Services/MembershipWorkflow.php',
         'App\\Services\\SiteAssistant' => __DIR__ . '/../..' . '/app/Services/SiteAssistant.php',
+        'App\\Support\\Address' => __DIR__ . '/../..' . '/app/Support/Address.php',
         'App\\Support\\Cpf' => __DIR__ . '/../..' . '/app/Support/Cpf.php',
         'App\\Support\\Dtg' => __DIR__ . '/../..' . '/app/Support/Dtg.php',
         'App\\Support\\InstitutionalMenu' => __DIR__ . '/../..' . '/app/Support/InstitutionalMenu.php',

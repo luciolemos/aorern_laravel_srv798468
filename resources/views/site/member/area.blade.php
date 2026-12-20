@@ -103,11 +103,22 @@
                 @endif
 
                 <section class="card p-6 sm:p-8">
-                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Meus contatos</h2>
+                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Contato e endereço</h2>
                     <form method="post" action="{{ route('member.update') }}" class="mt-5 grid gap-5 sm:grid-cols-3">
                         @csrf @method('put')
-                        <x-field name="phone" label="Celular" required data-mask="phone" :value="$member->phone" />
-                        <x-field name="city" label="Cidade onde mora" :value="$member->city" />
+                        <x-field name="phone" label="Celular" required data-mask="phone" :value="\App\Support\Phone::format($member->phone)" />
+                        <div class="sm:col-span-3 -mb-2 border-t border-stone-200 pt-4">
+                            <p class="text-sm font-semibold text-stone-800">Endereço <span class="font-normal text-stone-500">(onde você mora hoje; facultativo)</span></p>
+                        </div>
+                        <div>
+                            <x-field name="postal_code" label="CEP" data-mask="cep" data-cep-lookup inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" :value="\App\Support\Address::formatCep($member->postal_code)" />
+                            <p data-cep-status class="mt-1 text-xs text-stone-500">Digite o CEP para preencher o endereço.</p>
+                        </div>
+                        <x-field name="street" label="Logradouro" span="sm:col-span-2" autocomplete="address-line1" maxlength="160" :value="$member->street" />
+                        <x-field name="address_number" label="Número" maxlength="20" :value="$member->address_number" />
+                        <x-field name="address_complement" label="Complemento" autocomplete="address-line2" maxlength="80" :value="$member->address_complement" />
+                        <x-field name="district" label="Bairro" maxlength="100" :value="$member->district" />
+                        <x-field name="city" label="Cidade" :value="$member->city" />
                         <x-field name="state" label="UF" :options="array_combine(config('site.states'), config('site.states'))" :value="$member->state" />
                         <div class="sm:col-span-3"><button class="btn-primary">Salvar</button></div>
                     </form>

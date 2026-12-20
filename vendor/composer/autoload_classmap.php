@@ -5061,6 +5061,7 @@ return array(
     'App\\Providers\\Filament\\AdminPanelProvider' => $baseDir . '/app/Providers/Filament/AdminPanelProvider.php',
     'App\\Services\\MembershipWorkflow' => $baseDir . '/app/Services/MembershipWorkflow.php',
     'App\\Services\\SiteAssistant' => $baseDir . '/app/Services/SiteAssistant.php',
+    'App\\Support\\Address' => $baseDir . '/app/Support/Address.php',
     'App\\Support\\Cpf' => $baseDir . '/app/Support/Cpf.php',
     'App\\Support\\Dtg' => $baseDir . '/app/Support/Dtg.php',
     'App\\Support\\InstitutionalMenu' => $baseDir . '/app/Support/InstitutionalMenu.php',
