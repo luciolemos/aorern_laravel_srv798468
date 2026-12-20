@@ -78,6 +78,12 @@ class Member extends Model
             ->ofMany(['issued_at' => 'max'], fn ($q) => $q->where('status', DigitalCardStatus::Ativa));
     }
 
+    /** Última carteirinha emitida, em qualquer situação (para mostrar também a revogada). */
+    public function latestCard(): HasOne
+    {
+        return $this->hasOne(DigitalCard::class)->ofMany(['issued_at' => 'max', 'id' => 'max']);
+    }
+
     public function photoUrl(): ?string
     {
         return filled($this->photo) ? Storage::disk('site')->url($this->photo) : null;
