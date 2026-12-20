@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Enums\MemberStatus;
 use App\Models\Member;
 use App\Models\User;
+use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -106,7 +107,7 @@ class MemberAreaController extends Controller
             'state' => ['required', 'in:'.implode(',', config('site.states'))],
         ], [], ['phone' => 'telefone', 'city' => 'cidade', 'state' => 'UF']);
 
-        $member->update(['phone' => preg_replace('/\D/', '', $data['phone'])] + $data);
+        $member->update(['phone' => Phone::national($data['phone'])] + $data);
 
         return back()->with('status', 'Dados atualizados.');
     }

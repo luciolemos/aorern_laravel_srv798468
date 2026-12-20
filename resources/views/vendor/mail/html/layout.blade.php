@@ -19,8 +19,13 @@
 width: 100% !important;
 }
 
-.footer {
+.footer,
+.header-inner {
 width: 100% !important;
+}
+
+.header-inner td {
+padding: 0 16px !important;
 }
 }
 

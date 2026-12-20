@@ -75,7 +75,11 @@ const masks = {
     cpf: (v) => v.replace(/\D/g, '').slice(0, 11)
         .replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
     phone: (v) => {
-        const d = v.replace(/\D/g, '').slice(0, 11);
+        // Só DDD + número: o +55 e o 0 de longa distância saem (o país já é o Brasil).
+        let d = v.replace(/\D/g, '');
+        if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+        if (d.length >= 11 && d.startsWith('0')) d = d.slice(1);
+        d = d.slice(0, 11);
         if (d.length <= 10) return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
         return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
     },

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\NewContactMessage;
 use App\Models\ContactMessage;
 use App\Support\PanelNotifier;
+use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -39,6 +40,9 @@ class ContactController extends Controller
         ]);
 
         unset($data['consent']);
+        if (filled($data['phone'] ?? null)) {
+            $data['phone'] = Phone::format(Phone::national($data['phone']));
+        }
         $message = ContactMessage::create($data + ['ip' => $request->ip()]);
         PanelNotifier::newContactMessage($message);
 
