@@ -219,6 +219,7 @@ Na área do associado, o próprio associado confere o cadastro completo, em trê
 - **Topo:** nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
 - **Dados pessoais:** CPF, RG e CAM (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
+- **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
 O associado só altera, ele mesmo, celular, cidade e UF (em **Meus contatos**) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 

@@ -25,7 +25,7 @@ class MemberAreaController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        $member = $user->member?->load('activeCard', 'boardMemberships.position', 'boardMemberships.term');
+        $member = $user->member?->load('activeCard', 'latestCard', 'boardMemberships.position', 'boardMemberships.term');
         $active = $member?->status === MemberStatus::Ativo;
 
         return view('site.member.area', [
