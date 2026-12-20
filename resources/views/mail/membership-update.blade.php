@@ -1,5 +1,14 @@
 @php($a = $application)
-<x-mail::message>
+@php($preheader = match ($type) {
+    'received' => 'Recebemos sua solicitação. A secretaria vai conferir os dados e os documentos e responder por este e-mail.',
+    'complement' => 'A secretaria precisa de uma complementação: '.$a->admin_notes,
+    'approved' => 'Sua filiação foi aprovada como '.$a->category?->getLabel().'.',
+    'rejected' => 'A diretoria analisou sua solicitação de filiação.',
+    'new' => $a->name.' ('.trim($a->rank.' '.$a->war_name).', NPOR '.$a->npor_year.') pediu filiação.',
+    'complemented' => $a->name.' respondeu ao pedido de complementação.',
+    default => null,
+})
+<x-mail::message :preheader="$preheader">
 @switch($type)
 @case('received')
 # Olá, {{ $a->war_name ?: strtok($a->name, ' ') }}

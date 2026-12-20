@@ -55,4 +55,18 @@ class ContactNotificationMailTest extends TestCase
 
         $this->assertSame('(84) 90000-1234', ContactMessage::sole()->phone);
     }
+
+    public function test_previa_na_lista_mostra_quem_escreveu_e_o_comeco_da_mensagem(): void
+    {
+        $message = ContactMessage::create([
+            'name' => 'Maria Exemplo', 'email' => 'maria@example.com',
+            'subject' => 'Filiação', 'message' => "Gostaria de saber\ncomo me filiar.",
+        ]);
+
+        $html = (new NewContactMessage($message))->render();
+        $this->assertMatchesRegularExpression('~<div class="preheader"[^>]*>Maria Exemplo escreveu: Gostaria de saber como me filiar\.~', $html);
+
+        $reply = (new \App\Mail\ContactReply($message, 'Re: Filiação', "Olá, Maria.\n\nBasta preencher o formulário."))->render();
+        $this->assertMatchesRegularExpression('~<div class="preheader"[^>]*>Olá, Maria\. Basta preencher o formulário\.~', $reply);
+    }
 }

@@ -87,6 +87,7 @@ class PanelActionsTest extends TestCase
         $html = (new \App\Mail\MembershipUpdate($application, 'new', forSecretary: true))->render();
 
         $this->assertStringContainsString('/painel/filiacoes/'.$application->id, $html);
+        $this->assertMatchesRegularExpression('~<div class="preheader"[^>]*>[^<]*pediu filiação\.~', $html);
         $this->assertStringNotContainsString('membership-applications', $html);
     }
 
