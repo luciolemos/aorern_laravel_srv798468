@@ -10,6 +10,7 @@ use App\Services\MembershipWorkflow;
 use App\Support\Cpf;
 use App\Support\UploadedImage;
 use DomainException;
+use App\Support\Municipalities;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -111,10 +112,7 @@ class MembershipController extends Controller
 
     public function cities(string $uf): JsonResponse
     {
-        static $all = null;
-        $all ??= json_decode(file_get_contents(resource_path('data/municipios.json')), true);
-
-        return response()->json($all[strtoupper($uf)] ?? [])->setMaxAge(86400)->setPublic();
+        return response()->json(Municipalities::of($uf))->setMaxAge(86400)->setPublic();
     }
 
     private function safeName(UploadedFile $file): string

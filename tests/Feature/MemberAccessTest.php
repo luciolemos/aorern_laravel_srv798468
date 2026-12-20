@@ -47,4 +47,23 @@ class MemberAccessTest extends TestCase
 
         $this->assertNull($member->refresh()->user_id);
     }
+
+    public function test_cidade_de_nascimento_e_do_endereco_seguem_a_uf(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $member = Member::create(['registration' => 'ASSOC-1', 'name' => 'Fulano de Tal', 'cpf' => '52998224725', 'status' => 'ativo', 'category' => 'efetivo',
+            'birth_state' => 'RN', 'birth_city' => 'Cidade Digitada', 'state' => 'RN', 'city' => 'Natal']);
+
+        Livewire::test(EditMember::class, ['record' => $member->getKey()])
+            ->assertFormFieldExists('birth_city', fn ($field) => array_key_exists('Cidade Digitada', $field->getOptions()) && array_key_exists('Mossoró', $field->getOptions()))
+            ->fillForm(['birth_state' => 'PB'])
+            ->assertFormSet(['birth_city' => null])
+            ->assertFormFieldExists('birth_city', fn ($field) => array_key_exists('Campina Grande', $field->getOptions()) && ! array_key_exists('Mossoró', $field->getOptions()))
+            ->fillForm(['birth_city' => 'Campina Grande'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $member->refresh();
+        $this->assertSame(['PB', 'Campina Grande', 'RN', 'Natal'], [$member->birth_state, $member->birth_city, $member->state, $member->city]);
+    }
 }
