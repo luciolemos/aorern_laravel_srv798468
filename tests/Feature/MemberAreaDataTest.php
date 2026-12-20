@@ -34,7 +34,8 @@ class MemberAreaDataTest extends TestCase
             ->assertSee('17/05/1980')->assertSee('Campina Grande/PB')
             ->assertSee('cadastro@example.com')->assertSee('acesso@example.com')
             ->assertSee('MARIA DE TAL')->assertSee('JOSÉ DE TAL')
-            ->assertSee('Reserva não remunerada');
+            ->assertSee('Reserva não remunerada')
+            ->assertSeeInOrder(['Dados pessoais', 'Dados militares', 'Contato e endereço', 'Trocar senha', 'Entre associados']);
     }
 
     private function memberWithUser(): Member

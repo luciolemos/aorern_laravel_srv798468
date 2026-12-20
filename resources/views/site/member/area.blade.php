@@ -98,10 +98,6 @@
 
                 @include('site.member._card-box', ['class' => 'lg:hidden'])
 
-                @if ($community)
-                    @include('site.member._community')
-                @endif
-
                 <section class="card p-6 sm:p-8">
                     <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Contato e endereço</h2>
                     <form method="post" action="{{ route('member.update') }}" class="mt-5 grid gap-5 sm:grid-cols-3">
@@ -144,6 +140,11 @@
                     <div class="sm:col-span-3"><button class="btn-outline">Trocar senha</button></div>
                 </form>
             </section>
+
+            {{-- Por último: o que é dos outros associados (aniversariantes e turma) vem depois dos próprios dados. --}}
+            @if ($member && $community)
+                @include('site.member._community')
+            @endif
         </div>
 
         <aside class="space-y-6">
