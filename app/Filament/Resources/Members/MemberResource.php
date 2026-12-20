@@ -9,6 +9,7 @@ use App\Filament\Concerns\ManagersWrite;
 use App\Filament\Concerns\UploadsImages;
 use App\Models\Member;
 use App\Support\Address;
+use App\Support\Municipalities;
 use Filament\Schemas\Components\Utilities\Set;
 use App\Support\Cpf;
 use App\Support\Phone;
@@ -79,8 +80,11 @@ class MemberResource extends Resource
                                 })
                                 ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, $state) => $rule->where('cpf', Cpf::digits($state))),
                             DatePicker::make('birth_date')->label('Nascimento'),
-                            Select::make('birth_state')->label('UF de nascimento')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
-                            TextInput::make('birth_city')->label('Cidade de nascimento')->maxLength(120),
+                            Select::make('birth_state')->label('UF de nascimento')->options(array_combine(config('site.states'), config('site.states')))->searchable()
+                                ->live()->afterStateUpdated(fn (Set $set) => $set('birth_city', null)),
+                            Select::make('birth_city')->label('Cidade de nascimento')->searchable()
+                                ->options(fn (Get $get, ?string $state) => Municipalities::options($get('birth_state'), $state))
+                                ->disabled(fn (Get $get) => blank($get('birth_state')))->placeholder(fn (Get $get) => blank($get('birth_state')) ? 'Escolha a UF primeiro' : 'Selecione a cidade'),
                             TextInput::make('rg')->label('RG')->maxLength(40),
                             TextInput::make('cam')->label('CAM')->maxLength(40),
                             TextInput::make('email')->label('E-mail')->email()->maxLength(160),
@@ -109,8 +113,11 @@ class MemberResource extends Resource
                             TextInput::make('address_number')->label('Número')->maxLength(20)->columnSpan(2),
                             TextInput::make('address_complement')->label('Complemento')->maxLength(80)->columnSpan(2),
                             TextInput::make('district')->label('Bairro')->maxLength(100)->columnSpan(2),
-                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable()->columnSpan(2),
-                            TextInput::make('city')->label('Cidade')->maxLength(120)->columnSpan(4),
+                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable()->columnSpan(2)
+                                ->live()->afterStateUpdated(fn (Set $set) => $set('city', null)),
+                            Select::make('city')->label('Cidade')->searchable()->columnSpan(4)
+                                ->options(fn (Get $get, ?string $state) => Municipalities::options($get('state'), $state))
+                                ->disabled(fn (Get $get) => blank($get('state')))->placeholder(fn (Get $get) => blank($get('state')) ? 'Escolha a UF primeiro' : 'Selecione a cidade'),
                         ]),
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)
