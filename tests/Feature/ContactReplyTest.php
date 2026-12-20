@@ -46,7 +46,9 @@ class ContactReplyTest extends TestCase
             ->setActionData(['body' => "Olá, Fulano.\n\nBasta preencher o formulário de filiação."])
             ->callMountedAction()
             ->assertHasNoFormErrors()
-            ->assertNotified('Resposta enviada para fulano@example.com');
+            ->assertNotified('Resposta enviada para fulano@example.com')
+            // Enviada a resposta, fecham as duas janelas (a resposta e a mensagem).
+            ->assertSet('mountedActions', []);
 
         Mail::assertSent(ContactReply::class, function (ContactReply $mail) {
             $html = $mail->render();
@@ -79,9 +81,31 @@ class ContactReplyTest extends TestCase
             ->mountAction(TestAction::make('reply')->table($message))
             ->setActionData(['body' => 'Resposta qualquer'])
             ->callMountedAction()
-            ->assertNotified('A resposta não foi enviada');
+            ->assertNotified('A resposta não foi enviada')
+            // Com falha, a janela da resposta continua aberta, com o texto.
+            ->assertCount('mountedActions', 2);
 
         $this->assertNull($message->refresh()->replied_at);
         $this->assertFalse(AuditLog::where('action', 'contact_message.replied')->exists());
+    }
+
+    public function test_mensagem_aparece_como_conversa(): void
+    {
+        $this->actingAs($this->admin());
+        $message = $this->message();
+
+        Livewire::test(ManageContactMessages::class)
+            ->mountAction(TestAction::make('view')->table($message))
+            ->assertMountedActionModalSee('Mensagem recebida')
+            ->assertMountedActionModalSee('De Fulano de Tal')
+            ->assertMountedActionModalSee('Ainda sem resposta');
+
+        $message->update(['reply_body' => 'Obrigado pelo contato.', 'replied_at' => now()]);
+
+        Livewire::test(ManageContactMessages::class)
+            ->mountAction(TestAction::make('view')->table($message))
+            ->assertMountedActionModalSee('Resposta enviada')
+            ->assertMountedActionModalSee('Obrigado pelo contato.')
+            ->assertMountedActionModalDontSee('Ainda sem resposta');
     }
 }
