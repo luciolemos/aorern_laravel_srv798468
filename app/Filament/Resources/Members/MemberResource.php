@@ -166,6 +166,11 @@ class MemberResource extends Resource
                                     ? 'Sim, desde '.$record->share_with_members_at?->format('d/m/Y').' (aniversariantes e Minha turma).'
                                     : 'Não. Só o associado ativa, na área dele.')
                                 ->visibleOn('edit'),
+                            Placeholder::make('share_phone_with_members')->label('WhatsApp para os associados')
+                                ->content(fn (?Member $record) => $record?->share_phone_with_members
+                                    ? 'Sim, desde '.$record->share_phone_with_members_at?->format('d/m/Y').' (ícone do WhatsApp nas listas).'
+                                    : 'Não. Só o associado ativa, na área dele.')
+                                ->visibleOn('edit'),
                         ]),
                     Section::make('Observações internas')
                         ->schema([
