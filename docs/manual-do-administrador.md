@@ -117,15 +117,25 @@ Menu **Associados → Associados**.
 
 ### 5.1 Lista e busca
 
-Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Provisório, Efetivo, Honorário, Fundador, Benemérito, Veterano, Aluno), **situação** (Ativo, Licenciado, Desligado, Falecido) e **ano do NPOR**.
+Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Provisório, Efetivo, Honorário, Fundador, Benemérito, Veterano, Aluno), **situação** (Ativo, Licenciado, Desligado, Falecido), **carteirinha** (Válida, Vence em até 60 dias, Vencida, Revogada, Sem carteirinha) e **ano do NPOR**.
 
 > A lista abre mostrando **só os associados ativos**. Para ver licenciados, desligados ou falecidos, mude o filtro **Situação**.
 
-**Colunas.** A lista mostra foto, nome (com posto e nome de guerra), matrícula, ano do NPOR, **telefone**, **e-mail**, categoria, situação e acesso.
+**Colunas.** A lista mostra foto, nome (com posto e nome de guerra), matrícula, **contato**, categoria, situação, **carteirinha** e acesso.
 
-- Clique no **telefone** para abrir uma conversa no WhatsApp.
-- Clique no **e-mail** para escrever pelo seu programa de e-mail. O ícone ao lado copia o endereço.
-- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **CPF**, **Arma**, **Cidade**, **Adesão** e **Carteirinha até**. Esta última mostra a validade da carteirinha ativa e fica em vermelho quando vencida.
+- **Contato** junta o telefone e o e-mail. Clique no **telefone** para abrir uma conversa no WhatsApp, ou no **e-mail** para escrever pelo seu programa de e-mail. E-mail longo aparece cortado; o completo fica na ficha.
+- **Carteirinha** mostra a situação da última carteirinha emitida, com a data embaixo. Passe o mouse para ver o número.
+
+| Situação | Quando | Data embaixo |
+|---|---|---|
+| **Válida** (verde) | Ativa, com mais de 60 dias de validade ou sem validade | até quando vale |
+| **Vence em breve** (amarelo) | Ativa, vence em até 60 dias (o mesmo prazo do aviso na área do associado) | até quando vale |
+| **Vencida** (vermelho) | A validade já passou | quando venceu |
+| **Revogada** (vermelho) | A última carteirinha foi revogada e não há outra emitida depois | quando foi revogada |
+| **Sem carteirinha** (cinza) | Nenhuma emitida | — |
+
+- Emitir uma nova carteirinha revoga a anterior; a lista passa a mostrar a nova.
+- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **NPOR** (o ano já abre a matrícula, por isso vem desligada), **CPF**, **Arma**, **Cidade** e **Adesão**.
 
 > O **CPF aparece mascarado** na lista (\*\*\*.982.247-\*\*), porque a lista é uma tela de passar o olho e pode estar à vista de outras pessoas (LGPD, princípio da necessidade). O CPF completo fica na ficha do associado. A busca pelo CPF completo continua funcionando.
 
