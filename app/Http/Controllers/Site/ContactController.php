@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Mail\NewContactMessage;
 use App\Models\ContactMessage;
 use App\Support\PanelNotifier;
 use Illuminate\Http\RedirectResponse;
@@ -42,10 +43,7 @@ class ContactController extends Controller
         PanelNotifier::newContactMessage($message);
 
         try {
-            Mail::raw(
-                "Nova mensagem pelo site\n\nDe: {$message->name} <{$message->email}>\nTelefone: ".($message->phone ?: '—')."\nAssunto: {$message->subject}\n\n{$message->message}\n\nResponda pelo painel: ".url('/painel/mensagens'),
-                fn ($mail) => $mail->to(config('site.contact_email'))->replyTo($message->email, $message->name)->subject('Contato pelo site: '.$message->subject),
-            );
+            Mail::to(config('site.contact_email'))->send(new NewContactMessage($message));
         } catch (Throwable $e) {
             Log::warning('Contato: aviso por e-mail não enviado: '.$e->getMessage());
         }
