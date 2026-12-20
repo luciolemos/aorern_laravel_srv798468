@@ -229,7 +229,7 @@ O associado só altera, ele mesmo, o celular e o endereço (em **Contato e ender
 
 Os associados **ativos** veem, na área deles, duas listas:
 
-- **Aniversariantes do mês:** foto, posto e nome de guerra e o **dia e mês** do aniversário. O ano e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
+- **Aniversariantes do mês:** foto, posto e nome de guerra, ano do NPOR, número de aluno, arma e o **dia e mês** do aniversário. O ano de nascimento e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
 - **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
 
 **Só entra nas listas quem autorizou.** A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.

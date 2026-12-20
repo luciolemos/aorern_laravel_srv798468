@@ -44,7 +44,7 @@ class MemberAreaController extends Controller
     {
         return Member::query()->sharedWithMembers()
             ->whereNotNull('birth_date')->whereMonth('birth_date', now()->month)
-            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'birth_date', 'phone', 'share_with_members', 'share_phone_with_members'])
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'birth_date', 'npor_year', 'military_number', 'branch', 'phone', 'share_with_members', 'share_phone_with_members'])
             ->sortBy(fn (Member $m) => [$m->birth_date->day, $m->name])->values();
     }
 
