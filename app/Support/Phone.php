@@ -13,6 +13,24 @@ final class Phone
         return preg_replace('/\D/', '', (string) $value);
     }
 
+    /**
+     * Só DDD + número: tira o +55 e o 0 de longa distância que muita gente digita
+     * ("+55 84 99999-8888", "084 99999-8888" → "84999998888").
+     */
+    public static function national(?string $value): string
+    {
+        $d = self::digits($value);
+
+        if (strlen($d) >= 12 && str_starts_with($d, '55')) {
+            $d = substr($d, 2);
+        }
+        if (in_array(strlen($d), [11, 12], true) && str_starts_with($d, '0')) {
+            $d = substr($d, 1);
+        }
+
+        return $d;
+    }
+
     /** "84999998888" → "(84) 99999-8888"; "8433334444" → "(84) 3333-4444". */
     public static function format(?string $value): string
     {
