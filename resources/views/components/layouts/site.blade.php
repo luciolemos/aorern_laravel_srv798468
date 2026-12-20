@@ -165,12 +165,16 @@
     </header>
 
     <main id="conteudo" class="flex-1">
+        {{-- Aviso depois de enviar um formulário: flutua abaixo do menu, sem empurrar a página,
+             e some sozinho (resources/js/app.js, data-toast). --}}
         @if (session('status'))
-            <div class="container-site pt-6">
-                <div class="flex items-start gap-3 rounded-lg border border-olive-200 bg-olive-50 px-4 py-3 text-olive-900" role="status">
-                    @svg('heroicon-o-check-circle', 'mt-0.5 size-5 shrink-0 text-olive-600')
-                    <p>{{ session('status') }}</p>
-                </div>
+            <div data-toast role="status" aria-live="polite"
+                class="toast fixed inset-x-4 top-20 z-50 mx-auto flex max-w-md items-start gap-3 border-l-4 border-gold-500 bg-olive-950 px-4 py-3.5 text-sand-100 shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:left-auto sm:right-6 sm:mx-0">
+                @svg('heroicon-o-check-circle', 'mt-0.5 size-5 shrink-0 text-gold-400')
+                <p class="flex-1 text-sm leading-relaxed">{{ session('status') }}</p>
+                <button type="button" data-toast-close class="-m-1 shrink-0 cursor-pointer rounded-sm p-1 text-sand-400 transition hover:text-white" aria-label="Fechar aviso">
+                    @svg('heroicon-m-x-mark', 'size-4')
+                </button>
             </div>
         @endif
 

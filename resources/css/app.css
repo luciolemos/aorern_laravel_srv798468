@@ -300,3 +300,19 @@
     size: A4 landscape;
     margin: 10mm;
 }
+
+/* Aviso flutuante (session status): entra deslizando e sai esmaecendo. */
+.toast {
+    animation: toast-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transition: opacity 300ms ease, translate 300ms ease;
+}
+.toast.is-leaving {
+    opacity: 0;
+    translate: 0 -8px;
+}
+@keyframes toast-in {
+    from { opacity: 0; translate: 0 -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .toast { animation: none; transition: none; }
+}
