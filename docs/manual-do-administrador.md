@@ -145,7 +145,7 @@ Use **Novo associado** para incluir quem já era sócio antes do site, por exemp
 
 **Matrícula: nunca é digitada.** O sistema a gera do **ano do NPOR** e do **número de aluno** (ex.: 2010 e 10 → **2010-10**), e o formulário mostra a matrícula que vai sair enquanto você preenche. O número de aluno aceita só dígitos (até 3). Se a matrícula já existir, ganha um sufixo (2010-10/2).
 
-**Corrigir ano ou número depois do cadastro:** salve a correção e clique em **Refazer matrícula**, no alto da ficha. O botão só aparece quando a matrícula não bate com o ano e o número. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.5).
+**Corrigir ano ou número depois do cadastro:** corrija e salve. A matrícula é **refeita automaticamente** (ex.: ano 1987 corrigido para 2010 → 1987-09 vira **2010-09**) e um aviso mostra a troca. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.5). O botão **Refazer matrícula**, no alto da ficha, continua lá para algum cadastro antigo que ainda esteja com a matrícula desatualizada.
 
 > **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.4).
 

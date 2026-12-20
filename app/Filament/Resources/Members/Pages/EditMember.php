@@ -28,6 +28,30 @@ class EditMember extends EditRecord
         AuditLog::record('member.viewed', $this->getRecord());
     }
 
+    /**
+     * Ano do NPOR ou número de aluno corrigidos: a matrícula acompanha ao salvar (1987-09 → 2010-09).
+     * A carteirinha já emitida guarda a matrícula antiga, então o aviso lembra de emitir outra.
+     */
+    protected function afterSave(): void
+    {
+        /** @var Member $member */
+        $member = $this->getRecord();
+        if (! $member->registrationIsOutdated()) {
+            return;
+        }
+
+        $old = $member->registration;
+        $member->update(['registration' => Member::nextRegistration($member->npor_year, $member->military_number)]);
+        $this->refreshFormData(['registration']);
+
+        Notification::make()->warning()->persistent()
+            ->title("Matrícula atualizada: {$old} → {$member->registration}")
+            ->body($member->activeCard()->exists()
+                ? 'A carteirinha em vigor ainda mostra a matrícula antiga. Emita uma nova na aba Carteirinhas.'
+                : 'Ela acompanha o ano do NPOR e o número de aluno corrigidos.')
+            ->send();
+    }
+
     protected function getHeaderActions(): array
     {
         /** @var Member $member */
