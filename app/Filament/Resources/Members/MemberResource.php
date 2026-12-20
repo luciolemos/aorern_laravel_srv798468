@@ -77,14 +77,21 @@ class MemberResource extends Resource
                                 })
                                 ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, $state) => $rule->where('cpf', Cpf::digits($state))),
                             DatePicker::make('birth_date')->label('Nascimento'),
+                            Select::make('birth_state')->label('UF de nascimento')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
+                            TextInput::make('birth_city')->label('Cidade de nascimento')->maxLength(120),
                             TextInput::make('rg')->label('RG')->maxLength(40),
                             TextInput::make('cam')->label('CAM')->maxLength(40),
                             TextInput::make('email')->label('E-mail')->email()->maxLength(160),
                             TextInput::make('phone')->label('Telefone')->tel()->mask('(99) 99999-9999')->maxLength(20),
-                            TextInput::make('city')->label('Cidade')->maxLength(120),
-                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
                             TextInput::make('mother_name')->label('Nome da mãe')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             TextInput::make('father_name')->label('Nome do pai')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
+                        ]),
+                    Section::make('Endereço')
+                        ->description('Onde o associado mora hoje. Facultativo.')
+                        ->columns(2)
+                        ->schema([
+                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
+                            TextInput::make('city')->label('Cidade')->maxLength(120),
                         ]),
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)

@@ -37,10 +37,19 @@
                     <x-field name="rg" label="RG" required maxlength="40" />
                     <x-field name="cam" label="CAM (Certificado de Alistamento Militar)" required maxlength="40" />
                     <x-field name="phone" label="Celular (WhatsApp)" required data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="(84) 99999-9999" />
-                    <x-field name="state" label="UF" required :options="$states" value="RN" data-cities-source="f-city" :data-cities-url="route('membership.cities', '__UF__')" />
-                    <x-field name="city" label="Cidade" required :options="[]" :data-selected="old('city', 'Natal')" />
+                    <x-field name="birth_state" label="UF de nascimento" required :options="$states" value="RN" data-cities-source="f-birth_city" :data-cities-url="route('membership.cities', '__UF__')" />
+                    <x-field name="birth_city" label="Cidade de nascimento" required :options="[]" :data-selected="old('birth_city')" />
                     <x-field name="mother_name" label="Nome da mãe" data-uppercase autocapitalize="characters" maxlength="160" />
                     <x-field name="father_name" label="Nome do pai" data-uppercase autocapitalize="characters" maxlength="160" />
+                </div>
+            </fieldset>
+
+            <fieldset class="card p-6 sm:p-8">
+                <legend class="float-left mb-2 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Endereço</legend>
+                <p class="clear-both mb-6 text-sm text-stone-600">Onde você mora hoje. Facultativo.</p>
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <x-field name="state" label="UF" :options="$states" data-cities-source="f-city" :data-cities-url="route('membership.cities', '__UF__')" />
+                    <x-field name="city" label="Cidade" :options="[]" :data-selected="old('city')" />
                 </div>
             </fieldset>
 

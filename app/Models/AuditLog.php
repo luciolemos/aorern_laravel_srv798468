@@ -85,7 +85,7 @@ class AuditLog extends Model
         'name' => 'nome', 'title' => 'título', 'status' => 'situação', 'is_published' => 'publicado', 'is_active' => 'ativo',
         'role' => 'perfil', 'category' => 'categoria', 'registration' => 'matrícula', 'war_name' => 'nome de guerra',
         'cpf' => 'CPF', 'rg' => 'RG', 'cam' => 'CAM', 'birth_date' => 'nascimento', 'email' => 'e-mail', 'phone' => 'telefone',
-        'city' => 'cidade', 'state' => 'UF', 'mother_name' => 'nome da mãe', 'father_name' => 'nome do pai', 'photo' => 'foto',
+        'birth_city' => 'cidade de nascimento', 'birth_state' => 'UF de nascimento', 'city' => 'cidade', 'state' => 'UF', 'mother_name' => 'nome da mãe', 'father_name' => 'nome do pai', 'photo' => 'foto',
         'npor_year' => 'ano do NPOR', 'npor_class' => 'turma', 'military_number' => 'número de aluno', 'rank' => 'posto',
         'branch' => 'arma', 'military_situation' => 'situação militar', 'share_with_members' => 'visível para associados',
         'joined_on' => 'data de filiação', 'notes' => 'observações', 'admin_notes' => 'notas internas', 'documents' => 'documentos',
