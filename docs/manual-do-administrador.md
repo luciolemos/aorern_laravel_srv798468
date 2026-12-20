@@ -304,10 +304,11 @@ A **ficha do patrocinador** mostra o banner no alto (horizontal, 3:1), a logo, o
 Menu **Conteúdo do site → Mensagens**.
 
 - As mensagens **não lidas** aparecem em **negrito**. Ao abrir, passam a lidas.
+- A mensagem abre como uma conversa: em cima, **Mensagem recebida** (quem escreveu, quando, e-mail, telefone, assunto e texto); embaixo, **Resposta enviada** (quando, quem respondeu e o texto) ou **Ainda sem resposta**.
 - **Responder por e-mail** (no rodapé da mensagem aberta) abre um formulário com o assunto já preenchido ("Re: …") e um começo de texto com a sua assinatura. Escreva a resposta e clique em **Enviar resposta**.
   - A resposta sai pelo **e-mail do site** (o mesmo dos avisos de filiação), com a mensagem original citada embaixo. Uma cópia fica na pasta **Enviados** desse e-mail, e a pessoa responde direto para ele.
   - Funciona em qualquer computador ou celular: não precisa de programa de e-mail instalado.
-  - A mensagem passa a mostrar **Respondida** na lista; ao abri-la, aparecem a data, quem respondeu e o texto enviado. O envio também entra no **Histórico de atividades**.
+  - Enviada a resposta, as janelas fecham e você volta à lista, onde a mensagem passa a mostrar **Respondida**. Ao abri-la de novo, a resposta aparece embaixo da mensagem. O envio também entra no **Histórico de atividades**.
   - Se o servidor de e-mail recusar o envio, aparece um aviso e o formulário continua aberto com o seu texto: tente de novo em alguns minutos.
   - Para responder de novo, use **Responder de novo**: o painel guarda só a última resposta.
 - Os filtros **Lidas / Não lidas** e **Respondidas / Sem resposta** ajudam a organizar.
