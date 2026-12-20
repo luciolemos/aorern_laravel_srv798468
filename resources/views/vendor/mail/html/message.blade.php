@@ -1,4 +1,6 @@
-<x-mail::layout>
+{{-- preheader: o trecho que o Gmail e outros mostram ao lado do assunto, na lista. --}}
+@props(['preheader' => null])
+<x-mail::layout :preheader="$preheader">
 {{-- Header --}}
 <x-slot:header>
 <x-mail::header :url="config('app.url')">

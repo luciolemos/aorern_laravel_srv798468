@@ -1,6 +1,6 @@
 @php($m = $contactMessage)
 @php($phone = preg_replace('/\D/', '', (string) $m->phone))
-<x-mail::message>
+<x-mail::message :preheader="$m->name.' escreveu: '.$m->message">
 # Nova mensagem pelo site
 
 Recebida em {{ $m->created_at->format('d/m/Y \à\s H:i') }}, pelo formulário de contato.
