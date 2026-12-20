@@ -352,3 +352,19 @@ document.querySelectorAll('[data-toast]').forEach((toast) => {
     toast.addEventListener('mouseleave', () => { timer = setTimeout(close, 3000); });
     toast.querySelector('[data-toast-close]')?.addEventListener('click', close);
 });
+
+// Área do associado: CPF, RG e CAM aparecem mascarados; o botão alterna entre mostrar e ocultar.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sensitive-toggle]');
+    if (!button) {
+        return;
+    }
+    const show = button.getAttribute('aria-pressed') !== 'true';
+    button.closest('[data-sensitive-group]')?.querySelectorAll('[data-sensitive]').forEach((value) => {
+        value.textContent = show ? value.dataset.full : value.dataset.masked;
+    });
+    button.setAttribute('aria-pressed', String(show));
+    button.querySelector('[data-label]').textContent = show ? 'Ocultar documentos' : 'Mostrar documentos';
+    button.querySelector('[data-icon-show]')?.classList.toggle('hidden', show);
+    button.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
+});
