@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Members;
 
+use App\Enums\DigitalCardStatus;
 use App\Enums\MemberCategory;
 use App\Enums\MemberStatus;
 use App\Filament\Concerns\ManagersWrite;
@@ -24,8 +25,10 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rules\Unique;
 use UnitEnum;
 
@@ -143,23 +146,25 @@ class MemberResource extends Resource
     {
         return $table
             ->defaultSort('name')
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['latestCard', 'user']))
             ->columns([
                 ImageColumn::make('photo')->label('')->disk('site')->circular()->imageSize(40),
                 TextColumn::make('name')->label('Nome')->searchable(['name', 'war_name', 'cpf', 'email'])->sortable()->weight('medium')
                     ->description(fn (Member $record) => trim("{$record->rank} {$record->war_name}")),
                 TextColumn::make('registration')->label('Matrícula')->searchable()->sortable()->copyable(),
-                TextColumn::make('npor_year')->label('NPOR')->sortable(),
-                // Contato: telefone abre o WhatsApp; e-mail abre o programa de e-mail.
-                TextColumn::make('phone')->label('Telefone')
-                    ->formatStateUsing(fn (?string $state) => Phone::format($state))
-                    ->url(fn (Member $record) => Phone::whatsappUrl($record->phone), shouldOpenInNewTab: true)
-                    ->icon(Heroicon::OutlinedChatBubbleLeftEllipsis)->iconColor('success')
-                    ->tooltip('Conversar no WhatsApp')->placeholder('—')->toggleable(),
-                TextColumn::make('email')->label('E-mail')
-                    ->url(fn (Member $record) => $record->email ? 'mailto:'.$record->email : null)
-                    ->icon(Heroicon::OutlinedEnvelope)->placeholder('—')->copyable()->toggleable(),
+                // O ano do NPOR já abre a matrícula (2010-10): a coluna fica opcional, e o filtro continua.
+                TextColumn::make('npor_year')->label('NPOR')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                // Contato: telefone (abre o WhatsApp) e e-mail juntos, para sobrar espaço na lista.
+                ViewColumn::make('contact')->label('Contato')->view('filament.columns.member-contact')->toggleable(),
                 TextColumn::make('category')->label('Categoria')->badge(),
                 TextColumn::make('status')->label('Situação')->badge(),
+                // Situação da última carteirinha emitida: válida, a vencer (60 dias, o mesmo aviso da área do associado), vencida ou revogada.
+                TextColumn::make('card_status')->label('Carteirinha')->badge()
+                    ->state(fn (Member $record) => static::cardSummary($record)['label'])
+                    ->color(fn (Member $record) => static::cardSummary($record)['color'])
+                    ->description(fn (Member $record) => static::cardSummary($record)['detail'])
+                    ->tooltip(fn (Member $record) => $record->latestCard ? 'Carteirinha '.$record->latestCard->code : null)
+                    ->toggleable(),
                 TextColumn::make('user.role')->label('Acesso')->badge()->placeholder('Sem conta')->toggleable(),
                 // Opcionais (ícone de colunas). CPF mascarado na lista (LGPD): o completo fica na ficha;
                 // a busca por CPF completo continua funcionando.
@@ -168,19 +173,72 @@ class MemberResource extends Resource
                 TextColumn::make('branch')->label('Arma')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('city')->label('Cidade')->formatStateUsing(fn ($state, Member $record) => $record->location())->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('joined_on')->label('Adesão')->date('d/m/Y')->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('activeCard.valid_until')->label('Carteirinha até')->date('d/m/Y')->placeholder('Sem carteirinha')
-                    ->color(fn (Member $record) => $record->activeCard?->valid_until?->endOfDay()->isPast() ? 'danger' : null)
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('category')->label('Categoria')->options(MemberCategory::class),
                 SelectFilter::make('status')->label('Situação')->options(MemberStatus::class)->default(MemberStatus::Ativo->value),
+                SelectFilter::make('card')->label('Carteirinha')
+                    ->options([
+                        'valid' => 'Válida',
+                        'expiring' => 'Vence em até 60 dias',
+                        'expired' => 'Vencida',
+                        'revoked' => 'Revogada (sem outra válida)',
+                        'none' => 'Sem carteirinha',
+                    ])
+                    ->query(fn (Builder $query, array $data) => static::filterByCard($query, $data['value'] ?? null)),
                 SelectFilter::make('npor_year')->label('Ano do NPOR')
                     ->options(fn () => Member::query()->whereNotNull('npor_year')->distinct()->orderByDesc('npor_year')->pluck('npor_year', 'npor_year')->all()),
             ])
             ->recordActions([
                 EditAction::make(),
             ]);
+    }
+
+    /**
+     * Resumo da última carteirinha para a lista: rótulo, cor e data (o número fica na dica).
+     *
+     * @return array{label: string, color: string, detail: ?string}
+     */
+    public static function cardSummary(Member $member): array
+    {
+        $card = $member->latestCard;
+
+        if (! $card) {
+            return ['label' => 'Sem carteirinha', 'color' => 'gray', 'detail' => null];
+        }
+
+        if ($card->status === DigitalCardStatus::Revogada) {
+            return ['label' => 'Revogada', 'color' => 'danger', 'detail' => $card->revoked_at ? 'em '.$card->revoked_at->format('d/m/Y') : null];
+        }
+
+        $until = $card->valid_until;
+
+        if ($card->effectiveStatus() === DigitalCardStatus::Expirada) {
+            return ['label' => 'Vencida', 'color' => 'danger', 'detail' => $until ? 'em '.$until->format('d/m/Y') : null];
+        }
+
+        if ($until && today()->diffInDays($until, false) <= 60) {
+            return ['label' => 'Vence em breve', 'color' => 'warning', 'detail' => 'até '.$until->format('d/m/Y')];
+        }
+
+        return ['label' => 'Válida', 'color' => 'success', 'detail' => $until ? 'até '.$until->format('d/m/Y') : 'sem validade'];
+    }
+
+    /** Filtro "Carteirinha": olha a carteirinha ativa e, para revogada, a falta de outra ativa. */
+    protected static function filterByCard(Builder $query, ?string $value): Builder
+    {
+        $active = fn ($q) => $q->where('status', DigitalCardStatus::Ativa);
+        $limit = today()->addDays(60)->toDateString();
+        $today = today()->toDateString();
+
+        return match ($value) {
+            'valid' => $query->whereHas('digitalCards', fn ($q) => $active($q)->where(fn ($q) => $q->whereNull('valid_until')->orWhere('valid_until', '>', $limit))),
+            'expiring' => $query->whereHas('digitalCards', fn ($q) => $active($q)->whereBetween('valid_until', [$today, $limit])),
+            'expired' => $query->whereHas('digitalCards', fn ($q) => $q->where(fn ($q) => $active($q)->where('valid_until', '<', $today))->orWhere('status', DigitalCardStatus::Expirada)),
+            'revoked' => $query->whereHas('digitalCards', fn ($q) => $q->where('status', DigitalCardStatus::Revogada))->whereDoesntHave('digitalCards', $active),
+            'none' => $query->whereDoesntHave('digitalCards'),
+            default => $query,
+        };
     }
 
     public static function getRelations(): array
