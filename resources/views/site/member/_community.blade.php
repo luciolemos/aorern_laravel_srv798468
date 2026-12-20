@@ -21,7 +21,11 @@
                         @php($today = $b->isBirthday())
                         <li @class(['flex items-center gap-3 py-2.5', '-mx-2 rounded-lg bg-gold-300/15 px-2' => $today])>
                             <x-member-avatar :member="$b" />
-                            <span class="min-w-0 flex-1 truncate font-semibold text-stone-800">{{ $b->displayName() }}@if ($b->id === $member->id) <span class="font-normal text-stone-500">(você)</span>@endif</span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block truncate font-semibold text-stone-800">{{ $b->displayName() }}@if ($b->id === $member->id) <span class="font-normal text-stone-500">(você)</span>@endif</span>
+                                @php($details = collect([$b->npor_year ? 'NPOR '.$b->npor_year : null, $b->military_number ? 'Nº '.$b->military_number : null, $b->branch])->filter())
+                                @if ($details->isNotEmpty())<span class="block truncate text-xs text-stone-500">{{ $details->implode(' · ') }}</span>@endif
+                            </span>
                             @if ($today)
                                 <span class="rounded bg-gold-500 px-2 py-0.5 font-mono text-xs font-bold tracking-widest text-olive-950">HOJE</span>
                             @endif
@@ -71,11 +75,11 @@
         @csrf @method('put')
         @if ($member->share_with_members)
             <input type="hidden" name="share_with_members" value="0">
-            <p class="flex-1 text-stone-600">Você aparece para os outros associados{{ $since ? ' desde '.$since : '' }}: foto, posto e nome de guerra, arma, número de aluno e o dia e mês do aniversário (nunca o ano).</p>
+            <p class="flex-1 text-stone-600">Você aparece para os outros associados{{ $since ? ' desde '.$since : '' }}: foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do aniversário (nunca o ano).</p>
             <button class="btn-outline mt-3 shrink-0 sm:mt-0">Deixar de aparecer</button>
         @else
             <input type="hidden" name="share_with_members" value="1">
-            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, número de aluno e o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
+            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
             <button class="btn-primary mt-3 shrink-0 sm:mt-0">Aparecer para os associados</button>
         @endif
     </form>

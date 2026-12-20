@@ -49,6 +49,7 @@ class MemberCommunityTest extends TestCase
             ->assertSee('Aniversariantes de março')
             ->assertSeeInOrder(['OUTRATURMA', '05/03', 'SOUZA', '23/03'])
             ->assertSee('Nº 7')->assertSee('Artilharia')
+            ->assertSee('NPOR 2010 · Nº 7 · Artilharia')
             ->assertDontSee('OCULTO')->assertDontSee('DESLIGADO')
             ->assertDontSee('1988')
             ->assertSee('Você não aparece nestas listas');
