@@ -164,3 +164,8 @@ p.sub { font-size: 12px; }
 .panel-item p:last-of-type { margin-bottom: 0; padding-bottom: 0; }
 
 .break-all { word-break: break-all; }
+
+/* Ficha de dados (aviso de nova mensagem de contato). */
+.details { margin: 0 0 8px; border-top: 1px solid #e2dac2; }
+.details th { width: 96px; padding: 10px 12px 10px 0; border-bottom: 1px solid #e2dac2; color: #6b6656; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; vertical-align: top; }
+.details td { padding: 10px 0; border-bottom: 1px solid #e2dac2; color: #3d3a30; font-size: 15px; line-height: 1.45; vertical-align: top; overflow-wrap: anywhere; }
