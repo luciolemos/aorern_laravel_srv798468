@@ -43,4 +43,16 @@ class ContactNotificationMailTest extends TestCase
         $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
         $this->assertStringNotContainsString('<b>Exemplo</b>', $html);
     }
+
+    public function test_telefone_com_55_na_frente_e_gravado_so_com_ddd_e_numero(): void
+    {
+        Mail::fake();
+
+        $this->post(route('contact.store'), [
+            'name' => 'Maria Exemplo', 'email' => 'maria@example.com', 'phone' => '+55 84 90000-1234',
+            'subject' => 'Filiação', 'message' => 'Gostaria de saber como me filiar.', 'consent' => '1',
+        ])->assertRedirect();
+
+        $this->assertSame('(84) 90000-1234', ContactMessage::sole()->phone);
+    }
 }

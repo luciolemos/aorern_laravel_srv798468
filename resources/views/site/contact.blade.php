@@ -17,7 +17,7 @@
             </div>
             <div>
                 <label class="form-label" for="phone">Telefone <span class="font-normal text-stone-400">(opcional)</span></label>
-                <input class="form-input" id="phone" name="phone" value="{{ old('phone') }}" data-mask="phone" inputmode="tel" autocomplete="tel">
+                <input class="form-input" id="phone" name="phone" value="{{ old('phone') }}" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="(84) 99999-9999">
             </div>
             <div>
                 <label class="form-label" for="subject">Assunto</label>

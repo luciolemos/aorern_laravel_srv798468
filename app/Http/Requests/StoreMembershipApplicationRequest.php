@@ -6,6 +6,7 @@ use App\Models\Member;
 use App\Models\MembershipApplication;
 use App\Models\User;
 use App\Support\Cpf;
+use App\Support\Phone;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ class StoreMembershipApplicationRequest extends FormRequest
     {
         $this->merge([
             'cpf' => Cpf::digits($this->input('cpf')),
-            'phone' => preg_replace('/\D/', '', (string) $this->input('phone')),
+            'phone' => Phone::national($this->input('phone')),
             'email' => mb_strtolower(trim((string) $this->input('email'))),
         ]);
     }
