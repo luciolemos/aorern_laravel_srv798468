@@ -1,5 +1,5 @@
 @php($m = $contactMessage)
-<x-mail::message>
+<x-mail::message :preheader="$body">
 {!! nl2br(e($body)) !!}
 
 <x-mail::panel>
