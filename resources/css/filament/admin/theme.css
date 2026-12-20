@@ -521,3 +521,48 @@
     text-overflow: ellipsis;
     max-width: 100%;
 }
+
+/* Os avisos aparecem abaixo da barra superior (64px), com folga, como no site, sem cobrir a marca e o menu do usuário. */
+.fi-no.fi-vertical-align-start {
+    top: 4.75rem;
+}
+
+/* ---------- Avisos flutuantes: o mesmo do site (resources/css/app.css, .toast) ----------
+   Fundo oliva escuro, barra dourada à esquerda e texto claro, em vez do cartão branco do Filament.
+   Erro e alerta trocam só a cor da barra e do ícone. Os avisos do sino (fi-inline) ficam como estão. */
+.fi-no .fi-no-notification:not(.fi-inline),
+.fi-no .fi-no-notification.fi-color:not(.fi-inline) {
+    background-color: #14180c;
+    border-left: 4px solid #c9a227;
+    border-radius: 0;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    --tw-ring-color: rgb(255 255 255 / 0.1);
+}
+.fi-no .fi-no-notification:not(.fi-inline) .fi-no-notification-title {
+    color: #f4efe0;
+    font-weight: 400;
+}
+.fi-no .fi-no-notification:not(.fi-inline) .fi-no-notification-body {
+    color: #cfc29c;
+}
+.fi-no .fi-no-notification:not(.fi-inline) .fi-no-notification-icon {
+    color: #dfbd4f;
+}
+.fi-no .fi-no-notification:not(.fi-inline) .fi-no-notification-close-btn {
+    color: #a89c78;
+}
+.fi-no .fi-no-notification:not(.fi-inline) .fi-no-notification-close-btn:hover {
+    color: #ffffff;
+}
+.fi-no .fi-no-notification.fi-status-danger:not(.fi-inline) {
+    border-left-color: #dc2626;
+}
+.fi-no .fi-no-notification.fi-status-danger:not(.fi-inline) .fi-no-notification-icon {
+    color: #f87171;
+}
+.fi-no .fi-no-notification.fi-status-warning:not(.fi-inline) {
+    border-left-color: #f59e0b;
+}
+.fi-no .fi-no-notification.fi-status-warning:not(.fi-inline) .fi-no-notification-icon {
+    color: #fbbf24;
+}
