@@ -151,6 +151,8 @@ Use **Novo associado** para incluir quem já era sócio antes do site, por exemp
 
 A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
 
+> **Naturalidade e endereço são coisas diferentes.** Em **Dados pessoais** ficam a **UF e a cidade de nascimento** (naturalidade). Na seção **Endereço** ficam a UF e a cidade onde o associado **mora hoje**, que são facultativas e que ele mesmo pode atualizar na área do associado. No formulário de filiação do site, a naturalidade é obrigatória e o endereço é facultativo. Os cadastros feitos antes dessa separação têm a naturalidade em branco: preencha quando o associado informar.
+
 > **Nomes em maiúsculas.** Nome completo, nome da mãe, nome do pai e nome de guerra são gravados sempre em MAIÚSCULAS, como nos documentos militares, mesmo que sejam digitados em minúsculas. Abreviações ficam como digitadas: "L. Lemos" vira **L. LEMOS**. O mesmo vale para o formulário de filiação do site.
 
 ### 5.3 Mudar a categoria
@@ -217,11 +219,11 @@ Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias o
 Na área do associado, o próprio associado confere o cadastro completo, em três partes:
 
 - **Topo:** nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
-- **Dados pessoais:** CPF, RG e CAM (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
+- **Dados pessoais:** CPF, RG e CAM (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
-O associado só altera, ele mesmo, celular, cidade e UF (em **Meus contatos**) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
+O associado só altera, ele mesmo, celular, cidade e UF onde mora (em **Meus contatos**) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 
 #### Aniversariantes e Minha turma
 

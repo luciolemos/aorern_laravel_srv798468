@@ -42,6 +42,8 @@ class MembershipFlowTest extends TestCase
             'rg' => '001234567',
             'cam' => 'CAM-998877',
             'birth_date' => '1990-05-10',
+            'birth_state' => 'RN',
+            'birth_city' => 'Mossoró',
             'phone' => '(84) 99999-1234',
             'state' => 'RN',
             'city' => 'Natal',
@@ -61,6 +63,19 @@ class MembershipFlowTest extends TestCase
     {
         $this->post(route('membership.store'), $this->payload(['military_number' => '7º']))
             ->assertSessionHasErrors(['military_number' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).']);
+    }
+
+    public function test_naturalidade_e_obrigatoria_e_endereco_e_facultativo(): void
+    {
+        $this->post(route('membership.store'), $this->payload(['birth_state' => null, 'birth_city' => null]))
+            ->assertSessionHasErrors(['birth_state', 'birth_city']);
+
+        $this->post(route('membership.store'), $this->payload(['state' => null, 'city' => null]))
+            ->assertSessionHasNoErrors()->assertRedirect(route('membership.status'));
+
+        $application = MembershipApplication::sole();
+        $this->assertSame(['RN', 'Mossoró'], [$application->birth_state, $application->birth_city]);
+        $this->assertNull($application->city);
     }
 
     public function test_application_requires_npor_16bi_declaration(): void
@@ -109,6 +124,7 @@ class MembershipFlowTest extends TestCase
         $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, 'Bem-vindo!', $admin);
 
         $this->assertSame('2010-07', $member->registration);
+        $this->assertSame(['RN', 'Mossoró', 'Natal'], [$member->birth_state, $member->birth_city, $member->city]);
         $this->assertSame(MemberCategory::Efetivo, $member->category);
         $this->assertSame(UserRole::Associado, $member->user->role);
         $this->assertSame(ApplicationStatus::Aprovada, $application->fresh()->status);

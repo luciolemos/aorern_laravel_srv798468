@@ -103,8 +103,8 @@ class MemberAreaController extends Controller
 
         $data = $request->validate([
             'phone' => ['required', 'string', 'max:20'],
-            'city' => ['required', 'string', 'max:120'],
-            'state' => ['required', 'in:'.implode(',', config('site.states'))],
+            'city' => ['nullable', 'string', 'max:120'],
+            'state' => ['nullable', 'in:'.implode(',', config('site.states')), 'required_with:city'],
         ], [], ['phone' => 'telefone', 'city' => 'cidade', 'state' => 'UF']);
 
         $member->update(['phone' => Phone::national($data['phone'])] + $data);

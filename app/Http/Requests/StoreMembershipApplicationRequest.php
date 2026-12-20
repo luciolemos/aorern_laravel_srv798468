@@ -49,8 +49,11 @@ class StoreMembershipApplicationRequest extends FormRequest
             'cam' => ['required', 'string', 'max:40'],
             'birth_date' => ['required', 'date', 'before:-17 years', 'after:1900-01-01'],
             'phone' => ['required', 'digits_between:10,11'],
-            'state' => ['required', Rule::in(config('site.states'))],
-            'city' => ['required', 'string', 'max:120'],
+            'birth_state' => ['required', Rule::in(config('site.states'))],
+            'birth_city' => ['required', 'string', 'max:120'],
+            // Endereço: facultativo.
+            'state' => ['nullable', Rule::in(config('site.states')), 'required_with:city'],
+            'city' => ['nullable', 'string', 'max:120'],
             'mother_name' => ['nullable', 'string', 'max:160'],
             'father_name' => ['nullable', 'string', 'max:160'],
             'npor_year' => ['required', 'integer', 'between:1940,'.date('Y')],
@@ -75,7 +78,7 @@ class StoreMembershipApplicationRequest extends FormRequest
     {
         return [
             'name' => 'nome completo', 'password' => 'senha', 'rg' => 'RG', 'cam' => 'CAM',
-            'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'state' => 'UF', 'city' => 'cidade',
+            'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'birth_state' => 'UF de nascimento', 'birth_city' => 'cidade de nascimento', 'state' => 'UF', 'city' => 'cidade',
             'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
             'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
             'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão', 'npor_16bi' => 'declaração de formação no NPOR do 16º BI Mtz',

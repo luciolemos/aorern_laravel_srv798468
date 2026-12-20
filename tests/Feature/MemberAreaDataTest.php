@@ -19,7 +19,7 @@ class MemberAreaDataTest extends TestCase
         Member::create([
             'user_id' => $user->id, 'registration' => '2010-007', 'name' => 'Fulano de Tal',
             'cpf' => '52998224725', 'rg' => '1234567', 'cam' => '9876543',
-            'birth_date' => '1980-05-17', 'email' => 'cadastro@example.com',
+            'birth_date' => '1980-05-17', 'birth_state' => 'PB', 'birth_city' => 'Campina Grande', 'email' => 'cadastro@example.com',
             'mother_name' => 'Maria de Tal', 'father_name' => 'José de Tal',
             'rank' => 'Asp Of', 'war_name' => 'TAL', 'branch' => 'Infantaria',
             'npor_year' => '2010', 'military_number' => '7', 'military_situation' => 'Reserva não remunerada',
@@ -31,7 +31,7 @@ class MemberAreaDataTest extends TestCase
             ->assertSee('***.982.247-**')
             ->assertSee('data-full="529.982.247-25"', false)
             ->assertSee('•••••67')
-            ->assertSee('17/05/1980')
+            ->assertSee('17/05/1980')->assertSee('Campina Grande/PB')
             ->assertSee('cadastro@example.com')->assertSee('acesso@example.com')
             ->assertSee('MARIA DE TAL')->assertSee('JOSÉ DE TAL')
             ->assertSee('Reserva não remunerada');

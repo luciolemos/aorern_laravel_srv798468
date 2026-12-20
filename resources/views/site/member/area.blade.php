@@ -64,6 +64,7 @@
                                 </div>
                             @endforeach
                             <div><dt class="text-stone-500">Data de nascimento</dt><dd class="font-semibold">{{ $member->birth_date?->format('d/m/Y') ?? '—' }}</dd></div>
+                            <div><dt class="text-stone-500">Naturalidade</dt><dd class="font-semibold">{{ collect([$member->birth_city, $member->birth_state])->filter()->implode('/') ?: '—' }}</dd></div>
                             <div class="sm:col-span-2"><dt class="text-stone-500">E-mail do cadastro</dt><dd class="font-semibold break-all">{{ $member->email ?: '—' }}</dd></div>
                             @if ($user->email && $user->email !== $member->email)
                                 <div class="sm:col-span-2 lg:col-span-3"><dt class="text-stone-500">E-mail de acesso ao site</dt><dd class="font-semibold break-all">{{ $user->email }}</dd></div>
@@ -92,7 +93,7 @@
                             <div><dt class="text-stone-500">Situação militar</dt><dd class="font-semibold">{{ $member->military_situation ?: '—' }}</dd></div>
                         </dl>
                     </div>
-                    <p class="mt-6 text-xs text-stone-500">Para corrigir nome, documentos, nascimento, filiação, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
+                    <p class="mt-6 text-xs text-stone-500">Para corrigir nome, documentos, nascimento, naturalidade, filiação, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
                 </section>
 
                 @include('site.member._card-box', ['class' => 'lg:hidden'])
@@ -106,8 +107,8 @@
                     <form method="post" action="{{ route('member.update') }}" class="mt-5 grid gap-5 sm:grid-cols-3">
                         @csrf @method('put')
                         <x-field name="phone" label="Celular" required data-mask="phone" :value="$member->phone" />
-                        <x-field name="city" label="Cidade" required :value="$member->city" />
-                        <x-field name="state" label="UF" required :options="array_combine(config('site.states'), config('site.states'))" :value="$member->state" />
+                        <x-field name="city" label="Cidade onde mora" :value="$member->city" />
+                        <x-field name="state" label="UF" :options="array_combine(config('site.states'), config('site.states'))" :value="$member->state" />
                         <div class="sm:col-span-3"><button class="btn-primary">Salvar</button></div>
                     </form>
                 </section>

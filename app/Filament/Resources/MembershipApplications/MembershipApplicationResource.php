@@ -95,7 +95,10 @@ class MembershipApplicationResource extends Resource
                             TextEntry::make('cam')->label('CAM'),
                             TextEntry::make('email')->label('E-mail')->copyable(),
                             TextEntry::make('phone')->label('Telefone')->copyable(),
-                            TextEntry::make('city')->label('Cidade')->formatStateUsing(fn ($state, MembershipApplication $record) => "{$state}/{$record->state}"),
+                            TextEntry::make('birth_city')->label('Naturalidade')->placeholder('—')
+                                ->formatStateUsing(fn ($state, MembershipApplication $record) => collect([$state, $record->birth_state])->filter()->implode('/')),
+                            TextEntry::make('city')->label('Endereço (cidade/UF)')->placeholder('Não informado')
+                                ->formatStateUsing(fn ($state, MembershipApplication $record) => collect([$state, $record->state])->filter()->implode('/')),
                             TextEntry::make('mother_name')->label('Mãe')->placeholder('—'),
                             TextEntry::make('father_name')->label('Pai')->placeholder('—'),
                         ]),
@@ -161,7 +164,7 @@ class MembershipApplicationResource extends Resource
                     ->description(fn (MembershipApplication $record) => trim("{$record->rank} {$record->war_name}")),
                 TextColumn::make('cpf')->label('CPF')->formatStateUsing(fn ($state) => Cpf::format($state))->searchable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('npor_year')->label('NPOR')->sortable(),
-                TextColumn::make('city')->label('Cidade')->formatStateUsing(fn ($state, MembershipApplication $record) => "{$state}/{$record->state}")->toggleable(),
+                TextColumn::make('city')->label('Cidade')->formatStateUsing(fn ($state, MembershipApplication $record) => collect([$state, $record->state])->filter()->implode('/'))->placeholder('—')->toggleable(),
                 TextColumn::make('status')->label('Situação')->badge(),
                 TextColumn::make('created_at')->label('Enviado em')->dateTime('d/m/Y H:i')->sortable(),
             ])
