@@ -58,7 +58,7 @@ p.sub { font-size: 12px; }
     margin: 0; padding: 0; width: 100%;
 }
 
-/* Cabeçalho: faixa verde de campanha, filete dourado e a marca horizontal completa à direita */
+/* Cabeçalho: faixa verde de campanha, filete dourado e a marca horizontal completa à esquerda, alinhada ao cartão */
 .header {
     background-color: #262e17;
     border-bottom: 3px solid #c9a227;
