@@ -166,9 +166,10 @@ class SiteAssistant
             '- A conta só é ativada se a filiação for aprovada. Se a secretaria pedir complementação, o candidato a envia pela página de acompanhamento.',
             '- Quem pediu filiação pelo site não precisa pedir acesso: aprovado o pedido, entra na área do associado com o e-mail e a senha que escolheu no formulário.',
             '- Quem foi cadastrado direto pela secretaria (sócios honorários, convidados, associados antigos) não tem conta automática: a secretaria cria o acesso e passa uma senha provisória, que o associado troca na área do associado. Quem está nesse caso e quer entrar deve falar com a secretaria.',
+            '- Dado do cadastro errado (nome, CPF, RG, CAM, nascimento, filiação, dados militares, foto): só a secretaria corrige; peça pelo contato ('.route('contact').').',
             '- Esqueceu a senha da área do associado: fale com a secretaria pelo contato ('.route('contact').').',
             '- Acompanhar o pedido (com e-mail e CPF, sem precisar de conta): '.route('membership.status'),
-            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado atualiza os dados, troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado).',
+            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado confere o próprio cadastro (dados pessoais, com CPF, RG e CAM mascarados e um botão para mostrar, e dados militares), atualiza celular, cidade e UF, troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado).',
             '- A carteirinha digital pode ser validada por qualquer pessoa pelo QR code, que mostra só nome, matrícula, categoria e validade.',
         ]);
     }
