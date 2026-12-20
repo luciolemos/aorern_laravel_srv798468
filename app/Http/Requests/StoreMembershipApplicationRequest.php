@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Member;
 use App\Models\MembershipApplication;
 use App\Models\User;
+use App\Support\Address;
 use App\Support\Cpf;
 use App\Support\Phone;
 use Closure;
@@ -21,6 +22,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'cpf' => Cpf::digits($this->input('cpf')),
             'phone' => Phone::national($this->input('phone')),
             'email' => mb_strtolower(trim((string) $this->input('email'))),
+            'postal_code' => Address::cepDigits($this->input('postal_code')),
         ]);
     }
 
@@ -52,6 +54,11 @@ class StoreMembershipApplicationRequest extends FormRequest
             'birth_state' => ['required', Rule::in(config('site.states'))],
             'birth_city' => ['required', 'string', 'max:120'],
             // Endereço: facultativo.
+            'postal_code' => ['nullable', 'digits:8'],
+            'street' => ['nullable', 'string', 'max:160'],
+            'address_number' => ['nullable', 'string', 'max:20'],
+            'address_complement' => ['nullable', 'string', 'max:80'],
+            'district' => ['nullable', 'string', 'max:100'],
             'state' => ['nullable', Rule::in(config('site.states')), 'required_with:city'],
             'city' => ['nullable', 'string', 'max:120'],
             'mother_name' => ['nullable', 'string', 'max:160'],
@@ -78,7 +85,7 @@ class StoreMembershipApplicationRequest extends FormRequest
     {
         return [
             'name' => 'nome completo', 'password' => 'senha', 'rg' => 'RG', 'cam' => 'CAM',
-            'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'birth_state' => 'UF de nascimento', 'birth_city' => 'cidade de nascimento', 'state' => 'UF', 'city' => 'cidade',
+            'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'birth_state' => 'UF de nascimento', 'birth_city' => 'cidade de nascimento', 'state' => 'UF', 'city' => 'cidade', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número', 'address_complement' => 'complemento', 'district' => 'bairro',
             'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
             'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
             'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão', 'npor_16bi' => 'declaração de formação no NPOR do 16º BI Mtz',

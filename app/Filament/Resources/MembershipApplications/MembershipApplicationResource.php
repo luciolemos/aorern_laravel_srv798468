@@ -7,6 +7,7 @@ use App\Filament\Concerns\ManagersWrite;
 use App\Filament\Resources\MembershipApplications\Actions\ReviewApplicationActions;
 use App\Filament\Resources\Members\MemberResource;
 use App\Models\MembershipApplication;
+use App\Support\Address;
 use App\Support\Cpf;
 use BackedEnum;
 use Filament\Actions\ActionGroup;
@@ -97,8 +98,8 @@ class MembershipApplicationResource extends Resource
                             TextEntry::make('phone')->label('Telefone')->copyable(),
                             TextEntry::make('birth_city')->label('Naturalidade')->placeholder('—')
                                 ->formatStateUsing(fn ($state, MembershipApplication $record) => collect([$state, $record->birth_state])->filter()->implode('/')),
-                            TextEntry::make('city')->label('Endereço (cidade/UF)')->placeholder('Não informado')
-                                ->formatStateUsing(fn ($state, MembershipApplication $record) => collect([$state, $record->state])->filter()->implode('/')),
+                            TextEntry::make('address')->label('Endereço')->placeholder('Não informado')->columnSpanFull()
+                                ->state(fn (MembershipApplication $record) => Address::line($record)),
                             TextEntry::make('mother_name')->label('Mãe')->placeholder('—'),
                             TextEntry::make('father_name')->label('Pai')->placeholder('—'),
                         ]),

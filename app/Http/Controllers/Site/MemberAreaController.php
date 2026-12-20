@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Enums\MemberStatus;
 use App\Models\Member;
 use App\Models\User;
+use App\Support\Address;
 use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -101,15 +102,22 @@ class MemberAreaController extends Controller
         $member = $request->user()->member;
         abort_unless($member, 404);
 
+        $request->merge(['postal_code' => Address::cepDigits($request->input('postal_code'))]);
+
         $data = $request->validate([
             'phone' => ['required', 'string', 'max:20'],
+            'postal_code' => ['nullable', 'digits:8'],
+            'street' => ['nullable', 'string', 'max:160'],
+            'address_number' => ['nullable', 'string', 'max:20'],
+            'address_complement' => ['nullable', 'string', 'max:80'],
+            'district' => ['nullable', 'string', 'max:100'],
             'city' => ['nullable', 'string', 'max:120'],
             'state' => ['nullable', 'in:'.implode(',', config('site.states')), 'required_with:city'],
-        ], [], ['phone' => 'telefone', 'city' => 'cidade', 'state' => 'UF']);
+        ], [], ['phone' => 'telefone', 'city' => 'cidade', 'state' => 'UF', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número', 'address_complement' => 'complemento', 'district' => 'bairro']);
 
         $member->update(['phone' => Phone::national($data['phone'])] + $data);
 
-        return back()->with('status', 'Dados atualizados.');
+        return back()->with('status', 'Contatos e endereço atualizados.');
     }
 
     public function password(Request $request): RedirectResponse
