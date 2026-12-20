@@ -51,6 +51,8 @@ class MembershipWorkflow
                 'rg' => $application->rg,
                 'cam' => $application->cam,
                 'birth_date' => $application->birth_date,
+                'birth_state' => $application->birth_state,
+                'birth_city' => $application->birth_city,
                 'email' => $application->email,
                 'phone' => $application->phone,
                 'city' => $application->city,

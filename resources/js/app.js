@@ -90,12 +90,15 @@ document.addEventListener('input', (event) => {
     if (mask) event.target.value = mask(event.target.value);
 });
 
-// UF → municípios (formulário de filiação).
-const uf = document.querySelector('[data-cities-source]');
-if (uf) {
+// UF → municípios (formulário de filiação: naturalidade e endereço).
+document.querySelectorAll('[data-cities-source]').forEach((uf) => {
     const city = document.getElementById(uf.dataset.citiesSource);
+    if (!city) return;
     const load = async () => {
-        if (!uf.value) return;
+        if (!uf.value) {
+            city.innerHTML = '<option value="">Selecione</option>';
+            return;
+        }
         const selected = city.dataset.selected || city.value;
         city.disabled = true;
         try {
@@ -109,7 +112,7 @@ if (uf) {
     };
     uf.addEventListener('change', () => { city.dataset.selected = ''; load(); });
     load();
-}
+});
 
 // Galeria: visualizador com legenda e miniaturas; "Ampliar" (Z ou duplo clique)
 // mostra só a foto, com zoom por clique, roda do mouse ou pinça, e arrasto.
