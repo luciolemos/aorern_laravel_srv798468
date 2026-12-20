@@ -48,6 +48,14 @@
                 <legend class="float-left mb-2 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Endereço</legend>
                 <p class="clear-both mb-6 text-sm text-stone-600">Onde você mora hoje. Facultativo.</p>
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div>
+                        <x-field name="postal_code" label="CEP" data-mask="cep" data-cep-lookup inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" />
+                        <p data-cep-status class="mt-1 text-xs text-stone-500">Digite o CEP para preencher o endereço.</p>
+                    </div>
+                    <x-field name="street" label="Logradouro" span="lg:col-span-2" autocomplete="address-line1" maxlength="160" placeholder="Rua, avenida, travessa…" />
+                    <x-field name="address_number" label="Número" maxlength="20" placeholder="Ex.: 120 ou s/n" />
+                    <x-field name="address_complement" label="Complemento" autocomplete="address-line2" maxlength="80" placeholder="Apartamento, bloco…" />
+                    <x-field name="district" label="Bairro" maxlength="100" />
                     <x-field name="state" label="UF" :options="$states" data-cities-source="f-city" :data-cities-url="route('membership.cities', '__UF__')" />
                     <x-field name="city" label="Cidade" :options="[]" :data-selected="old('city')" />
                 </div>

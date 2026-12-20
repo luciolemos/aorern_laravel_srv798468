@@ -1,12 +1,12 @@
 @php($hasAssistant = app(\App\Services\SiteAssistant::class)->isEnabled())
 @php($assistantName = config('assistant.name'))
-<x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="19/12/2026">
+<x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="20/12/2026">
     <p>Este documento explica como o portal da AORE/RN trata dados pessoais de visitantes, interessados, solicitantes de filiação e associados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
 
     <h2>1. Quais dados tratamos</h2>
     <ul>
         <li><strong>Formulário de contato:</strong> nome, e-mail, telefone (opcional), assunto e mensagem.</li>
-        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, CAM, data de nascimento, filiação, telefone, cidade), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
+        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, CAM, data de nascimento, naturalidade, filiação, telefone e, se você informar, endereço), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
         <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a matrícula e a carteirinha digital.</li>
         @if ($hasAssistant)
             <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
@@ -33,6 +33,7 @@
 
     <h2>4. Quem tem acesso</h2>
     <p>Somente a secretaria e os membros da diretoria com acesso ao painel, protegido por senha e verificação em duas etapas. Os documentos de comprovação não ficam em área pública do site. A AORE/RN não vende dados pessoais. Podem ter acesso técnico os prestadores essenciais (hospedagem e envio de e-mail) e autoridades, quando houver obrigação legal.</p>
+    <p>Ao digitar o CEP no formulário de filiação ou na área do associado, só o CEP é consultado no <strong>ViaCEP</strong>, serviço público de consulta de endereços, para preencher rua, bairro e cidade. Nenhum outro dado é enviado.</p>
     @if ($hasAssistant)
         <p>As perguntas digitadas no {{ $assistantName }} são enviadas à <strong>Anthropic</strong>, que gera as respostas com o seu modelo de inteligência artificial.</p>
     @endif

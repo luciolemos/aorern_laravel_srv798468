@@ -78,6 +78,24 @@ class MembershipFlowTest extends TestCase
         $this->assertNull($application->city);
     }
 
+    public function test_endereco_completo_vai_do_pedido_para_o_associado(): void
+    {
+        $this->post(route('membership.store'), $this->payload([
+            'postal_code' => '59.064-740', 'street' => 'Rua Exemplo', 'address_number' => '120',
+            'address_complement' => 'Ap. 201', 'district' => 'Centro',
+        ]))->assertSessionHasNoErrors();
+
+        $application = MembershipApplication::sole();
+        $this->assertSame('59064740', $application->postal_code);
+        $this->assertSame('Rua Exemplo, 120, Ap. 201 · Centro · Natal/RN · CEP 59064-740', \App\Support\Address::line($application));
+
+        $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, null, User::factory()->create(['role' => UserRole::Admin]));
+        $this->assertSame(['59064740', 'Rua Exemplo', '120', 'Ap. 201', 'Centro'], [$member->postal_code, $member->street, $member->address_number, $member->address_complement, $member->district]);
+
+        $this->post(route('membership.store'), $this->payload(['cpf' => '111.444.777-35', 'email' => 'b@exemplo.com', 'postal_code' => '5906']))
+            ->assertSessionHasErrors('postal_code');
+    }
+
     public function test_application_requires_npor_16bi_declaration(): void
     {
         $this->post(route('membership.store'), $this->payload(['npor_16bi' => null]))

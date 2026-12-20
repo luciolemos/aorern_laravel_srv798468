@@ -83,6 +83,7 @@ const masks = {
         if (d.length <= 10) return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
         return d.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
     },
+    cep: (v) => v.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'),
 };
 
 document.addEventListener('input', (event) => {
@@ -110,8 +111,57 @@ document.querySelectorAll('[data-cities-source]').forEach((uf) => {
             city.disabled = false;
         }
     };
-    uf.addEventListener('change', () => { city.dataset.selected = ''; load(); });
+    // Troca feita pela pessoa limpa a cidade; a feita pelo CEP (evento sintético) mantém a escolhida.
+    uf.addEventListener('change', (event) => { if (event.isTrusted) city.dataset.selected = ''; load(); });
     load();
+});
+
+// CEP → endereço (ViaCEP). Só o CEP sai do navegador; a pessoa pode corrigir o que vier.
+let lastCep = '';
+document.addEventListener('input', async (event) => {
+    const input = event.target.closest?.('[data-cep-lookup]');
+    if (!input) return;
+    const cep = input.value.replace(/\D/g, '');
+    const form = input.form;
+    const status = form?.querySelector('[data-cep-status]');
+    const say = (text, error = false) => {
+        if (!status) return;
+        status.textContent = text;
+        status.classList.toggle('text-red-700', error);
+        status.classList.toggle('text-stone-500', !error);
+    };
+    if (cep.length !== 8) {
+        lastCep = '';
+        return;
+    }
+    if (cep === lastCep) return;
+    lastCep = cep;
+    say('Buscando o endereço…');
+    try {
+        const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const data = await res.json();
+        if (!res.ok || data.erro) {
+            say('CEP não encontrado. Preencha o endereço à mão.', true);
+            return;
+        }
+        const set = (name, value) => { if (value && form.elements[name]) form.elements[name].value = value; };
+        set('street', data.logradouro);
+        set('district', data.bairro);
+        const state = form.elements.state;
+        const city = form.elements.city;
+        if (city?.tagName === 'SELECT' && state?.dataset.citiesSource) {
+            city.dataset.selected = data.localidade;
+            state.value = data.uf;
+            state.dispatchEvent(new Event('change'));
+        } else {
+            set('state', data.uf);
+            set('city', data.localidade);
+        }
+        say('Endereço preenchido pelo CEP. Confira e informe o número.');
+        form.elements.address_number?.focus();
+    } catch {
+        say('Não foi possível buscar o CEP agora. Preencha o endereço à mão.', true);
+    }
 });
 
 // Galeria: visualizador com legenda e miniaturas; "Ampliar" (Z ou duplo clique)

@@ -160,7 +160,7 @@ class SiteAssistant
             '- Quem pode: exclusivo para oficiais e ex-alunos formados pelo NPOR do 16º Batalhão de Infantaria Motorizado (Natal/RN). O candidato declara essa formação no pedido.',
             '- Como funciona: 1) envia o pedido pelo site com dados e documentos; 2) a secretaria analisa e pode pedir complementação; 3) aprovado, o associado entra na área do associado. A resposta chega por e-mail.',
             '- Pedido: '.route('membership.create'),
-            '- Dados pedidos: nome completo, data de nascimento, CPF, RG, CAM (Certificado de Alistamento Militar), celular (WhatsApp), UF e cidade de nascimento (naturalidade, obrigatórias), nome da mãe e do pai (opcionais); ano de formação no NPOR, turma (opcional), número de aluno (com o ano, forma a matrícula, ex.: 2010-10), posto/graduação, nome de guerra, arma/quadro/serviço e situação militar atual (opcional); e-mail e senha de acesso. O endereço (UF e cidade onde mora) é facultativo.',
+            '- Dados pedidos: nome completo, data de nascimento, CPF, RG, CAM (Certificado de Alistamento Militar), celular (WhatsApp), UF e cidade de nascimento (naturalidade, obrigatórias), nome da mãe e do pai (opcionais); ano de formação no NPOR, turma (opcional), número de aluno (com o ano, forma a matrícula, ex.: 2010-10), posto/graduação, nome de guerra, arma/quadro/serviço e situação militar atual (opcional); e-mail e senha de acesso. O endereço (CEP, logradouro, número, complemento, bairro, UF e cidade onde mora) é facultativo; ao digitar o CEP, rua, bairro e cidade são preenchidos sozinhos.',
             '- Postos/graduações aceitos no formulário: '.$ranks.'.',
             '- Arquivos: foto de rosto (JPG, PNG ou WebP, até 4 MB, de frente e fundo neutro, usada na carteirinha) e documentos de comprovação (CAM, RG ou certificado do NPOR do 16º BI Mtz; PDF ou imagem, até 8 MB cada, no máximo 6).',
             '- A conta só é ativada se a filiação for aprovada. Se a secretaria pedir complementação, o candidato a envia pela página de acompanhamento.',
@@ -169,7 +169,7 @@ class SiteAssistant
             '- Dado do cadastro errado (nome, CPF, RG, CAM, nascimento, filiação, dados militares, foto): só a secretaria corrige; peça pelo contato ('.route('contact').').',
             '- Esqueceu a senha da área do associado: fale com a secretaria pelo contato ('.route('contact').').',
             '- Acompanhar o pedido (com e-mail e CPF, sem precisar de conta): '.route('membership.status'),
-            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado confere o próprio cadastro (dados pessoais, com CPF, RG e CAM mascarados e um botão para mostrar, e dados militares), atualiza celular, cidade e UF, troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado).',
+            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado confere o próprio cadastro (dados pessoais, com CPF, RG e CAM mascarados e um botão para mostrar, e dados militares), atualiza celular e endereço, troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado).',
             '- A carteirinha digital pode ser validada por qualquer pessoa pelo QR code, que mostra só nome, matrícula, categoria e validade.',
         ]);
     }

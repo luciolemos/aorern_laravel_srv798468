@@ -73,4 +73,30 @@ class MemberAreaDataTest extends TestCase
             ->assertSee('Esta carteirinha não vale mais')
             ->assertDontSee('Abrir carteirinha');
     }
+
+    public function test_associado_atualiza_o_proprio_endereco(): void
+    {
+        $member = $this->memberWithUser();
+
+        $this->actingAs($member->user)->put(route('member.update'), [
+            'phone' => '(84) 98888-7777', 'postal_code' => '59064-740', 'street' => 'Rua Exemplo',
+            'address_number' => '10', 'address_complement' => '', 'district' => 'Centro', 'city' => 'Natal', 'state' => 'RN',
+        ])->assertSessionHasNoErrors();
+
+        $member->refresh();
+        $this->assertSame(['84988887777', '59064740', 'Rua Exemplo', '10', null, 'Centro'], [$member->phone, $member->postal_code, $member->street, $member->address_number, $member->address_complement, $member->district]);
+        $this->get(route('member.area'))->assertSee('value="59064-740"', false);
+    }
+
+    public function test_consulta_de_cep_no_viacep(): void
+    {
+        \Illuminate\Support\Facades\Http::fake([
+            'viacep.com.br/ws/59064740/*' => ['logradouro' => 'Rua Exemplo', 'bairro' => 'Centro', 'localidade' => 'Natal', 'uf' => 'RN'],
+            'viacep.com.br/ws/00000000/*' => ['erro' => 'true'],
+        ]);
+
+        $this->assertSame(['street' => 'Rua Exemplo', 'district' => 'Centro', 'city' => 'Natal', 'state' => 'RN'], \App\Support\Address::lookup('59064-740'));
+        $this->assertNull(\App\Support\Address::lookup('00000-000'));
+        $this->assertNull(\App\Support\Address::lookup('123'));
+    }
 }

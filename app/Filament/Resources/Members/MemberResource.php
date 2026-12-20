@@ -8,6 +8,8 @@ use App\Enums\MemberStatus;
 use App\Filament\Concerns\ManagersWrite;
 use App\Filament\Concerns\UploadsImages;
 use App\Models\Member;
+use App\Support\Address;
+use Filament\Schemas\Components\Utilities\Set;
 use App\Support\Cpf;
 use App\Support\Phone;
 use BackedEnum;
@@ -88,10 +90,27 @@ class MemberResource extends Resource
                         ]),
                     Section::make('Endereço')
                         ->description('Onde o associado mora hoje. Facultativo.')
-                        ->columns(2)
+                        ->columns(6)
                         ->schema([
-                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable(),
-                            TextInput::make('city')->label('Cidade')->maxLength(120),
+                            TextInput::make('postal_code')->label('CEP')->mask('99999-999')->columnSpan(2)
+                                ->formatStateUsing(fn (?string $state) => Address::formatCep($state))
+                                ->dehydrateStateUsing(fn (?string $state) => Address::cepDigits($state))
+                                ->rule('regex:/^\d{5}-?\d{3}$/')->validationMessages(['regex' => 'CEP com 8 dígitos.'])
+                                ->helperText('Ao sair do campo, o endereço é preenchido pelo CEP.')
+                                ->live(onBlur: true)
+                                ->afterStateUpdated(function (?string $state, Set $set) {
+                                    foreach (Address::lookup($state) ?? [] as $field => $value) {
+                                        if ($value) {
+                                            $set($field, $value);
+                                        }
+                                    }
+                                }),
+                            TextInput::make('street')->label('Logradouro')->maxLength(160)->columnSpan(4),
+                            TextInput::make('address_number')->label('Número')->maxLength(20)->columnSpan(2),
+                            TextInput::make('address_complement')->label('Complemento')->maxLength(80)->columnSpan(2),
+                            TextInput::make('district')->label('Bairro')->maxLength(100)->columnSpan(2),
+                            Select::make('state')->label('UF')->options(array_combine(config('site.states'), config('site.states')))->searchable()->columnSpan(2),
+                            TextInput::make('city')->label('Cidade')->maxLength(120)->columnSpan(4),
                         ]),
                     Section::make('Dados militares (NPOR)')
                         ->columns(3)
