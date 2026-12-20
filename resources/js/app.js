@@ -340,3 +340,15 @@ document.querySelectorAll('[data-sponsor-open]').forEach((button) => {
         if (event.target === dialog) dialog.close();
     });
 });
+
+// Aviso flutuante: some depois de alguns segundos (pausa com o mouse em cima) ou no X.
+document.querySelectorAll('[data-toast]').forEach((toast) => {
+    const close = () => {
+        toast.classList.add('is-leaving');
+        setTimeout(() => toast.remove(), 320);
+    };
+    let timer = setTimeout(close, 7000);
+    toast.addEventListener('mouseenter', () => clearTimeout(timer));
+    toast.addEventListener('mouseleave', () => { timer = setTimeout(close, 3000); });
+    toast.querySelector('[data-toast-close]')?.addEventListener('click', close);
+});

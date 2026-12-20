@@ -14,6 +14,17 @@
 @font-face { font-family: 'Saira'; font-weight: 100 900; src: url('{{ asset('fonts/email/saira-latin-wght-normal.woff2') }}') format('woff2'); }
 @font-face { font-family: 'Share Tech Mono'; font-weight: 400; src: url('{{ asset('fonts/email/share-tech-mono-latin-400-normal.woff2') }}') format('woff2'); }
 
+/* Impressão: o navegador descarta as cores de fundo e o botão virava texto branco sobre branco.
+   No papel, ele sai como contorno, com o texto na cor da borda. */
+@media print {
+.button {
+background-color: transparent !important;
+border: 2px solid #435325 !important;
+color: #435325 !important;
+padding: 8px 20px !important;
+}
+}
+
 @media only screen and (max-width: 600px) {
 .inner-body {
 width: 100% !important;
