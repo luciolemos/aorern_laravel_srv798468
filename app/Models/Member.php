@@ -11,6 +11,7 @@ use App\Models\Concerns\UppercasesNames;
 use App\Models\Concerns\OptimizesUploads;
 use App\Support\Cpf;
 use Carbon\CarbonInterface;
+use App\Support\Phone;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -42,6 +43,8 @@ class Member extends Model
             'joined_on' => 'date',
             'share_with_members' => 'boolean',
             'share_with_members_at' => 'datetime',
+            'share_phone_with_members' => 'boolean',
+            'share_phone_with_members_at' => 'datetime',
             'category' => MemberCategory::class,
             'status' => MemberStatus::class,
         ];
@@ -100,6 +103,21 @@ class Member extends Model
     public function scopeSharedWithMembers(Builder $query): void
     {
         $query->where('status', MemberStatus::Ativo)->where('share_with_members', true);
+    }
+
+    /**
+     * WhatsApp para os outros associados, com a mensagem já escrita; null se ele não autorizou
+     * (aparecer nas listas e mostrar o WhatsApp são autorizações separadas) ou não tem celular.
+     */
+    public function whatsappForMembers(string $message): ?string
+    {
+        if (! $this->share_with_members || ! $this->share_phone_with_members) {
+            return null;
+        }
+
+        $url = Phone::whatsappUrl($this->phone);
+
+        return $url ? $url.'?text='.rawurlencode($message) : null;
     }
 
     public function isBirthday(?CarbonInterface $today = null): bool

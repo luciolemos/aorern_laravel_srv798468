@@ -78,6 +78,39 @@ class MemberCommunityTest extends TestCase
         $this->assertNull($viewer->share_with_members_at);
     }
 
+    public function test_whatsapp_so_aparece_para_quem_autorizou_os_dois(): void
+    {
+        $viewer = $this->member(withUser: true);
+        $this->member(['war_name' => 'COMZAP', 'rank' => 'Ten', 'birth_date' => '1988-03-23', 'phone' => '84988887777', 'share_with_members' => true, 'share_phone_with_members' => true]);
+        $this->member(['war_name' => 'SEMZAP', 'rank' => 'Ten', 'birth_date' => '1988-03-24', 'phone' => '84977776666', 'share_with_members' => true]);
+
+        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
+            ->assertSee('https://wa.me/5584988887777?text='.rawurlencode('Feliz aniversário, Ten COMZAP! Um abraço da turma da AORE/RN.'), false)
+            ->assertSee('https://wa.me/5584988887777?text='.rawurlencode('Olá, Ten COMZAP!'), false)
+            ->assertDontSee('5584977776666');
+    }
+
+    public function test_associado_liga_o_whatsapp_e_sair_das_listas_desliga_junto(): void
+    {
+        $viewer = $this->member(['phone' => '84988887777'], withUser: true);
+
+        // Sem aparecer nas listas, não liga o WhatsApp.
+        $this->actingAs($viewer->user)->put(route('member.privacy'), ['share_phone_with_members' => '1']);
+        $this->assertFalse($viewer->refresh()->share_phone_with_members);
+
+        $this->put(route('member.privacy'), ['share_with_members' => '1']);
+        $this->put(route('member.privacy'), ['share_phone_with_members' => '1']);
+        $viewer->refresh();
+        $this->assertTrue($viewer->share_phone_with_members);
+        $this->assertSame('2026-03-10', $viewer->share_phone_with_members_at->toDateString());
+        $this->get(route('member.area'))->assertSee('Ocultar meu WhatsApp');
+
+        $this->put(route('member.privacy'), ['share_with_members' => '0']);
+        $viewer->refresh();
+        $this->assertFalse($viewer->share_phone_with_members);
+        $this->assertNull($viewer->share_phone_with_members_at);
+    }
+
     public function test_associado_inativo_nao_ve_as_listas(): void
     {
         $viewer = $this->member(['status' => 'licenciado'], withUser: true);
