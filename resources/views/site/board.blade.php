@@ -1,6 +1,6 @@
 <x-layouts.site title="Diretoria">
     <x-page-header title="Diretoria" kicker="Governança" :crumbs="['Diretoria' => null]"
-        :lead="$term ? $term->name.' · mandato '.$term->period() : 'A composição da diretoria em exercício será publicada em breve.'" />
+        :lead="$term ? $term->fullTitle() : 'A composição da diretoria em exercício será publicada em breve.'" />
 
     @if ($term?->memberships->isEmpty())
         <section class="container-site mt-14">
@@ -27,7 +27,7 @@
             <h2 class="section-title text-2xl">Mandatos anteriores</h2>
             <ul class="mt-6 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
                 @foreach ($past as $old)
-                    <li class="flex items-center justify-between px-5 py-3 text-sm"><span class="font-medium">{{ $old->name }}</span><span class="text-stone-500">{{ $old->period() }}</span></li>
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3 text-sm"><span class="font-medium">{{ $old->title() }}</span>@if (filled($old->name))<span class="text-stone-500">Chapa “{{ $old->name }}”</span>@endif</li>
                 @endforeach
             </ul>
         </section>

@@ -173,8 +173,11 @@
         <section class="container-site mt-20">
             <div class="text-center">
                 <p class="kicker">// 04 · Governança</p>
-                <h2 class="section-title mt-2">{{ $term->name }}</h2>
+                <h2 class="section-title mt-2">Diretoria</h2>
                 <p class="mt-2 font-mono text-sm tracking-wider text-stone-500">MANDATO {{ $term->period() }}</p>
+                @if (filled($term->name))
+                    <p class="mt-1 text-sm text-stone-600">Chapa “{{ $term->name }}”</p>
+                @endif
             </div>
             <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
                 @foreach ($term->memberships as $seat)
