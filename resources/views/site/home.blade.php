@@ -113,7 +113,7 @@
     <section class="container-site mt-20">
         <div class="relative overflow-hidden rounded-sm bg-olive-900 text-white ring-1 ring-gold-500/20">
             <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
-            <div class="pointer-events-none absolute -right-16 -bottom-16 size-80 opacity-10" style="background: url('{{ asset('images/distintivo_npor1-820.webp') }}') center/contain no-repeat;"></div>
+            <div class="pointer-events-none absolute -right-16 -bottom-16 size-80 opacity-10" style="background: url('{{ asset('images/distintivo-npor-820.webp') }}') center/contain no-repeat;"></div>
             <div class="relative grid gap-8 p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
                 <div>
                     <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// 02 · Filiação</p>
