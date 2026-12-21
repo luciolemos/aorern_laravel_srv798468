@@ -133,6 +133,10 @@ class SiteAssistantTest extends TestCase
         $this->assertStringContainsString('exclusivo para oficiais e ex-alunos formados pelo NPOR', $instructions);
         $this->assertStringContainsString(route('membership.status'), $instructions);
         $this->assertStringContainsString('### Missão Institucional', $instructions);
+        $this->assertStringContainsString('Fundação: 10 de dezembro de 1993', $instructions);
+        $this->assertStringContainsString('filiada ao Conselho Nacional de Oficiais da Reserva (CNOR)', $instructions);
+        $this->assertStringContainsString('22 de abril de 1997', $instructions, 'A página do CNOR entra no conhecimento do Guardião.');
+        $this->assertStringContainsString('- Exército e Defesa · Exército Brasileiro', $instructions, 'Links úteis do cadastro entram.');
         $this->assertStringNotContainsString('Selo Institucional', $instructions, 'Página escondida não entra.');
         $this->assertStringContainsString('- Presidente: 2º Ten SOUZA', $instructions);
         $this->assertStringNotContainsString('52998224725', $instructions);

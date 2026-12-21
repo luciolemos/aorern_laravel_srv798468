@@ -217,7 +217,7 @@
             {{-- Com o Guardião no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
             <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 2xl:pr-8' => $assistantOn])>
                 <div class="grid gap-1">
-                    <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos.</p>
+                    <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos, fundada em 1993 e filiada ao <a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}" class="underline-offset-2 hover:text-gold-300 hover:underline" title="{{ config('site.affiliation.name') }}">{{ config('site.affiliation.short') }}</a>.</p>
                     <p class="text-sand-400/80">Desenvolvido por <a class="text-sand-300 hover:text-white" href="https://natalcode.com.br" target="_blank" rel="noopener">NatalCode - Soluções Digitais</a></p>
                 </div>
                 <p class="flex gap-4">
