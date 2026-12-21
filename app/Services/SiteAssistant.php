@@ -174,10 +174,10 @@ class SiteAssistant
             '- A conta só é ativada se a filiação for aprovada. Se a secretaria pedir complementação, o candidato a envia pela página de acompanhamento.',
             '- Quem pediu filiação pelo site não precisa pedir acesso: aprovado o pedido, entra na área do associado com o e-mail e a senha que escolheu no formulário.',
             '- Quem foi cadastrado direto pela secretaria (sócios honorários, convidados, associados antigos) não tem conta automática: a secretaria cria o acesso e passa uma senha provisória, que o associado troca na área do associado. Quem está nesse caso e quer entrar deve falar com a secretaria.',
-            '- Dado do cadastro errado (nome, CPF, RG, nascimento, filiação, dados militares, foto): só a secretaria corrige; peça pelo contato ('.route('contact').').',
+            '- Dado do cadastro errado (nome, CPF, RG, nascimento, filiação, dados da formação, foto): só a secretaria corrige; peça pelo contato ('.route('contact').').',
             '- Esqueceu a senha da área do associado: fale com a secretaria pelo contato ('.route('contact').').',
             '- Acompanhar o pedido (com e-mail e CPF, sem precisar de conta): '.route('membership.status'),
-            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado confere o próprio cadastro (dados pessoais, com CPF e RG mascarados e um botão para mostrar, e dados militares), atualiza celular e endereço, troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado). À parte, quem aparece nas listas pode mostrar o próprio WhatsApp, para os colegas chamarem ou darem os parabéns (também vem desligado).',
+            '- Área do associado (login com e-mail e senha): '.route('login').'. Lá o associado confere o próprio cadastro (dados pessoais, com CPF e RG mascarados e um botão para mostrar, e dados da formação), atualiza o plano de chamada (celular e endereço), troca a senha, vê a carteirinha digital com QR code e escolhe se aparece para os outros associados nas listas de aniversariantes do mês e da própria turma do NPOR (vem desligado). À parte, quem aparece nas listas pode mostrar o próprio WhatsApp, para os colegas chamarem ou darem os parabéns (também vem desligado).',
             '- A carteirinha digital pode ser validada por qualquer pessoa pelo QR code, que mostra só nome, matrícula, categoria e validade.',
         ]);
     }
