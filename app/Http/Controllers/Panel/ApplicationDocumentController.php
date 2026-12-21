@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Abre um documento enviado na filiação (RG, CAM, comprovantes). Ficam fora de public/
+ * Abre um documento enviado na filiação (identidade, certificado de Aspirante, comprovantes). Ficam fora de public/
  * e só quem entra no painel consegue ver.
  */
 class ApplicationDocumentController extends Controller

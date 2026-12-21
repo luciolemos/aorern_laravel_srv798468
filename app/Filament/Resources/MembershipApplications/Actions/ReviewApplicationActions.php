@@ -61,7 +61,7 @@ class ReviewApplicationActions
             ->modalDescription('O solicitante recebe a sua mensagem por e-mail e responde pela página "Acompanhar filiação" do site.')
             ->schema([
                 Textarea::make('note')->label('O que falta')->required()
-                    ->placeholder('Ex.: o documento do CAM está ilegível; envie uma nova foto.')
+                    ->placeholder('Ex.: envie o Certificado de Declaração de Aspirante a Oficial ou o diploma do NPOR (o CAM não comprova o curso).')
                     ->rows(4)->maxLength(2000),
             ])
             ->action(fn (MembershipApplication $record, array $data) => static::run(

@@ -53,7 +53,7 @@ class PanelTest extends TestCase
         Storage::fake('private');
         Storage::disk('private')->put('filiacao/x/cam.pdf', '%PDF-1.4');
         $application = MembershipApplication::forceCreate([
-            'name' => 'Ana', 'email' => 'a@b.c', 'password' => 'x', 'cpf' => '52998224725', 'rg' => '1', 'cam' => '2',
+            'name' => 'Ana', 'email' => 'a@b.c', 'password' => 'x', 'cpf' => '52998224725', 'rg' => '1',
             'birth_date' => '1990-01-01', 'phone' => '84999999999', 'city' => 'Natal', 'state' => 'RN', 'npor_year' => '2010',
             'military_number' => '1', 'war_name' => 'Ana', 'rank' => 'Asp Of', 'branch' => 'Infantaria', 'photo' => 'uploads/x.jpg',
             'documents' => ['filiacao/x/cam.pdf'], 'terms_accepted_at' => now(),

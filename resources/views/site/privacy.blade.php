@@ -6,7 +6,7 @@
     <h2>1. Quais dados tratamos</h2>
     <ul>
         <li><strong>Formulário de contato:</strong> nome, e-mail, telefone (opcional), assunto e mensagem.</li>
-        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, CAM, data de nascimento, naturalidade, filiação, telefone e, se você informar, endereço), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
+        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, data de nascimento, naturalidade, filiação, telefone e, se você informar, endereço), dados militares (ano e turma do NPOR, número, posto/graduação, nome de guerra, arma/quadro), foto e documentos de comprovação, e-mail e senha (guardada apenas de forma criptografada).</li>
         <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a matrícula e a carteirinha digital.</li>
         @if ($hasAssistant)
             <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>

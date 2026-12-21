@@ -48,7 +48,6 @@ class StoreMembershipApplicationRequest extends FormRequest
                     }
                 }],
             'rg' => ['required', 'string', 'max:40'],
-            'cam' => ['required', 'string', 'max:40'],
             'birth_date' => ['required', 'date', 'before:-17 years', 'after:1900-01-01'],
             'phone' => ['required', 'digits_between:10,11'],
             'birth_state' => ['required', Rule::in(config('site.states'))],
@@ -84,7 +83,7 @@ class StoreMembershipApplicationRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => 'nome completo', 'password' => 'senha', 'rg' => 'RG', 'cam' => 'CAM',
+            'name' => 'nome completo', 'password' => 'senha', 'rg' => 'RG',
             'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'birth_state' => 'UF de nascimento', 'birth_city' => 'cidade de nascimento', 'state' => 'UF', 'city' => 'cidade', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número', 'address_complement' => 'complemento', 'district' => 'bairro',
             'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
             'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
@@ -97,7 +96,7 @@ class StoreMembershipApplicationRequest extends FormRequest
         return [
             'birth_date.before' => 'Confira a data de nascimento.',
             'military_number.regex' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).',
-            'documents.required' => 'Envie pelo menos um documento (foto do CAM ou do RG).',
+            'documents.required' => 'Envie o Certificado de Declaração de Aspirante a Oficial ou o diploma de conclusão do NPOR, e um documento de identidade.',
         ];
     }
 }

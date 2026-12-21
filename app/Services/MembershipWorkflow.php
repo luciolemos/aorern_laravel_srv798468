@@ -49,7 +49,6 @@ class MembershipWorkflow
                 'war_name' => $application->war_name,
                 'cpf' => $application->cpf,
                 'rg' => $application->rg,
-                'cam' => $application->cam,
                 'birth_date' => $application->birth_date,
                 'birth_state' => $application->birth_state,
                 'birth_city' => $application->birth_city,

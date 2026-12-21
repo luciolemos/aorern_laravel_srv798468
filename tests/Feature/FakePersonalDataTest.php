@@ -37,7 +37,7 @@ class FakePersonalDataTest extends TestCase
         Storage::disk('site')->put('uploads/filiacao/foto.webp', 'foto');
         DB::table('membership_applications')->insert([
             'name' => 'NOME VERDADEIRO', 'email' => 'real@example.org', 'password' => 'x', 'cpf' => '52998224725',
-            'rg' => '1234567', 'cam' => '7654321', 'birth_date' => '1980-01-01', 'phone' => '84988887777', 'city' => 'Natal', 'state' => 'RN',
+            'rg' => '1234567', 'birth_date' => '1980-01-01', 'phone' => '84988887777', 'city' => 'Natal', 'state' => 'RN',
             'npor_year' => '2010', 'military_number' => '7', 'war_name' => 'VERDADEIRO', 'rank' => 'Asp Of', 'branch' => 'Infantaria',
             'photo' => 'uploads/filiacao/foto.webp', 'terms_accepted_at' => now(),
             'documents' => json_encode(['filiacao/2026/12/abc/rg.png']), 'status' => 'approved', 'member_id' => $member->id,

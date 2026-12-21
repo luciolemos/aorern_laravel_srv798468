@@ -40,7 +40,6 @@ class MembershipFlowTest extends TestCase
             'password_confirmation' => 'Senha12345',
             'cpf' => '529.982.247-25',
             'rg' => '001234567',
-            'cam' => 'CAM-998877',
             'birth_date' => '1990-05-10',
             'birth_state' => 'RN',
             'birth_city' => 'Mossoró',
@@ -57,6 +56,18 @@ class MembershipFlowTest extends TestCase
             'npor_16bi' => '1',
             'terms' => '1',
         ], $overrides);
+    }
+
+    public function test_formulario_pede_o_certificado_de_aspirante_e_nao_o_cam(): void
+    {
+        $this->get(route('membership.create'))->assertOk()
+            ->assertSee('Certificado de Declaração de Aspirante a Oficial')
+            ->assertSee('O CAM não serve')
+            ->assertDontSee('name="cam"', false)
+            ->assertDontSee('Certificado de Reservista');
+
+        $this->post(route('membership.store'), $this->payload(['documents' => null]))
+            ->assertSessionHasErrors(['documents' => 'Envie o Certificado de Declaração de Aspirante a Oficial ou o diploma de conclusão do NPOR, e um documento de identidade.']);
     }
 
     public function test_numero_de_aluno_precisa_ser_so_digitos(): void
