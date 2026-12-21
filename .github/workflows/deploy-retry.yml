@@ -1,0 +1,78 @@
+name: Repetir deploy bloqueado
+
+# O firewall da Hostinger bloqueia por reputação alguns IPs das máquinas do GitHub, e a conexão SSH
+# expira no pré-voo, antes de qualquer envio (confirmado pelo suporte em 21/12/2026: não há como
+# liberar as faixas do GitHub no plano compartilhado). Repetir em outra máquina (outro IP) resolve.
+#
+# Quando o "Deploy produção" falha, este workflow lê o log: se a falha foi "Sem conexão SSH" no
+# pré-voo, repete só o que falhou ("Re-run failed jobs"), até 3 vezes, esperando cada repetição
+# terminar. Qualquer outra falha (testes, pacote, envio, migração) não é repetida: precisa de gente.
+
+on:
+  workflow_run:
+    workflows: ["Deploy produção"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: deploy-retry-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    name: repetir se o SSH foi bloqueado
+    # Só a primeira execução: as repetições feitas aqui terminam também disparando este workflow.
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Repetir até 3 vezes
+        run: |
+          set -u
+          run() { gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq "$1"; }
+          # O log da última tentativa pode levar alguns segundos para ficar disponível.
+          failed_log() {
+            for _ in 1 2 3 4 5 6; do
+              log=$(gh run view "$RUN_ID" --log-failed 2>/dev/null || true)
+              [ -n "$log" ] && { printf '%s' "$log"; return; }
+              sleep 10
+            done
+          }
+          # Sem pipe: com pipefail, o grep -q fecharia o pipe e o resultado viraria falha.
+          blocked() { local log; log=$(failed_log); grep -q 'Sem conexão SSH depois de' <<<"$log"; }
+
+          if ! blocked; then
+            echo "A falha não foi bloqueio de SSH: nada a repetir (veja o log da execução $RUN_ID)."
+            exit 0
+          fi
+
+          for n in 1 2 3; do
+            before=$(run .run_attempt)
+            echo "::notice::SSH bloqueado pelo firewall da Hostinger. Repetição $n de 3 em outra máquina."
+            gh run rerun "$RUN_ID" --failed
+
+            # Espera a repetição começar (o número da tentativa sobe) e terminar.
+            until [ "$(run .run_attempt)" -gt "$before" ]; do sleep 10; done
+            until [ "$(run .status)" = completed ]; do sleep 20; done
+
+            conclusion=$(run .conclusion)
+            if [ "$conclusion" = success ]; then
+              echo "::notice::Publicação concluída na repetição $n."
+              echo "Publicação concluída na repetição $n (execução $RUN_ID)." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if ! blocked; then
+              echo "::error::A repetição $n falhou por outro motivo, não por bloqueio de SSH. Veja o log da execução $RUN_ID."
+              exit 1
+            fi
+          done
+
+          echo "::error::SSH bloqueado nas 3 repetições. Use Re-run failed jobs mais tarde."
+          exit 1
