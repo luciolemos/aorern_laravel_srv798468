@@ -6,6 +6,10 @@
  */
 return [
     'short_name' => 'AORE/RN',
+
+    // Seção "Patrocinadores e parceiros" na página inicial (e no Guardião). Desligada por padrão:
+    // os patrocinadores continuam sendo cadastrados no painel; SITE_SHOW_SPONSORS=true exibe.
+    'show_sponsors' => (bool) env('SITE_SHOW_SPONSORS', false),
     'name' => 'Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte',
     'tagline' => 'Camaradagem, tradição e serviço à Pátria',
     'description' => 'A AORE/RN congrega os Oficiais da Reserva do Exército formados pelo NPOR do 16º Batalhão de Infantaria Motorizado, em Natal, preservando tradições, fortalecendo a camaradagem e promovendo a valorização cívica dos oficiais R/2.',

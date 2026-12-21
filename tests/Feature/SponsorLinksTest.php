@@ -55,9 +55,21 @@ class SponsorLinksTest extends TestCase
         $this->assertSame([], $sponsor->links());
     }
 
+    public function test_secao_de_patrocinadores_fica_oculta_sem_a_configuracao(): void
+    {
+        Storage::fake('site');
+        config(['site.show_sponsors' => false]);
+        Sponsor::create(['name' => 'Padaria Exemplo', 'logo' => 'sponsors/logo.webp']);
+
+        $this->get('/')->assertOk()
+            ->assertDontSee('Patrocinadores e parceiros')
+            ->assertDontSee('Padaria Exemplo');
+    }
+
     public function test_home_mostra_os_botoes_e_a_ficha_do_patrocinador(): void
     {
         Storage::fake('site');
+        config(['site.show_sponsors' => true]);
 
         $sponsor = Sponsor::create([
             'name' => 'Padaria Exemplo',

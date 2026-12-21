@@ -325,6 +325,8 @@ Menu **Conteúdo do site → Documentos**. Estatuto, atas, regimentos etc. Envie
 
 ### 7.5 Patrocinadores e apoiadores
 
+> **A seção está oculta no site.** Desde 21/12/2026, a seção **Patrocinadores e parceiros** da página inicial só aparece quando a configuração do servidor tem `SITE_SHOW_SPONSORS=true` (no arquivo `.env`). Enquanto isso, os patrocinadores podem ser cadastrados e preparados normalmente aqui no painel: nada aparece para os visitantes, nem nas respostas do Guardião. Para exibir, peça a quem administra o servidor para ligar a opção; vale no próximo acesso, sem publicar de novo.
+
 Menu **Conteúdo do site → Patrocinadores**. Nome, descrição, logotipo e banner. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
 
 Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
