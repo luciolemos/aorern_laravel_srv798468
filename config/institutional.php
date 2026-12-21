@@ -747,7 +747,7 @@ return [
         ],
         'media' => [
             'type' => 'image',
-            'src' => 'images/distintivo_npor1-820.webp',
+            'src' => 'images/distintivo-npor-820.webp',
             'alt' => 'Distintivo de Órgão de Formação do NPOR',
             'caption' => 'Distintivo do NPOR em destaque na página institucional.',
         ],
