@@ -211,11 +211,15 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
 ## Se der errado
 
 - **Pré-voo com ✗:** nada foi enviado. Corrija o que ele apontar e use **Re-run jobs**.
-- **"Sem conexão SSH" (timeout na porta 65002):** o firewall automático da Hostinger bloqueia
-  alguns IPs de máquinas do GitHub (aconteceu nos PRs #3, #4, #5, #17, #29, #32 e #33; confirmado
-  pelo suporte em 19/12/2026). O bloqueio é por IP, então o pré-voo tenta só 3 vezes (20 e 40 s) e mostra no log
-  e no resumo da execução o **IP público da máquina e o horário**. Use **Re-run jobs** (outra
-  máquina, outro IP) e mande o IP e o horário ao suporte da Hostinger, que libera o IP.
+- **"Sem conexão SSH" (timeout na porta 65002):** o firewall automático da Hostinger bloqueia por
+  reputação alguns IPs das máquinas do GitHub (aconteceu nos PRs #3, #4, #5, #17, #29, #32, #33,
+  #38, #39, #47 e #48). Em 21/12/2026 o suporte confirmou que não há como liberar as faixas do
+  GitHub no plano compartilhado, nem IPs com score de abuso alto. Por isso o workflow
+  **"Repetir deploy bloqueado"** (`.github/workflows/deploy-retry.yml`) repete sozinho o que
+  falhou, em outra máquina, até 3 vezes, **só quando o pré-voo mostra "Sem conexão SSH"**. Outras
+  falhas não são repetidas. Se as 3 falharem, use **Re-run failed jobs** mais tarde. A integração
+  Git nativa da Hostinger **não serve**: ela apaga o que não está no repositório (`.env`,
+  `public/uploads/`, `storage/app/private/`) e não roda composer, build nem migrações.
 - **Migração falhou:** o site volta ao ar e o `state.json` mostra o erro. Corrija e rode
   `php artisan deploy:concluir --force` por SSH (ou **Re-run jobs**).
 - **"Em manutenção" por mais de 2 minutos:** `php artisan up` por SSH.

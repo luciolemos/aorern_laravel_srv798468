@@ -31,7 +31,9 @@ Converse e escreva textos (interface, documentos, commits) em **português**.
 2. Pull request `main` → `producao` e merge (também só quando pedido). A Action
    "Deploy produção" testa, monta o pacote com `vendor/` e `public/build/`, roda o pré-voo,
    envia por rsync só o que mudou e roda `php artisan deploy:concluir` (migrações e caches).
-3. Conferir a execução (`gh run list --workflow=deploy-production.yml`) e o site.
+3. Conferir a execução (`gh run list --workflow=deploy-production.yml`) e o site. Se o pré-voo
+   falhar por "Sem conexão SSH" (firewall da Hostinger), o workflow "Repetir deploy bloqueado"
+   repete sozinho até 3 vezes: acompanhe com `gh run list --workflow=deploy-retry.yml`.
 
 **Nunca** faça push direto na `producao` nem rode a Action sem "Só verificar" sem pedido: qualquer
 push nela publica de verdade. Roteiro completo, histórico da publicação e pendências:
