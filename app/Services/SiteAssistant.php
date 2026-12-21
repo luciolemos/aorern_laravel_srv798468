@@ -5,6 +5,7 @@ namespace App\Services;
 use Anthropic\Client;
 use App\Models\BoardMembership;
 use App\Models\BoardTerm;
+use App\Enums\DocumentVisibility;
 use App\Models\Document;
 use App\Models\NporClass;
 use App\Models\Post;
@@ -149,6 +150,8 @@ class SiteAssistant
 
         ## Documentos oficiais publicados
 
+        Só os documentos públicos estão abaixo. Há também documentos só para associados ativos, que ficam na área do associado ({$this->memberAreaUrl()}): se perguntarem por atas ou arquivos internos que não estão nesta lista, oriente a procurar lá, sem supor o conteúdo deles.
+
         {$this->documents()}
 
         ## Patrocinadores e apoiadores
@@ -266,15 +269,22 @@ class SiteAssistant
         ]))->implode("\n");
     }
 
+    private function memberAreaUrl(): string
+    {
+        return route('member.area');
+    }
+
     private function documents(): string
     {
-        $documents = Document::published()->orderBy('sort')->orderByDesc('published_on')->get();
+        $documents = Document::visibleAs(DocumentVisibility::Public)->with('folder')
+            ->orderByRaw('published_on is null')->orderByDesc('published_on')->get();
 
         if ($documents->isEmpty()) {
             return 'Nenhum documento publicado ainda.';
         }
 
-        return $documents->map(fn (Document $document): string => '- '.$document->title.' ('.$document->type->getLabel().')'
+        return $documents->map(fn (Document $document): string => '- '.$document->title.' ('.$document->folder?->name
+            .($document->published_on ? ', '.$document->published_on->format('d/m/Y') : '').')'
             .(filled($document->summary) ? ': '.Str::limit(Str::squish($document->summary), 200) : '')
         )->implode("\n")."\nTodos em: ".route('institutional.documents');
     }

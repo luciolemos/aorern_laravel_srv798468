@@ -28,7 +28,7 @@ class AuditLog extends Model
         'entradas' => ['label' => 'Entradas no painel', 'actions' => ['login.', 'logout']],
         'associados' => ['label' => 'Associados, filiações e carteirinhas', 'actions' => ['member.', 'membership_application.', 'digital_card.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
-        'conteudo' => ['label' => 'Conteúdo do site', 'actions' => ['post.', 'post_category.', 'gallery_album.', 'gallery_photo.', 'document.', 'npor_class.', 'sponsor.', 'useful_link.', 'link_group.', 'contact_message.']],
+        'conteudo' => ['label' => 'Conteúdo do site', 'actions' => ['post.', 'post_category.', 'gallery_album.', 'gallery_photo.', 'document.', 'document_folder.', 'npor_class.', 'sponsor.', 'useful_link.', 'link_group.', 'contact_message.']],
         'contas' => ['label' => 'Usuários e perfis', 'actions' => ['user.']],
     ];
 
@@ -48,6 +48,7 @@ class AuditLog extends Model
         'gallery_album' => 'álbum da galeria',
         'gallery_photo' => 'foto da galeria',
         'document' => 'documento',
+        'document_folder' => 'pasta de documentos',
         'npor_class' => 'turma do NPOR',
         'sponsor' => 'patrocinador',
         'useful_link' => 'link útil',
@@ -102,6 +103,7 @@ class AuditLog extends Model
         'revoked_at' => 'revogada em', 'revoke_reason' => 'motivo da revogação', 'read_at' => 'lida', 'user_id' => 'conta',
         'reply_body' => 'resposta', 'replied_at' => 'respondida em', 'replied_by' => 'respondida por',
         'url' => 'endereço', 'link_group_id' => 'grupo',
+        'document_folder_id' => 'pasta', 'visibility' => 'visibilidade',
     ];
 
     protected static function booted(): void

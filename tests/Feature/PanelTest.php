@@ -24,7 +24,7 @@ class PanelTest extends TestCase
     {
         $this->actingAs($this->staff(UserRole::Admin));
 
-        foreach (['', '/filiacoes', '/associados', '/associados/novo', '/mandatos', '/mandatos/novo', '/cargos', '/noticias', '/noticias/nova', '/categorias', '/galeria', '/galeria/novo', '/documentos', '/patrocinadores', '/mensagens', '/usuarios', '/profile'] as $path) {
+        foreach (['', '/filiacoes', '/associados', '/associados/novo', '/mandatos', '/mandatos/novo', '/cargos', '/noticias', '/noticias/nova', '/categorias', '/galeria', '/galeria/novo', '/documentos', '/pastas-de-documentos', '/links-uteis', '/grupos-de-links', '/patrocinadores', '/mensagens', '/usuarios', '/profile'] as $path) {
             $this->get('/painel'.$path)->assertOk();
         }
     }
