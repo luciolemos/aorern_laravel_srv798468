@@ -22,7 +22,7 @@ class HomeController extends Controller
         return view('site.home', [
             'posts' => $posts,
             'albums' => GalleryAlbum::published()->with('cover')->has('photos')->latest('event_date')->take(4)->get(),
-            'sponsors' => Sponsor::active()->orderBy('sort')->get(),
+            'sponsors' => config('site.show_sponsors') ? Sponsor::active()->orderBy('sort')->get() : collect(),
             'term' => BoardTerm::current()?->load(['memberships' => fn ($q) => $q->with('position', 'member')->take(6)]),
             'membersCount' => Member::where('status', MemberStatus::Ativo)->count(),
             'militaryDates' => MilitaryDates::upcoming(4),

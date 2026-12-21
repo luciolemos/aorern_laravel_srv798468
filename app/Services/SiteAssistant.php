@@ -272,7 +272,7 @@ class SiteAssistant
 
     private function sponsors(): string
     {
-        $sponsors = Sponsor::active()->orderBy('sort')->get();
+        $sponsors = config('site.show_sponsors') ? Sponsor::active()->orderBy('sort')->get() : collect();
 
         if ($sponsors->isEmpty()) {
             return 'Nenhum patrocinador publicado no momento.';
