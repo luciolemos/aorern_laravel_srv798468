@@ -98,7 +98,7 @@ A filiação é **exclusiva para formados no NPOR do 16º BI Mtz**. Quem quer se
 ### 4.2 Analisando um pedido
 
 1. Clique no nome do solicitante para abrir o pedido.
-2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). Em Dados pessoais, **Naturalidade** é a cidade/UF de nascimento (obrigatória no formulário) e **Endereço** é onde a pessoa mora, numa linha só (facultativo: pode vir "Não informado"). Na aprovação, os dois passam para o cadastro do associado. Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido.
+2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). Em Dados pessoais, **Naturalidade** é a cidade/UF de nascimento (obrigatória no formulário) e **Endereço** é onde a pessoa mora, numa linha só (facultativo: pode vir "Não informado"). Na aprovação, os dois passam para o cadastro do associado. Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido. O que comprova é o **Certificado de Declaração de Aspirante a Oficial**, o **diploma de conclusão do NPOR** ou a **Certidão de Situação Militar**. O **CAM (Certificado de Alistamento Militar) não serve**, porque todo alistado o recebe. Quem conclui o NPOR também não recebe Certificado de Reservista, que é de praças. Se faltar o documento, use **Pedir complementação**.
 3. No alto da página, escolha uma das três decisões:
 
 | Botão | Quando usar | O que acontece |
@@ -219,7 +219,7 @@ Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias o
 Na área do associado, o próprio associado confere o cadastro completo. A página segue esta ordem, cada parte no seu card:
 
 - **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
-- **Dados pessoais:** CPF, RG e CAM (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
+- **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 

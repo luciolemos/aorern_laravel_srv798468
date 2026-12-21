@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  * Troca os dados pessoais do banco por dados fictícios (LGPD), só no desenvolvimento.
  *
  * Associados, pedidos de filiação, carteirinhas, mensagens do site e contas de associados recebem
- * nomes, CPF, RG, CAM, nascimento, contato, endereço, filiação e número de aluno inventados; fotos e
+ * nomes, CPF, RG, nascimento, contato, endereço, filiação e número de aluno inventados; fotos e
  * documentos enviados são apagados (os pedidos ficam com o ícone da marca e um documento fictício). O ano, a turma, o posto, a arma,
  * a categoria e a situação continuam, para o site e o painel seguirem com a mesma cara.
  *
@@ -267,7 +267,6 @@ class FakePersonalData extends Command
             'war_name' => Str::upper($last),
             'cpf' => $cpf,
             'rg' => $this->faker->numerify('#######'),
-            'cam' => $this->faker->numerify('##########'),
             'birth_date' => $this->faker->dateTimeBetween('-75 years', '-22 years')->format('Y-m-d'),
             'birth_state' => 'RN',
             'birth_city' => $this->faker->randomElement(self::CITIES),

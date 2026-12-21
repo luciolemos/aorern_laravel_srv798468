@@ -35,7 +35,6 @@
                     <x-field name="birth_date" label="Data de nascimento" type="date" required />
                     <x-field name="cpf" label="CPF" required data-mask="cpf" inputmode="numeric" placeholder="000.000.000-00" />
                     <x-field name="rg" label="RG" required maxlength="40" />
-                    <x-field name="cam" label="CAM (Certificado de Alistamento Militar)" required maxlength="40" />
                     <x-field name="phone" label="Celular (WhatsApp)" required data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="(84) 99999-9999" />
                     <x-field name="birth_state" label="UF de nascimento" required :options="$states" value="RN" data-cities-source="f-birth_city" :data-cities-url="route('membership.cities', '__UF__')" />
                     <x-field name="birth_city" label="Cidade de nascimento" required :options="[]" :data-selected="old('birth_city')" />
@@ -85,7 +84,7 @@
                 <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Foto e documentos</legend>
                 <div class="clear-both grid gap-5 sm:grid-cols-2">
                     <x-field name="photo" label="Foto de rosto" type="file" required accept="image/jpeg,image/png,image/webp" hint="JPG, PNG ou WebP, até 4 MB. Usada na carteirinha: rosto de frente, fundo neutro." />
-                    <x-field name="documents[]" label="Documentos de comprovação" type="file" required multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="CAM, RG ou certificado do NPOR do 16º BI Mtz. PDF ou imagem, até 8 MB cada (máx. 6)." />
+                    <x-field name="documents[]" label="Documentos de comprovação" type="file" required multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="Certificado de Declaração de Aspirante a Oficial ou diploma de conclusão do NPOR do 16º BI Mtz (ou Certidão de Situação Militar), e um documento de identidade. O CAM não serve: todo alistado o recebe. PDF ou imagem, até 8 MB cada (máx. 6)." />
                     <x-field name="applicant_notes" label="Observações" type="textarea" span="sm:col-span-2" maxlength="2000" hint="Opcional. Algo que a secretaria deva saber." />
                 </div>
             </fieldset>

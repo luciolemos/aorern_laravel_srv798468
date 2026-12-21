@@ -55,7 +55,6 @@
                         @foreach ([
                             'CPF' => [\App\Support\Cpf::mask($member->cpf), $member->cpf ? \App\Support\Cpf::format($member->cpf) : null],
                             'RG' => [$member->rg ? '•••••'.mb_substr($member->rg, -2) : null, $member->rg],
-                            'CAM' => [$member->cam ? '•••••'.mb_substr($member->cam, -2) : null, $member->cam],
                         ] as $label => [$masked, $full])
                             <div>
                                 <dt class="text-stone-500">{{ $label }}</dt>
