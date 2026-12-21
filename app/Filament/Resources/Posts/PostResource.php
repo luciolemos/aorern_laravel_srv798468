@@ -45,7 +45,7 @@ class PostResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Notícias';
 
     protected static ?string $modelLabel = 'notícia';
 

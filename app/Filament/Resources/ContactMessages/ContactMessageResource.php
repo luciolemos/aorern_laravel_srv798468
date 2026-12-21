@@ -36,7 +36,7 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Site e contato';
 
     protected static ?string $modelLabel = 'mensagem';
 
@@ -44,7 +44,7 @@ class ContactMessageResource extends Resource
 
     protected static ?string $slug = 'mensagens';
 
-    protected static ?int $navigationSort = 6;
+    protected static ?int $navigationSort = 1;
 
     public static function canCreate(): bool
     {

@@ -930,7 +930,7 @@ return [
                 'label' => 'Ambiente seguro',
             ],
         ],
-        // Os links são cadastrados no painel (Conteúdo do site → Links úteis), em grupos.
+        // Os links são cadastrados no painel (Site e contato → Links úteis), em grupos.
         'useful_links' => true,
         'resources' => [
             [
