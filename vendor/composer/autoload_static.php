@@ -5696,6 +5696,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'Anthropic\\Vertex\\VertexMiddleware' => __DIR__ . '/..' . '/anthropic-ai/sdk/src/Vertex/VertexMiddleware.php',
         'Anthropic\\WorkspaceHumanReviewDisabledErrorDetails' => __DIR__ . '/..' . '/anthropic-ai/sdk/src/WorkspaceHumanReviewDisabledErrorDetails.php',
         'Anthropic\\WorkspaceHumanReviewDisabledException' => __DIR__ . '/..' . '/anthropic-ai/sdk/src/WorkspaceHumanReviewDisabledException.php',
+        'App\\Console\\Commands\\FakePersonalData' => __DIR__ . '/../..' . '/app/Console/Commands/FakePersonalData.php',
         'App\\Console\\Commands\\FinishDeploy' => __DIR__ . '/../..' . '/app/Console/Commands/FinishDeploy.php',
         'App\\Enums\\ApplicationStatus' => __DIR__ . '/../..' . '/app/Enums/ApplicationStatus.php',
         'App\\Enums\\BoardTermStatus' => __DIR__ . '/../..' . '/app/Enums/BoardTermStatus.php',

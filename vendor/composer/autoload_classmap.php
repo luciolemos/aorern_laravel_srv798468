@@ -4959,6 +4959,7 @@ return array(
     'Anthropic\\Vertex\\VertexMiddleware' => $vendorDir . '/anthropic-ai/sdk/src/Vertex/VertexMiddleware.php',
     'Anthropic\\WorkspaceHumanReviewDisabledErrorDetails' => $vendorDir . '/anthropic-ai/sdk/src/WorkspaceHumanReviewDisabledErrorDetails.php',
     'Anthropic\\WorkspaceHumanReviewDisabledException' => $vendorDir . '/anthropic-ai/sdk/src/WorkspaceHumanReviewDisabledException.php',
+    'App\\Console\\Commands\\FakePersonalData' => $baseDir . '/app/Console/Commands/FakePersonalData.php',
     'App\\Console\\Commands\\FinishDeploy' => $baseDir . '/app/Console/Commands/FinishDeploy.php',
     'App\\Enums\\ApplicationStatus' => $baseDir . '/app/Enums/ApplicationStatus.php',
     'App\\Enums\\BoardTermStatus' => $baseDir . '/app/Enums/BoardTermStatus.php',
