@@ -11,6 +11,7 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use LogicException;
 use Tests\TestCase;
@@ -111,5 +112,26 @@ class AuditLogTest extends TestCase
             ->assertSee('ANA');
 
         $this->actingAs($this->staff(UserRole::Gerente))->get('/painel/historico')->assertForbidden();
+    }
+
+    public function test_filtro_separa_noticias_memoria_e_site_como_no_menu(): void
+    {
+        foreach (['post.updated', 'post_category.created', 'gallery_photo.deleted', 'document_folder.created', 'npor_class.updated', 'useful_link.created', 'contact_message.replied', 'sponsor.updated'] as $action) {
+            DB::table('audit_logs')->insert(['action' => $action, 'created_at' => now()]);
+        }
+        $actions = fn (string $category) => AuditLog::inCategory($category)->orderBy('action')->pluck('action')->all();
+
+        $this->assertSame(['post.updated', 'post_category.created'], $actions('noticias'));
+        $this->assertSame(['document_folder.created', 'gallery_photo.deleted', 'npor_class.updated'], $actions('memoria'));
+        $this->assertSame(['contact_message.replied', 'sponsor.updated', 'useful_link.created'], $actions('site'));
+    }
+
+    public function test_todo_tipo_de_registro_cai_em_alguma_categoria_do_filtro(): void
+    {
+        $prefixes = collect(AuditLog::CATEGORIES)->flatMap(fn ($category) => $category['actions']);
+
+        foreach (array_keys(AuditLog::SUBJECTS) as $subject) {
+            $this->assertContains($subject.'.', $prefixes, "O tipo {$subject} não está em nenhuma categoria do filtro.");
+        }
     }
 }
