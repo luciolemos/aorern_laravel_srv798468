@@ -256,7 +256,7 @@ A ordem da lista (arraste pelo ícone de reordenar) é a ordem em que os cargos 
 
 Menu **Diretoria → Mandatos**.
 
-1. Clique em **Novo mandato** e informe o nome e o período (início e fim).
+1. Clique em **Novo mandato** e informe o período (**início** e **fim**) e, se houver, o **nome da chapa** (ex.: "AORE/RN unida, jamais será vencida"). O site monta o título sozinho a partir das datas, como **Mandato 2025–2026**: não repita os anos no nome da chapa. Sem nome de chapa, aparece só o título. Para aparecer "2019–2021", a data de fim precisa estar em 2021 (por exemplo, o dia da posse da diretoria seguinte).
 2. Na parte **Composição**, clique em **Adicionar à diretoria** e escolha o **cargo** e o **associado**. Repita para cada cargo.
 3. Marque o mandato como **em exercício**. **Só um mandato fica em exercício por vez**: marcar um novo encerra o anterior.
 
@@ -266,7 +266,7 @@ Menu **Diretoria → Mandatos**.
 - Só aparecem **associados ativos**. Cada associado ocupa **um cargo por mandato**: quem já está na composição aparece desabilitado.
 - **Acesso ao painel pelo cargo:** escolha **gerente**, **operador** ou nenhum. O acesso vale enquanto o mandato estiver em exercício. Se o associado ainda não tiver conta no site, o formulário avisa: o acesso só passa a valer quando ele tiver uma. Administradores não mudam de perfil.
 
-A página **Diretoria** do site mostra automaticamente o mandato em exercício, na ordem dos cargos. Enquanto o mandato não tiver ninguém, a página avisa que a composição será publicada em breve. Os acessos ao painel são ajustados sozinhos (seção 2).
+A página **Diretoria** do site mostra automaticamente o mandato em exercício, na ordem dos cargos, e, embaixo, os **mandatos anteriores** (período e chapa). Enquanto o mandato não tiver ninguém, a página avisa que a composição será publicada em breve. Os acessos ao painel são ajustados sozinhos (seção 2).
 
 ---
 

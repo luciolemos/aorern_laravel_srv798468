@@ -17,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 /**
@@ -41,7 +42,10 @@ class BoardTermResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $recordTitleAttribute = 'name';
+    public static function getRecordTitle(?Model $record): string
+    {
+        return $record instanceof BoardTerm ? $record->fullTitle() : 'Mandato';
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -49,8 +53,9 @@ class BoardTermResource extends Resource
             Section::make()
                 ->columns(2)
                 ->schema([
-                    TextInput::make('name')->label('Nome')->required()->maxLength(160)
-                        ->placeholder('Ex.: Diretoria 2025–2027')->columnSpanFull(),
+                    TextInput::make('name')->label('Nome da chapa')->maxLength(160)
+                        ->placeholder('Ex.: AORE/RN unida, jamais será vencida')->columnSpanFull()
+                        ->helperText('Opcional. Não repita os anos: o site mostra "Mandato 2025–2026" a partir das datas de início e fim.'),
                     DatePicker::make('starts_on')->label('Início')->required(),
                     DatePicker::make('ends_on')->label('Fim')->after('starts_on'),
                     Select::make('status')->label('Situação')->options(BoardTermStatus::class)
@@ -66,7 +71,10 @@ class BoardTermResource extends Resource
         return $table
             ->defaultSort('starts_on', 'desc')
             ->columns([
-                TextColumn::make('name')->label('Mandato')->searchable()->weight('medium'),
+                TextColumn::make('mandato')->label('Mandato')->weight('medium')
+                    ->state(fn (BoardTerm $record) => $record->title())
+                    ->description(fn (BoardTerm $record) => filled($record->name) ? 'Chapa “'.$record->name.'”' : null)
+                    ->searchable(['name']),
                 TextColumn::make('starts_on')->label('Início')->date('d/m/Y')->sortable(),
                 TextColumn::make('ends_on')->label('Fim')->date('d/m/Y')->placeholder('—'),
                 TextColumn::make('status')->label('Situação')->badge(),

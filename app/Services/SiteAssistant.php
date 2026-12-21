@@ -238,7 +238,7 @@ class SiteAssistant
             ->map(fn (BoardMembership $seat): string => '- '.$seat->position->name.': '.$seat->member->displayName())
             ->implode("\n");
 
-        return $term->name.', mandato '.$term->period().'. Página: '.route('board')."\n".$seats;
+        return $term->fullTitle().'. Página: '.route('board')."\n".$seats;
     }
 
     private function nporClasses(): string
