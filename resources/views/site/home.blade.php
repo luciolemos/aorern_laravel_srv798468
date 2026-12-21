@@ -44,16 +44,24 @@
 
                             <dl class="mt-6 space-y-3 font-mono text-sm uppercase">
                                 @foreach ([
+                                    'Fundação' => '10 Dez 1993',
                                     'Sede' => '16º BI Mtz · Tirol',
                                     'Cidade' => 'Natal · RN',
                                     'Origem' => 'NPOR · 16º BI Mtz',
                                     'Quadro' => 'Oficiais R/2',
+                                    'Filiação' => config('site.affiliation.short'),
                                     'Coord' => "05°47'S 035°12'W",
                                 ] as $label => $value)
                                     <div class="flex items-baseline gap-3">
                                         <dt class="tracking-[0.2em] text-sand-300">{{ $label }}</dt>
                                         <span class="flex-1 translate-y-[-0.2rem] border-b border-dotted border-sand-300/40" aria-hidden="true"></span>
-                                        <dd class="tracking-wider text-white">{{ $value }}</dd>
+                                        <dd class="tracking-wider text-white">
+                                            @if ($label === 'Filiação')
+                                                <a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}" class="underline decoration-gold-500/60 underline-offset-4 hover:text-gold-300" title="{{ config('site.affiliation.name') }}">{{ $value }}</a>
+                                            @else
+                                                {{ $value }}
+                                            @endif
+                                        </dd>
                                     </div>
                                 @endforeach
                             </dl>

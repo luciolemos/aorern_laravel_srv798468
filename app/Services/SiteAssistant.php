@@ -86,6 +86,8 @@ class SiteAssistant
         $contactUrl = route('contact');
         $membershipUrl = route('membership.create');
         $statusUrl = route('membership.status');
+        $linksUrl = InstitutionalMenu::url('links');
+        $cnorUrl = InstitutionalMenu::url('cnor');
         $whatsapp = $site['contact']['phone_display'];
         $address = implode(', ', $site['contact']['address']);
 
@@ -117,6 +119,8 @@ class SiteAssistant
         - {$site['description']}
         - Lema: {$site['tagline']}.
         - Entidade civil de natureza privada, sem fins lucrativos, com sede em Natal/RN, nas dependências do 16º Batalhão de Infantaria Motorizado, no bairro Tirol.
+        - Fundação: {$site['founded_on']}. O aniversário da {$short} é comemorado em 10 de dezembro.
+        - Filiação nacional: a {$short} é filiada ao {$site['affiliation']['name']} ({$site['affiliation']['short']}), entidade que congrega as Associações de Oficiais da Reserva do Exército (AOREs) de todo o país. Página sobre o CNOR: {$cnorUrl}. Outras AOREs do Brasil estão na página Links úteis ({$linksUrl}).
         - Finalidade: congregar os Oficiais da Reserva (R/2), preservando valores, tradições e a cultura militar do Exército Brasileiro no âmbito estadual, além de fortalecer a camaradagem, o espírito de corpo e a identidade institucional dos oficiais formados pelo NPOR do 16º BI Mtz.
         - Atuação: valorização dos oficiais da reserva, defesa de direitos, participação cívica e social, integração com organizações militares e reconhecimento de trajetórias.
         - Endereço: {$address}.

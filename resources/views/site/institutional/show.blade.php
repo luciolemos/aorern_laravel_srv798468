@@ -53,9 +53,13 @@
             @if (! empty($page['value_cards']))
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($page['value_cards'] as $card)
-                        <div class="card border-t-4 border-t-olive-600 p-5">
-                            <h3 class="font-display text-lg font-semibold tracking-wider text-olive-900 uppercase">{{ $card['title'] }}</h3>
-                            <p class="mt-1 text-sm text-stone-600">{{ $card['description'] }}</p>
+                        {{-- Mesmo padrão dos cartões "Frentes de atuação" (Sobre): cantoneiras, ícone e título. --}}
+                        <div class="card p-6">
+                            @if (! empty($card['icon']))
+                                <span class="flex size-11 items-center justify-center rounded-lg bg-olive-100 text-olive-700">@svg($card['icon'], 'size-6')</span>
+                            @endif
+                            <h3 class="@if (! empty($card['icon'])) mt-4 @endif font-sans text-base font-semibold tracking-normal text-olive-950">{{ $card['title'] }}</h3>
+                            <p class="mt-2 text-sm text-stone-600">{{ $card['description'] }}</p>
                         </div>
                     @endforeach
                 </div>

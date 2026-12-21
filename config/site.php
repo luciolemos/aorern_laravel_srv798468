@@ -12,6 +12,9 @@ return [
     'show_sponsors' => (bool) env('SITE_SHOW_SPONSORS', false),
     'name' => 'Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte',
     'tagline' => 'Camaradagem, tradição e serviço à Pátria',
+    'founded_on' => '10 de dezembro de 1993',
+    // Entidade nacional à qual a AORE/RN é filiada.
+    'affiliation' => ['short' => 'CNOR', 'name' => 'Conselho Nacional de Oficiais da Reserva'],
     'description' => 'A AORE/RN congrega os Oficiais da Reserva do Exército formados pelo NPOR do 16º Batalhão de Infantaria Motorizado, em Natal, preservando tradições, fortalecendo a camaradagem e promovendo a valorização cívica dos oficiais R/2.',
 
     'contact' => [
