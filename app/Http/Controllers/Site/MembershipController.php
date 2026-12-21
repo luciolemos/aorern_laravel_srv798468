@@ -34,14 +34,17 @@ class MembershipController extends Controller
 
     public function store(StoreMembershipApplicationRequest $request, MembershipWorkflow $workflow): RedirectResponse
     {
-        $data = $request->safe()->except(['password', 'password_confirmation', 'photo', 'documents', 'terms', 'npor_16bi', 'website']);
+        $data = $request->safe()->except(['password', 'password_confirmation', 'photo', 'npor_proof', 'identity', 'terms', 'npor_16bi', 'website']);
 
         $photo = $request->file('photo')->store('uploads/filiacao', 'site');
         $photo = UploadedImage::optimize($photo, 480, 480, true);
 
         $folder = 'filiacao/'.now()->format('Y/m').'/'.Str::random(16);
-        $documents = collect($request->file('documents'))
-            ->map(fn (UploadedFile $file) => $file->storeAs($folder, $this->safeName($file), 'private'))
+        // O nome do arquivo diz de qual campo ele veio; o painel mostra o rótulo (MembershipApplication::documentKind).
+        $documents = collect($request->file('npor_proof'))
+            ->map(fn (UploadedFile $file) => $file->storeAs($folder, $this->safeName($file, 'comprovante-npor'), 'private'))
+            ->merge(collect($request->file('identity', []))
+                ->map(fn (UploadedFile $file) => $file->storeAs($folder, $this->safeName($file, 'identidade'), 'private')))
             ->values()->all();
 
         $application = MembershipApplication::create($data + [
@@ -115,10 +118,10 @@ class MembershipController extends Controller
         return response()->json(Municipalities::of($uf))->setMaxAge(86400)->setPublic();
     }
 
-    private function safeName(UploadedFile $file): string
+    private function safeName(UploadedFile $file, string $prefix = 'documento'): string
     {
-        $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'documento';
+        $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'arquivo';
 
-        return Str::limit($base, 60, '').'-'.Str::lower(Str::random(6)).'.'.$file->extension();
+        return $prefix.'-'.Str::limit($base, 60, '').'-'.Str::lower(Str::random(6)).'.'.$file->extension();
     }
 }
