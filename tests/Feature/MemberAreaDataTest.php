@@ -18,7 +18,7 @@ class MemberAreaDataTest extends TestCase
         $user = User::factory()->create(['role' => UserRole::Associado, 'email' => 'acesso@example.com']);
         Member::create([
             'user_id' => $user->id, 'registration' => '2010-007', 'name' => 'Fulano de Tal',
-            'cpf' => '52998224725', 'rg' => '1234567', 'cam' => '9876543',
+            'cpf' => '52998224725', 'rg' => '1234567',
             'birth_date' => '1980-05-17', 'birth_state' => 'PB', 'birth_city' => 'Campina Grande', 'email' => 'cadastro@example.com',
             'mother_name' => 'Maria de Tal', 'father_name' => 'José de Tal',
             'rank' => 'Asp Of', 'war_name' => 'TAL', 'branch' => 'Infantaria',

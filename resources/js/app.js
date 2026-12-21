@@ -406,7 +406,7 @@ document.querySelectorAll('[data-toast]').forEach((toast) => {
     toast.querySelector('[data-toast-close]')?.addEventListener('click', close);
 });
 
-// Área do associado: CPF, RG e CAM aparecem mascarados; o botão alterna entre mostrar e ocultar.
+// Área do associado: CPF e RG aparecem mascarados; o botão alterna entre mostrar e ocultar.
 document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-sensitive-toggle]');
     if (!button) {

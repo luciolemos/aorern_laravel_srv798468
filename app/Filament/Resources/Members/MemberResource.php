@@ -86,7 +86,6 @@ class MemberResource extends Resource
                                 ->options(fn (Get $get, ?string $state) => Municipalities::options($get('birth_state'), $state))
                                 ->disabled(fn (Get $get) => blank($get('birth_state')))->placeholder(fn (Get $get) => blank($get('birth_state')) ? 'Escolha a UF primeiro' : 'Selecione a cidade'),
                             TextInput::make('rg')->label('RG')->maxLength(40),
-                            TextInput::make('cam')->label('CAM')->maxLength(40),
                             TextInput::make('email')->label('E-mail')->email()->maxLength(160),
                             TextInput::make('phone')->label('Telefone')->tel()->mask('(99) 99999-9999')->maxLength(20),
                             TextInput::make('mother_name')->label('Nome da mãe')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),

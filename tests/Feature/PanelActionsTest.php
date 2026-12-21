@@ -36,7 +36,7 @@ class PanelActionsTest extends TestCase
     {
         return MembershipApplication::forceCreate([
             'name' => 'Carlos Pereira', 'email' => 'carlos@x.com', 'password' => Hash::make('Senha12345'), 'cpf' => '52998224725',
-            'rg' => '1', 'cam' => '2', 'birth_date' => '1990-01-01', 'phone' => '84999999999', 'city' => 'Natal', 'state' => 'RN',
+            'rg' => '1', 'birth_date' => '1990-01-01', 'phone' => '84999999999', 'city' => 'Natal', 'state' => 'RN',
             'npor_year' => '2012', 'military_number' => '15', 'war_name' => 'Pereira', 'rank' => 'Asp Of', 'branch' => 'Infantaria',
             'photo' => 'uploads/filiacao/x.webp', 'documents' => [], 'terms_accepted_at' => now(), 'status' => ApplicationStatus::Pendente,
         ]);

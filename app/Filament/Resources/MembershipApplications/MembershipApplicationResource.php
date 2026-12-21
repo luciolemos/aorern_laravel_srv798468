@@ -93,7 +93,6 @@ class MembershipApplicationResource extends Resource
                             TextEntry::make('cpf')->label('CPF')->formatStateUsing(fn ($state) => Cpf::format($state))->copyable(),
                             TextEntry::make('birth_date')->label('Nascimento')->date('d/m/Y'),
                             TextEntry::make('rg')->label('RG'),
-                            TextEntry::make('cam')->label('CAM'),
                             TextEntry::make('email')->label('E-mail')->copyable(),
                             TextEntry::make('phone')->label('Telefone')->copyable(),
                             TextEntry::make('birth_city')->label('Naturalidade')->placeholder('—')
