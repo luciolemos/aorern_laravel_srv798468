@@ -81,7 +81,10 @@ cd public && DB_CONNECTION=sqlite DB_DATABASE=... APP_URL=http://127.0.0.1:8123 
 - Capturas e exemplos só com dados fictícios.
 - Ao mostrar registros do banco, mascare CPF, RG, CAM, telefone, e-mail, nascimento e filiação.
 - Nunca mostre senhas nem segredos do `.env` (`DB_PASSWORD`, `MAIL_PASSWORD`, `APP_KEY`). O `.env` nunca vai para o Git.
-- O desenvolvimento ainda tem dados reais de associados: trocar por dados fictícios é uma pendência.
+- O desenvolvimento tem só dados fictícios desde 21/12/2026 (`php artisan dados:ficticios`) e
+  e-mail em `log`. Se trouxer dados reais de novo, rode o comando como `www-data`
+  (`sudo -u www-data php artisan dados:ficticios`): as fotos e documentos enviados são dele. O
+  comando se recusa a rodar na produção.
 
 ## Identidade visual ("militar moderno")
 

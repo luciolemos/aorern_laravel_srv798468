@@ -233,6 +233,7 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
   limite de gasto mensal e colar no `.env` (por SSH, conferindo o prompt `u586998430`). Não precisa
   publicar de novo: vale no próximo acesso. Para desligar, apagar a linha.
 - **Google Search Console** (propriedade de domínio por DNS) e envio do endereço do site.
-- **Desenvolvimento:** aplicar a decisão 3 (dados fictícios e e-mail em `log`).
+- **Desenvolvimento:** decisão 3 aplicada em 21/12/2026: dados pessoais trocados por fictícios
+  (`sudo -u www-data php artisan dados:ficticios`) e `MAIL_MAILER=log` no `.env` da VPS.
 - **Rotina:** desenvolver na `main` → PR `main` → `producao` → a Action publica. Nunca editar
   arquivos direto no servidor, a não ser o `.env`.
