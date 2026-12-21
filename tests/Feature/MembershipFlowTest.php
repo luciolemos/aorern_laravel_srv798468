@@ -52,7 +52,7 @@ class MembershipFlowTest extends TestCase
             'rank' => 'Asp Of',
             'branch' => 'Infantaria',
             'photo' => UploadedFile::fake()->image('foto.jpg', 600, 600),
-            'documents' => [UploadedFile::fake()->create('cam.pdf', 200, 'application/pdf')],
+            'npor_proof' => [UploadedFile::fake()->create('Certificado Aspirante.pdf', 200, 'application/pdf')],
             'npor_16bi' => '1',
             'terms' => '1',
         ], $overrides);
@@ -61,13 +61,29 @@ class MembershipFlowTest extends TestCase
     public function test_formulario_pede_o_certificado_de_aspirante_e_nao_o_cam(): void
     {
         $this->get(route('membership.create'))->assertOk()
-            ->assertSee('Certificado de Declaração de Aspirante a Oficial')
+            ->assertSee('Comprovante de conclusão do NPOR')->assertSee('Documento de identidade (opcional)')
             ->assertSee('O CAM não serve')
             ->assertDontSee('name="cam"', false)
             ->assertDontSee('Certificado de Reservista');
 
-        $this->post(route('membership.store'), $this->payload(['documents' => null]))
-            ->assertSessionHasErrors(['documents' => 'Envie o Certificado de Declaração de Aspirante a Oficial ou o diploma de conclusão do NPOR, e um documento de identidade.']);
+        $this->post(route('membership.store'), $this->payload(['npor_proof' => null]))
+            ->assertSessionHasErrors(['npor_proof' => 'Envie o comprovante de conclusão do NPOR: Certificado de Declaração de Aspirante a Oficial, diploma do NPOR ou Certidão de Situação Militar.']);
+    }
+
+    public function test_comprovante_e_identidade_chegam_ao_painel_com_rotulo(): void
+    {
+        $this->post(route('membership.store'), $this->payload([
+            'identity' => [UploadedFile::fake()->image('rg frente.jpg'), UploadedFile::fake()->image('rg verso.jpg')],
+        ]))->assertSessionHasNoErrors();
+
+        $documents = MembershipApplication::sole()->documents;
+        $this->assertCount(3, $documents);
+        $this->assertSame(['Comprovante do NPOR', 'Identidade', 'Identidade'], array_map(MembershipApplication::documentKind(...), $documents));
+
+        $this->post(route('membership.store'), $this->payload([
+            'cpf' => '111.444.777-35', 'email' => 'outro@exemplo.com',
+            'identity' => array_fill(0, 3, UploadedFile::fake()->image('rg.jpg')),
+        ]))->assertSessionHasErrors('identity');
     }
 
     public function test_numero_de_aluno_precisa_ser_so_digitos(): void
@@ -128,6 +144,7 @@ class MembershipFlowTest extends TestCase
         $this->assertSame(ApplicationStatus::Pendente, $application->status);
         $this->assertNotSame('Senha12345', $application->password);
         Storage::disk('private')->assertExists($application->documents[0]);
+        $this->assertStringStartsWith('comprovante-npor-certificado-aspirante-', basename($application->documents[0]));
         $this->assertSame(0, User::count(), 'A conta só nasce na aprovação.');
 
         Mail::assertSent(MembershipUpdate::class, fn ($m) => $m->type === 'received' && $m->hasTo('joao@exemplo.com'));

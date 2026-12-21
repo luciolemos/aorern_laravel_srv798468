@@ -189,8 +189,9 @@ class MembershipApplicationResource extends Resource
         $items = collect($documents)->map(function (string $path, int $index) use ($record) {
             $url = route('panel.application-document', ['application' => $record, 'index' => $index]);
             $name = e(basename($path));
+            $kind = e(MembershipApplication::documentKind($path));
 
-            return "<li><a href=\"{$url}\" target=\"_blank\" class=\"text-primary-600 underline\">{$name}</a></li>";
+            return "<li><span class=\"text-gray-500\">{$kind}:</span> <a href=\"{$url}\" target=\"_blank\" class=\"text-primary-600 underline\">{$name}</a></li>";
         })->implode('');
 
         return new HtmlString("<ul class=\"list-disc ps-5 space-y-1\">{$items}</ul>");

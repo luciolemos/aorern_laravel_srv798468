@@ -71,8 +71,10 @@ class StoreMembershipApplicationRequest extends FormRequest
             'branch' => ['required', Rule::in(config('site.branches'))],
             'military_situation' => ['nullable', 'string', 'max:120'],
             'photo' => ['required', File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(4 * 1024)],
-            'documents' => ['required', 'array', 'min:1', 'max:6'],
-            'documents.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
+            'npor_proof' => ['required', 'array', 'min:1', 'max:4'],
+            'npor_proof.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
+            'identity' => ['nullable', 'array', 'max:2'],
+            'identity.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
             'applicant_notes' => ['nullable', 'string', 'max:2000'],
             'npor_16bi' => ['accepted'],
             'terms' => ['accepted'],
@@ -87,7 +89,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'birth_date' => 'data de nascimento', 'phone' => 'telefone', 'birth_state' => 'UF de nascimento', 'birth_city' => 'cidade de nascimento', 'state' => 'UF', 'city' => 'cidade', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número', 'address_complement' => 'complemento', 'district' => 'bairro',
             'npor_year' => 'ano do NPOR', 'military_number' => 'número', 'war_name' => 'nome de guerra',
             'rank' => 'posto/graduação', 'branch' => 'arma/quadro/serviço', 'photo' => 'foto',
-            'documents' => 'documentos', 'documents.*' => 'documento', 'terms' => 'termo de adesão', 'npor_16bi' => 'declaração de formação no NPOR do 16º BI Mtz',
+            'npor_proof' => 'comprovante de conclusão do NPOR', 'npor_proof.*' => 'comprovante de conclusão do NPOR', 'identity' => 'documento de identidade', 'identity.*' => 'documento de identidade', 'terms' => 'termo de adesão', 'npor_16bi' => 'declaração de formação no NPOR do 16º BI Mtz',
         ];
     }
 
@@ -96,7 +98,7 @@ class StoreMembershipApplicationRequest extends FormRequest
         return [
             'birth_date.before' => 'Confira a data de nascimento.',
             'military_number.regex' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).',
-            'documents.required' => 'Envie o Certificado de Declaração de Aspirante a Oficial ou o diploma de conclusão do NPOR, e um documento de identidade.',
+            'npor_proof.required' => 'Envie o comprovante de conclusão do NPOR: Certificado de Declaração de Aspirante a Oficial, diploma do NPOR ou Certidão de Situação Militar.',
         ];
     }
 }
