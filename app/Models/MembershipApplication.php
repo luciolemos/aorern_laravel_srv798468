@@ -106,4 +106,14 @@ class MembershipApplication extends Model
 
         return 'membership_application.'.$event;
     }
+
+    /** Rótulo do arquivo enviado, pelo começo do nome que o site grava (ver MembershipController). */
+    public static function documentKind(string $path): string
+    {
+        return match (true) {
+            str_starts_with(basename($path), 'comprovante-npor-') => 'Comprovante do NPOR',
+            str_starts_with(basename($path), 'identidade-') => 'Identidade',
+            default => 'Documento',
+        };
+    }
 }
