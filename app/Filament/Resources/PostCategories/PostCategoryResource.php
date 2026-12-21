@@ -25,7 +25,9 @@ class PostCategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Notícias';
+
+    protected static ?string $navigationLabel = 'Categorias';
 
     protected static ?string $modelLabel = 'categoria de notícia';
 

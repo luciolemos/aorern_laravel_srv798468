@@ -31,7 +31,7 @@ class DocumentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Memória';
 
     protected static ?string $modelLabel = 'documento';
 
@@ -39,7 +39,7 @@ class DocumentResource extends Resource
 
     protected static ?string $slug = 'documentos';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

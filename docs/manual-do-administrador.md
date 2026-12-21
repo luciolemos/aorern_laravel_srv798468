@@ -65,7 +65,7 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 
 ## 3. Conhecendo a tela
 
-- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Conteúdo do site** e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
+- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Notícias** (notícias e categorias), **Memória** (galeria, turmas do NPOR e documentos), **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores) e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
 - **Barra superior:** a busca rápida e, no canto direito, o seu **avatar**. Clicando nele: **Meu perfil e segurança**, **Ver o site** e **Sair**.
 - **Página inicial do painel:** quatro números de resumo e a lista dos aniversariantes do mês:
   - **Filiações em análise:** pedidos esperando decisão.
@@ -274,7 +274,7 @@ A página **Diretoria** do site mostra automaticamente o mandato em exercício, 
 
 ### 7.1 Notícias
 
-Menu **Conteúdo do site → Notícias**.
+Menu **Notícias → Notícias**.
 
 **Escrever uma notícia:**
 
@@ -306,11 +306,11 @@ Menu **Conteúdo do site → Notícias**.
 
 ### 7.2 Categorias de notícias
 
-Menu **Conteúdo do site → Categorias**. Crie ou renomeie as categorias, como "Eventos" ou "Comunicados", e escolha a cor da etiqueta. Também é possível criar uma categoria direto na tela da notícia.
+Menu **Notícias → Categorias**. Crie ou renomeie as categorias, como "Eventos" ou "Comunicados", e escolha a cor da etiqueta. Também é possível criar uma categoria direto na tela da notícia.
 
 ### 7.3 Galeria de fotos
 
-Menu **Conteúdo do site → Galeria**.
+Menu **Memória → Galeria**.
 
 1. **Novo álbum:** informe o nome, a data do evento e uma descrição curta.
 2. Salve e, na parte **Fotos**, clique em **Enviar fotos**. Dá para mandar **até 40 fotos de uma vez**, com até 4 MB cada. O sistema reduz e otimiza as imagens sozinho.
@@ -321,13 +321,13 @@ No site, cada foto abre num visualizador com a legenda embaixo e as miniaturas d
 
 ### 7.4 Documentos oficiais
 
-Menu **Conteúdo do site → Documentos**. Estatuto, atas, regimentos etc. Envie o **arquivo** (PDF, imagem ou Word, até 20 MB) **ou** informe um **link externo**. Escolha o **tipo** e a **data do documento**. Os documentos aparecem em **Institucional → Documentos** no site.
+Menu **Memória → Documentos**. Estatuto, atas, regimentos etc. Envie o **arquivo** (PDF, imagem ou Word, até 20 MB) **ou** informe um **link externo**. Escolha o **tipo** e a **data do documento**. Os documentos aparecem em **Institucional → Documentos** no site.
 
 ### 7.5 Patrocinadores e apoiadores
 
 > **A seção está oculta no site.** Desde 21/12/2026, a seção **Patrocinadores e parceiros** da página inicial só aparece quando a configuração do servidor tem `SITE_SHOW_SPONSORS=true` (no arquivo `.env`). Enquanto isso, os patrocinadores podem ser cadastrados e preparados normalmente aqui no painel: nada aparece para os visitantes, nem nas respostas do Guardião. Para exibir, peça a quem administra o servidor para ligar a opção; vale no próximo acesso, sem publicar de novo.
 
-Menu **Conteúdo do site → Patrocinadores**. Nome, descrição, logotipo e banner. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
+Menu **Site e contato → Patrocinadores**. Nome, descrição, logotipo e banner. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
 
 Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
 
@@ -340,7 +340,7 @@ A **ficha do patrocinador** mostra o banner no alto (horizontal, 3:1), a logo, o
 
 ### 7.6 Mensagens do formulário de contato
 
-Menu **Conteúdo do site → Mensagens**.
+Menu **Site e contato → Mensagens do site**.
 
 - As mensagens **não lidas** aparecem em **negrito**. Ao abrir, passam a lidas.
 - A mensagem abre como uma conversa: em cima, **Mensagem recebida** (quem escreveu, quando, e-mail, telefone, assunto e texto); embaixo, **Resposta enviada** (quando, quem respondeu e o texto) ou **Ainda sem resposta**.
@@ -354,7 +354,7 @@ Menu **Conteúdo do site → Mensagens**.
 
 ### 7.7 Turmas do NPOR
 
-Menu **Conteúdo do site → Turmas do NPOR**. Alimenta a página **Turmas** do site, uma linha do tempo com as turmas formadas pelo NPOR do 16º BI Mtz.
+Menu **Memória → Turmas do NPOR**. Alimenta a página **Turmas** do site, uma linha do tempo com as turmas formadas pelo NPOR do 16º BI Mtz.
 
 1. **Nova turma:** informe o **ano de formação** e, se houver, a **denominação ou o patrono** (ex.: Turma Tiradentes).
 2. Envie uma **foto da turma** (de preferência na horizontal) e escreva um **texto** curto: comandante, número de formandos, fatos marcantes.
@@ -401,7 +401,7 @@ Rascunhos, notícias agendadas para o futuro e conteúdo despublicado ficam de f
 
 ### 7.10 Links úteis
 
-Menu **Conteúdo do site → Links úteis**. Alimenta a página **Institucional → Links úteis** do site, uma lista separada em grupos (ex.: AORE/RN, Exército e Defesa, AOREs do Brasil), com busca e botões de filtro por grupo. O número de **Referências selecionadas**, no topo da página, conta os links sozinho.
+Menu **Site e contato → Links úteis**. Alimenta a página **Institucional → Links úteis** do site, uma lista separada em grupos (ex.: AORE/RN, Exército e Defesa, AOREs do Brasil), com busca e botões de filtro por grupo. O número de **Referências selecionadas**, no topo da página, conta os links sozinho.
 
 1. **Criar link:** informe o **título** (ex.: *AORE/PE · Recife*), escolha o **grupo** e cole o **endereço** completo, começando com `https://`. Para uma página deste site, comece com `/` (ex.: `/contato`). A **descrição** é opcional: uma frase curta sobre o que a pessoa encontra lá.
 2. **Grupo novo:** use o **+** ao lado do campo **Grupo**, sem sair do formulário.
@@ -410,7 +410,7 @@ Menu **Conteúdo do site → Links úteis**. Alimenta a página **Institucional 
 
 Ao lado de cada link o site mostra para onde ele leva (ex.: `eb.mil.br`, `gov.br/defesa`, `@16bimtz · instagram.com`), para o visitante saber antes de clicar.
 
-**Grupos de links** (logo abaixo, no menu): renomeie e use o ícone ⇅ para mudar a ordem em que os grupos aparecem no site. Grupo sem nenhum link visível não aparece. Um grupo só pode ser excluído depois que os links dele forem movidos para outro grupo ou excluídos.
+**Grupos de links** (logo abaixo de Links úteis, no menu): renomeie e use o ícone ⇅ para mudar a ordem em que os grupos aparecem no site. Grupo sem nenhum link visível não aparece. Um grupo só pode ser excluído depois que os links dele forem movidos para outro grupo ou excluídos.
 
 **Confira antes de publicar:** só cadastre endereços conferidos (por exemplo, o site ou o perfil oficial de outra AORE). O botão **Ver no site**, no alto da lista, abre a página para conferir.
 

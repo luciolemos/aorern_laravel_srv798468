@@ -81,7 +81,9 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Associados'),
                 NavigationGroup::make('Diretoria'),
-                NavigationGroup::make('Conteúdo do site'),
+                NavigationGroup::make('Notícias'),
+                NavigationGroup::make('Memória'),
+                NavigationGroup::make('Site e contato'),
                 NavigationGroup::make('Administração')->collapsed(),
             ])
             ->navigationItems([

@@ -22,9 +22,7 @@ class LinkGroupResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
-
-    protected static ?string $navigationParentItem = 'Links úteis';
+    protected static string|UnitEnum|null $navigationGroup = 'Site e contato';
 
     protected static ?string $navigationLabel = 'Grupos de links';
 
@@ -34,7 +32,7 @@ class LinkGroupResource extends Resource
 
     protected static ?string $slug = 'grupos-de-links';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {
