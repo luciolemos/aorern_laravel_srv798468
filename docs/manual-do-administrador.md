@@ -151,7 +151,7 @@ Use **Novo associado** para incluir quem já era sócio antes do site, por exemp
 
 A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
 
-> **Naturalidade e endereço são coisas diferentes.** Em **Dados pessoais** ficam a **UF e a cidade de nascimento** (naturalidade). Na seção **Endereço** fica onde o associado **mora hoje**: CEP, logradouro, número, complemento, bairro, UF e cidade. Tudo é facultativo, e ele mesmo pode atualizar na área do associado. Ao digitar o **CEP** e sair do campo, o painel preenche logradouro, bairro, UF e cidade (consulta ao ViaCEP); confira e complete o número. Se o CEP não for encontrado, preencha à mão. No formulário de filiação do site, a naturalidade é obrigatória e o endereço é facultativo. Nas duas partes, escolha primeiro a **UF**: a **Cidade** passa a listar só os municípios dela (dá para digitar parte do nome para achar). Trocar a UF limpa a cidade. Os cadastros feitos antes dessa separação têm a naturalidade em branco: preencha quando o associado informar.
+> **Naturalidade e endereço são coisas diferentes.** Em **Dados pessoais** ficam a **UF e a cidade de nascimento** (naturalidade). Na seção **Plano de chamada** fica onde o associado **mora hoje**: CEP, logradouro, número, complemento, bairro, UF e cidade. Tudo é facultativo, e ele mesmo pode atualizar na área do associado. Ao digitar o **CEP** e sair do campo, o painel preenche logradouro, bairro, UF e cidade (consulta ao ViaCEP); confira e complete o número. Se o CEP não for encontrado, preencha à mão. No formulário de filiação do site, a naturalidade é obrigatória e o endereço é facultativo. Nas duas partes, escolha primeiro a **UF**: a **Cidade** passa a listar só os municípios dela (dá para digitar parte do nome para achar). Trocar a UF limpa a cidade. Os cadastros feitos antes dessa separação têm a naturalidade em branco: preencha quando o associado informar.
 
 > **Nomes em maiúsculas.** Nome completo, nome da mãe, nome do pai e nome de guerra são gravados sempre em MAIÚSCULAS, como nos documentos militares, mesmo que sejam digitados em minúsculas. Abreviações ficam como digitadas: "L. Lemos" vira **L. LEMOS**. O mesmo vale para o formulário de filiação do site.
 
@@ -220,12 +220,12 @@ Na área do associado, o próprio associado confere o cadastro completo. A pági
 
 - **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
 - **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
-- **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
+- **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
-Depois vêm **Contato e endereço**, **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes e Minha turma, a seguir).
+Depois vêm **Plano de chamada** (celular e endereço), **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes e Minha turma, a seguir).
 
-O associado só altera, ele mesmo, o celular e o endereço (em **Contato e endereço**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
+O associado só altera, ele mesmo, o celular e o endereço (em **Plano de chamada**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 
 #### Aniversariantes e Minha turma
 

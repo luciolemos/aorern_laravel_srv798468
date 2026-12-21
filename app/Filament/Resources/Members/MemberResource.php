@@ -91,7 +91,7 @@ class MemberResource extends Resource
                             TextInput::make('mother_name')->label('Nome da mãe')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             TextInput::make('father_name')->label('Nome do pai')->maxLength(160)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                         ]),
-                    Section::make('Endereço')
+                    Section::make('Plano de chamada')
                         ->description('Onde o associado mora hoje. Facultativo.')
                         ->columns(6)
                         ->schema([
@@ -118,7 +118,7 @@ class MemberResource extends Resource
                                 ->options(fn (Get $get, ?string $state) => Municipalities::options($get('state'), $state))
                                 ->disabled(fn (Get $get) => blank($get('state')))->placeholder(fn (Get $get) => blank($get('state')) ? 'Escolha a UF primeiro' : 'Selecione a cidade'),
                         ]),
-                    Section::make('Dados militares (NPOR)')
+                    Section::make('Dados da formação (NPOR)')
                         ->columns(3)
                         ->schema([
                             TextInput::make('npor_year')->label('Ano do NPOR')->numeric()->minValue(1940)->maxValue((int) date('Y'))->length(4)

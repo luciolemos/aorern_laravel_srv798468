@@ -61,7 +61,7 @@ class MembershipFlowTest extends TestCase
     public function test_formulario_pede_o_certificado_de_aspirante_e_nao_o_cam(): void
     {
         $this->get(route('membership.create'))->assertOk()
-            ->assertSee('Comprovante de conclusão do NPOR')->assertSee('Documento de identidade (opcional)')
+            ->assertSee('Comprovante de conclusão do NPOR')->assertSee('Documento de identidade (opcional)')->assertSee('Plano de chamada')->assertSee('Dados da formação (NPOR do 16º BI Mtz)')
             ->assertSee('O CAM não serve')
             ->assertDontSee('name="cam"', false)
             ->assertDontSee('Certificado de Reservista');

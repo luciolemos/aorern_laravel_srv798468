@@ -27,7 +27,7 @@ class MemberAreaDataTest extends TestCase
         ]);
 
         $this->actingAs($user)->get(route('member.area'))->assertOk()
-            ->assertSee('Dados pessoais')->assertSee('Dados militares')
+            ->assertSee('Dados pessoais')->assertSee('Dados da formação')
             ->assertSee('***.982.247-**')
             ->assertSee('data-full="529.982.247-25"', false)
             ->assertSee('•••••67')
@@ -35,7 +35,7 @@ class MemberAreaDataTest extends TestCase
             ->assertSee('cadastro@example.com')->assertSee('acesso@example.com')
             ->assertSee('MARIA DE TAL')->assertSee('JOSÉ DE TAL')
             ->assertSee('Reserva não remunerada')
-            ->assertSeeInOrder(['Dados pessoais', 'Dados militares', 'Contato e endereço', 'Trocar senha', 'Entre associados']);
+            ->assertSeeInOrder(['Dados pessoais', 'Dados da formação', 'Plano de chamada', 'Trocar senha', 'Entre associados']);
     }
 
     private function memberWithUser(): Member

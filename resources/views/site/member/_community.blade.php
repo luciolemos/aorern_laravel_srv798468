@@ -92,7 +92,7 @@
                 <button class="btn-outline mt-3 shrink-0 sm:mt-0">Ocultar meu WhatsApp</button>
             @else
                 <input type="hidden" name="share_phone_with_members" value="1">
-                <p class="flex-1 text-stone-700">@svg('rede-whatsapp', 'mr-1 inline size-4 align-[-2px] text-[#1f9d55]') <strong>Seu WhatsApp não aparece.</strong> Ao mostrar, os associados logados veem um botão para chamar você no WhatsApp (e, por ele, ficam sabendo o número do seu celular).@if (blank($member->phone)) Cadastre o celular em Contato e endereço.@endif</p>
+                <p class="flex-1 text-stone-700">@svg('rede-whatsapp', 'mr-1 inline size-4 align-[-2px] text-[#1f9d55]') <strong>Seu WhatsApp não aparece.</strong> Ao mostrar, os associados logados veem um botão para chamar você no WhatsApp (e, por ele, ficam sabendo o número do seu celular).@if (blank($member->phone)) Cadastre o celular em Plano de chamada.@endif</p>
                 <button class="btn-primary mt-3 shrink-0 sm:mt-0">Mostrar meu WhatsApp</button>
             @endif
         </form>
