@@ -44,7 +44,7 @@
             </fieldset>
 
             <fieldset class="card p-6 sm:p-8">
-                <legend class="float-left mb-2 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Endereço</legend>
+                <legend class="float-left mb-2 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Plano de chamada</legend>
                 <p class="clear-both mb-6 text-sm text-stone-600">Onde você mora hoje. Facultativo.</p>
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
@@ -61,7 +61,7 @@
             </fieldset>
 
             <fieldset class="card p-6 sm:p-8">
-                <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Dados militares (NPOR do 16º BI Mtz)</legend>
+                <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Dados da formação (NPOR do 16º BI Mtz)</legend>
                 <div class="clear-both mb-6 border-l-4 border-gold-500 bg-sand-50 p-4">
                     <label class="flex gap-3 text-sm text-stone-700">
                         <input type="checkbox" name="npor_16bi" value="1" required class="mt-0.5 size-4 rounded-sm border-stone-300 text-olive-600" @checked(old('npor_16bi'))>

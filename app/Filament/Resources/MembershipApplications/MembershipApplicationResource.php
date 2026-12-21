@@ -102,7 +102,7 @@ class MembershipApplicationResource extends Resource
                             TextEntry::make('mother_name')->label('Mãe')->placeholder('—'),
                             TextEntry::make('father_name')->label('Pai')->placeholder('—'),
                         ]),
-                    Section::make('Dados militares (NPOR)')
+                    Section::make('Dados da formação (NPOR)')
                         ->columns(3)
                         ->schema([
                             TextEntry::make('npor_declared_at')->label('Formação no NPOR do 16º BI Mtz')

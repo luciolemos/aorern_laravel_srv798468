@@ -85,7 +85,7 @@
                 </section>
 
                 <section class="card p-6 sm:p-8">
-                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Dados militares</h2>
+                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Dados da formação</h2>
                     <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
                         <div><dt class="text-stone-500">Posto/graduação</dt><dd class="font-semibold">{{ $member->rank ?: '—' }}</dd></div>
                         <div><dt class="text-stone-500">Nome de guerra</dt><dd class="font-semibold">{{ $member->war_name ?: '—' }}</dd></div>
@@ -94,11 +94,11 @@
                         <div><dt class="text-stone-500">Número de aluno</dt><dd class="font-semibold">{{ $member->military_number ?: '—' }}</dd></div>
                         <div><dt class="text-stone-500">Situação militar</dt><dd class="font-semibold">{{ $member->military_situation ?: '—' }}</dd></div>
                     </dl>
-                    <p class="mt-6 border-t border-stone-200 pt-4 text-xs text-stone-500">Para corrigir nome, documentos, nascimento, naturalidade, filiação, dados militares ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
+                    <p class="mt-6 border-t border-stone-200 pt-4 text-xs text-stone-500">Para corrigir nome, documentos, nascimento, naturalidade, filiação, dados da formação ou foto, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
                 </section>
 
                 <section class="card p-6 sm:p-8">
-                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Contato e endereço</h2>
+                    <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Plano de chamada</h2>
                     <form method="post" action="{{ route('member.update') }}" class="mt-5 grid gap-5 sm:grid-cols-3">
                         @csrf @method('put')
                         <x-field name="phone" label="Celular" required data-mask="phone" :value="\App\Support\Phone::format($member->phone)" />
