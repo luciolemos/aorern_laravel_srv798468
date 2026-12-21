@@ -121,8 +121,8 @@
                     <p class="mt-4 max-w-xl text-sand-100/90">A filiação é para oficiais formados pelo NPOR do 16º Batalhão de Infantaria Motorizado, em Natal. O pedido é feito aqui pelo site, com seus dados militares e os documentos de comprovação. A secretaria analisa e responde por e-mail; aprovado, você recebe acesso à área do associado e à carteirinha digital.</p>
                 </div>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                    <a href="{{ route('membership.create') }}" class="btn-gold py-3 text-base">Solicitar filiação</a>
-                    <a href="{{ route('membership.status') }}" class="btn-ghost-light py-3 text-base">Acompanhar meu pedido</a>
+                    <a href="{{ route('membership.create') }}" class="btn-gold py-3 text-base"><x-icon.mira class="size-5" /> Solicitar filiação</a>
+                    <a href="{{ route('membership.status') }}" class="btn-ghost-light py-3 text-base"><x-icon.bussola class="size-5" /> Acompanhar meu pedido</a>
                 </div>
             </div>
         </div>
