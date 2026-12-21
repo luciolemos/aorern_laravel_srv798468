@@ -421,3 +421,38 @@ document.addEventListener('click', (event) => {
     button.querySelector('[data-icon-show]')?.classList.toggle('hidden', show);
     button.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
 });
+
+// Links úteis: busca (ignora acentos e maiúsculas) e filtro por grupo, sem recarregar a página.
+document.querySelectorAll('[data-link-list]').forEach((list) => {
+    const search = list.querySelector('[data-link-search]');
+    const chips = [...list.querySelectorAll('[data-link-filter]')];
+    const groups = [...list.querySelectorAll('[data-link-group]')];
+    const empty = list.querySelector('[data-link-empty]');
+    const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    let group = '';
+
+    const apply = () => {
+        const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+        let shown = 0;
+        groups.forEach((section) => {
+            const inGroup = group === '' || section.dataset.linkGroup === group;
+            let count = 0;
+            section.querySelectorAll('[data-link-item]').forEach((item) => {
+                const match = inGroup && terms.every((term) => item.dataset.search.includes(term));
+                item.hidden = !match;
+                count += match ? 1 : 0;
+            });
+            section.hidden = count === 0;
+            section.querySelector('[data-link-count]').textContent = `${count} ${count === 1 ? 'link' : 'links'}`;
+            shown += count;
+        });
+        empty.hidden = shown > 0;
+    };
+
+    search.addEventListener('input', apply);
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+        group = chip.dataset.linkFilter;
+        chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+        apply();
+    }));
+});

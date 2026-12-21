@@ -859,8 +859,9 @@ return [
         'lead' => 'Reunimos aqui links de referência para consulta institucional, relacionamento associativo e acesso a ambientes oficiais de interesse dos oficiais da reserva.',
         'hero_highlights' => [
             [
-                'value' => '06',
+                'value' => '00',
                 'label' => 'Referências selecionadas',
+                'count' => true, // trocado pelo total de links visíveis
             ],
             [
                 'value' => 'Atualização',
@@ -871,44 +872,8 @@ return [
                 'label' => 'Ambiente seguro',
             ],
         ],
-        'links' => [
-            [
-                'label' => 'Portal Institucional AORE/RN',
-                'description' => 'Canal principal de comunicação institucional da associação.',
-                'url' => '/',
-                'tag' => 'AORE/RN',
-            ],
-            [
-                'label' => 'Exército Brasileiro',
-                'description' => 'Portal oficial do Exército Brasileiro e referências institucionais nacionais.',
-                'url' => 'https://www.eb.mil.br',
-                'tag' => 'Parceiro',
-            ],
-            [
-                'label' => '16º Batalhão de Infantaria Motorizado',
-                'description' => 'Referência à organização militar vinculada ao ambiente institucional da AORE/RN.',
-                'url' => 'https://www.instagram.com/16bimtz/',
-                'tag' => 'Organização militar',
-            ],
-            [
-                'label' => 'Ministério da Defesa',
-                'description' => 'Informações institucionais e normativas relacionadas à Defesa Nacional.',
-                'url' => 'https://www.gov.br/defesa/pt-br',
-                'tag' => 'Governo Federal',
-            ],
-            [
-                'label' => 'Governo Federal',
-                'description' => 'Acesso a serviços públicos, legislações e informações oficiais.',
-                'url' => 'https://www.gov.br',
-                'tag' => 'Serviço público',
-            ],
-            [
-                'label' => 'Portal da Transparência',
-                'description' => 'Consulta pública a dados e informações de transparência governamental.',
-                'url' => 'https://portaldatransparencia.gov.br',
-                'tag' => 'Transparência',
-            ],
-        ],
+        // Os links são cadastrados no painel (Conteúdo do site → Links úteis), em grupos.
+        'useful_links' => true,
         'resources' => [
             [
                 'label' => 'Contato da AORE/RN',
