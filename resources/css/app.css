@@ -133,6 +133,11 @@
 }
 
 /* Rótulo de seção em fonte de terminal: "// 01 · Comunicação". */
+/* Botão de filtro da lista de links úteis (aria-pressed marca o escolhido). */
+@utility link-chip {
+    @apply rounded-full border border-olive-300 px-3 py-1 text-xs font-semibold tracking-wide text-olive-800 uppercase transition hover:border-olive-600 aria-pressed:border-olive-800 aria-pressed:bg-olive-800 aria-pressed:text-white;
+}
+
 @utility kicker {
     @apply font-mono text-xs tracking-[0.25em] text-olive-600 uppercase;
 }

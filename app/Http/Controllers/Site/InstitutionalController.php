@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Enums\DocumentType;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\UsefulLink;
 use App\Support\InstitutionalMenu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,6 +34,16 @@ class InstitutionalController extends Controller
         // Página que aponta para outra do site (ex.: identidade visual → guia completo).
         if (filled($content['route'] ?? null)) {
             return redirect()->route($content['route'], status: 301);
+        }
+
+        // Links úteis: cadastrados no painel, em grupos; o destaque do topo conta quantos são.
+        if ($content['useful_links'] ?? false) {
+            $content['link_groups'] = UsefulLink::grouped();
+            $total = $content['link_groups']->sum(fn ($group) => $group->links->count());
+            $content['hero_highlights'] = array_map(
+                fn (array $h) => ($h['count'] ?? false) ? ['value' => str_pad((string) $total, 2, '0', STR_PAD_LEFT)] + $h : $h,
+                $content['hero_highlights'] ?? [],
+            );
         }
 
         return view('site.institutional.show', [

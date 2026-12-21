@@ -9,6 +9,7 @@ use App\Models\Document;
 use App\Models\NporClass;
 use App\Models\Post;
 use App\Models\Sponsor;
+use App\Models\UsefulLink;
 use App\Support\InstitutionalMenu;
 use GuzzleHttp\Client as HttpClient;
 use Illuminate\Support\Str;
@@ -205,8 +206,12 @@ class SiteAssistant
                 $lines[] = $page['spotlight']['description'];
             }
 
-            foreach ($page['links'] ?? [] as $link) {
-                $lines[] = '- '.$link['label'].': '.$link['description'].' ('.$this->absolute($link['url']).')';
+            if ($page['useful_links'] ?? false) {
+                foreach (UsefulLink::grouped() as $group) {
+                    foreach ($group->links as $link) {
+                        $lines[] = '- '.$group->name.' · '.$link->title.(filled($link->description) ? ': '.$link->description : '').' ('.$link->href().')';
+                    }
+                }
             }
 
             return implode("\n", $lines);
@@ -287,11 +292,5 @@ class SiteAssistant
     private function url(string $route): string
     {
         return route($route);
-    }
-
-    /** Endereços do config sem http são relativos ao site. */
-    private function absolute(string $address): string
-    {
-        return Str::startsWith($address, ['http://', 'https://']) ? $address : url($address);
     }
 }

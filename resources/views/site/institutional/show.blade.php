@@ -92,16 +92,8 @@
                 </section>
             @endif
 
-            @if (! empty($page['links']))
-                <div class="grid gap-4 sm:grid-cols-2">
-                    @foreach ($page['links'] as $item)
-                        <a href="{{ $link($item['url']) }}" target="_blank" rel="noopener" class="card group p-5 transition hover:border-olive-300">
-                            <span class="text-xs font-semibold tracking-wider text-olive-600 uppercase">{{ $item['tag'] ?? '' }}</span>
-                            <span class="mt-1 flex items-center gap-1 font-semibold text-olive-950 group-hover:underline">{{ $item['label'] }} @svg('heroicon-m-arrow-top-right-on-square', 'size-4')</span>
-                            <span class="mt-1 block text-sm text-stone-600">{{ $item['description'] ?? '' }}</span>
-                        </a>
-                    @endforeach
-                </div>
+            @if (isset($page['link_groups']))
+                @include('site.institutional._useful-links', ['groups' => $page['link_groups']])
             @endif
 
             @if (! empty($page['spotlight']))

@@ -399,6 +399,21 @@ Rascunhos, notícias agendadas para o futuro e conteúdo despublicado ficam de f
 
 **Ligar, desligar e custo:** o Guardião não tem configuração no painel. Quem liga, desliga e acompanha o gasto (há um teto mensal definido na conta da Anthropic) é o **responsável técnico**.
 
+### 7.10 Links úteis
+
+Menu **Conteúdo do site → Links úteis**. Alimenta a página **Institucional → Links úteis** do site, uma lista separada em grupos (ex.: AORE/RN, Exército e Defesa, AOREs do Brasil), com busca e botões de filtro por grupo. O número de **Referências selecionadas**, no topo da página, conta os links sozinho.
+
+1. **Criar link:** informe o **título** (ex.: *AORE/PE · Recife*), escolha o **grupo** e cole o **endereço** completo, começando com `https://`. Para uma página deste site, comece com `/` (ex.: `/contato`). A **descrição** é opcional: uma frase curta sobre o que a pessoa encontra lá.
+2. **Grupo novo:** use o **+** ao lado do campo **Grupo**, sem sair do formulário.
+3. **Ordem:** dentro de cada grupo, os links aparecem no site na ordem da lista do painel. Para mudar, clique no ícone ⇅ no alto da tabela e arraste as linhas; filtre por grupo para facilitar quando a lista estiver grande.
+4. **Tirar do ar por um tempo:** desligue **No site** em vez de excluir.
+
+Ao lado de cada link o site mostra para onde ele leva (ex.: `eb.mil.br`, `gov.br/defesa`, `@16bimtz · instagram.com`), para o visitante saber antes de clicar.
+
+**Grupos de links** (logo abaixo, no menu): renomeie e use o ícone ⇅ para mudar a ordem em que os grupos aparecem no site. Grupo sem nenhum link visível não aparece. Um grupo só pode ser excluído depois que os links dele forem movidos para outro grupo ou excluídos.
+
+**Confira antes de publicar:** só cadastre endereços conferidos (por exemplo, o site ou o perfil oficial de outra AORE). O botão **Ver no site**, no alto da lista, abre a página para conferir.
+
 ## 8. Imagens: dicas rápidas
 
 - **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
