@@ -475,7 +475,7 @@ Menu **Administração → Usuários**.
 Menu **Administração → Histórico de atividades** (só administradores). Mostra **quem fez o quê no painel**, do mais recente para o mais antigo:
 
 - **Entradas:** quem entrou e saiu do painel, e as **tentativas de entrada recusadas** (com o e-mail digitado; a senha nunca é guardada).
-- **Cadastros:** o que a equipe **criou, alterou ou excluiu** em associados, filiações, carteirinhas, diretoria, notícias, galeria, documentos, turmas, patrocinadores, mensagens e usuários.
+- **Cadastros:** o que a equipe **criou, alterou ou excluiu** em associados, filiações, carteirinhas, diretoria, notícias, galeria, documentos, turmas, links úteis, patrocinadores, mensagens e usuários.
 - **Ações com nome próprio:** aprovar, recusar ou pedir complemento de filiação; emitir e revogar carteirinha; publicar, tirar do ar e devolver notícia; trocar senha, mudar perfil e zerar 2FA de usuário.
 - **Consultas a dados pessoais:** abrir a ficha de um associado ou um pedido de filiação.
 
@@ -483,7 +483,7 @@ Cada linha traz **quando**, **quem** (com o perfil), **o que** (e em qual regist
 
 - Em **Detalhes**, situação, perfil, publicação, categoria, matrícula, datas e vagas aparecem com **antes → depois**. **Dados pessoais** (CPF, RG, telefone, e-mail, nomes dos pais, textos, fotos) aparecem só pelo nome do campo, **sem o conteúdo** (LGPD).
 - Em **vermelho**, os alertas: tentativa de entrada recusada, 2FA zerado e exclusão de associado, de filiação ou de usuário.
-- **Filtros:** período (padrão: últimos 30 dias), tipo (entradas, associados, diretoria, conteúdo, usuários), pessoa e "só alertas".
+- **Filtros:** período (padrão: últimos 30 dias), tipo, pessoa e "só alertas". O **Tipo** segue os grupos do menu: Entradas no painel; Associados, filiações e carteirinhas; Diretoria; **Notícias** (notícias e categorias); **Memória** (galeria, turmas do NPOR, documentos e pastas); **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores); Usuários e perfis.
 - Ficam de fora as ações do **público** (pedido de filiação e mensagens pelo site) e as do **associado** na área dele.
 - Os registros **não podem ser editados nem apagados** pelo sistema.
 

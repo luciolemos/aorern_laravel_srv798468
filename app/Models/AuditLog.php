@@ -20,7 +20,7 @@ class AuditLog extends Model
     public const UPDATED_AT = null;
 
     /**
-     * Grupos do filtro: rótulo e prefixos (terminados em ponto) ou ações exatas.
+     * Grupos do filtro, na ordem do menu do painel: rótulo e prefixos (terminados em ponto) ou ações exatas.
      *
      * @var array<string, array{label: string, actions: list<string>}>
      */
@@ -28,7 +28,9 @@ class AuditLog extends Model
         'entradas' => ['label' => 'Entradas no painel', 'actions' => ['login.', 'logout']],
         'associados' => ['label' => 'Associados, filiações e carteirinhas', 'actions' => ['member.', 'membership_application.', 'digital_card.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
-        'conteudo' => ['label' => 'Conteúdo do site', 'actions' => ['post.', 'post_category.', 'gallery_album.', 'gallery_photo.', 'document.', 'document_folder.', 'npor_class.', 'sponsor.', 'useful_link.', 'link_group.', 'contact_message.']],
+        'noticias' => ['label' => 'Notícias', 'actions' => ['post.', 'post_category.']],
+        'memoria' => ['label' => 'Memória', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.']],
+        'site' => ['label' => 'Site e contato', 'actions' => ['contact_message.', 'useful_link.', 'link_group.', 'sponsor.']],
         'contas' => ['label' => 'Usuários e perfis', 'actions' => ['user.']],
     ];
 
