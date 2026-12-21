@@ -3,7 +3,7 @@
 /*
  * Páginas de /institucional/{página}: textos trazidos do portal antigo.
  * Cada página: title, menu (rótulo curto do menu), badge, tagline, lead e blocos opcionais (hero_highlights, sections,
- * value_cards, timeline, spotlight, media, lyrics, audio_url, links, resources).
+ * value_cards (title, description, icon opcional), timeline, spotlight, media, lyrics, audio_url, links, resources).
  * Endereços sem http são relativos ao site (url()).
  * 'hidden' => true tira a página do ar (o endereço redireciona para /identidade-visual)
  * sem apagar o texto, para reativar depois.
@@ -129,26 +129,32 @@ return [
         'value_cards' => [
             [
                 'title' => 'Honra',
+                'icon' => 'heroicon-o-shield-check',
                 'description' => 'Agir com dignidade e retidão na vida associativa e pública.',
             ],
             [
                 'title' => 'Disciplina',
+                'icon' => 'heroicon-o-clipboard-document-check',
                 'description' => 'Respeitar normas, hierarquia moral e compromissos institucionais.',
             ],
             [
                 'title' => 'Lealdade',
+                'icon' => 'heroicon-o-hand-raised',
                 'description' => 'Ser fiel à Pátria, à tradição militar e à própria associação.',
             ],
             [
                 'title' => 'Camaradagem',
+                'icon' => 'heroicon-o-user-group',
                 'description' => 'Fortalecer vínculos de respeito, solidariedade e espírito de corpo.',
             ],
             [
                 'title' => 'Patriotismo',
+                'icon' => 'heroicon-o-flag',
                 'description' => 'Manter vivo o compromisso cívico com o Brasil e seus valores permanentes.',
             ],
             [
                 'title' => 'Responsabilidade social',
+                'icon' => 'heroicon-o-globe-americas',
                 'description' => 'Estimular participação consciente e contribuição positiva à sociedade.',
             ],
         ],
@@ -850,6 +856,58 @@ return [
             ],
         ],
         'group' => 'NPOR',
+    ],
+    // Fatos reunidos de https://aoregoiania.org.br/institucional/cnor e de documentos do próprio CNOR
+    // (texto reescrito, não copiado). Números são os divulgados pelo CNOR: revisar se mudarem.
+    'cnor' => [
+        'menu' => 'CNOR',
+        'title' => 'CNOR',
+        'badge' => 'Conselho Nacional de Oficiais da Reserva',
+        'tagline' => 'A entidade nacional que reúne as AOREs de todo o Brasil, à qual a AORE/RN é filiada.',
+        'lead' => 'O Conselho Nacional de Oficiais da Reserva (CNOR) é uma associação civil de direito privado, sem fins lucrativos, que representa em âmbito nacional os oficiais da reserva não remunerada, na grande maioria oficiais R/2 do Exército Brasileiro. A AORE/RN é uma das associações filiadas.',
+        'hero_highlights' => [
+            ['value' => '1997', 'label' => 'Fundação'],
+            ['value' => '30+', 'label' => 'AOREs regionais'],
+            ['value' => '10,8 mil', 'label' => 'Oficiais cadastrados'],
+        ],
+        'sections' => [
+            [
+                'title' => 'O que é o CNOR',
+                'description' => 'O CNOR está no centro de um sistema que coordena as Associações de Oficiais da Reserva (AOREs) espalhadas pelo país. É o elo entre o Exército e os oficiais que voltaram à vida civil, e atua nas esferas judicial, administrativa e social em defesa das prerrogativas, dos direitos e dos deveres da oficialidade da reserva.',
+            ],
+            [
+                'title' => 'Alcance',
+                'description' => 'Segundo dados divulgados pelo próprio CNOR, o sistema começou com 6 associações fundadoras e hoje reúne mais de 30 entidades regionais, com mais de 10.800 oficiais da reserva cadastrados, em 22 unidades da federação.',
+                'items' => [
+                    'Os oficiais da reserva atuam na sociedade civil como gestores, empresários, profissionais liberais e formadores de opinião.',
+                    'Um dos objetivos do CNOR é fazer desses oficiais um elo entre a sociedade civil e as Forças Armadas, em defesa dos interesses nacionais, da Lei e da ordem constitucional.',
+                ],
+            ],
+            [
+                'title' => 'ENOREx: o encontro nacional',
+                'description' => 'Todos os anos o CNOR organiza o Encontro Nacional de Oficiais da Reserva do Exército (ENOREx), que reúne cerca de 300 oficiais para atualização doutrinária, debates sobre temas nacionais e confraternização entre as associações.',
+            ],
+        ],
+        'timeline' => [
+            ['label' => '1997 · Fundação', 'description' => 'Criado em 22 de abril de 1997, durante o I ENOREx, no CPOR/RJ, por sugestão do General de Exército Gleuber Vieira, para centralizar a comunicação entre o Exército e as associações regionais de oficiais da reserva.'],
+            ['label' => '2009–2015 · Padronização', 'description' => 'As entidades filiadas passam a adotar a sigla AORE (Associação de Oficiais da Reserva), com identidade e procedimentos comuns.'],
+            ['label' => '2015 · Novo nome', 'description' => 'A entidade adota o nome Conselho Nacional de Oficiais da Reserva, abrindo espaço para oficiais da reserva da Marinha e da Força Aérea.'],
+        ],
+        'value_cards' => [
+            ['icon' => 'heroicon-o-arrows-right-left', 'title' => 'Ligação', 'description' => 'Canal de comunicação entre o Exército, por meio do Departamento de Educação e Cultura do Exército (DECEx), e os oficiais da reserva.'],
+            ['icon' => 'heroicon-o-squares-2x2', 'title' => 'Coesão', 'description' => 'Procedimentos, estatutos e identidade comuns às AOREs, para que as associações atuem de forma integrada.'],
+            ['icon' => 'heroicon-o-flag', 'title' => 'Civismo', 'description' => 'Difusão de valores cívicos pela atuação dos oficiais da reserva como lideranças na sociedade.'],
+        ],
+        'spotlight' => [
+            'title' => 'A AORE/RN no CNOR',
+            'description' => 'Fundada em 10 de dezembro de 1993, a AORE/RN é filiada ao CNOR e representa os oficiais R/2 formados pelo NPOR do 16º BI Mtz no sistema nacional das AOREs.',
+            'chips' => ['AORE/RN', 'Filiada ao CNOR', 'Oficiais R/2'],
+        ],
+        'resources' => [
+            ['label' => 'Portal do CNOR', 'type' => 'Site oficial', 'url' => 'https://cnor.org.br', 'external' => true],
+            ['label' => 'Outras AOREs do Brasil', 'type' => 'Links úteis', 'url' => 'institucional/links', 'external' => false],
+        ],
+        'group' => 'AORE/RN',
     ],
     'links' => [
         'menu' => 'Links úteis',

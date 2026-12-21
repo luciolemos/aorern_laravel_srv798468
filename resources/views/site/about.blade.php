@@ -1,6 +1,6 @@
 <x-layouts.site title="Sobre a AORE/RN">
     <x-page-header title="Quem somos" kicker="Sobre a AORE/RN" :crumbs="['Sobre' => null]"
-        lead="Entidade civil de natureza privada, sem fins lucrativos, com sede em Natal/RN, nas dependências do 16º Batalhão de Infantaria Motorizado, no bairro Tirol." />
+        :lead="'Entidade civil de natureza privada, sem fins lucrativos, fundada em '.config('site.founded_on').', com sede em Natal/RN, nas dependências do 16º Batalhão de Infantaria Motorizado, no bairro Tirol.'" />
 
     <section class="container-site mt-16 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <div class="prose prose-stone prose-lg max-w-none prose-headings:font-display prose-headings:uppercase prose-headings:text-olive-900">
@@ -8,11 +8,15 @@
             <p>No campo institucional, a associação promove ações de valorização dos oficiais da reserva, defesa de direitos, participação cívica e social, integração com organizações militares e reconhecimento de trajetórias marcadas pelo compromisso com a Pátria.</p>
             <h2>Natureza, finalidade e compromisso</h2>
             <p>A AORE/RN organiza a vida associativa dos oficiais da reserva no estado, preserva a memória militar, fortalece a identidade institucional e mantém vivo o vínculo permanente entre a ativa e a reserva.</p>
+            <h2>Fundação e filiação nacional</h2>
+            <p>A AORE/RN foi fundada em <strong>{{ config('site.founded_on') }}</strong>. É filiada ao <a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}"><strong>{{ config('site.affiliation.name') }} ({{ config('site.affiliation.short') }})</strong></a>, entidade que congrega as Associações de Oficiais da Reserva do Exército de todo o país. Conheça outras associações na página <a href="{{ \App\Support\InstitutionalMenu::url('links') }}">Links úteis</a>.</p>
         </div>
         <aside class="card h-fit p-6">
             <h2 class="font-display text-lg font-semibold tracking-wider text-olive-900 uppercase">Referência institucional</h2>
             <dl class="mt-4 grid gap-4 text-sm">
                 <div><dt class="font-semibold text-stone-800">Sede</dt><dd class="text-stone-600">Natal/RN · 16º BI Mtz (Tirol)</dd></div>
+                <div><dt class="font-semibold text-stone-800">Fundação</dt><dd class="text-stone-600">{{ config('site.founded_on') }}</dd></div>
+                <div><dt class="font-semibold text-stone-800">Filiação</dt><dd><a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}" class="text-olive-700 underline-offset-2 hover:underline">{{ config('site.affiliation.name') }} ({{ config('site.affiliation.short') }})</a></dd></div>
                 <div><dt class="font-semibold text-stone-800">Natureza jurídica</dt><dd class="text-stone-600">Entidade civil privada, sem fins lucrativos</dd></div>
                 <div><dt class="font-semibold text-stone-800">Propósito</dt><dd class="text-stone-600">Congregar oficiais R/2 e preservar os valores do Exército Brasileiro</dd></div>
             </dl>
