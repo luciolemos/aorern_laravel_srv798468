@@ -26,7 +26,7 @@ class UsefulLinkResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Site e contato';
 
     protected static ?string $navigationLabel = 'Links úteis';
 
@@ -36,7 +36,7 @@ class UsefulLinkResource extends Resource
 
     protected static ?string $slug = 'links-uteis';
 
-    protected static ?int $navigationSort = 7;
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

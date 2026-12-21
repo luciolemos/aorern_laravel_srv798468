@@ -30,7 +30,7 @@ class SponsorResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Site e contato';
 
     protected static ?string $modelLabel = 'patrocinador';
 
@@ -38,7 +38,7 @@ class SponsorResource extends Resource
 
     protected static ?string $slug = 'patrocinadores';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 4;
 
     /** Perfil de rede social: @nome, nome ou endereço https completo. */
     protected const PROFILE = '~^(https?://\S+|@?[A-Za-z0-9._-]{1,100})$~';

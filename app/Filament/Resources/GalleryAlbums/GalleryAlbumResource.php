@@ -28,7 +28,7 @@ class GalleryAlbumResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo do site';
+    protected static string|UnitEnum|null $navigationGroup = 'Memória';
 
     protected static ?string $modelLabel = 'álbum';
 
@@ -36,7 +36,7 @@ class GalleryAlbumResource extends Resource
 
     protected static ?string $slug = 'galeria';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
 
