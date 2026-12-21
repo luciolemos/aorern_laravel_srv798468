@@ -21,7 +21,7 @@ trait RecordsActivity
 {
     /** Campos que não contam como alteração (técnicos ou de ordem). */
     private static array $activityIgnored = [
-        'created_at', 'updated_at', 'remember_token', 'sort', 'slug', 'email_verified_at',
+        'created_at', 'updated_at', 'remember_token', 'sort', 'slug', 'file_size', 'email_verified_at',
         'last_login_at', 'last_login_ip', 'previous_login_at', 'previous_login_ip',
         'app_authentication_recovery_codes', 'share_with_members_at', 'notified_at', 'notification_error',
         'reviewed_by', 'reviewed_at', 'complemented_at', 'snapshot', 'token', 'code',

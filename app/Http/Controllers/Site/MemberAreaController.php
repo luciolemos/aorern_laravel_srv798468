@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Enums\DocumentVisibility;
 use App\Enums\MemberStatus;
+use App\Models\Document;
 use App\Models\Member;
 use App\Models\User;
 use App\Support\Address;
@@ -16,7 +18,7 @@ use Illuminate\View\View;
 
 /**
  * Área do associado: dados de contato, troca de senha, carteirinha digital e, para associados
- * ativos, aniversariantes do mês e "Minha turma". Nessas listas só entra quem aceitou aparecer
+ * ativos, documentos só de associados, aniversariantes do mês e "Minha turma". Nessas listas só entra quem aceitou aparecer
  * (share_with_members), e do aniversário só se mostra dia e mês, nunca o ano.
  * Dados de cadastro (nome, CPF, NPOR, categoria) só a secretaria altera.
  */
@@ -36,6 +38,7 @@ class MemberAreaController extends Controller
             'birthdays' => $active ? $this->birthdaysOfMonth() : collect(),
             'classmates' => $active ? $this->classmates($member) : collect(),
             'cardAlert' => $this->cardAlert($member),
+            'documents' => $active ? Document::grouped(DocumentVisibility::Members) : collect(),
         ]);
     }
 

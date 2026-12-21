@@ -422,34 +422,42 @@ document.addEventListener('click', (event) => {
     button.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
 });
 
-// Links úteis: busca (ignora acentos e maiúsculas) e filtro por grupo, sem recarregar a página.
+// Listas com busca e filtros (Links úteis, Documentos): busca que ignora acentos e maiúsculas,
+// filtro por grupo (data-link-filter) e listas de seleção (data-link-select="year" compara com
+// data-year de cada item). data-link-noun="documento|documentos" muda a palavra da contagem.
 document.querySelectorAll('[data-link-list]').forEach((list) => {
     const search = list.querySelector('[data-link-search]');
     const chips = [...list.querySelectorAll('[data-link-filter]')];
+    const selects = [...list.querySelectorAll('[data-link-select]')];
     const groups = [...list.querySelectorAll('[data-link-group]')];
     const empty = list.querySelector('[data-link-empty]');
+    const [singular, plural] = (list.dataset.linkNoun || 'link|links').split('|');
     const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     let group = '';
 
     const apply = () => {
         const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+        const picks = selects.filter((select) => select.value !== '');
         let shown = 0;
         groups.forEach((section) => {
             const inGroup = group === '' || section.dataset.linkGroup === group;
             let count = 0;
             section.querySelectorAll('[data-link-item]').forEach((item) => {
-                const match = inGroup && terms.every((term) => item.dataset.search.includes(term));
+                const match = inGroup
+                    && terms.every((term) => item.dataset.search.includes(term))
+                    && picks.every((select) => item.dataset[select.dataset.linkSelect] === select.value);
                 item.hidden = !match;
                 count += match ? 1 : 0;
             });
             section.hidden = count === 0;
-            section.querySelector('[data-link-count]').textContent = `${count} ${count === 1 ? 'link' : 'links'}`;
+            section.querySelector('[data-link-count]').textContent = `${count} ${count === 1 ? singular : plural}`;
             shown += count;
         });
         empty.hidden = shown > 0;
     };
 
     search.addEventListener('input', apply);
+    selects.forEach((select) => select.addEventListener('change', apply));
     chips.forEach((chip) => chip.addEventListener('click', () => {
         group = chip.dataset.linkFilter;
         chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));

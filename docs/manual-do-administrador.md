@@ -65,7 +65,7 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 
 ## 3. Conhecendo a tela
 
-- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Notícias** (notícias e categorias), **Memória** (galeria, turmas do NPOR e documentos), **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores) e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
+- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Notícias** (notícias e categorias), **Memória** (galeria, turmas do NPOR, documentos e pastas de documentos), **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores) e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
 - **Barra superior:** a busca rápida e, no canto direito, o seu **avatar**. Clicando nele: **Meu perfil e segurança**, **Ver o site** e **Sair**.
 - **Página inicial do painel:** quatro números de resumo e a lista dos aniversariantes do mês:
   - **Filiações em análise:** pedidos esperando decisão.
@@ -223,7 +223,7 @@ Na área do associado, o próprio associado confere o cadastro completo. A pági
 - **Dados militares:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
-Depois vêm **Contato e endereço**, **Trocar senha** e, por último, **Entre associados** (aniversariantes e Minha turma, a seguir).
+Depois vêm **Contato e endereço**, **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes e Minha turma, a seguir).
 
 O associado só altera, ele mesmo, o celular e o endereço (em **Contato e endereço**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 
@@ -321,7 +321,31 @@ No site, cada foto abre num visualizador com a legenda embaixo e as miniaturas d
 
 ### 7.4 Documentos oficiais
 
-Menu **Memória → Documentos**. Estatuto, atas, regimentos etc. Envie o **arquivo** (PDF, imagem ou Word, até 20 MB) **ou** informe um **link externo**. Escolha o **tipo** e a **data do documento**. Os documentos aparecem em **Institucional → Documentos** no site.
+Menu **Memória → Documentos**. Estatuto, atas, ofícios, formulários, arquivos da marca etc., organizados em **pastas**.
+
+**Cadastrar um documento:** clique em **Novo documento** e preencha:
+
+1. **Título** (o **Identificador** é preenchido sozinho e vira o nome do arquivo ao baixar).
+2. **Pasta**. Para criar uma pasta nova sem sair da tela, use o **+** ao lado do campo.
+3. **Resumo** (opcional): aparece abaixo do título e entra na busca do site.
+4. O **arquivo** (PDF, imagem, Word ou Excel, até 20 MB) **ou** um **link externo**.
+5. **Quem vê**:
+
+| Opção | Onde aparece |
+|---|---|
+| **Público** | Página **Institucional → Documentos**, para qualquer pessoa. O Guardião também conhece esses documentos. |
+| **Só associados** | Só na **área do associado**, no card **Documentos dos associados**, para associados **ativos**. Quem abrir o endereço sem ter entrado é levado ao login. Bom para atas e relatórios internos. |
+| **Oculto** | Só aqui no painel. Use para rascunhos e documentos antigos que saíram do site. |
+
+6. **Data do documento**: a lista mostra os mais recentes primeiro e o site tem filtro por ano.
+
+> **Link externo não é protegido.** Um documento "Só associados" com **link externo** (Google Drive, por exemplo) só aparece na área do associado, mas o link em si abre para qualquer pessoa que o tiver. Para proteger de verdade, envie o arquivo.
+
+Na lista do painel, filtre por **Pasta**, **Quem vê** e **Ano**, e busque pelo título ou resumo. O botão **Abrir** mostra o arquivo (a equipe abre qualquer um, até os ocultos). Para trocar o arquivo, edite o documento e envie o novo: o antigo é apagado.
+
+**No site**, os documentos aparecem agrupados por pasta, com busca, filtro de pastas, de **formato** (PDF, Word, Imagem...) e de **ano**. Cada linha mostra formato, tamanho e data.
+
+**Pastas:** em **Memória → Pastas de documentos** você renomeia as pastas e define a ordem em que aparecem no site (arraste pelo ícone ⇅). Pasta sem documento visível não aparece. Uma pasta só pode ser excluída depois de vazia: mova os documentos para outra pasta antes.
 
 ### 7.5 Patrocinadores e apoiadores
 
@@ -381,7 +405,7 @@ No canto de baixo de todas as páginas do site aparece o botão **"Dúvidas? Fal
 | A diretoria em exercício (cargo, posto e nome de guerra) | **Diretoria → Mandatos**, o mandato **Em exercício** |
 | As turmas do NPOR | **Turmas do NPOR**, só as marcadas **Publicada no site** |
 | As 15 notícias mais recentes (título, data e resumo) | **Notícias** com situação **Publicada** |
-| Os documentos oficiais (título, tipo e resumo) | **Documentos** com situação **Publicado** |
+| Os documentos oficiais (título, pasta, data e resumo) | **Documentos** marcados como **Público** (os "Só associados" e ocultos ele não vê) |
 | Os patrocinadores | **Patrocinadores** com **Exibir no site** ligado |
 | Missão, valores, visão, NPOR, canções, links, como se filiar e contatos | Textos fixos do site (mudam só com o responsável técnico) |
 
