@@ -53,11 +53,6 @@
     font-weight: 400;
     font-synthesis: none;
 }
-.aore-brand-icon {
-    width: 2.75rem;
-    height: 2.75rem;
-    flex-shrink: 0;
-}
 .aore-brand-text {
     display: flex;
     flex-direction: column;

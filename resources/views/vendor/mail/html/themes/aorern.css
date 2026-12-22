@@ -58,14 +58,14 @@ p.sub { font-size: 12px; }
     margin: 0; padding: 0; width: 100%;
 }
 
-/* Cabeçalho: fundo claro da página, marca horizontal completa (positiva) à esquerda e filete dourado */
+/* Cabeçalho: fundo claro da página, marca nominal completa (positiva, sem o ícone) à esquerda e filete dourado */
 .header {
     border-bottom: 3px solid #c9a227;
     padding: 24px 0 18px;
 }
 .header-inner { margin: 0 auto; width: 570px; }
 .header-inner td { padding: 0; }
-.brand-logo { border: 0; display: block; height: 58px; width: 241px; }
+.brand-logo { border: 0; display: block; height: 67px; width: 220px; }
 .header a { text-decoration: none; }
 
 /* Corpo */

@@ -16,21 +16,21 @@ Guia de referência para quem produz material da AORE/RN: site, painel, e-mails,
 
 ### Marca
 
-A marca é o nome **"AORE/RN" em Saira Stencil One**, acompanhado do **ícone "A" com cantoneiras de mira** e, quando houver espaço, do nome por extenso ("ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" em Saira Condensed e "RIO GRANDE DO NORTE" em Share Tech Mono dourada).
+A marca é o nome **"AORE/RN" em Saira Stencil One**, com o nome por extenso logo abaixo ("ASSOCIAÇÃO DOS OFICIAIS DA RESERVA DO EXÉRCITO" em Saira Condensed e "RIO GRANDE DO NORTE" em Share Tech Mono dourada), **sem ícone**. Desde 22/12/2026 é assim no site, no painel, nos e-mails e na assinatura de e-mail. O **ícone "A" com cantoneiras de mira** fica para onde o nome não cabe.
 
-| Versão | Uso |
-|---|---|
-| **Horizontal completa** (principal) | Cabeçalho e rodapé do site, documentos, capas de redes sociais |
-| Horizontal | Faixas, rodapés e espaços baixos |
-| Empilhada | Cartazes, camisetas, espaços quadrados |
-| Só o nome | Títulos, e-mails e textos |
-| Ícone | Só onde o nome não cabe: aba do navegador, celular, foto de perfil |
+| Versão | Arquivo do kit | Uso |
+|---|---|---|
+| **Nome completo** (principal) | `01-marca-nominal/aorern-nome-completo-*` | Site, painel, e-mails, assinatura de e-mail, documentos, posts |
+| Só a sigla | `01-marca-nominal/aorern-nome-*` | Espaços pequenos, ou quando o nome por extenso já aparece perto |
+| Com o ícone, lado a lado | `02-horizontal/` | Faixas, banners e impressos vistos de longe |
+| Com o ícone, empilhada | `03-empilhado/` | Cartazes, camisetas, espaços quadrados |
+| Ícone | `04-icone/` | Só onde o nome não cabe: aba do navegador, celular, foto de perfil |
 
 | Fundo escuro (verde) | Fundo claro (branco ou areia) | Uma cor |
 |---|---|---|
 | **Negativo**: nome em branco | **Positivo**: nome em verde-oliva 950 | Preto ou branco, para carimbo, gravação e bordado |
 
-Deixe em volta da marca uma margem livre de pelo menos a altura do ícone. Use sempre os arquivos do kit, sem redesenhar, esticar, girar ou trocar as cores.
+Deixe em volta da marca uma margem livre de pelo menos a altura das letras de "AORE/RN". Use sempre os arquivos do kit, sem redesenhar, esticar, girar ou trocar as cores.
 
 ### Ícone do site (favicon)
 
@@ -42,18 +42,20 @@ Na aba do navegador, nos favoritos e na tela inicial do celular, a AORE/RN apare
 
 ### Onde cada versão aparece no site
 
-- **Cabeçalho:** marca horizontal completa (ícone + AORE/RN + nome por extenso + RIO GRANDE DO NORTE) no celular, no tablet e no computador a partir de 1280 px. Entre 1024 e 1279 px, onde o menu ocupa a largura toda, fica só o ícone.
+- **Cabeçalho:** a marca principal (AORE/RN + nome por extenso + RIO GRANDE DO NORTE, sem ícone) no celular, no tablet e no computador a partir de 1280 px. Entre 1024 e 1279 px, onde o menu ocupa a largura toda, fica só "AORE/RN" em estêncil.
 - **Rodapé:** a mesma marca, maior.
-- **Painel:** ícone + AORE/RN + "Painel administrativo"; na tela de entrada, o ícone fica em cima do nome.
-- No site a marca é montada em HTML (componente `<x-brand-lockup>`), com texto de verdade, para ficar nítida nos tamanhos pequenos. O desenho é o mesmo do arquivo `aorern-horizontal-completo-negativo.svg` do kit.
+- **Painel:** AORE/RN + nome por extenso + "Painel administrativo", sem ícone, no menu e na tela de entrada.
+- **E-mails automáticos:** a marca principal em positivo, em PNG (`public/images/brand/email/aorern-email-cabecalho-nominal.png`).
+- **Ícone:** só na aba do navegador, nos favoritos, na tela do celular e na foto de perfil das redes.
+- No site e no painel a marca é montada em HTML (componente `<x-brand-lockup>` e `resources/views/filament/brand.blade.php`), com texto de verdade, para ficar nítida nos tamanhos pequenos. O desenho é o mesmo do arquivo `01-marca-nominal/aorern-nome-completo-negativo.svg` do kit.
 
 ### Kit de marca (para baixar)
 
-Em **/identidade-visual → Arquivos → Kit de marca** há um ZIP (`public/images/brand/aorern-kit-de-marca.zip`, 2,2 MB) para gráficas, parceiros e redes sociais:
+Em **/identidade-visual → Arquivos → Kit de marca** há um ZIP (`public/images/brand/aorern-kit-de-marca.zip`, 2,7 MB, versão 2) para gráficas, parceiros e redes sociais:
 
 | Pasta | Conteúdo |
 |---|---|
-| `01-marca-nominal` | Só "AORE/RN" (a marca preferencial) |
+| `01-marca-nominal` | A marca sem ícone: **nome completo** (AORE/RN + nome por extenso + RIO GRANDE DO NORTE, a principal) e só "AORE/RN" |
 | `02-horizontal` | Ícone + nome lado a lado; a versão **completo** traz o nome por extenso e "RIO GRANDE DO NORTE" |
 | `03-empilhado` | Ícone sobre o nome, com e sem nome por extenso |
 | `04-icone` | O "A" com cantoneiras, de 64 a 1024 px, e versões preta e branca |
@@ -250,11 +252,19 @@ Formato de cartão de crédito (85,6 × 54 mm). **Frente** em verde-oliva 950 co
 
 ### E-mails
 
-- Cabeçalho em faixa verde-oliva 900 com filete dourado e **"AORE/RN" em Stencil, sem símbolo**.
+- Cabeçalho sobre o fundo areia, com a **marca principal em positivo** (sem ícone, PNG `aorern-email-cabecalho-nominal.png`) à esquerda e filete dourado embaixo. Os PNG antigos, com o ícone, ficam no servidor porque e-mails já enviados ainda os usam.
 - Corpo em cartão branco sobre fundo areia. Títulos em Condensed maiúsculo com sublinhado dourado. Botões verde-oliva em maiúsculas.
 - Rodapé em fonte mono.
 
 > Alguns programas de e-mail, como o **Gmail**, não carregam fontes da internet. Neles o e-mail aparece com fontes parecidas (Arial Narrow ou Arial), mantendo cores e estrutura. O Apple Mail, o iPhone e o Thunderbird mostram as fontes originais.
+
+### Assinatura de e-mail
+
+Em **/identidade-visual → Arquivos → Assinatura de e-mail** há um gerador: a pessoa preenche nome, cargo, celular (opcional) e e-mail, confere a prévia e clica em **Copiar assinatura** para colar no Gmail (Configurações → Ver todas as configurações → Geral → Assinatura).
+
+- Estrutura: **nome** em negrito, cargo em verde-oliva 700, filete dourado, a **marca principal em positivo** (PNG de 200 × 61 px, com link para o site) e, em cinza, celular, e-mail, site e Instagram da AORE/RN.
+- Arial em tudo: programas de e-mail não carregam as fontes da identidade. Estilos em linha, numa tabela, que é o que o Gmail aceita.
+- Nada do que se digita sai do navegador; o gerador fica em `resources/views/site/_email-signature.blade.php` e `resources/js/app.js` (`data-signature`).
 
 ### Redes sociais e cartazes
 

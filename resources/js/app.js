@@ -520,3 +520,59 @@ document.querySelectorAll('input[type=file][data-image-preview]').forEach((input
         }
     });
 });
+
+// Gerador da assinatura de e-mail (Identidade visual → Arquivos): a prévia acompanha os campos e o
+// botão copia a assinatura como HTML (para colar no Gmail), sem os atributos data-* e sem as linhas vazias.
+document.querySelectorAll('[data-signature]').forEach((box) => {
+    const preview = box.querySelector('[data-signature-preview]');
+    const status = box.querySelector('[data-signature-status]');
+    const fields = Object.fromEntries([...box.querySelectorAll('[data-signature-field]')].map((f) => [f.dataset.signatureField, f]));
+    const out = (key) => preview.querySelector(`[data-signature-out="${key}"]`);
+
+    const update = () => {
+        out('name').textContent = fields.name.value.trim() || 'Seu nome';
+        out('role').textContent = fields.role.value.trim();
+        out('role').hidden = fields.role.value.trim() === '';
+        out('phone').textContent = fields.phone.value.trim();
+        preview.querySelector('[data-signature-line="phone"]').hidden = fields.phone.value.trim() === '';
+        // Sem e-mail, vale o da secretaria (o valor inicial do campo).
+        const email = fields.email.value.trim() || fields.email.defaultValue;
+        out('email').textContent = email;
+        out('email').href = `mailto:${email}`;
+        status.textContent = '';
+    };
+
+    const cleanHtml = () => {
+        const copy = preview.cloneNode(true);
+        copy.querySelectorAll('[hidden]').forEach((el) => el.remove());
+        copy.querySelectorAll('*').forEach((el) => [...el.attributes].forEach((attr) => {
+            if (attr.name.startsWith('data-')) el.removeAttribute(attr.name);
+        }));
+        return copy.innerHTML.trim();
+    };
+
+    Object.values(fields).forEach((field) => field.addEventListener('input', update));
+
+    box.querySelector('[data-signature-copy]').addEventListener('click', async () => {
+        const html = cleanHtml();
+        const text = preview.innerText.trim();
+        try {
+            await navigator.clipboard.write([new ClipboardItem({
+                'text/html': new Blob([html], { type: 'text/html' }),
+                'text/plain': new Blob([text], { type: 'text/plain' }),
+            })]);
+        } catch {
+            // Navegadores sem ClipboardItem: copia a prévia selecionada, que já vem formatada.
+            const range = document.createRange();
+            range.selectNodeContents(preview);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            document.execCommand('copy');
+            selection.removeAllRanges();
+        }
+        status.textContent = 'Copiada! Agora cole nas configurações do Gmail.';
+    });
+
+    update();
+});
