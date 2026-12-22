@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Disallow: /painel
+Disallow: /associado
+Disallow: /entrar
+Disallow: /carteirinha/validar/
+
+Sitemap: https://aorern.org/sitemap.xml

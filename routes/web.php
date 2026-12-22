@@ -15,6 +15,7 @@ Route::get('/turmas', [Site\NporClassController::class, 'index'])->name('npor-cl
 Route::get('/privacidade', [Site\PageController::class, 'privacy'])->name('privacy');
 Route::get('/termos', [Site\PageController::class, 'terms'])->name('terms');
 Route::view('/identidade-visual', 'site.brand')->name('brand');
+Route::get('/sitemap.xml', Site\SitemapController::class)->name('sitemap');
 
 Route::get('/noticias', [Site\NewsController::class, 'index'])->name('news.index');
 Route::get('/noticias/{slug}', [Site\NewsController::class, 'show'])->name('news.show');

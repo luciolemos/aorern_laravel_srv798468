@@ -516,6 +516,10 @@ Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lix
 
 Quem escreve em nome da AORE/RN pode montar a própria assinatura em **aorern.org/identidade-visual#assinatura**: preencha nome, cargo, celular (opcional) e e-mail, confira a prévia, clique em **Copiar assinatura** e cole no Gmail (**Configurações → Ver todas as configurações → Geral → Assinatura**). A assinatura traz a marca da AORE/RN e os links do site e do Instagram. Nada do que se digita fica gravado no site.
 
+### 11.2 Busca do Google (Search Console)
+
+O site publica sozinho a lista das páginas públicas em **aorern.org/sitemap.xml**: cada notícia publicada e cada álbum com fotos entram nela automaticamente, sem nada a fazer no painel. Rascunhos, área do associado e painel nunca aparecem. Quem cuida do site acompanha no Google Search Console por quais buscas as pessoas chegam e quais páginas estão no Google; o passo a passo da configuração está em `docs/google-search-console.md`.
+
 ---
 
 ## 12. Problemas comuns
