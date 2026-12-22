@@ -7,8 +7,8 @@
     <h2>1. Quais dados tratamos</h2>
     <ul>
         <li><strong>Formulário de contato:</strong> nome, e-mail, telefone (opcional), assunto e mensagem.</li>
-        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, data de nascimento, naturalidade, filiação), plano de chamada (telefone e, se você informar, endereço), dados da formação (ano e turma do NPOR, número de aluno, posto/graduação, nome de guerra, arma/quadro/serviço e situação militar), foto, documentos de comprovação (comprovante de conclusão do NPOR, como o Certificado de Declaração de Aspirante a Oficial ou o diploma, e, se você enviar, documento de identidade), e-mail e senha (guardada apenas de forma criptografada).</li>
-        <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a matrícula e a carteirinha digital.</li>
+        <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, data de nascimento, naturalidade, filiação), plano de chamada (telefone e, se você informar, endereço), dados da formação (ano e turma do NPOR, número de aluno, posto/graduação, nome de guerra, arma/quadro/serviço e situação militar), foto, documentos de comprovação (comprovante de conclusão do NPOR, como o Certificado de Declaração de Aspirante a Oficial ou o diploma, e, se você enviar, documento de identidade), a declaração de ciência da anuidade, e-mail e senha (guardada apenas de forma criptografada).</li>
+        <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a situação (ativo, licenciado, desligado ou falecido) e desde quando, a matrícula e a carteirinha digital.</li>
         @if ($hasAssistant)
             <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
         @endif
@@ -26,6 +26,7 @@
         @endif
         <li>analisar a filiação, comprovar a formação no NPOR do 16º BI Mtz e manter o quadro social;</li>
         <li>emitir e validar a carteirinha digital;</li>
+        <li>controlar a anuidade prevista no estatuto e os direitos que dependem dela;</li>
         <li>mostrar, só aos associados ativos logados e só de quem autorizou na própria área, os aniversariantes do mês (dia e mês, nunca o ano), os colegas da mesma turma do NPOR e o carômetro (as fotos dos associados, por turma);</li>
         <li>manter, in memoriam, no carômetro o associado falecido que autorizou em vida ou cuja família consentiu;</li>
         <li>comunicar decisões, avisos e atividades da associação ao associado;</li>

@@ -35,6 +35,10 @@ return [
         'instagram_handle' => env('SITE_INSTAGRAM_HANDLE', '@aorern.oficial'),
     ],
 
+    // Anuidade (Estatuto, Art. 46, f): 1/10 do salário mínimo, sem centavos, com vencimento em 31 de março.
+    // SITE_SALARIO_MINIMO (ex.: 1627) mostra o valor em reais; vazio, o site mostra só a regra.
+    'annual_fee' => ['minimum_wage' => env('SITE_SALARIO_MINIMO')],
+
     // Quem recebe o aviso de cada nova solicitação de filiação e de cada mensagem de contato.
     'membership_email' => env('SITE_MEMBERSHIP_EMAIL', env('SITE_EMAIL', 'aorern.oficial@gmail.com')),
     'contact_email' => env('SITE_CONTACT_EMAIL', env('SITE_EMAIL', 'aorern.comunicacao@gmail.com')),

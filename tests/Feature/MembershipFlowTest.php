@@ -55,6 +55,7 @@ class MembershipFlowTest extends TestCase
             'photo' => UploadedFile::fake()->image('foto.jpg', 600, 600),
             'npor_proof' => [UploadedFile::fake()->create('Certificado Aspirante.pdf', 200, 'application/pdf')],
             'npor_16bi' => '1',
+            'annual_fee' => '1',
             'terms' => '1',
         ], $overrides);
     }
@@ -77,6 +78,7 @@ class MembershipFlowTest extends TestCase
             'identity' => [UploadedFile::fake()->image('rg frente.jpg'), UploadedFile::fake()->image('rg verso.jpg')],
         ]))->assertSessionHasNoErrors()->assertSessionHas('analytics_lead', 'filiacao');
 
+        $this->assertNotNull(MembershipApplication::sole()->annual_fee_acknowledged_at);
         $documents = MembershipApplication::sole()->documents;
         $this->assertCount(3, $documents);
         $this->assertSame(['Comprovante do NPOR', 'Identidade', 'Identidade'], array_map(MembershipApplication::documentKind(...), $documents));

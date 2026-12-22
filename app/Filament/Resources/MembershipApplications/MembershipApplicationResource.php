@@ -116,6 +116,14 @@ class MembershipApplicationResource extends Resource
                             TextEntry::make('branch')->label('Arma/quadro/serviço'),
                             TextEntry::make('military_situation')->label('Situação militar')->placeholder('—')->columnSpanFull(),
                         ]),
+                    Section::make('Anuidade')
+                        ->schema([
+                            TextEntry::make('annual_fee_acknowledged_at')->hiddenLabel()->badge()
+                                ->formatStateUsing(fn ($state) => 'Declarou ciência em '.$state->format('d/m/Y H:i'))
+                                ->placeholder('Pedido anterior à declaração de ciência')
+                                ->color(fn ($state) => $state ? 'success' : 'gray')
+                                ->helperText('Pelo estatuto, a anuidade vem da categoria: obrigatória para efetivo e benemérito, facultativa para fundador e honorário, isenta para aluno.'),
+                        ]),
                     Section::make('Documentos enviados')
                         ->schema([
                             TextEntry::make('documents')
