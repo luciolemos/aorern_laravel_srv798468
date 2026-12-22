@@ -4961,6 +4961,7 @@ return array(
     'Anthropic\\WorkspaceHumanReviewDisabledException' => $vendorDir . '/anthropic-ai/sdk/src/WorkspaceHumanReviewDisabledException.php',
     'App\\Console\\Commands\\FakePersonalData' => $baseDir . '/app/Console/Commands/FakePersonalData.php',
     'App\\Console\\Commands\\FinishDeploy' => $baseDir . '/app/Console/Commands/FinishDeploy.php',
+    'App\\Enums\\AnnualFee' => $baseDir . '/app/Enums/AnnualFee.php',
     'App\\Enums\\ApplicationStatus' => $baseDir . '/app/Enums/ApplicationStatus.php',
     'App\\Enums\\BoardTermStatus' => $baseDir . '/app/Enums/BoardTermStatus.php',
     'App\\Enums\\DigitalCardStatus' => $baseDir . '/app/Enums/DigitalCardStatus.php',

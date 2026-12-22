@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\RecordsActivity;
+use App\Enums\AnnualFee;
 use App\Enums\DigitalCardStatus;
 use App\Enums\MemberCategory;
 use App\Enums\MemberStatus;
@@ -43,6 +44,12 @@ class Member extends Model
             if ($member->isDirty('memorial_consent')) {
                 $member->memorial_consent_at = $member->memorial_consent ? now() : null;
             }
+
+            // Desde quando está na situação atual: o financeiro usa para saber quando a anuidade começa ou para.
+            // Preenchida com hoje (ou a data de filiação, no cadastro) quando a situação muda, salvo outra data informada.
+            if ($member->isDirty('status') && ! $member->isDirty('status_since')) {
+                $member->status_since = $member->exists ? today() : ($member->joined_on ?? today());
+            }
         });
     }
 
@@ -59,6 +66,7 @@ class Member extends Model
             'memorial_consent_at' => 'datetime',
             'category' => MemberCategory::class,
             'status' => MemberStatus::class,
+            'status_since' => 'date',
         ];
     }
 
@@ -127,6 +135,12 @@ class Member extends Model
             ->where(fn (Builder $q) => $q->where('status', MemberStatus::Ativo)->where('share_with_members', true))
             ->orWhere(fn (Builder $q) => $q->where('status', MemberStatus::Falecido)
                 ->where(fn (Builder $q) => $q->where('share_with_members', true)->orWhere('memorial_consent', true))));
+    }
+
+    /** Anuidade pela categoria (Estatuto, Art. 9 a 11): obrigatória, facultativa ou isento. */
+    public function annualFee(): AnnualFee
+    {
+        return ($this->category ?? MemberCategory::Provisorio)->annualFee();
     }
 
     public function isDeceased(): bool

@@ -164,9 +164,18 @@ class MemberResource extends Resource
                                 ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::class)
                                 ->default(MemberCategory::Provisorio->value)
                                 ->helperText('Provisório pode ir para qualquer categoria; efetivo só para honorário, fundador, benemérito ou veterano; aluno só para efetivo.')
-                                ->required()->native(false),
+                                ->required()->native(false)->live(),
+                            // Anuidade pelo estatuto: vem da categoria (MemberCategory::annualFee). Os pagamentos vêm no financeiro.
+                            Placeholder::make('annual_fee')->label('Anuidade')
+                                ->content(function (Get $get) {
+                                    $category = $get('category') instanceof MemberCategory ? $get('category') : MemberCategory::tryFrom((string) $get('category'));
+
+                                    return $category ? $category->annualFee()->getLabel().'. '.$category->annualFee()->description() : '—';
+                                }),
                             Select::make('status')->label('Situação')->options(MemberStatus::class)
                                 ->default(MemberStatus::Ativo->value)->required()->native(false)->live(),
+                            DatePicker::make('status_since')->label('Na situação atual desde')
+                                ->helperText('Preenchida com a data de hoje quando a situação muda. Corrija se foi em outro dia: é a data em que a anuidade começa ou deixa de ser cobrada.'),
                             DatePicker::make('joined_on')->label('Associado desde')->default(today()),
                             Placeholder::make('account')->label('Conta de acesso')
                                 ->content(fn (?Member $record) => $record?->user
@@ -217,6 +226,10 @@ class MemberResource extends Resource
                 ViewColumn::make('contact')->label('Contato')->view('filament.columns.member-contact')->toggleable(),
                 TextColumn::make('category')->label('Categoria')->badge(),
                 TextColumn::make('status')->label('Situação')->badge(),
+                TextColumn::make('annual_fee')->label('Anuidade')->badge()
+                    ->state(fn (Member $record) => $record->annualFee())
+                    ->tooltip(fn (Member $record) => $record->annualFee()->description())
+                    ->toggleable(isToggledHiddenByDefault: true),
                 // Situação da última carteirinha emitida: válida, a vencer (60 dias, o mesmo aviso da área do associado), vencida ou revogada.
                 TextColumn::make('card_status')->label('Carteirinha')->badge()
                     ->state(fn (Member $record) => static::cardSummary($record)['label'])
