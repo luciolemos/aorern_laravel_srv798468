@@ -5777,6 +5777,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'App\\Http\\Controllers\\Site\\NewsController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/NewsController.php',
         'App\\Http\\Controllers\\Site\\NporClassController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/NporClassController.php',
         'App\\Http\\Controllers\\Site\\PageController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/PageController.php',
+        'App\\Http\\Controllers\\Site\\SitemapController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/SitemapController.php',
         'App\\Http\\Requests\\StoreMembershipApplicationRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreMembershipApplicationRequest.php',
         'App\\Mail\\ContactReply' => __DIR__ . '/../..' . '/app/Mail/ContactReply.php',
         'App\\Mail\\MembershipUpdate' => __DIR__ . '/../..' . '/app/Mail/MembershipUpdate.php',
