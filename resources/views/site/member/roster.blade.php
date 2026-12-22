@@ -5,7 +5,7 @@
 @php($mine = (string) $member->npor_year)
 <x-layouts.site title="Carômetro">
     <x-page-header title="Carômetro" kicker="Área do associado">
-        <p class="mt-3 max-w-2xl text-sand-200">Os associados que aceitaram aparecer para os outros associados, por turma do NPOR e, dentro da turma, pelo número de aluno.</p>
+        <p class="mt-3 max-w-2xl text-sand-200">Os associados que aceitaram aparecer para os outros associados, por turma do NPOR e, dentro da turma, pelo número de aluno. Os que já partiram seguem com a turma, in memoriam.</p>
     </x-page-header>
 
     <div class="container-site mt-10 space-y-8">
@@ -68,17 +68,20 @@
                         <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                             @foreach ($people as $p)
                                 @php($me = $p->id === $member->id)
+                                @php($memoriam = $p->isDeceased())
                                 @php($seats = $p->boardMemberships->map(fn ($s) => $s->position?->name)->filter())
                                 <li data-link-item data-year="{{ $year }}" data-branch="{{ $p->branch }}"
-                                    data-search="{{ Str::lower(Str::ascii(collect([$p->rank, $p->war_name, $p->name, $p->branch, $seats->implode(' ')])->filter()->implode(' '))) }}"
+                                    data-search="{{ Str::lower(Str::ascii(collect([$p->rank, $p->war_name, $p->name, $p->branch, $seats->implode(' '), $memoriam ? 'in memoriam falecido' : null])->filter()->implode(' '))) }}"
                                     @class(['card flex flex-col p-3', 'ring-2 ring-gold-500' => $me])>
                                     <div class="relative aspect-[4/5] overflow-hidden rounded-sm bg-olive-100">
                                         @if ($p->photoUrl())
-                                            <img src="{{ $p->photoUrl() }}" alt="Foto de {{ $p->displayName() }}" class="size-full object-cover" loading="lazy">
+                                            <img src="{{ $p->photoUrl() }}" alt="Foto de {{ $p->displayName() }}" @class(['size-full object-cover', 'grayscale' => $memoriam]) loading="lazy">
                                         @else
                                             <span class="flex size-full items-center justify-center text-olive-400">@svg('heroicon-o-user', 'size-16')</span>
                                         @endif
-                                        @if ($p->military_number)
+                                        @if ($memoriam)
+                                            <span class="absolute top-2 left-2 rounded-sm bg-stone-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-sand-200">IN MEMORIAM</span>
+                                        @elseif ($p->military_number)
                                             <span class="absolute top-2 left-2 rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300">Nº {{ $p->military_number }}</span>
                                         @endif
                                         @if ($me)
@@ -89,7 +92,8 @@
                                         <div class="min-w-0 flex-1">
                                             <p class="font-display text-base leading-tight font-semibold tracking-wide text-olive-950 uppercase">{{ $p->displayName() }}</p>
                                             @if ($p->displayName() !== $p->name)<p class="mt-0.5 text-xs text-stone-500">{{ $p->name }}</p>@endif
-                                            @if ($p->branch)<p class="mt-1 text-xs text-stone-600">{{ $p->branch }}</p>@endif
+                                            @php($line = collect([$memoriam && $p->military_number ? 'Nº '.$p->military_number : null, $p->branch])->filter())
+                                            @if ($line->isNotEmpty())<p class="mt-1 text-xs text-stone-600">{{ $line->implode(' · ') }}</p>@endif
                                             @foreach ($seats as $seat)
                                                 <p class="mt-1.5 inline-block rounded-sm bg-olive-900 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-gold-300 uppercase">{{ $seat }}</p>
                                             @endforeach

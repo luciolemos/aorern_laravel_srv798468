@@ -239,11 +239,13 @@ Os associados **ativos** veem, na área deles, duas listas e uma página:
 - **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
 - **Carômetro** (página própria, em `/associado/carometro`): a foto de todos os associados que aparecem para os outros, agrupados por **turma do NPOR** (a mais recente primeiro) e, dentro de cada turma, pelo **número de aluno**. Cada cartão mostra foto, posto e nome de guerra, nome completo, arma e, para quem está na diretoria em exercício, o cargo. Tem busca por nome e filtros por turma e por arma; a turma do próprio associado e o cartão dele aparecem destacados. Quem não tem ano do NPOR na ficha fica em "Turma não informada", no fim. Fotos e postos vêm da ficha do associado: para corrigir, ajuste a ficha em **Associados**.
 
+**Falecidos no carômetro (in memoriam).** Quando a ficha passa para a situação **Falecido**, o associado que tinha autorizado aparecer **continua no carômetro**, na turma e na posição dele, com a foto em preto e branco e a tarja **IN MEMORIAM**. O WhatsApp dele some, e ele sai dos aniversariantes e de Minha turma. Quem **não** autorizou em vida só aparece se a família consentir: na ficha dele, com a situação **Falecido**, ligue **Mostrar no carômetro (in memoriam)** e salve. A opção só existe para falecidos, fica registrada com a data e entra no histórico de atividades. Ligue-a **somente com o consentimento da família**; se a família pedir para retirar, desligue.
+
 **Só entra nas listas e no carômetro quem autorizou** (é a mesma autorização). A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
 
 **WhatsApp nas listas: outra autorização.** Quem aparece nas listas pode, além disso, ligar **Mostrar meu WhatsApp**. Aí surge um ícone do WhatsApp ao lado do nome dele: em **Aniversariantes**, a mensagem de parabéns já vai escrita; em **Minha turma** e no **carômetro**, um "Olá". Como o ícone revela o número do celular, essa autorização é separada, vem **desligada** e só o próprio associado liga ou desliga. Quem sai das listas tem o WhatsApp desligado junto. Na ficha, a linha **WhatsApp para os associados** mostra se ele autorizou e desde quando.
 
-As listas e o carômetro não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
+As listas e o carômetro não aparecem no site público. Associados licenciados e desligados não aparecem neles; os falecidos aparecem só no carômetro, como explicado acima.
 
 ---
 
