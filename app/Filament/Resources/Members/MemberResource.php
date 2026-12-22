@@ -7,6 +7,7 @@ use App\Enums\MemberCategory;
 use App\Enums\MemberStatus;
 use App\Filament\Concerns\ManagersWrite;
 use App\Filament\Concerns\UploadsImages;
+use App\Filament\Resources\MembershipApplications\MembershipApplicationResource;
 use App\Models\Member;
 use App\Support\Address;
 use App\Support\Municipalities;
@@ -32,6 +33,7 @@ use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Unique;
 use UnitEnum;
 
@@ -131,6 +133,17 @@ class MemberResource extends Resource
                             TextInput::make('war_name')->label('Nome de guerra')->maxLength(60)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             Select::make('branch')->label('Arma/quadro/serviço')->options(array_combine(config('site.branches'), config('site.branches')))->searchable(),
                             TextInput::make('military_situation')->label('Situação militar')->maxLength(120)->columnSpanFull(),
+                        ]),
+                    // Os arquivos ficam no pedido de filiação que originou o cadastro; aqui só os links.
+                    Section::make('Documentos da filiação')
+                        ->visibleOn('edit')
+                        ->schema([
+                            Placeholder::make('application_documents')->hiddenLabel()
+                                ->content(fn (?Member $record) => $record?->application
+                                    ? new HtmlString('<p class="mb-2 text-sm text-gray-500">Enviados no pedido de '
+                                        .e($record->application->created_at->format('d/m/Y')).'. Cada um abre em nova aba.</p>'
+                                        .MembershipApplicationResource::documentLinks($record->application)->toHtml())
+                                    : 'Cadastrado pelo painel, sem pedido de filiação pelo site.'),
                         ]),
                 ]),
                 Grid::make(1)->columnSpan(1)->schema([

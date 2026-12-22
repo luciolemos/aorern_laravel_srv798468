@@ -57,6 +57,28 @@ class PanelActionsTest extends TestCase
         $this->get('/painel/galeria/'.$album->id)->assertOk();
     }
 
+    public function test_ficha_do_associado_mostra_os_documentos_da_filiacao(): void
+    {
+        $this->actingAs($this->staff(UserRole::Admin));
+        $application = $this->application();
+        $application->forceFill(['documents' => ['filiacao/x/comprovante-npor-certificado-abc123.pdf', 'filiacao/x/identidade-rg-def456.jpg']])->save();
+        $member = Member::create(['registration' => '2012-15', 'name' => 'CARLOS PEREIRA', 'cpf' => '52998224725']);
+        $application->forceFill(['member_id' => $member->id])->save();
+        $avulso = Member::create(['registration' => 'X2', 'name' => 'BENEMÉRITO', 'cpf' => '11144477735']);
+
+        $this->get('/painel/associados/'.$member->id)->assertOk()
+            ->assertSee('Documentos da filiação')
+            ->assertSee('Comprovante do NPOR')->assertSee('comprovante-npor-certificado-abc123.pdf')
+            ->assertSee('Identidade')
+            ->assertSee(route('panel.application-document', ['application' => $application, 'index' => 1]), false)
+            ->assertSee('Ver pedido de filiação')
+            ->assertSee('/painel/filiacoes/'.$application->id, false);
+
+        $this->get('/painel/associados/'.$avulso->id)->assertOk()
+            ->assertSee('Cadastrado pelo painel, sem pedido de filiação pelo site.')
+            ->assertDontSee('Ver pedido de filiação');
+    }
+
     public function test_lista_de_associados_mostra_contato_e_nao_expoe_cpf(): void
     {
         $this->actingAs($this->staff(UserRole::Admin));
