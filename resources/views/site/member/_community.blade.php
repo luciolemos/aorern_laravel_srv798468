@@ -1,5 +1,5 @@
 {{--
-    Aniversariantes do mês e "Minha turma": só para associados ativos e logados.
+    Aniversariantes do mês, "Minha turma" e o link do carômetro: só para associados ativos e logados.
     Entra nas listas só quem aceitou aparecer; do aniversário, só dia e mês.
 --}}
 @php
@@ -8,7 +8,10 @@
 @endphp
 <section class="card p-6 sm:p-8" aria-labelledby="comunidade">
     <p class="kicker">// Entre associados</p>
-    <h2 id="comunidade" class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Aniversariantes e minha turma</h2>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="comunidade" class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Aniversariantes e minha turma</h2>
+        <a href="{{ route('member.roster') }}" class="btn-outline">@svg('heroicon-o-user-group', 'size-4') Ver o carômetro</a>
+    </div>
 
     <div class="mt-6 grid gap-8 md:grid-cols-2">
         <div>
@@ -75,11 +78,11 @@
         @csrf @method('put')
         @if ($member->share_with_members)
             <input type="hidden" name="share_with_members" value="0">
-            <p class="flex-1 text-stone-600">Você aparece para os outros associados{{ $since ? ' desde '.$since : '' }}: foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do aniversário (nunca o ano).</p>
+            <p class="flex-1 text-stone-600">Você aparece para os outros associados, nestas listas e no carômetro{{ $since ? ', desde '.$since : '' }}: foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do aniversário (nunca o ano).</p>
             <button class="btn-outline mt-3 shrink-0 sm:mt-0">Deixar de aparecer</button>
         @else
             <input type="hidden" name="share_with_members" value="1">
-            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
+            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas nem no carômetro.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
             <button class="btn-primary mt-3 shrink-0 sm:mt-0">Aparecer para os associados</button>
         @endif
     </form>

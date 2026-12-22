@@ -159,6 +159,7 @@
             <div class="card p-5 text-sm">
                 <p class="font-semibold text-stone-800">Atalhos</p>
                 <ul class="mt-3 grid gap-2">
+                    @if ($community)<li><a class="text-olive-700 hover:underline" href="{{ route('member.roster') }}">Carômetro</a></li>@endif
                     <li><a class="text-olive-700 hover:underline" href="{{ route('institutional.documents') }}">Documentos oficiais</a></li>
                     <li><a class="text-olive-700 hover:underline" href="{{ route('news.index') }}">Notícias</a></li>
                     <li><a class="text-olive-700 hover:underline" href="{{ route('board') }}">Diretoria</a></li>

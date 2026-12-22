@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Enums\BoardTermStatus;
 use App\Enums\DocumentVisibility;
 use App\Enums\MemberStatus;
 use App\Models\Document;
@@ -18,7 +19,7 @@ use Illuminate\View\View;
 
 /**
  * Área do associado: dados de contato, troca de senha, carteirinha digital e, para associados
- * ativos, documentos só de associados, aniversariantes do mês e "Minha turma". Nessas listas só entra quem aceitou aparecer
+ * ativos, documentos só de associados, aniversariantes do mês, "Minha turma" e o carômetro. Nessas listas só entra quem aceitou aparecer
  * (share_with_members), e do aniversário só se mostra dia e mês, nunca o ano.
  * Dados de cadastro (nome, CPF, NPOR, categoria) só a secretaria altera.
  */
@@ -39,6 +40,33 @@ class MemberAreaController extends Controller
             'classmates' => $active ? $this->classmates($member) : collect(),
             'cardAlert' => $this->cardAlert($member),
             'documents' => $active ? Document::grouped(DocumentVisibility::Members) : collect(),
+        ]);
+    }
+
+    /**
+     * Carômetro: foto, posto e nome de guerra dos associados ativos que aceitaram aparecer aos
+     * outros associados, por turma do NPOR (a mais recente primeiro) e, dentro da turma, pelo
+     * número de aluno. Só para associados ativos, como as outras listas "Entre associados".
+     */
+    public function roster(Request $request): View
+    {
+        $member = $request->user()->member;
+        abort_unless($member?->status === MemberStatus::Ativo, 403, 'O carômetro é só para associados ativos.');
+
+        $members = Member::query()->sharedWithMembers()
+            ->with(['boardMemberships' => fn ($q) => $q->whereHas('term', fn ($t) => $t->where('status', BoardTermStatus::Active))->with('position')])
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'npor_year', 'military_number', 'branch', 'phone', 'share_with_members', 'share_phone_with_members']);
+
+        $classes = $members
+            ->groupBy(fn (Member $m) => (string) ($m->npor_year ?? ''))
+            ->map(fn (Collection $group) => $group->sortBy(fn (Member $m) => [(int) $m->military_number ?: PHP_INT_MAX, $m->name])->values())
+            ->sortKeysUsing(fn ($a, $b) => ($a === '') <=> ($b === '') ?: strcmp((string) $b, (string) $a));
+
+        return view('site.member.roster', [
+            'member' => $member,
+            'classes' => $classes,
+            'branches' => $members->pluck('branch')->filter()->unique()->sort()->values(),
+            'total' => $members->count(),
         ]);
     }
 
@@ -111,8 +139,8 @@ class MemberAreaController extends Controller
         ] + ($share ? [] : ['share_phone_with_members' => false, 'share_phone_with_members_at' => null]));
 
         return back()->with('status', $share
-            ? 'Pronto: você aparece para os outros associados.'
-            : 'Pronto: você não aparece mais nas listas dos associados.');
+            ? 'Pronto: você aparece para os outros associados, nas listas e no carômetro.'
+            : 'Pronto: você não aparece mais nas listas dos associados nem no carômetro.');
     }
 
     public function update(Request $request): RedirectResponse
