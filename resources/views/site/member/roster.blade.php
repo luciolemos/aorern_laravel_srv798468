@@ -1,0 +1,113 @@
+{{--
+    Carômetro: associados ativos que aceitaram aparecer aos outros associados, por turma do NPOR.
+    Busca e filtros por turma e arma pelo resources/js/app.js (data-link-list).
+--}}
+@php($mine = (string) $member->npor_year)
+<x-layouts.site title="Carômetro">
+    <x-page-header title="Carômetro" kicker="Área do associado">
+        <p class="mt-3 max-w-2xl text-sand-200">Os associados que aceitaram aparecer para os outros associados, por turma do NPOR e, dentro da turma, pelo número de aluno.</p>
+    </x-page-header>
+
+    <div class="container-site mt-10 space-y-8">
+        <a href="{{ route('member.area') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-olive-700 hover:underline">@svg('heroicon-m-arrow-left', 'size-4') Voltar à área do associado</a>
+
+        @unless ($member->share_with_members)
+            <form method="post" action="{{ route('member.privacy') }}" class="rounded-lg border border-gold-500/60 bg-gold-300/15 p-4 text-sm sm:flex sm:items-center sm:gap-4">
+                @csrf @method('put')
+                <input type="hidden" name="share_with_members" value="1">
+                <p class="flex-1 text-stone-700"><strong>Você não aparece no carômetro.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno, e também o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
+                <button class="btn-primary mt-3 shrink-0 sm:mt-0">Aparecer no carômetro</button>
+            </form>
+        @endunless
+
+        @if ($classes->isEmpty())
+            <p class="card p-6 text-stone-600">Nenhum associado aparece no carômetro ainda.</p>
+        @else
+            <div data-link-list data-link-noun="associado|associados" class="space-y-8">
+                <div class="flex flex-col gap-3 sm:flex-row">
+                    <label class="relative block flex-1">
+                        <span class="sr-only">Buscar associado</span>
+                        @svg('heroicon-o-magnifying-glass', 'pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-stone-400')
+                        <input type="search" data-link-search placeholder="Buscar por nome, nome de guerra ou posto" autocomplete="off"
+                            class="w-full rounded-lg border border-stone-300 bg-white py-2.5 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                    </label>
+                    @if ($classes->count() > 1)
+                        <label class="block sm:w-52">
+                            <span class="sr-only">Turma</span>
+                            <select data-link-select="year" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                                <option value="">Todas as turmas</option>
+                                @foreach ($classes->keys()->filter(fn ($year) => $year !== '') as $year)
+                                    <option value="{{ $year }}">NPOR {{ $year }}{{ (string) $year === $mine ? ' (minha turma)' : '' }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                    @endif
+                    @if ($branches->count() > 1)
+                        <label class="block sm:w-52">
+                            <span class="sr-only">Arma, quadro ou serviço</span>
+                            <select data-link-select="branch" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                                <option value="">Todas as armas</option>
+                                @foreach ($branches as $branch)
+                                    <option value="{{ $branch }}">{{ $branch }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                    @endif
+                </div>
+
+                @foreach ($classes as $year => $people)
+                    @php($key = $year === '' ? 'sem-ano' : $year)
+                    <section data-link-group="{{ $key }}" aria-labelledby="turma-{{ $key }}">
+                        <div class="flex items-baseline gap-3 border-b-2 border-olive-900 pb-2">
+                            <h2 id="turma-{{ $key }}" class="font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">
+                                {{ $year === '' ? 'Turma não informada' : 'Turma NPOR '.$year }}
+                                @if ($year !== '' && (string) $year === $mine)<span class="ml-2 align-middle font-mono text-xs font-normal tracking-widest text-gold-600">MINHA TURMA</span>@endif
+                            </h2>
+                            <span class="ml-auto font-mono text-xs text-stone-500" data-link-count>{{ $people->count() }} {{ $people->count() === 1 ? 'associado' : 'associados' }}</span>
+                        </div>
+                        <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                            @foreach ($people as $p)
+                                @php($me = $p->id === $member->id)
+                                @php($seats = $p->boardMemberships->map(fn ($s) => $s->position?->name)->filter())
+                                <li data-link-item data-year="{{ $year }}" data-branch="{{ $p->branch }}"
+                                    data-search="{{ Str::lower(Str::ascii(collect([$p->rank, $p->war_name, $p->name, $p->branch, $seats->implode(' ')])->filter()->implode(' '))) }}"
+                                    @class(['card flex flex-col p-3', 'ring-2 ring-gold-500' => $me])>
+                                    <div class="relative aspect-[4/5] overflow-hidden rounded-sm bg-olive-100">
+                                        @if ($p->photoUrl())
+                                            <img src="{{ $p->photoUrl() }}" alt="Foto de {{ $p->displayName() }}" class="size-full object-cover" loading="lazy">
+                                        @else
+                                            <span class="flex size-full items-center justify-center text-olive-400">@svg('heroicon-o-user', 'size-16')</span>
+                                        @endif
+                                        @if ($p->military_number)
+                                            <span class="absolute top-2 left-2 rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300">Nº {{ $p->military_number }}</span>
+                                        @endif
+                                        @if ($me)
+                                            <span class="absolute top-2 right-2 rounded-sm bg-gold-500 px-1.5 py-0.5 font-mono text-xs font-bold tracking-widest text-olive-950">VOCÊ</span>
+                                        @endif
+                                    </div>
+                                    <div class="mt-3 flex flex-1 items-start gap-2">
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display text-base leading-tight font-semibold tracking-wide text-olive-950 uppercase">{{ $p->displayName() }}</p>
+                                            @if ($p->displayName() !== $p->name)<p class="mt-0.5 text-xs text-stone-500">{{ $p->name }}</p>@endif
+                                            @if ($p->branch)<p class="mt-1 text-xs text-stone-600">{{ $p->branch }}</p>@endif
+                                            @foreach ($seats as $seat)
+                                                <p class="mt-1.5 inline-block rounded-sm bg-olive-900 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-gold-300 uppercase">{{ $seat }}</p>
+                                            @endforeach
+                                        </div>
+                                        @unless ($me)
+                                            @if ($url = $p->whatsappForMembers('Olá, '.$p->displayName().'!'))
+                                                @include('site.member._whatsapp-link', ['url' => $url, 'title' => 'Chamar '.$p->displayName().' no WhatsApp'])
+                                            @endif
+                                        @endunless
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endforeach
+
+                <p data-link-empty hidden class="card p-6 text-stone-600">Nenhum associado encontrado com esses filtros.</p>
+            </div>
+        @endif
+    </div>
+</x-layouts.site>

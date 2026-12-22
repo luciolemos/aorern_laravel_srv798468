@@ -227,22 +227,23 @@ Na área do associado, o próprio associado confere o cadastro completo. A pági
 - **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
-Depois vêm **Plano de chamada** (celular e endereço), **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes e Minha turma, a seguir).
+Depois vêm **Plano de chamada** (celular e endereço), **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes, Minha turma e o botão **Ver o carômetro**, a seguir). O carômetro também está nos **Atalhos**, ao lado.
 
 O associado só altera, ele mesmo, o celular e o endereço (em **Plano de chamada**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 
-#### Aniversariantes e Minha turma
+#### Aniversariantes, Minha turma e carômetro
 
-Os associados **ativos** veem, na área deles, duas listas:
+Os associados **ativos** veem, na área deles, duas listas e uma página:
 
 - **Aniversariantes do mês:** foto, posto e nome de guerra, ano do NPOR, número de aluno, arma e o **dia e mês** do aniversário. O ano de nascimento e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
 - **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
+- **Carômetro** (página própria, em `/associado/carometro`): a foto de todos os associados que aparecem para os outros, agrupados por **turma do NPOR** (a mais recente primeiro) e, dentro de cada turma, pelo **número de aluno**. Cada cartão mostra foto, posto e nome de guerra, nome completo, arma e, para quem está na diretoria em exercício, o cargo. Tem busca por nome e filtros por turma e por arma; a turma do próprio associado e o cartão dele aparecem destacados. Quem não tem ano do NPOR na ficha fica em "Turma não informada", no fim. Fotos e postos vêm da ficha do associado: para corrigir, ajuste a ficha em **Associados**.
 
-**Só entra nas listas quem autorizou.** A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
+**Só entra nas listas e no carômetro quem autorizou** (é a mesma autorização). A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
 
-**WhatsApp nas listas: outra autorização.** Quem aparece nas listas pode, além disso, ligar **Mostrar meu WhatsApp**. Aí surge um ícone do WhatsApp ao lado do nome dele: em **Aniversariantes**, a mensagem de parabéns já vai escrita; em **Minha turma**, um "Olá". Como o ícone revela o número do celular, essa autorização é separada, vem **desligada** e só o próprio associado liga ou desliga. Quem sai das listas tem o WhatsApp desligado junto. Na ficha, a linha **WhatsApp para os associados** mostra se ele autorizou e desde quando.
+**WhatsApp nas listas: outra autorização.** Quem aparece nas listas pode, além disso, ligar **Mostrar meu WhatsApp**. Aí surge um ícone do WhatsApp ao lado do nome dele: em **Aniversariantes**, a mensagem de parabéns já vai escrita; em **Minha turma** e no **carômetro**, um "Olá". Como o ícone revela o número do celular, essa autorização é separada, vem **desligada** e só o próprio associado liga ou desliga. Quem sai das listas tem o WhatsApp desligado junto. Na ficha, a linha **WhatsApp para os associados** mostra se ele autorizou e desde quando.
 
-As listas não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
+As listas e o carômetro não aparecem no site público, nem para associados licenciados, desligados ou falecidos.
 
 ---
 
