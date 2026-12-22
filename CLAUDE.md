@@ -93,7 +93,9 @@ cd public && DB_CONNECTION=sqlite DB_DATABASE=... APP_URL=http://127.0.0.1:8123 
 - **Fontes:** Saira Stencil One (marca e títulos), Saira Condensed (display), Saira (texto) e Share Tech Mono.
 - **Cores:** olive-950 `#14180c`, olive-700 `#435325`, gold-500 `#c9a227`, gold-400 `#dfbd4f`, gold-300 `#ecd486`, sand-300 `#cfc29c`.
 - **Elementos:** cantoneiras, fundo topográfico e grade tática.
-- **Marca:** "A" com cantoneiras (`public/images/brand/aorern-icone.svg`), componente `<x-brand-lockup>` e kit em `public/images/brand/`. Detalhes em `docs/identidade-visual.md`.
+- **Marca:** "AORE/RN" + nome por extenso, **sem ícone** (componente `<x-brand-lockup>`, kit em
+  `public/images/brand/kit/01-marca-nominal/aorern-nome-completo-*`). O "A" com cantoneiras
+  (`public/images/brand/aorern-icone.svg`) é só ícone: aba, celular, foto de perfil. Detalhes em `docs/identidade-visual.md`.
 - Não use o selo/medalhão antigo da AORE como marca nem o cite nas páginas de identidade.
 - Não reproduza símbolos oficiais: brasão do Exército, "Braço Forte, Mão Amiga", brasão do estado, marca do Governo.
 - Não invente fatos em textos de notícias.

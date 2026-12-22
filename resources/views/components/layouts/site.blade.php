@@ -59,10 +59,10 @@
     <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950 text-white">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="container-site flex h-16 items-center justify-between gap-4">
-            {{-- Marca: completa no celular, tablet e telas largas; só o ícone em 1024 px, onde o menu ocupa a largura toda. --}}
+            {{-- Marca: completa no celular, tablet e telas largas; só "AORE/RN" em 1024 px, onde o menu ocupa a largura toda. --}}
             <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="AORE/RN · Associação dos Oficiais da Reserva do Exército · Rio Grande do Norte · Início">
                 <x-brand-lockup class="lg:hidden xl:inline-flex" />
-                <img src="{{ asset('images/brand/aorern-icone.svg') }}" alt="" class="hidden size-11 lg:block xl:hidden">
+                <span class="hidden font-stencil text-[1.45rem] leading-none tracking-wider text-white lg:block xl:hidden" aria-hidden="true">AORE/RN</span>
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">

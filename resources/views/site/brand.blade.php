@@ -49,8 +49,9 @@
             <p class="kicker">// 01 · Marca</p>
             <h2 class="section-title mt-2">A marca</h2>
             <p class="mt-4 max-w-3xl text-stone-600">
-                A marca é o nome <strong>"AORE/RN" em Saira Stencil One</strong>, acompanhado do <strong>ícone "A" com cantoneiras de mira</strong>
-                e, quando houver espaço, do nome por extenso. Sigla sempre em maiúsculas, com barra e sem espaços.
+                A marca é o nome <strong>"AORE/RN" em Saira Stencil One</strong>, com o nome por extenso e "Rio Grande do Norte" logo abaixo,
+                <strong>sem ícone</strong>: é assim no site, no painel, nos e-mails e na assinatura de e-mail. O <strong>ícone "A" com cantoneiras de mira</strong>
+                fica para onde o nome não cabe. Sigla sempre em maiúsculas, com barra e sem espaços.
                 Use sempre os arquivos do <a href="#kit" class="font-semibold text-olive-700 underline decoration-gold-500 underline-offset-2 hover:text-olive-900">kit de marca</a>, sem redesenhar.
             </p>
 
@@ -58,13 +59,13 @@
             <div class="mt-10 grid gap-6 lg:grid-cols-2">
                 <figure>
                     <div class="flex h-56 items-center justify-center bg-olive-950 px-8">
-                        <img src="{{ asset('images/brand/kit/02-horizontal/aorern-horizontal-completo-negativo.svg') }}" alt="Marca horizontal completa em negativo" class="w-full max-w-md">
+                        <img src="{{ asset('images/brand/kit/01-marca-nominal/aorern-nome-completo-negativo.svg') }}" alt="Marca: AORE/RN e o nome por extenso, em negativo" class="w-full max-w-sm">
                     </div>
                     <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Principal · fundo escuro (negativo)</figcaption>
                 </figure>
                 <figure>
                     <div class="card flex h-56 items-center justify-center px-8">
-                        <img src="{{ asset('images/brand/kit/02-horizontal/aorern-horizontal-completo-positivo.svg') }}" alt="Marca horizontal completa em positivo" class="w-full max-w-md">
+                        <img src="{{ asset('images/brand/kit/01-marca-nominal/aorern-nome-completo-positivo.svg') }}" alt="Marca: AORE/RN e o nome por extenso, em positivo" class="w-full max-w-sm">
                     </div>
                     <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Principal · fundo claro (positivo)</figcaption>
                 </figure>
@@ -73,9 +74,9 @@
             {{-- Outras versões --}}
             <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ([
-                    ['02-horizontal/aorern-horizontal-negativo.svg', 'Horizontal', 'Faixas, rodapés e espaços baixos.', 'h-12'],
-                    ['03-empilhado/aorern-empilhado-negativo.svg', 'Empilhada', 'Cartazes, camisetas, espaços quadrados.', 'h-24'],
-                    ['01-marca-nominal/aorern-nome-negativo.svg', 'Só o nome', 'Títulos, assinaturas de e-mail e textos.', 'h-9'],
+                    ['01-marca-nominal/aorern-nome-negativo.svg', 'Só a sigla', 'Espaços pequenos, ou quando o nome por extenso já aparece perto.', 'h-9'],
+                    ['02-horizontal/aorern-horizontal-negativo.svg', 'Com o ícone, lado a lado', 'Faixas, banners e impressos vistos de longe.', 'h-12'],
+                    ['03-empilhado/aorern-empilhado-negativo.svg', 'Com o ícone, empilhada', 'Cartazes, camisetas, espaços quadrados.', 'h-24'],
                     ['04-icone/aorern-icone.svg', 'Ícone', 'Aba do navegador, celular e foto de perfil.', 'h-20'],
                 ] as [$file, $label, $use, $h])
                     <figure class="flex flex-col">
@@ -101,7 +102,7 @@
                     <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Ícone</p>
                     <p class="mt-2 text-sm text-stone-600">
                         O "A" da marca, em estêncil dourado, num quadrado verde-oliva com as cantoneiras de mira. Vale sozinho só onde o nome
-                        não cabe: aba do navegador, tela do celular e foto de perfil nas redes sociais. Nos tamanhos de 16 a 48 px, as cantoneiras ficam mais grossas.
+                        não cabe: aba do navegador, tela do celular e foto de perfil nas redes sociais. No site, no painel e nos e-mails ele não acompanha o nome. Nos tamanhos de 16 a 48 px, as cantoneiras ficam mais grossas.
                     </p>
                     <a href="{{ asset('images/brand/aorern-icone.svg') }}" download class="mt-3 inline-flex items-center gap-1 font-display text-sm font-semibold tracking-[0.12em] text-olive-700 uppercase hover:text-olive-900">@svg('heroicon-m-arrow-down-tray', 'size-4') Baixar SVG</a>
                 </div>
@@ -114,7 +115,7 @@
                 </div>
                 <div class="card p-6">
                     <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Área livre e cores</p>
-                    <p class="mt-2 text-sm text-stone-600">Deixe em volta da marca uma margem livre de pelo menos a altura do ícone "A". Em fundo claro, use o positivo; em fundo escuro, o negativo; em carimbo, gravação ou bordado, a versão em uma cor (preta ou branca).</p>
+                    <p class="mt-2 text-sm text-stone-600">Deixe em volta da marca uma margem livre de pelo menos a altura das letras de "AORE/RN". Em fundo claro, use o positivo; em fundo escuro, o negativo; em carimbo, gravação ou bordado, a versão em uma cor (preta ou branca).</p>
                 </div>
                 <div class="card p-6">
                     <p class="font-display text-lg font-bold tracking-[0.1em] text-olive-900 uppercase">Distintivo do NPOR</p>
@@ -392,8 +393,8 @@
 
                     <figure>
                         <div class="bg-sand-50 p-5 ring-1 ring-sand-200">
-                            <div class="border-b-[3px] border-gold-500 bg-olive-900 py-5 text-center">
-                                <span class="block font-stencil text-2xl tracking-wider text-white">AORE/RN</span>
+                            <div class="-mx-5 border-b-[3px] border-gold-500 px-5 pb-4">
+                                <div class="mx-auto max-w-sm"><img src="{{ asset('images/brand/email/aorern-email-cabecalho-nominal.png') }}" alt="AORE/RN" class="h-12 w-auto"></div>
                             </div>
                             <div class="mx-auto mt-4 max-w-sm border border-sand-200 bg-white p-5">
                                 <p class="border-b-2 border-gold-500 pb-2 font-display text-lg font-bold tracking-[0.06em] text-olive-950 uppercase">Bem-vindo à AORE/RN!</p>
@@ -401,7 +402,7 @@
                                 <span class="mt-4 inline-block bg-olive-700 px-4 py-2 font-display text-xs font-bold tracking-[0.14em] text-white uppercase">Entrar na área do associado</span>
                             </div>
                         </div>
-                        <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">E-mail: faixa verde e nome em estêncil</figcaption>
+                        <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">E-mail: a marca no topo, sobre fundo claro</figcaption>
                     </figure>
 
                     <figure>
@@ -413,7 +414,7 @@
                                 <p class="stencil mt-auto text-5xl leading-[1.02]">Jantar<br>de <span class="text-gold-400">gala</span></p>
                                 <div class="gold-rule mt-5"></div>
                                 <p class="mt-5 text-sand-100/90">Clube Militar · Natal/RN · 20h</p>
-                                <img src="{{ asset('images/brand/kit/02-horizontal/aorern-horizontal-negativo.svg') }}" alt="AORE/RN" class="mt-6 h-9 w-auto self-start">
+                                <img src="{{ asset('images/brand/kit/01-marca-nominal/aorern-nome-completo-negativo.svg') }}" alt="AORE/RN" class="mt-6 h-12 w-auto self-start">
                             </div>
                         </div>
                         <figcaption class="mt-2 text-center font-mono text-xs tracking-wider text-stone-500 uppercase">Post de rede social (1:1)</figcaption>
@@ -422,7 +423,7 @@
                     <figure>
                         <div class="overflow-hidden ring-1 ring-sand-200">
                             <div class="flex items-center justify-between bg-olive-950 px-5 py-3 shadow-[inset_0_3px_0_#c9a227]">
-                                <span class="flex items-center gap-2 leading-none"><img src="{{ asset('images/brand/aorern-icone.svg') }}" alt="" class="size-8"><span><span class="block font-stencil text-lg tracking-wider text-white">AORE/RN</span><span class="font-mono text-[0.55rem] tracking-[0.2em] text-gold-300 uppercase">Painel administrativo</span></span></span>
+                                <span class="flex items-center gap-2 leading-none"><span><span class="block font-stencil text-lg tracking-wider text-white">AORE/RN</span><span class="font-mono text-[0.55rem] tracking-[0.2em] text-gold-300 uppercase">Painel administrativo</span></span></span>
                                 <span class="text-right leading-tight"><span class="block font-display text-xs font-semibold tracking-[0.06em] text-white uppercase">Nome do usuário</span><span class="font-mono text-[0.55rem] tracking-[0.18em] text-gold-300 uppercase">Presidente</span></span>
                             </div>
                             <div class="flex">
@@ -489,7 +490,7 @@
                             <p class="font-mono text-xs tracking-[0.25em] text-gold-600 uppercase">// Kit de marca · SVG + PNG</p>
                             <p class="mt-2 font-display text-2xl font-bold tracking-[0.06em] text-olive-950 uppercase">Tudo num arquivo só</p>
                             <ul class="mt-3 grid gap-1.5 text-sm text-stone-600">
-                                <li><strong>Marca nominal, horizontal e empilhada</strong>, com e sem o nome por extenso.</li>
+                                <li><strong>Marca principal</strong> (AORE/RN com o nome por extenso, sem ícone), <strong>só a sigla</strong> e as versões <strong>com o ícone</strong>, lado a lado e empilhada.</li>
                                 <li>Cada uma em <strong>positivo</strong> (fundo claro), <strong>negativo</strong> (fundo escuro), <strong>preto</strong> e <strong>branco</strong>.</li>
                                 <li><strong>SVG</strong> para gráfica e <strong>PNG transparente</strong> em três larguras.</li>
                                 <li><strong>Ícone</strong> de 64 a 1024 px, <strong>fotos de perfil</strong> para Instagram, WhatsApp e Facebook, e <strong>capas</strong> para Facebook, X, LinkedIn e YouTube.</li>
@@ -497,13 +498,13 @@
                             </ul>
                         </div>
                         <a href="{{ asset('images/brand/aorern-kit-de-marca.zip') }}" download class="btn-gold shrink-0 px-6 py-3 text-base">
-                            @svg('heroicon-o-arrow-down-tray', 'size-5') Baixar kit · ZIP 2,2 MB
+                            @svg('heroicon-o-arrow-down-tray', 'size-5') Baixar kit · ZIP 2,7 MB
                         </a>
                     </div>
                     <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <figure class="flex flex-col">
-                            <div class="flex flex-1 items-center justify-center border border-sand-200 bg-white p-6"><img src="{{ asset('images/brand/kit/02-horizontal/aorern-horizontal-completo-positivo.svg') }}" alt="Marca horizontal completa" class="w-full"></div>
-                            <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Horizontal completa</figcaption>
+                            <div class="flex flex-1 items-center justify-center border border-sand-200 bg-white p-6"><img src="{{ asset('images/brand/kit/01-marca-nominal/aorern-nome-completo-positivo.svg') }}" alt="Marca: AORE/RN e o nome por extenso" class="w-full"></div>
+                            <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Marca principal · positivo</figcaption>
                         </figure>
                         <figure class="flex flex-col">
                             <div class="flex flex-1 items-center justify-center bg-olive-950 p-6"><img src="{{ asset('images/brand/kit/03-empilhado/aorern-empilhado-negativo.svg') }}" alt="Marca empilhada" class="h-28"></div>
@@ -519,6 +520,8 @@
                         </figure>
                     </div>
                 </div>
+
+                @include('site._email-signature')
 
                 {{-- Wallpapers: gerados a partir da textura topográfica (ver docs/identidade-visual.md) --}}
                 <div id="wallpapers" class="mt-8 scroll-mt-24 bg-olive-950 p-6 sm:p-8">

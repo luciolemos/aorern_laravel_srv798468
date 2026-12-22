@@ -519,12 +519,12 @@ return [
         'title' => 'Identidade Visual',
         'badge' => 'Marca',
         'tagline' => 'Marca, ícone, cores e kit para baixar: como a AORE/RN se apresenta.',
-        'lead' => 'A AORE/RN se apresenta pelo nome, AORE/RN, em letras de estêncil, nas cores verde-oliva, dourado e areia. Onde o nome inteiro não cabe (ícone do site, celular e foto de perfil nas redes), usa o "A" com cantoneiras de mira. O símbolo da associação (selo ou brasão) continua em discussão e ainda não foi aprovado pela Diretoria.',
+        'lead' => 'A AORE/RN se apresenta pelo nome, AORE/RN, em letras de estêncil, com o nome por extenso logo abaixo, nas cores verde-oliva, dourado e areia. Onde o nome inteiro não cabe (ícone do site, celular e foto de perfil nas redes), usa o "A" com cantoneiras de mira. O símbolo da associação (selo ou brasão) continua em discussão e ainda não foi aprovado pela Diretoria.',
         'media' => [
             'type' => 'image',
-            'src' => 'images/brand/kit/02-horizontal/aorern-horizontal-completo-positivo.svg',
-            'alt' => 'Marca horizontal da AORE/RN: ícone A com cantoneiras, AORE/RN e o nome por extenso',
-            'caption' => 'Marca horizontal completa: ícone, AORE/RN e o nome por extenso. Há também versões só com o nome, empilhadas, em preto e em branco, todas no kit de marca.',
+            'src' => 'images/brand/kit/01-marca-nominal/aorern-nome-completo-positivo.svg',
+            'alt' => 'Marca da AORE/RN: AORE/RN e o nome por extenso',
+            'caption' => 'Marca principal: AORE/RN e o nome por extenso, sem ícone. Há também versões só com a sigla, com o ícone, empilhadas, em preto e em branco, todas no kit de marca.',
         ],
         'spotlight' => [
             'title' => 'Como usar',
