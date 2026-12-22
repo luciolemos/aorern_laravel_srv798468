@@ -1,5 +1,6 @@
 // Menu do celular, abas e máscaras simples: JavaScript mínimo, sem dependências.
 
+import { initAnalytics } from './analytics';
 import { initAssistant } from './assistant';
 
 // Menus recolhíveis ([data-toggle="id"]): abrem no botão e fecham no próprio botão,
@@ -382,6 +383,7 @@ if (card) {
 }
 
 // Guardião, o assistente virtual (só existe na página quando ANTHROPIC_API_KEY está no .env).
+initAnalytics();
 initAssistant();
 
 // Patrocinadores: a logo abre a ficha (banner, descrição e contatos); clicar fora fecha.

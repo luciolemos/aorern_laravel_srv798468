@@ -17,6 +17,10 @@
     // Fora da tela de entrada e da área do associado (carteirinha e carômetro incluídos): são telas de tarefa,
     // o Guardião só conhece o conteúdo público e, no celular, o botão flutuante cobria o conteúdo.
     $assistantOn = app(\App\Services\SiteAssistant::class)->isEnabled() && ! request()->routeIs('login', 'member.*');
+    // Google Analytics: só com SITE_GA4_ID e só depois do "Aceitar" no banner. Fica fora da entrada, da área do
+    // associado e da validação da carteirinha (o endereço dela leva o código da carteirinha).
+    $ga4 = config('site.analytics.ga4');
+    $analyticsOn = filled($ga4) && ! request()->routeIs('login', 'member.*', 'card.validate');
 @endphp
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-pt-24">
@@ -53,7 +57,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="flex min-h-screen flex-col">
+<body class="flex min-h-screen flex-col" @if ($analyticsOn) data-ga4-id="{{ $ga4 }}" @endif>
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Pular para o conteúdo</a>
 
     <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950 text-white">
@@ -227,12 +231,22 @@
                     <a class="hover:text-white" href="{{ route('terms') }}">Termos de uso</a>
                     <a class="hover:text-white" href="{{ route('brand') }}">Identidade visual</a>
                     <a class="hover:text-white" href="{{ url('/painel') }}">Painel</a>
+                    @if ($analyticsOn)
+                        <button type="button" class="cursor-pointer tracking-wider hover:text-white" data-consent-open>Cookies</button>
+                    @endif
                 </p>
             </div>
         </div>
     </footer>
     @if ($assistantOn)
         <x-assistant />
+    @endif
+    @if ($analyticsOn)
+        <x-consent-banner />
+        @if (session('analytics_lead'))
+            {{-- Envio aceito pelo servidor: o analytics.js manda o generate_lead (só com consentimento). --}}
+            <span hidden data-analytics-lead="{{ session('analytics_lead') }}"></span>
+        @endif
     @endif
     @stack('scripts')
 </body>

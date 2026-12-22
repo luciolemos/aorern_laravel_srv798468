@@ -75,7 +75,7 @@ class MembershipFlowTest extends TestCase
     {
         $this->post(route('membership.store'), $this->payload([
             'identity' => [UploadedFile::fake()->image('rg frente.jpg'), UploadedFile::fake()->image('rg verso.jpg')],
-        ]))->assertSessionHasNoErrors();
+        ]))->assertSessionHasNoErrors()->assertSessionHas('analytics_lead', 'filiacao');
 
         $documents = MembershipApplication::sole()->documents;
         $this->assertCount(3, $documents);
