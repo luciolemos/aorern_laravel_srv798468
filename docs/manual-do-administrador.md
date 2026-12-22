@@ -401,7 +401,7 @@ O bloco "Datas militares" da página inicial mostra sozinho as quatro próximas 
 
 ### 7.9 Guardião, o assistente virtual do site
 
-No canto de baixo de todas as páginas do site aparece o botão **"Dúvidas? Fale com o Guardião"**. O Guardião é uma **inteligência artificial** (da empresa Anthropic) que responde, por escrito, dúvidas gerais de visitantes sobre a AORE/RN. Ele não é uma pessoa da associação e diz isso quando perguntam.
+No canto de baixo das páginas públicas do site aparece o botão **"Dúvidas? Fale com o Guardião"** (no celular, só o rosto dele, com o selo "IA"). Ele não aparece na tela de entrada nem na área do associado (carteirinha e carômetro incluídos): ali o associado já tem o caminho na tela, e o Guardião não conhece os dados de quem está logado. O Guardião é uma **inteligência artificial** (da empresa Anthropic) que responde, por escrito, dúvidas gerais de visitantes sobre a AORE/RN. Ele não é uma pessoa da associação e diz isso quando perguntam.
 
 **Ele só sabe o que está publicado no site.** O conteúdo que ele usa é atualizado sozinho, a cada pergunta, a partir do que a equipe lança no painel:
 
