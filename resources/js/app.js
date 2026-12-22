@@ -464,3 +464,59 @@ document.querySelectorAll('[data-link-list]').forEach((list) => {
         apply();
     }));
 });
+
+// Prévia da foto escolhida num campo de arquivo (data-image-preview): mostra o recorte quadrado
+// usado na carteirinha (o servidor corta no centro), o nome e o tamanho, e avisa na hora se o
+// arquivo passa do limite (data-max-mb) ou não é JPG, PNG ou WebP. Nada é enviado antes do formulário.
+document.querySelectorAll('input[type=file][data-image-preview]').forEach((input) => {
+    const maxBytes = Number(input.dataset.maxMb || 4) * 1024 * 1024;
+    const accepted = ['image/jpeg', 'image/png', 'image/webp'];
+    const box = document.createElement('div');
+    box.className = 'mt-3 flex items-start gap-4';
+    box.hidden = true;
+    box.setAttribute('aria-live', 'polite');
+    box.innerHTML = `
+        <div class="relative size-28 shrink-0 overflow-hidden rounded-md bg-stone-100 ring-1 ring-stone-300">
+            <img alt="Prévia da foto escolhida" class="size-full object-cover">
+        </div>
+        <div class="min-w-0 text-xs">
+            <p class="font-semibold break-all text-stone-700" data-name></p>
+            <p class="mt-0.5 text-stone-500" data-size></p>
+            <p class="mt-2 text-stone-500" data-tip>Assim a foto aparece na carteirinha (recorte quadrado, centralizado). Confira se o rosto está inteiro e de frente.</p>
+            <p class="mt-2 font-semibold text-red-700" data-problem hidden></p>
+        </div>`;
+    input.insertAdjacentElement('afterend', box);
+    const img = box.querySelector('img');
+    let url = null;
+
+    input.addEventListener('change', () => {
+        if (url) URL.revokeObjectURL(url);
+        url = null;
+        const file = input.files && input.files[0];
+        box.hidden = !file;
+        if (!file) return;
+
+        const problem = !accepted.includes(file.type)
+            ? 'Formato não aceito: envie JPG, PNG ou WebP.'
+            : file.size > maxBytes
+                ? `A foto tem ${(file.size / 1024 / 1024).toFixed(1).replace('.', ',')} MB; o limite é ${input.dataset.maxMb || 4} MB. Escolha outra ou reduza o tamanho.`
+                : '';
+        box.querySelector('[data-name]').textContent = file.name;
+        box.querySelector('[data-size]').textContent = file.size < 1024 * 1024
+            ? `${Math.max(1, Math.round(file.size / 1024))} KB`
+            : `${(file.size / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
+        box.querySelector('[data-problem]').textContent = problem;
+        box.querySelector('[data-problem]').hidden = !problem;
+        box.querySelector('[data-tip]').hidden = Boolean(problem);
+        input.setCustomValidity(problem);
+
+        if (accepted.includes(file.type)) {
+            url = URL.createObjectURL(file);
+            img.src = url;
+            img.hidden = false;
+        } else {
+            img.removeAttribute('src');
+            img.hidden = true;
+        }
+    });
+});

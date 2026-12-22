@@ -132,7 +132,7 @@ class MemberResource extends Resource
                             Select::make('rank')->label('Posto/graduação')->options(array_combine(config('site.ranks'), config('site.ranks')))->searchable(),
                             TextInput::make('war_name')->label('Nome de guerra')->maxLength(60)->extraInputAttributes(['class' => 'uppercase', 'autocapitalize' => 'characters']),
                             Select::make('branch')->label('Arma/quadro/serviço')->options(array_combine(config('site.branches'), config('site.branches')))->searchable(),
-                            TextInput::make('military_situation')->label('Situação militar')->maxLength(120)->columnSpanFull(),
+                            Select::make('military_situation')->label('Situação militar')->options(array_combine(config('site.military_situations'), config('site.military_situations')))->native(false)->columnSpanFull(),
                         ]),
                     // Os arquivos ficam no pedido de filiação que originou o cadastro; aqui só os links.
                     Section::make('Documentos da filiação')
