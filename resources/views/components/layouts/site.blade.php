@@ -14,7 +14,9 @@
         ['label' => 'Contato', 'route' => 'contact', 'active' => 'contact'],
     ];
     $institutional = \App\Support\InstitutionalMenu::groups();
-    $assistantOn = app(\App\Services\SiteAssistant::class)->isEnabled();
+    // Fora da tela de entrada e da área do associado (carteirinha e carômetro incluídos): são telas de tarefa,
+    // o Guardião só conhece o conteúdo público e, no celular, o botão flutuante cobria o conteúdo.
+    $assistantOn = app(\App\Services\SiteAssistant::class)->isEnabled() && ! request()->routeIs('login', 'member.*');
 @endphp
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-pt-20">

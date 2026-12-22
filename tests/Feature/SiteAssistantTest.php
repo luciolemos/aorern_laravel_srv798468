@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Enums\BoardTermStatus;
+use App\Enums\UserRole;
 use App\Models\BoardPosition;
 use App\Models\BoardTerm;
+use App\Models\DigitalCard;
 use App\Models\Member;
 use App\Models\NporClass;
 use App\Models\Post;
+use App\Models\User;
 use App\Services\SiteAssistant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery\MockInterface;
@@ -48,6 +51,21 @@ class SiteAssistantTest extends TestCase
             ->assertSee('id="assistente"', false)
             ->assertSee('Anthropic')
             ->assertSee('inteligência artificial');
+    }
+
+    public function test_assistente_fica_fora_da_entrada_e_da_area_do_associado(): void
+    {
+        $this->enableAssistant();
+
+        $this->get(route('login'))->assertOk()->assertDontSee('data-assistant-open', false);
+
+        $user = User::factory()->create(['role' => UserRole::Associado]);
+        $member = Member::create(['user_id' => $user->id, 'registration' => 'R1', 'name' => 'Associado Teste', 'cpf' => '00000000001', 'status' => 'ativo', 'category' => 'efetivo', 'npor_year' => '2010']);
+        DigitalCard::issueFor($member, now()->addYear());
+
+        foreach (['member.area', 'member.roster', 'member.card'] as $route) {
+            $this->actingAs($user)->get(route($route))->assertOk()->assertDontSee('data-assistant-open', false);
+        }
     }
 
     public function test_conversa_fica_so_na_visita(): void

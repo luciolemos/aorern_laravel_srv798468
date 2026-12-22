@@ -8,14 +8,17 @@ const MESSAGE_CLASSES = {
 const FALLBACK_ANSWER = 'Não consegui responder agora. Tente de novo em instantes ou fale com a AORE/RN pelo WhatsApp.';
 
 /* Depois de rolar a página (ou com o rodapé à vista, em páginas curtas) o botão flutuante vira só o
-   rosto do Guardião: continua à mão, mas não cobre o conteúdo nem os links do rodapé. */
+   rosto do Guardião: continua à mão, mas não cobre o conteúdo nem os links do rodapé. No celular
+   (abaixo do sm do Tailwind) ele já começa só com o rosto. */
 const COMPACT_AFTER = 200;
+const SMALL_SCREEN = window.matchMedia('(max-width: 639.98px)');
 
 function compactLauncher(launcher) {
     const footer = document.querySelector('footer');
     let footerInView = false;
 
-    const update = () => launcher.toggleAttribute('data-compact', footerInView || window.scrollY > COMPACT_AFTER);
+    const update = () => launcher.toggleAttribute('data-compact', SMALL_SCREEN.matches || footerInView || window.scrollY > COMPACT_AFTER);
+    SMALL_SCREEN.addEventListener('change', update);
 
     if (footer && 'IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
