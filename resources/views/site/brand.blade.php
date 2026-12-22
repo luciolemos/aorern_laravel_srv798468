@@ -523,6 +523,8 @@
 
                 @include('site._email-signature')
 
+                @include('site._google-profile')
+
                 {{-- Wallpapers: gerados a partir da textura topográfica (ver docs/identidade-visual.md) --}}
                 <div id="wallpapers" class="mt-8 scroll-mt-24 bg-olive-950 p-6 sm:p-8">
                     <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Wallpapers · carta topográfica</p>
