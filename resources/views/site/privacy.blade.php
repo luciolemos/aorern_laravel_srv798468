@@ -1,5 +1,6 @@
 @php($hasAssistant = app(\App\Services\SiteAssistant::class)->isEnabled())
 @php($assistantName = config('assistant.name'))
+@php($hasAnalytics = filled(config('site.analytics.ga4')))
 <x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="22/12/2026">
     <p>Este documento explica como o portal da AORE/RN trata dados pessoais de visitantes, interessados, solicitantes de filiação e associados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
 
@@ -12,6 +13,9 @@
             <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
         @endif
         <li><strong>Dados técnicos:</strong> endereço IP, data e hora de acesso, para segurança e prevenção de abuso.</li>
+        @if ($hasAnalytics)
+            <li><strong>Dados de navegação, só se você aceitar os cookies de medição:</strong> páginas visitadas, tempo na página, cliques em WhatsApp, e-mail e telefone, envio dos formulários (sem o conteúdo), cidade aproximada, tipo de aparelho e navegador, coletados pelo Google Analytics. Não identificam você pelo nome.</li>
+        @endif
     </ul>
 
     <h2>2. Para que usamos</h2>
@@ -25,16 +29,22 @@
         <li>mostrar, só aos associados ativos logados e só de quem autorizou na própria área, os aniversariantes do mês (dia e mês, nunca o ano), os colegas da mesma turma do NPOR e o carômetro (as fotos dos associados, por turma);</li>
         <li>manter, in memoriam, no carômetro o associado falecido que autorizou em vida ou cuja família consentiu;</li>
         <li>comunicar decisões, avisos e atividades da associação ao associado;</li>
+        @if ($hasAnalytics)
+            <li>com o seu consentimento, medir de forma estatística como o portal é usado, para melhorar páginas e conteúdos;</li>
+        @endif
         <li>proteger o portal contra spam, fraude e incidentes de segurança;</li>
         <li>cumprir obrigações legais e estatutárias.</li>
     </ul>
 
     <h2>3. Bases legais</h2>
-    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato, listas de aniversariantes e de turma, carômetro e, para associado falecido que não autorizou em vida, consentimento da família), legítimo interesse (segurança do portal{{ $hasAssistant ? ' e respostas do '.$assistantName.', o assistente virtual' : '' }}) e cumprimento de obrigação legal ou regulatória.</p>
+    <p>Execução de procedimentos preliminares e do vínculo associativo a pedido do titular (filiação), consentimento (formulário de contato, listas de aniversariantes e de turma, carômetro{{ $hasAnalytics ? ', cookies de medição' : '' }} e, para associado falecido que não autorizou em vida, consentimento da família), legítimo interesse (segurança do portal{{ $hasAssistant ? ' e respostas do '.$assistantName.', o assistente virtual' : '' }}) e cumprimento de obrigação legal ou regulatória.</p>
 
     <h2>4. Quem tem acesso</h2>
     <p>Somente a secretaria e os membros da diretoria com acesso ao painel, protegido por senha e verificação em duas etapas. Os documentos de comprovação não ficam em área pública do site. A AORE/RN não vende dados pessoais. Podem ter acesso técnico os prestadores essenciais (hospedagem e envio de e-mail) e autoridades, quando houver obrigação legal.</p>
     <p>Ao digitar o CEP no formulário de filiação ou na área do associado, só o CEP é consultado no <strong>ViaCEP</strong>, serviço público de consulta de endereços, para preencher rua, bairro e cidade. Nenhum outro dado é enviado.</p>
+    @if ($hasAnalytics)
+        <p>Se você aceitar os cookies de medição, os dados de navegação são enviados ao <strong>Google</strong> (Google Analytics), que pode tratá-los em servidores fora do Brasil. O endereço IP não é guardado pelo Google Analytics e a AORE/RN não usa recursos de publicidade nem cruza esses dados com os do cadastro. A área do associado, a tela de entrada e o painel não são medidos.</p>
+    @endif
     @if ($hasAssistant)
         <p>As perguntas digitadas no {{ $assistantName }} são enviadas à <strong>Anthropic</strong>, que gera as respostas com o seu modelo de inteligência artificial.</p>
     @endif
@@ -46,13 +56,18 @@
     <p>Em separado, quem aparece nessas listas pode escolher mostrar o próprio <strong>WhatsApp</strong>: os associados logados passam a ver um botão para chamá-lo, e por ele ficam sabendo o número do celular. Essa opção também vem desligada, é ligada só pelo próprio associado e se desliga a qualquer momento (e junto com a outra).</p>
 
     <h2>6. Por quanto tempo guardamos</h2>
-    <p>Mensagens de contato: pelo tempo necessário ao atendimento.{{ $hasAssistant ? ' Conversa com o '.$assistantName.': só enquanto durar a sua sessão no portal; na Anthropic, pelo prazo da política de dados dela para o uso da API.' : '' }} Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei; no caso de associado falecido, a foto e os dados exibidos no carômetro in memoriam ficam enquanto valer a autorização dada em vida ou o consentimento da família. Depois disso, os dados são eliminados ou anonimizados.</p>
+    <p>Mensagens de contato: pelo tempo necessário ao atendimento.{{ $hasAssistant ? ' Conversa com o '.$assistantName.': só enquanto durar a sua sessão no portal; na Anthropic, pelo prazo da política de dados dela para o uso da API.' : '' }} {{ $hasAnalytics ? 'Dados de navegação no Google Analytics: no máximo 14 meses. ' : '' }}Pedidos de filiação rejeitados: até 1 ano, para eventual reanálise. Dados de associados: enquanto durar o vínculo e pelo prazo exigido pelo estatuto e pela lei; no caso de associado falecido, a foto e os dados exibidos no carômetro in memoriam ficam enquanto valer a autorização dada em vida ou o consentimento da família. Depois disso, os dados são eliminados ou anonimizados.</p>
 
     <h2>7. Seus direitos</h2>
     <p>Você pode pedir confirmação do tratamento, acesso, correção, eliminação, informação sobre compartilhamento e revogação do consentimento (art. 18 da LGPD), escrevendo para <a href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a>. Para sua segurança, podemos pedir informações que confirmem sua identidade.</p>
 
-    <h2>8. Cookies</h2>
-    <p>O portal usa apenas cookies essenciais (sessão e proteção de formulários). Não usamos cookies de publicidade nem de rastreamento.</p>
+    <h2 id="cookies">8. Cookies</h2>
+    @if ($hasAnalytics)
+        <p>O portal usa cookies essenciais (sessão e proteção de formulários), que não dependem de consentimento, e, <strong>só se você aceitar</strong> no aviso exibido na primeira visita, cookies de medição do Google Analytics (<code>_ga</code> e <code>_ga_*</code>). Antes da sua escolha nenhum script do Google é carregado. Não usamos cookies de publicidade.</p>
+        <p>A escolha fica guardada no seu navegador. Para mudá-la a qualquer momento, use o botão <strong>Cookies</strong> no rodapé ou <button type="button" class="cursor-pointer font-semibold text-olive-700 underline underline-offset-2 hover:text-olive-900" data-consent-open>reveja suas preferências aqui</button>. Ao recusar depois de ter aceitado, os cookies do Google são apagados.</p>
+    @else
+        <p>O portal usa apenas cookies essenciais (sessão e proteção de formulários). Não usamos cookies de publicidade nem de rastreamento.</p>
+    @endif
 
     <h2>9. Alterações</h2>
     <p>Esta política pode ser atualizada. A versão vigente é sempre a publicada nesta página.</p>

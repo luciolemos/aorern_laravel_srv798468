@@ -59,7 +59,8 @@ class MembershipController extends Controller
         $workflow->submitted($application);
         $request->session()->put(self::SESSION_KEY, $application->id);
 
-        return to_route('membership.status')->with('status', 'Pedido enviado! Você receberá a resposta da secretaria por e-mail.');
+        return to_route('membership.status')->with('status', 'Pedido enviado! Você receberá a resposta da secretaria por e-mail.')
+            ->with('analytics_lead', 'filiacao');
     }
 
     public function status(Request $request): View

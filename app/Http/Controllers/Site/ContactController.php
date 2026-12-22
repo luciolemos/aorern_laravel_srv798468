@@ -52,6 +52,8 @@ class ContactController extends Controller
             Log::warning('Contato: aviso por e-mail não enviado: '.$e->getMessage());
         }
 
-        return to_route('contact')->with('status', 'Mensagem enviada. A secretaria responde pelo e-mail informado.');
+        // analytics_lead: o GA4 conta o envio (generate_lead) só quando o servidor aceitou a mensagem.
+        return to_route('contact')->with('status', 'Mensagem enviada. A secretaria responde pelo e-mail informado.')
+            ->with('analytics_lead', 'contato');
     }
 }

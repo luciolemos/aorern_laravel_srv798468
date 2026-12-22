@@ -10,6 +10,10 @@ return [
     // Seção "Patrocinadores e parceiros" na página inicial (e no Guardião). Desligada por padrão:
     // os patrocinadores continuam sendo cadastrados no painel; SITE_SHOW_SPONSORS=true exibe.
     'show_sponsors' => (bool) env('SITE_SHOW_SPONSORS', false),
+
+    // Google Analytics 4 (G-XXXXXXXXXX). Vazio = nenhum script do Google e nenhum banner.
+    // Só carrega depois de o visitante clicar em "Aceitar" (resources/js/analytics.js).
+    'analytics' => ['ga4' => env('SITE_GA4_ID')],
     'name' => 'Associação dos Oficiais da Reserva do Exército do Rio Grande do Norte',
     'tagline' => 'Camaradagem, tradição e serviço à Pátria',
     'founded_on' => '10 de dezembro de 1993',
