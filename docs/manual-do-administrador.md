@@ -512,6 +512,10 @@ Todos saem do endereço oficial **aorern.oficial@gmail.com**, com a identidade v
 
 Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lixo eletrônico**.
 
+### 11.1 Assinatura de e-mail da diretoria e da secretaria
+
+Quem escreve em nome da AORE/RN pode montar a própria assinatura em **aorern.org/identidade-visual#assinatura**: preencha nome, cargo, celular (opcional) e e-mail, confira a prévia, clique em **Copiar assinatura** e cole no Gmail (**Configurações → Ver todas as configurações → Geral → Assinatura**). A assinatura traz a marca da AORE/RN e os links do site e do Instagram. Nada do que se digita fica gravado no site.
+
 ---
 
 ## 12. Problemas comuns
