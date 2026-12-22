@@ -8,7 +8,7 @@
                 <span class="sr-only">Buscar link</span>
                 @svg('heroicon-o-magnifying-glass', 'pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-stone-400')
                 <input type="search" data-link-search placeholder="Buscar por nome, cidade ou endereço" autocomplete="off"
-                    class="w-full rounded-lg border border-stone-300 bg-white py-2.5 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                    class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
             </label>
             @if ($groups->count() > 1)
                 <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por grupo">
