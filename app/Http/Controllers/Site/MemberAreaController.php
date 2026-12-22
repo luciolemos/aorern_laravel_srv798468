@@ -45,7 +45,7 @@ class MemberAreaController extends Controller
 
     /**
      * Carômetro: foto, posto e nome de guerra dos associados ativos que aceitaram aparecer aos
-     * outros associados, por turma do NPOR (a mais recente primeiro) e, dentro da turma, pelo
+     * outros associados e, in memoriam, dos falecidos (Member::scopeOnRoster), por turma do NPOR (a mais recente primeiro) e, dentro da turma, pelo
      * número de aluno. Só para associados ativos, como as outras listas "Entre associados".
      */
     public function roster(Request $request): View
@@ -53,9 +53,9 @@ class MemberAreaController extends Controller
         $member = $request->user()->member;
         abort_unless($member?->status === MemberStatus::Ativo, 403, 'O carômetro é só para associados ativos.');
 
-        $members = Member::query()->sharedWithMembers()
+        $members = Member::query()->onRoster()
             ->with(['boardMemberships' => fn ($q) => $q->whereHas('term', fn ($t) => $t->where('status', BoardTermStatus::Active))->with('position')])
-            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'npor_year', 'military_number', 'branch', 'phone', 'share_with_members', 'share_phone_with_members']);
+            ->get(['id', 'name', 'war_name', 'rank', 'photo', 'status', 'npor_year', 'military_number', 'branch', 'phone', 'share_with_members', 'share_phone_with_members']);
 
         $classes = $members
             ->groupBy(fn (Member $m) => (string) ($m->npor_year ?? ''))

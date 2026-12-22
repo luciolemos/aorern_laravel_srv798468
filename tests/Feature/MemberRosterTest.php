@@ -4,11 +4,14 @@ namespace Tests\Feature;
 
 use App\Enums\BoardTermStatus;
 use App\Enums\UserRole;
+use App\Filament\Resources\Members\Pages\EditMember;
 use App\Models\BoardPosition;
 use App\Models\BoardTerm;
 use App\Models\Member;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class MemberRosterTest extends TestCase
@@ -91,5 +94,43 @@ class MemberRosterTest extends TestCase
         $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
             ->assertSee(route('member.roster'))
             ->assertSee('Você não aparece nestas listas nem no carômetro');
+    }
+
+    public function test_falecido_segue_no_carometro_in_memoriam(): void
+    {
+        Carbon::setTestNow('2026-03-10 09:00:00');
+        $viewer = $this->member(withUser: true);
+        $this->member(['war_name' => 'SAUDOSO', 'rank' => 'Cap', 'military_number' => '9', 'branch' => 'Cavalaria', 'status' => 'falecido', 'birth_date' => '1960-03-20',
+            'share_with_members' => true, 'share_phone_with_members' => true, 'phone' => '(84) 99999-0003']);
+        $this->member(['war_name' => 'SEMAUTORIZACAO', 'rank' => 'Ten', 'status' => 'falecido']);
+        $this->member(['war_name' => 'FAMILIAAUTORIZOU', 'rank' => 'Ten', 'status' => 'falecido', 'memorial_consent' => true]);
+        $this->member(['war_name' => 'LICENCIADO', 'rank' => 'Ten', 'status' => 'licenciado', 'share_with_members' => true, 'memorial_consent' => true]);
+
+        $this->actingAs($viewer->user)->get(route('member.roster'))->assertOk()
+            ->assertSee('Cap SAUDOSO')->assertSee('IN MEMORIAM')->assertSee('Nº 9 · Cavalaria')
+            ->assertSee('Ten FAMILIAAUTORIZOU')
+            ->assertDontSee('SEMAUTORIZACAO')->assertDontSee('LICENCIADO')
+            ->assertDontSee('Chamar Cap SAUDOSO no WhatsApp');
+
+        // Fora dos aniversariantes e de Minha turma.
+        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()->assertDontSee('SAUDOSO');
+    }
+
+    public function test_secretaria_marca_o_consentimento_da_familia_so_para_falecido(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $member = $this->member(['cpf' => '52998224725', 'status' => 'ativo', 'birth_state' => 'RN', 'birth_city' => 'Natal', 'state' => 'RN', 'city' => 'Natal']);
+
+        Livewire::test(EditMember::class, ['record' => $member->getKey()])
+            ->assertFormFieldHidden('memorial_consent')
+            ->fillForm(['status' => 'falecido'])
+            ->assertFormFieldVisible('memorial_consent')
+            ->fillForm(['memorial_consent' => true])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $member->refresh();
+        $this->assertTrue($member->memorial_consent);
+        $this->assertNotNull($member->memorial_consent_at);
     }
 }

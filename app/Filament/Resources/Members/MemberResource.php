@@ -21,6 +21,7 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -165,7 +166,7 @@ class MemberResource extends Resource
                                 ->helperText('Provisório pode ir para qualquer categoria; efetivo só para honorário, fundador, benemérito ou veterano; aluno só para efetivo.')
                                 ->required()->native(false),
                             Select::make('status')->label('Situação')->options(MemberStatus::class)
-                                ->default(MemberStatus::Ativo->value)->required()->native(false),
+                                ->default(MemberStatus::Ativo->value)->required()->native(false)->live(),
                             DatePicker::make('joined_on')->label('Associado desde')->default(today()),
                             Placeholder::make('account')->label('Conta de acesso')
                                 ->content(fn (?Member $record) => $record?->user
@@ -175,9 +176,17 @@ class MemberResource extends Resource
                             // Consentimento do próprio associado (LGPD): só ele liga ou desliga, na área dele.
                             Placeholder::make('share_with_members')->label('Aparece para os associados')
                                 ->content(fn (?Member $record) => $record?->share_with_members
-                                    ? 'Sim, desde '.$record->share_with_members_at?->format('d/m/Y').' (aniversariantes e Minha turma).'
+                                    ? 'Sim, desde '.$record->share_with_members_at?->format('d/m/Y').' (aniversariantes, Minha turma e carômetro).'
                                     : 'Não. Só o associado ativa, na área dele.')
                                 ->visibleOn('edit'),
+                            // Carômetro in memoriam: quem autorizou em vida já aparece; para os outros, só com a família.
+                            Toggle::make('memorial_consent')->label('Mostrar no carômetro (in memoriam)')
+                                ->helperText(fn (?Member $record) => $record?->share_with_members
+                                    ? 'Ele autorizou em vida: já aparece no carômetro, in memoriam.'
+                                    : 'Ligue só com o consentimento da família.'.($record?->memorial_consent_at ? ' Registrado em '.$record->memorial_consent_at->format('d/m/Y').'.' : ''))
+                                ->disabled(fn (?Member $record) => (bool) $record?->share_with_members)
+                                ->visible(fn (Get $get, string $operation) => $operation === 'edit'
+                                    && ($get('status') instanceof MemberStatus ? $get('status') : MemberStatus::tryFrom((string) $get('status'))) === MemberStatus::Falecido),
                             Placeholder::make('share_phone_with_members')->label('WhatsApp para os associados')
                                 ->content(fn (?Member $record) => $record?->share_phone_with_members
                                     ? 'Sim, desde '.$record->share_phone_with_members_at?->format('d/m/Y').' (ícone do WhatsApp nas listas).'

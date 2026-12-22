@@ -36,6 +36,16 @@ class Member extends Model
     /** @var array<string, array{0:int,1:?int,2:bool}> */
     protected array $uploadSizes = ['photo' => [480, 480, true]];
 
+    protected static function booted(): void
+    {
+        // Data em que a secretaria registrou o consentimento da família para o carômetro in memoriam.
+        static::saving(function (Member $member): void {
+            if ($member->isDirty('memorial_consent')) {
+                $member->memorial_consent_at = $member->memorial_consent ? now() : null;
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
@@ -45,6 +55,8 @@ class Member extends Model
             'share_with_members_at' => 'datetime',
             'share_phone_with_members' => 'boolean',
             'share_phone_with_members_at' => 'datetime',
+            'memorial_consent' => 'boolean',
+            'memorial_consent_at' => 'datetime',
             'category' => MemberCategory::class,
             'status' => MemberStatus::class,
         ];
@@ -106,12 +118,29 @@ class Member extends Model
     }
 
     /**
+     * Carômetro: os ativos que aceitaram aparecer e, in memoriam, os falecidos que aceitaram em vida
+     * ou cuja família autorizou (memorial_consent, marcado pela secretaria).
+     */
+    public function scopeOnRoster(Builder $query): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where(fn (Builder $q) => $q->where('status', MemberStatus::Ativo)->where('share_with_members', true))
+            ->orWhere(fn (Builder $q) => $q->where('status', MemberStatus::Falecido)
+                ->where(fn (Builder $q) => $q->where('share_with_members', true)->orWhere('memorial_consent', true))));
+    }
+
+    public function isDeceased(): bool
+    {
+        return $this->status === MemberStatus::Falecido;
+    }
+
+    /**
      * WhatsApp para os outros associados, com a mensagem já escrita; null se ele não autorizou
      * (aparecer nas listas e mostrar o WhatsApp são autorizações separadas) ou não tem celular.
      */
     public function whatsappForMembers(string $message): ?string
     {
-        if (! $this->share_with_members || ! $this->share_phone_with_members) {
+        if (! $this->share_with_members || ! $this->share_phone_with_members || $this->isDeceased()) {
             return null;
         }
 
