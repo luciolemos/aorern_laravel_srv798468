@@ -214,7 +214,9 @@ Imagens já aprovadas e guardadas no site (`public/images`):
 
 ### Fotos de pessoas
 
-Retrato de associado (carteirinha): **quadrado**, rosto centralizado, fundo neutro e boa luz.
+Retrato de associado: **quadrado**, rosto centralizado, fundo neutro e boa luz. O mesmo retrato aparece na **carteirinha** e no **carômetro** da área do associado; no carômetro ele é recortado na vertical (4:5) pelo centro, por isso o rosto centralizado importa ainda mais.
+
+**In memoriam.** No carômetro, o associado falecido aparece com a foto em **preto e branco** e uma tarja quase preta (`stone-950` do Tailwind, 85% de opacidade) com "IN MEMORIAM" em Share Tech Mono, cor areia, no canto superior esquerdo, onde os demais têm o número de aluno. É o **único** uso de preto e branco em retratos: reserve-o a essa homenagem. Sem fita de luto, cruz, flores ou outros símbolos; a sobriedade é a homenagem.
 
 ---
 
