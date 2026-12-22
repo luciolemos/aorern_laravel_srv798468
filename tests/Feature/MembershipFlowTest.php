@@ -51,6 +51,7 @@ class MembershipFlowTest extends TestCase
             'war_name' => 'Silva',
             'rank' => 'Asp Of',
             'branch' => 'Infantaria',
+            'military_situation' => 'Reserva de 2ª Classe (R/2)',
             'photo' => UploadedFile::fake()->image('foto.jpg', 600, 600),
             'npor_proof' => [UploadedFile::fake()->create('Certificado Aspirante.pdf', 200, 'application/pdf')],
             'npor_16bi' => '1',
@@ -84,6 +85,18 @@ class MembershipFlowTest extends TestCase
             'cpf' => '111.444.777-35', 'email' => 'outro@exemplo.com',
             'identity' => array_fill(0, 3, UploadedFile::fake()->image('rg.jpg')),
         ]))->assertSessionHasErrors('identity');
+    }
+
+    public function test_situacao_militar_e_escolhida_na_lista(): void
+    {
+        $this->get(route('membership.create'))->assertOk()
+            ->assertSee('Oficial Combatente Temporário (OCT), em serviço ativo')
+            ->assertSee('<option value="Reserva de 2ª Classe (R/2)" selected>', false);
+
+        $this->post(route('membership.store'), $this->payload(['military_situation' => 'BAIXA EM CAMPANHA']))
+            ->assertSessionHasErrors('military_situation');
+        $this->post(route('membership.store'), $this->payload(['military_situation' => null]))
+            ->assertSessionHasErrors('military_situation');
     }
 
     public function test_numero_de_aluno_precisa_ser_so_digitos(): void
@@ -171,6 +184,7 @@ class MembershipFlowTest extends TestCase
 
         $this->assertSame('2010-07', $member->registration);
         $this->assertSame(['RN', 'Mossoró', 'Natal'], [$member->birth_state, $member->birth_city, $member->city]);
+        $this->assertSame(['Asp Of', 'Infantaria', 'Reserva de 2ª Classe (R/2)'], [$member->rank, $member->branch, $member->military_situation]);
         $this->assertSame(MemberCategory::Efetivo, $member->category);
         $this->assertSame(UserRole::Associado, $member->user->role);
         $this->assertSame(ApplicationStatus::Aprovada, $application->fresh()->status);

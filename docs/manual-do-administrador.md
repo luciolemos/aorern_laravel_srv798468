@@ -141,6 +141,8 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 
 **Documentos da filiação.** Na ficha do associado, a seção **Documentos da filiação** lista os arquivos que ele enviou no pedido pelo site (Comprovante do NPOR, Identidade e os enviados na complementação), com a data do pedido. Cada um abre em nova aba. O botão **Ver pedido de filiação**, no alto da ficha, abre o pedido completo, com as observações do solicitante e a análise. Quem foi cadastrado direto pelo painel (seção 5.2) não tem pedido: a seção avisa "Cadastrado pelo painel, sem pedido de filiação pelo site". Os mesmos documentos também estão em **Associados → Filiações**, no pedido, inclusive depois de aprovado.
 
+**Situação militar.** É escolhida numa lista, no formulário do site e na ficha: **Reserva de 2ª Classe (R/2)** (declarado Aspirante a Oficial e licenciado ao fim do NPOR), **Oficial Combatente Temporário (OCT), em serviço ativo** (convocado pelo Exército) ou **Outra situação** (o candidato explica nas observações). As fichas preenchidas antes da lista, em texto livre, foram ajustadas em 22/12/2026: o que não se encaixou virou "Outra situação", com o texto original nas **Observações internas**. O pedido de filiação continua mostrando o que o candidato escreveu, e a ficha mostra o cadastro atual. Por isso os dois podem ser diferentes.
+
 ### 5.2 Cadastrar um associado sem pedido de filiação
 
 Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo.

@@ -2,6 +2,7 @@
     $states = array_combine(config('site.states'), config('site.states'));
     $ranks = array_combine(config('site.ranks'), config('site.ranks'));
     $branches = array_combine(config('site.branches'), config('site.branches'));
+    $situations = array_combine(config('site.military_situations'), config('site.military_situations'));
     $years = collect(range((int) date('Y'), 1940))->mapWithKeys(fn ($y) => [$y => $y])->all();
 @endphp
 <x-layouts.site title="Solicitar filiação" description="Formulário de filiação à AORE/RN para oficiais da reserva formados pelo NPOR do 16º BI Mtz.">
@@ -76,14 +77,14 @@
                     <x-field name="rank" label="Posto/graduação" required :options="$ranks" :value="config('site.default_rank')" />
                     <x-field name="war_name" label="Nome de guerra" data-uppercase autocapitalize="characters" hint="Como no NPOR, por exemplo L. LEMOS." required maxlength="60" />
                     <x-field name="branch" label="Arma/quadro/serviço" required :options="$branches" value="Infantaria" />
-                    <x-field name="military_situation" label="Situação militar atual" maxlength="120" span="sm:col-span-2 lg:col-span-3" hint="Opcional. Ex.: reserva não remunerada, convocado, licenciado." />
+                    <x-field name="military_situation" label="Situação militar atual" required :options="$situations" :value="array_key_first($situations)" span="sm:col-span-2 lg:col-span-3" hint="Reserva de 2ª Classe: declarado Aspirante a Oficial e licenciado ao fim do NPOR. OCT: convocado pelo Exército. Outra situação: explique em Observações, no fim do formulário." />
                 </div>
             </fieldset>
 
             <fieldset class="card p-6 sm:p-8">
                 <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Foto e documentos</legend>
                 <div class="clear-both grid gap-5 sm:grid-cols-2">
-                    <x-field name="photo" label="Foto de rosto" type="file" required accept="image/jpeg,image/png,image/webp" hint="JPG, PNG ou WebP, até 4 MB. Usada na carteirinha: rosto de frente, fundo neutro." />
+                    <x-field name="photo" label="Foto de rosto" type="file" required accept="image/jpeg,image/png,image/webp" data-image-preview data-max-mb="4" hint="JPG, PNG ou WebP, até 4 MB. Usada na carteirinha: rosto de frente, fundo neutro." />
                     <x-field name="npor_proof[]" label="Comprovante de conclusão do NPOR" type="file" required multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="Certificado de Declaração de Aspirante a Oficial, diploma do NPOR ou Certidão de Situação Militar. O CAM não serve. PDF ou imagem, até 8 MB (até 4 arquivos, se tiver frente e verso)." />
                     <x-field name="identity[]" label="Documento de identidade (opcional)" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp" hint="RG ou CNH. PDF ou imagem, até 8 MB (até 2 arquivos)." />
                     <x-field name="applicant_notes" label="Observações" type="textarea" span="sm:col-span-2" maxlength="2000" hint="Opcional. Algo que a secretaria deva saber." />

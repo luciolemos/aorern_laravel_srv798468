@@ -39,5 +39,8 @@ return [
     'ranks' => ['Gen Ex', 'Gen Div', 'Gen Bda', 'Cel', 'Ten Cel', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'Al CPOR', 'Al NPOR', 'Al CFGS', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd'],
     'default_rank' => 'Asp Of',
     'branches' => ['Infantaria', 'Artilharia', 'Cavalaria', 'Engenharia', 'Comunicações', 'Aviação', 'Quadro de Material Bélico', 'Quadro de Engenheiros Militares', 'Serviço de Saúde', 'Serviço de Intendência', 'Quadro Complementar de Oficiais', 'Serviço de Assistência Religiosa'],
+    // Situação militar atual: ao fim do NPOR o aluno é declarado Aspirante a Oficial da Reserva de 2ª Classe;
+    // se convocado pelo Exército, serve como Oficial Combatente Temporário (OCT). "Outra" é detalhada nas observações.
+    'military_situations' => ['Reserva de 2ª Classe (R/2)', 'Oficial Combatente Temporário (OCT), em serviço ativo', 'Outra situação'],
     'states' => ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'],
 ];
