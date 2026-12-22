@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Troque pelo CSS atual do build (public/build/manifest.json → resources/css/app.css). -->
+<link rel="stylesheet" href="/aorern-laravel/build/assets/app-BGsRNKRu.css">
+<style>
+  /* Capa do Perfil da Empresa no Google: 2048 × 1152 (16:9). O Google corta a capa em 4:3 no Maps
+     e em outras proporções na busca: tudo o que importa fica no miolo de 1536 × 1152. */
+  html,body{margin:0;width:2048px;height:1152px;overflow:hidden}
+  .capa{position:relative;width:2048px;height:1152px;background:var(--color-olive-950);color:#fff;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .glow{background:radial-gradient(55% 75% at 50% 48%, rgb(201 162 39 / .18), transparent 70%)}
+  .stripe{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,#55662e,#c9a227 50%,#55662e)}
+  .c{position:absolute;width:84px;height:84px;border-color:var(--color-gold-500);border-style:solid;border-width:0}
+  .tl{top:150px;left:300px;border-top-width:6px;border-left-width:6px}
+  .tr{top:150px;right:300px;border-top-width:6px;border-right-width:6px}
+  .bl{bottom:150px;left:300px;border-bottom-width:6px;border-left-width:6px}
+  .br{bottom:150px;right:300px;border-bottom-width:6px;border-right-width:6px}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .kick{font-family:var(--font-mono);font-size:32px;letter-spacing:.35em;color:var(--color-gold-400);text-transform:uppercase;padding-left:.35em;margin:0}
+  .mark{font-family:var(--font-stencil);font-size:300px;line-height:1;letter-spacing:.04em;margin:30px 0 0;text-shadow:0 6px 0 rgb(0 0 0 / .35)}
+  .rule{display:flex;align-items:center;margin-top:40px}
+  .rule i{display:block;height:4px;width:320px;background:linear-gradient(90deg,transparent,var(--color-gold-500))}
+  .rule i:last-child{background:linear-gradient(90deg,var(--color-gold-500),transparent)}
+  .rule b{display:block;width:20px;height:20px;background:var(--color-gold-500);transform:rotate(45deg);margin:0 14px}
+  .name{font-family:var(--font-display);font-weight:700;font-size:52px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:var(--color-sand-100);margin:40px 0 0;padding-left:.1em}
+  .name span{display:block;color:var(--color-gold-300)}
+  .foot{position:absolute;bottom:196px;left:420px;right:420px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:26px;letter-spacing:.25em;color:var(--color-sand-300);text-transform:uppercase}
+</style></head><body>
+<div class="capa">
+  <div class="layer bg-topo" style="opacity:.75"></div>
+  <div class="layer bg-tactical-grid"></div>
+  <div class="layer glow"></div>
+  <div class="stripe"></div>
+  <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+  <div class="center">
+    <p class="kick">// Oficiais R/2 · NPOR 16º BI Mtz</p>
+    <p class="mark">AORE/RN</p>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <p class="name">Associação dos Oficiais da Reserva do Exército<span>do Rio Grande do Norte</span></p>
+  </div>
+  <div class="foot"><span>Desde 1993</span><span>Natal · RN</span></div>
+</div></body></html>

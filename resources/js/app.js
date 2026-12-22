@@ -578,3 +578,26 @@ document.querySelectorAll('[data-signature]').forEach((box) => {
 
     update();
 });
+
+// Botão "Copiar" de um texto da página (ex.: kit do Perfil do Google): data-copy="#id do elemento".
+document.querySelectorAll('[data-copy]').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+        const source = document.querySelector(button.dataset.copy);
+        if (!source) {
+            return;
+        }
+        const text = source.textContent.trim();
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch {
+            const area = Object.assign(document.createElement('textarea'), { value: text });
+            document.body.append(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+        }
+        button.textContent = 'Copiado!';
+        setTimeout(() => { button.textContent = label; }, 2000);
+    });
+});

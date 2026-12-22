@@ -520,7 +520,11 @@ Quem escreve em nome da AORE/RN pode montar a própria assinatura em **aorern.or
 
 O site publica sozinho a lista das páginas públicas em **aorern.org/sitemap.xml**: cada notícia publicada e cada álbum com fotos entram nela automaticamente, sem nada a fazer no painel. Rascunhos, área do associado e painel nunca aparecem. Quem cuida do site acompanha no Google Search Console por quais buscas as pessoas chegam e quais páginas estão no Google; o passo a passo da configuração está em `docs/google-search-console.md`.
 
-### 11.3 Estatísticas de visitas (Google Analytics)
+### 11.3 Perfil da Empresa no Google
+
+O quadro da AORE/RN na busca e no Google Maps (telefone, WhatsApp, site, horário, fotos e avaliações) é editado em **business.google.com**, com a conta Google da associação. Capa, logo e textos prontos ficam em **aorern.org/identidade-visual#perfil-google**, cada texto com o botão **Copiar**. O perfil não mostra o endereço da sede. Passo a passo: `docs/perfil-google.md`.
+
+### 11.4 Estatísticas de visitas (Google Analytics)
 
 Com o Google Analytics ligado, quem visita o site vê na primeira vez um aviso **"Cookies de medição"** com **Recusar** e **Aceitar**: só quem aceita é contado, e o aviso pode ser revisto pelo botão **Cookies** no rodapé. A área do associado, a tela de entrada e o painel nunca são medidos. Os números (visitas, páginas mais lidas, pedidos de filiação e contatos enviados, cliques no WhatsApp) ficam no site do Google Analytics, para quem tiver acesso à conta da AORE/RN. Configuração: `docs/google-analytics.md`.
 
