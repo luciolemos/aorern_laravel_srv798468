@@ -29,12 +29,12 @@
                         <span class="sr-only">Buscar associado</span>
                         @svg('heroicon-o-magnifying-glass', 'pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-stone-400')
                         <input type="search" data-link-search placeholder="Buscar por nome, nome de guerra ou posto" autocomplete="off"
-                            class="w-full rounded-lg border border-stone-300 bg-white py-2.5 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                            class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                     </label>
                     @if ($classes->count() > 1)
                         <label class="block sm:w-52">
                             <span class="sr-only">Turma</span>
-                            <select data-link-select="year" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                            <select data-link-select="year" class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                                 <option value="">Todas as turmas</option>
                                 @foreach ($classes->keys()->filter(fn ($year) => $year !== '') as $year)
                                     <option value="{{ $year }}">NPOR {{ $year }}{{ (string) $year === $mine ? ' (minha turma)' : '' }}</option>
@@ -45,7 +45,7 @@
                     @if ($branches->count() > 1)
                         <label class="block sm:w-52">
                             <span class="sr-only">Arma, quadro ou serviço</span>
-                            <select data-link-select="branch" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                            <select data-link-select="branch" class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                                 <option value="">Todas as armas</option>
                                 @foreach ($branches as $branch)
                                     <option value="{{ $branch }}">{{ $branch }}</option>

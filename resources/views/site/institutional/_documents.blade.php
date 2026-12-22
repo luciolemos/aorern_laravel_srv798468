@@ -17,12 +17,12 @@
                     <span class="sr-only">Buscar documento</span>
                     @svg('heroicon-o-magnifying-glass', 'pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-stone-400')
                     <input type="search" data-link-search placeholder="Buscar por título ou assunto" autocomplete="off"
-                        class="w-full rounded-lg border border-stone-300 bg-white py-2.5 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                        class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 pr-3 pl-10 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                 </label>
                 @if ($formats->count() > 1)
                     <label class="block sm:w-40">
                         <span class="sr-only">Formato</span>
-                        <select data-link-select="format" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                        <select data-link-select="format" class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                             <option value="">Todos os formatos</option>
                             @foreach ($formats as $format)
                                 <option value="{{ $format }}">{{ $format }}</option>
@@ -33,7 +33,7 @@
                 @if ($years->count() > 1)
                     <label class="block sm:w-36">
                         <span class="sr-only">Ano</span>
-                        <select data-link-select="year" class="w-full rounded-lg border border-stone-300 bg-white py-2.5 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
+                        <select data-link-select="year" class="w-full rounded-lg border border-stone-300 bg-white h-11 py-0 text-stone-800 focus:border-olive-500 focus:ring-olive-500">
                             <option value="">Todos os anos</option>
                             @foreach ($years as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
