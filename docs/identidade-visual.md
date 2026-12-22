@@ -266,6 +266,14 @@ Em **/identidade-visual → Arquivos → Assinatura de e-mail** há um gerador: 
 - Arial em tudo: programas de e-mail não carregam as fontes da identidade. Estilos em linha, numa tabela, que é o que o Gmail aceita.
 - Nada do que se digita sai do navegador; o gerador fica em `resources/views/site/_email-signature.blade.php` e `resources/js/app.js` (`data-signature`).
 
+### Perfil da Empresa no Google
+
+Em **/identidade-visual → Arquivos → Perfil da Empresa no Google** ficam a capa, o logo e os textos prontos, com botão **Copiar**. Roteiro completo: `docs/perfil-google.md`.
+
+- **Capa** `public/images/brand/google/aorern-capa-google-2048x1152.jpg` (16:9): mesmo desenho da imagem de compartilhamento, com tudo no miolo de 1536 × 1152, porque o Google corta a capa em 4:3 no Maps. Fonte: `tools/perfil-google/capa.html`.
+- **Logo:** a foto de perfil com o ícone (`05-redes-sociais/aorern-avatar-monograma-1080px.png`): o Google recorta em círculo.
+- **Fotos:** reais, de encontros e solenidades (da Galeria), com as mesmas regras de "Fotos de pessoas".
+
 ### Redes sociais e cartazes
 
 - Fundo verde-oliva 950 ou 900, com curvas de nível suaves.
@@ -285,6 +293,7 @@ Em **/identidade-visual → Arquivos → Assinatura de e-mail** há um gerador: 
 | Textura topográfica | `resources/images/textura-topografica.svg` |
 | Gerador da textura e dos wallpapers | `tools/carta-topografica/` |
 | Wallpapers | `public/images/wallpapers/` |
+| Capa do Perfil do Google (fonte e JPG) | `tools/perfil-google/capa.html`, `public/images/brand/google/` |
 | Datas militares do início | `config/military_dates.php` |
 | Insígnias de posto, DTG e mira | `resources/views/components/insignia.blade.php`, `dtg.blade.php`, `icon/mira.blade.php` |
 | Fontes para e-mail | `public/fonts/email/` |
