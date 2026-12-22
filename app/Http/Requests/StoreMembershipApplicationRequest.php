@@ -77,6 +77,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'identity.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
             'applicant_notes' => ['nullable', 'string', 'max:2000'],
             'npor_16bi' => ['accepted'],
+            'annual_fee' => ['accepted'],
             'terms' => ['accepted'],
             'website' => ['prohibited'], // campo-isca para robôs
         ];
@@ -98,6 +99,7 @@ class StoreMembershipApplicationRequest extends FormRequest
         return [
             'birth_date.before' => 'Confira a data de nascimento.',
             'military_number.regex' => 'Informe só o número de aluno, com até 3 dígitos (ex.: 10).',
+            'annual_fee.accepted' => 'Confirme que está ciente da anuidade.',
             'npor_proof.required' => 'Envie o comprovante de conclusão do NPOR: Certificado de Declaração de Aspirante a Oficial, diploma do NPOR ou Certidão de Situação Militar.',
         ];
     }

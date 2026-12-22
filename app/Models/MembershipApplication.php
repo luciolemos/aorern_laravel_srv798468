@@ -37,6 +37,7 @@ class MembershipApplication extends Model
         return [
             'birth_date' => 'date',
             'documents' => 'array',
+            'annual_fee_acknowledged_at' => 'datetime',
             'status' => ApplicationStatus::class,
             'category' => MemberCategory::class,
             'terms_accepted_at' => 'datetime',

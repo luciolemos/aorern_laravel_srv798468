@@ -34,7 +34,7 @@ class MembershipController extends Controller
 
     public function store(StoreMembershipApplicationRequest $request, MembershipWorkflow $workflow): RedirectResponse
     {
-        $data = $request->safe()->except(['password', 'password_confirmation', 'photo', 'npor_proof', 'identity', 'terms', 'npor_16bi', 'website']);
+        $data = $request->safe()->except(['password', 'password_confirmation', 'photo', 'npor_proof', 'identity', 'terms', 'annual_fee', 'npor_16bi', 'website']);
 
         $photo = $request->file('photo')->store('uploads/filiacao', 'site');
         $photo = UploadedImage::optimize($photo, 480, 480, true);
@@ -52,6 +52,7 @@ class MembershipController extends Controller
             'photo' => $photo,
             'documents' => $documents,
             'terms_accepted_at' => now(),
+            'annual_fee_acknowledged_at' => now(),
             'npor_declared_at' => now(),
             'status' => ApplicationStatus::Pendente,
         ]);

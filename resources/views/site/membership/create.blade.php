@@ -91,6 +91,31 @@
                 </div>
             </fieldset>
 
+            {{-- Anuidade (Estatuto Social, Art. 11, 18 e 46, f): o candidato declara ciência; o pagamento é combinado com a secretaria. --}}
+            <fieldset class="card p-6 sm:p-8">
+                <legend class="float-left mb-4 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Anuidade</legend>
+                <div class="clear-both grid gap-3 text-sm text-stone-700 sm:grid-cols-3">
+                    <div class="border border-sand-300 bg-sand-50/60 p-4">
+                        <p class="font-display text-xs font-semibold tracking-[0.12em] text-olive-900 uppercase">Valor</p>
+                        <p class="mt-1 font-semibold">{{ \App\Enums\AnnualFee::amountText() }}</p>
+                    </div>
+                    <div class="border border-sand-300 bg-sand-50/60 p-4">
+                        <p class="font-display text-xs font-semibold tracking-[0.12em] text-olive-900 uppercase">Vencimento</p>
+                        <p class="mt-1 font-semibold">31 de março de cada ano</p>
+                    </div>
+                    <div class="border border-sand-300 bg-sand-50/60 p-4">
+                        <p class="font-display text-xs font-semibold tracking-[0.12em] text-olive-900 uppercase">Pagamento</p>
+                        <p class="mt-1 font-semibold">Informado pela secretaria após a aprovação</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-stone-600">Pelo estatuto, o sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade. Quem não paga até 31 de março é suspenso e, com duas anuidades seguidas em aberto, afastado.</p>
+                <label class="mt-4 flex gap-3 text-sm text-stone-700">
+                    <input type="checkbox" name="annual_fee" value="1" required class="mt-0.5 size-4 rounded border-stone-300 text-olive-600" @checked(old('annual_fee'))>
+                    <span>Estou ciente da anuidade da AORE/RN e das regras do <a class="text-olive-700 underline" href="{{ route('terms') }}#anuidade" target="_blank">estatuto</a> sobre o pagamento.<span class="text-red-700" aria-hidden="true"> *</span></span>
+                </label>
+                @error('annual_fee')<p class="form-error">{{ $message }}</p>@enderror
+            </fieldset>
+
             <fieldset class="card p-6 sm:p-8">
                 <legend class="float-left mb-6 w-full font-display text-xl font-semibold tracking-wider text-olive-900 uppercase">Acesso</legend>
                 <div class="clear-both grid gap-5 sm:grid-cols-3">

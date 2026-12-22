@@ -98,7 +98,7 @@ A filiação é **exclusiva para formados no NPOR do 16º BI Mtz**. Quem quer se
 ### 4.2 Analisando um pedido
 
 1. Clique no nome do solicitante para abrir o pedido.
-2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). O formulário tem dois campos: **Comprovante do NPOR** (obrigatório) e **Identidade** (opcional); na lista, cada arquivo aparece com esse rótulo. Arquivos enviados na complementação aparecem como **Documento**. Em Dados pessoais, **Naturalidade** é a cidade/UF de nascimento (obrigatória no formulário) e **Endereço** é onde a pessoa mora, numa linha só (facultativo: pode vir "Não informado"). Na aprovação, os dois passam para o cadastro do associado. Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido. O que comprova é o **Certificado de Declaração de Aspirante a Oficial**, o **diploma de conclusão do NPOR** ou a **Certidão de Situação Militar**. O **CAM (Certificado de Alistamento Militar) não serve**, porque todo alistado o recebe. Quem conclui o NPOR também não recebe Certificado de Reservista, que é de praças. Se faltar o documento, use **Pedir complementação**.
+2. Confira os dados e abra os **documentos anexados** (cada um abre em nova aba). O formulário tem dois campos: **Comprovante do NPOR** (obrigatório) e **Identidade** (opcional); na lista, cada arquivo aparece com esse rótulo. Arquivos enviados na complementação aparecem como **Documento**. Em Dados pessoais, **Naturalidade** é a cidade/UF de nascimento (obrigatória no formulário) e **Endereço** é onde a pessoa mora, numa linha só (facultativo: pode vir "Não informado"). Na aprovação, os dois passam para o cadastro do associado. Verifique se os documentos comprovam a formação **no NPOR do 16º BI Mtz**: a declaração do formulário aparece em verde no pedido. O que comprova é o **Certificado de Declaração de Aspirante a Oficial**, o **diploma de conclusão do NPOR** ou a **Certidão de Situação Militar**. O **CAM (Certificado de Alistamento Militar) não serve**, porque todo alistado o recebe. Quem conclui o NPOR também não recebe Certificado de Reservista, que é de praças. Se faltar o documento, use **Pedir complementação**. A seção **Anuidade** do pedido mostra quando o candidato declarou ciência da anuidade (obrigatória no formulário).
 3. No alto da página, escolha uma das três decisões:
 
 | Botão | Quando usar | O que acontece |
@@ -135,7 +135,7 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 | **Sem carteirinha** (cinza) | Nenhuma emitida | — |
 
 - Emitir uma nova carteirinha revoga a anterior; a lista passa a mostrar a nova.
-- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **NPOR** (o ano já abre a matrícula, por isso vem desligada), **CPF**, **Arma**, **Cidade** e **Adesão**.
+- Pelo **ícone de colunas**, no canto da tabela, dá para ligar ou desligar colunas: **NPOR** (o ano já abre a matrícula, por isso vem desligada), **Anuidade** (seção 5.4), **CPF**, **Arma**, **Cidade** e **Adesão**.
 
 > O **CPF aparece mascarado** na lista (\*\*\*.982.247-\*\*), porque a lista é uma tela de passar o olho e pode estar à vista de outras pessoas (LGPD, princípio da necessidade). O CPF completo fica na ficha do associado. A busca pelo CPF completo continua funcionando.
 
@@ -149,9 +149,9 @@ Use **Novo associado** para incluir quem já era sócio antes do site, por exemp
 
 **Matrícula: nunca é digitada.** O sistema a gera do **ano do NPOR** e do **número de aluno** (ex.: 2010 e 10 → **2010-10**), e o formulário mostra a matrícula que vai sair enquanto você preenche. O número de aluno aceita só dígitos (até 3). Se a matrícula já existir, ganha um sufixo (2010-10/2).
 
-**Corrigir ano ou número depois do cadastro:** corrija e salve. A matrícula é **refeita automaticamente** (ex.: ano 1987 corrigido para 2010 → 1987-09 vira **2010-09**) e um aviso mostra a troca. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.5). O botão **Refazer matrícula**, no alto da ficha, continua lá para algum cadastro antigo que ainda esteja com a matrícula desatualizada.
+**Corrigir ano ou número depois do cadastro:** corrija e salve. A matrícula é **refeita automaticamente** (ex.: ano 1987 corrigido para 2010 → 1987-09 vira **2010-09**) e um aviso mostra a troca. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.6). O botão **Refazer matrícula**, no alto da ficha, continua lá para algum cadastro antigo que ainda esteja com a matrícula desatualizada.
 
-> **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.4).
+> **Sócios honorários, beneméritos e outros convidados.** A regra "só formados no NPOR do 16º BI Mtz" vale para o **formulário do site**. Pelo painel, **gerentes e administradores** podem cadastrar qualquer pessoa diretamente, escolhendo a categoria (Honorário, Benemérito etc.). Os **dados militares são opcionais**: só o nome, o CPF e a categoria são obrigatórios. Sem ano e número do NPOR, a matrícula sai no formato **ASSOC-AAAA-NNNN**. Para essa pessoa entrar na área do associado, use **Criar acesso** (seção 5.5).
 
 A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centralizado.
 
@@ -167,7 +167,24 @@ As mudanças de categoria seguem uma regra:
 - **Efetivo** pode ir para Honorário, Fundador, Benemérito ou Veterano.
 - **Aluno** só pode ir para Efetivo.
 
-### 5.4 Dar acesso ao site a um associado antigo
+### 5.4 Anuidade e data da situação
+
+A anuidade segue o **Estatuto Social**: vale **1/10 do salário mínimo**, sem centavos (Art. 46, f), e vence em **31 de março** de cada ano. Quem paga vem da **categoria**, sem campo para escolher:
+
+| Categoria | Anuidade | Vota? |
+|---|---|---|
+| **Efetivo** e **Benemérito** | **Obrigatória** (Art. 11) | Sim, em dia com a anuidade |
+| **Fundador** | **Facultativa** (Art. 9): paga se quiser | Sim, em dia com a anuidade |
+| **Honorário** | **Facultativa** (Art. 9) | Não (Art. 23, § 2º) |
+| **Aluno** | **Isento** até a declaração de Aspirante (Art. 10) | Não (Art. 8, e) |
+
+- Na ficha, **Quadro social → Anuidade** mostra a regra da categoria escolhida. Na lista, ligue a coluna **Anuidade** pelo ícone de colunas.
+- **Provisório** e **Veterano** não existem no estatuto (Art. 8) e seguem a regra dos efetivos.
+- Pelo estatuto, o efetivo que não paga até 31/03 fica **suspenso**; com duas anuidades seguidas em aberto, é **afastado** e volta por novo cadastro pagando duas (Art. 18, d e e). O registro dos pagamentos e essas situações virão com o **controle financeiro**.
+- **Na situação atual desde** (abaixo de Situação) é preenchida com a data do dia quando a situação muda (Ativo, Licenciado, Desligado, Falecido). Se a mudança foi em outro dia, corrija: é a data em que a anuidade começa ou deixa de ser cobrada. Os associados ativos cadastrados antes de 22/12/2026 ficaram com a data de filiação; nos outros, preencha quando souber.
+- O valor em reais aparece no formulário de filiação e na área do associado quando o salário mínimo está configurado (`SITE_SALARIO_MINIMO` no `.env`, atualizado todo ano em janeiro); sem ele, aparece só "1/10 do salário mínimo vigente".
+
+### 5.5 Dar acesso ao site a um associado antigo
 
 A conta de acesso à área do associado nasce de dois jeitos:
 
@@ -181,7 +198,7 @@ Para criar: abra o associado e clique em **Criar acesso** (o botão só aparece 
 - A conta criada tem o perfil **Associado**: dá acesso só à área do associado, **nunca ao painel**.
 - Se o e-mail já pertencer a outra conta, aparece o aviso *"Já existe uma conta com este e-mail"*. Use outro e-mail ou, se a conta for da mesma pessoa, ligue-a ao associado em **Usuários e perfis**.
 
-### 5.5 Carteirinha digital
+### 5.6 Carteirinha digital
 
 Dentro do cadastro do associado, na parte **Carteirinhas**:
 
@@ -218,11 +235,11 @@ Os dados são os do momento da emissão. Se o associado mudar de nome, categoria
 
 Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
 
-### 5.6 O que o associado vê na área dele
+### 5.7 O que o associado vê na área dele
 
 Na área do associado, o próprio associado confere o cadastro completo. A página segue esta ordem, cada parte no seu card:
 
-- **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada e cargo na diretoria atual.
+- **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada, **anuidade** da categoria (com o valor e o vencimento, quando obrigatória) e cargo na diretoria atual.
 - **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.

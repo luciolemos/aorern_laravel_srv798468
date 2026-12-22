@@ -65,4 +65,28 @@ enum MemberCategory: string implements HasColor, HasLabel
     {
         return collect($this->allowedNext())->mapWithKeys(fn (self $c) => [$c->value => $c->getLabel()])->all();
     }
+
+    /**
+     * Anuidade pelo estatuto: facultativa para fundadores e honorários (Art. 9), isenta para alunos até a
+     * declaração de Aspirante (Art. 10) e obrigatória para os demais (efetivos e beneméritos, Art. 11).
+     * Provisório e Veterano não existem no estatuto (Art. 8): seguem a regra dos efetivos.
+     */
+    public function annualFee(): AnnualFee
+    {
+        return match ($this) {
+            self::Fundador, self::Honorario => AnnualFee::Facultativa,
+            self::Aluno => AnnualFee::Isenta,
+            default => AnnualFee::Obrigatoria,
+        };
+    }
+
+    /**
+     * Categorias com direito a voto (Art. 23, § 2º, b: fundadores e efetivos; o benemérito é fundador ou
+     * efetivo com título, Art. 8, d). Votar também exige estar em dia com a anuidade (Art. 11 e 55, § 3º),
+     * o que o controle financeiro vai conferir.
+     */
+    public function canVote(): bool
+    {
+        return in_array($this, [self::Fundador, self::Efetivo, self::Benemerito], true);
+    }
 }
