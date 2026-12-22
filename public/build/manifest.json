@@ -116,7 +116,7 @@
     "src": "node_modules/@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-FDmpMiOJ.css",
+    "file": "assets/app-BMNM22oy.css",
     "name": "app",
     "names": [
       "app.css"
@@ -202,7 +202,7 @@
     "src": "resources/images/textura-topografica.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-D-1yTOId.js",
+    "file": "assets/app-BvZzWkIN.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
