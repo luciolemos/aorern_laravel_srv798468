@@ -69,7 +69,7 @@ class StoreMembershipApplicationRequest extends FormRequest
             'war_name' => ['required', 'string', 'max:60'],
             'rank' => ['required', Rule::in(config('site.ranks'))],
             'branch' => ['required', Rule::in(config('site.branches'))],
-            'military_situation' => ['nullable', 'string', 'max:120'],
+            'military_situation' => ['required', Rule::in(config('site.military_situations'))],
             'photo' => ['required', File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(4 * 1024)],
             'npor_proof' => ['required', 'array', 'min:1', 'max:4'],
             'npor_proof.*' => [File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024)],
