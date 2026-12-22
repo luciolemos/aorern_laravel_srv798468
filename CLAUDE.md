@@ -104,6 +104,8 @@ cd public && DB_CONNECTION=sqlite DB_DATABASE=... APP_URL=http://127.0.0.1:8123 
   compilação ("unexpected endif"). Use só a forma em linha.
 - **Filament e as fontes Stencil/Mono:** elas só têm peso 400. O `.fi-logo` e outros elementos
   aplicam negrito, e o navegador o simula. Use `font-weight: 400; font-synthesis: none`.
+- **Visibilidade no Filament:** `->visibleOn('edit')` substitui um `->visible(...)` anterior (não soma as
+  condições). Para as duas coisas, use um só `->visible(fn (Get $get, string $operation) => $operation === 'edit' && ...)`.
 - **Texto com quebras de linha em `TextEntry`:** use `->html()->formatStateUsing(fn ($s) => nl2br(e(trim($s))))`.
   O `whitespace-pre-line` deixa uma linha em branco no começo.
 - **Ícones:** usam `?v=2` para furar o cache do navegador. Mude a versão se trocar os ícones.

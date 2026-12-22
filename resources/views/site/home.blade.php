@@ -200,7 +200,7 @@
                 </div>
                 <a href="{{ route('gallery.index') }}" class="btn-outline">Ver todos os álbuns @svg('heroicon-m-arrow-right', 'size-4')</a>
             </div>
-            <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($albums as $album)
                     <a href="{{ route('gallery.show', $album) }}" class="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-olive-900">
                         @if ($album->cover)
