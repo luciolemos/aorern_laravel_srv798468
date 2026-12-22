@@ -19,7 +19,7 @@
     $assistantOn = app(\App\Services\SiteAssistant::class)->isEnabled() && ! request()->routeIs('login', 'member.*');
 @endphp
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-pt-20">
+<html lang="pt-BR" class="scroll-pt-24">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,7 +58,7 @@
 
     <header class="sticky top-0 z-40 border-b border-black/30 bg-olive-950 text-white">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
-        <div class="container-site flex h-16 items-center justify-between gap-4">
+        <div class="container-site flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
             {{-- Marca: completa no celular, tablet e telas largas; só "AORE/RN" em 1024 px, onde o menu ocupa a largura toda. --}}
             <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="AORE/RN · Associação dos Oficiais da Reserva do Exército · Rio Grande do Norte · Início">
                 <x-brand-lockup class="lg:hidden xl:inline-flex" />
@@ -171,7 +171,7 @@
              e some sozinho (resources/js/app.js, data-toast). --}}
         @if (session('status'))
             <div data-toast role="status" aria-live="polite"
-                class="toast fixed inset-x-4 top-20 z-50 mx-auto flex max-w-md items-start gap-3 border-l-4 border-gold-500 bg-olive-950 px-4 py-3.5 text-sand-100 shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:left-auto sm:right-6 sm:mx-0">
+                class="toast fixed inset-x-4 top-24 z-50 mx-auto flex max-w-md items-start gap-3 border-l-4 border-gold-500 bg-olive-950 px-4 py-3.5 text-sand-100 shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:left-auto sm:right-6 sm:mx-0">
                 @svg('heroicon-o-check-circle', 'mt-0.5 size-5 shrink-0 text-gold-400')
                 <p class="flex-1 text-sm leading-relaxed">{{ session('status') }}</p>
                 <button type="button" data-toast-close class="-m-1 shrink-0 cursor-pointer rounded-sm p-1 text-sand-400 transition hover:text-white" aria-label="Fechar aviso">
