@@ -115,7 +115,7 @@
             @endif
         </div>
 
-        <aside class="space-y-6 lg:sticky lg:top-24 lg:h-fit">
+        <aside class="space-y-6 lg:sticky lg:top-28 lg:h-fit">
             <nav class="card p-5" aria-label="{{ $page['group'] }}">
                 <p class="text-xs font-semibold tracking-[0.2em] text-olive-600 uppercase">{{ $page['group'] }}</p>
                 <ul class="mt-3 grid gap-1 text-sm">
