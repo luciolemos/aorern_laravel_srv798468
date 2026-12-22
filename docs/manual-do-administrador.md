@@ -139,6 +139,8 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 
 > O **CPF aparece mascarado** na lista (\*\*\*.982.247-\*\*), porque a lista é uma tela de passar o olho e pode estar à vista de outras pessoas (LGPD, princípio da necessidade). O CPF completo fica na ficha do associado. A busca pelo CPF completo continua funcionando.
 
+**Documentos da filiação.** Na ficha do associado, a seção **Documentos da filiação** lista os arquivos que ele enviou no pedido pelo site (Comprovante do NPOR, Identidade e os enviados na complementação), com a data do pedido. Cada um abre em nova aba. O botão **Ver pedido de filiação**, no alto da ficha, abre o pedido completo, com as observações do solicitante e a análise. Quem foi cadastrado direto pelo painel (seção 5.2) não tem pedido: a seção avisa "Cadastrado pelo painel, sem pedido de filiação pelo site". Os mesmos documentos também estão em **Associados → Filiações**, no pedido, inclusive depois de aprovado.
+
 ### 5.2 Cadastrar um associado sem pedido de filiação
 
 Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo.

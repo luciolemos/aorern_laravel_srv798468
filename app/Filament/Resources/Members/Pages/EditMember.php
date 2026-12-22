@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Members\Pages;
 use App\Models\AuditLog;
 use App\Enums\UserRole;
 use App\Filament\Resources\Members\MemberResource;
+use App\Filament\Resources\MembershipApplications\MembershipApplicationResource;
 use App\Models\Member;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -58,6 +59,12 @@ class EditMember extends EditRecord
         $member = $this->getRecord();
 
         return [
+            Action::make('viewApplication')
+                ->label('Ver pedido de filiação')
+                ->icon(Heroicon::OutlinedDocumentMagnifyingGlass)
+                ->color('gray')
+                ->visible(fn () => $member->application !== null && MembershipApplicationResource::canView($member->application))
+                ->url(fn () => MembershipApplicationResource::getUrl('view', ['record' => $member->application])),
             // Ano do NPOR ou número de aluno corrigidos depois do cadastro: refaz a matrícula a partir deles.
             Action::make('refreshRegistration')
                 ->label('Refazer matrícula')
