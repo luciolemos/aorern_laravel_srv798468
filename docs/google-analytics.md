@@ -4,6 +4,22 @@ O GA4 mostra quantas pessoas visitam o aorern.org, por onde chegam e o que fazem
 leem, quantas pedem filiação, quantas chamam no WhatsApp. Complementa o Search Console
 (`docs/google-search-console.md`), que mostra só a busca do Google.
 
+## Situação
+
+Ligado na produção em **22/12/2026**.
+
+| | |
+|---|---|
+| Conta | `AORE/RN` (separada das de outros sites) |
+| Propriedade / stream | `aorern.org` / stream Web **AORE/RN**, `https://aorern.org` (ID da stream `16607137413`) |
+| ID de medição | `G-NMPSD1RFG5` (não é segredo: aparece no código das páginas) |
+| Retenção de dados | 14 meses |
+| Google Signals | desligado |
+| Search Console | vinculado |
+
+Pendente: marcar `generate_lead` e `whatsapp_click` como eventos principais quando aparecerem na
+lista (passo 3.3).
+
 ## Como funciona no site
 
 - Ligado por `SITE_GA4_ID` no `.env` (o ID começa com `G-`). **Vazio = nenhum script do Google e
@@ -54,20 +70,34 @@ por SSH. No terminal da Hostinger (confira que o prompt mostra `u586998430`):
 
 ```sh
 cd ~/domains/aorern.org/public_html
+cp .env .env.bak
+[ -n "$(tail -c1 .env)" ] && echo >> .env
 grep -q '^SITE_GA4_ID=' .env && sed -i 's/^SITE_GA4_ID=.*/SITE_GA4_ID=G-XXXXXXXXXX/' .env || echo 'SITE_GA4_ID=G-XXXXXXXXXX' >> .env
-grep SITE_GA4_ID .env
-php artisan optimize:clear && php artisan route:cache && php artisan view:cache
+grep -n 'SITE_GA4_ID' .env
+/opt/alt/php84/usr/bin/php artisan optimize:clear && /opt/alt/php84/usr/bin/php artisan route:cache && /opt/alt/php84/usr/bin/php artisan view:cache
 ```
 
-Troque `G-XXXXXXXXXX` pelo ID copiado. **Não** rode `php artisan config:cache` (ver `CLAUDE.md`).
+Troque `G-XXXXXXXXXX` pelo ID. O `grep -n` deve mostrar a variável **numa linha só dela**; se
+estiver tudo certo no site, apague a cópia (`rm .env.bak`). **Não** rode `php artisan config:cache`
+(ver `CLAUDE.md`).
+
+> **Atenção ao `.env`.** A terceira linha garante a quebra de linha no fim do arquivo. Sem ela, em
+> 22/12/2026 o ID foi grudado no fim da linha da `ANTHROPIC_API_KEY`: o GA4 não ligou e o Guardião
+> parou de responder. Para mexer em chaves e senhas use `nano .env`, e nunca mostre (`cat`, `grep`
+> sem `cut`) nem cole o `.env` em conversas: se uma chave aparecer, troque-a.
 
 ## 3. Configurar no GA4 (uma vez)
 
-Tudo em **Administrador** (engrenagem no canto inferior esquerdo).
+Tudo em **Administrador** / **Administração** (engrenagem no canto inferior esquerdo). Os nomes
+entre parênteses são os do GA4 em português de Portugal.
 
-1. **Retenção de dados:** Coleta e modificação de dados → **Retenção de dados** → **14 meses** (o
-   padrão é 2). A Política de Privacidade fala em "no máximo 14 meses".
-2. **Google Signals:** Coleta e modificação de dados → Coleta de dados → deixe **desligado**.
+1. **Retenção de dados:** Coleta e modificação de dados (Recolha e modificação de dados) →
+   **Retenção de dados** → **14 meses** (o padrão é 2). A Política de Privacidade fala em "no
+   máximo 14 meses".
+2. **Google Signals:** Coleta e modificação de dados → **Coleta de dados** (Recolha de dados) →
+   bloco "Coleta de dados do Google Signals". Se mostra **Começar**/**Ativar**, já está desligado
+   (o padrão em propriedades novas); se o interruptor estiver ligado, desligue. Não ative nada de
+   anúncios nessa tela.
 3. **Eventos principais:** Exibição de dados → **Eventos** → marque `generate_lead` e
    `whatsapp_click` como **evento principal**. Eles só aparecem na lista depois do primeiro disparo
    (até 24 h).
@@ -75,8 +105,14 @@ Tudo em **Administrador** (engrenagem no canto inferior esquerdo).
    personalizadas** → **Criar dimensão personalizada**: nome `Formulário`, escopo **Evento**,
    parâmetro `form`. Depois, em Relatórios → Engajamento → Eventos → `generate_lead`, aparecem
    `contato` e `filiacao`.
-5. **Ligar ao Search Console:** Links de produtos → **Search Console** → Vincular → escolha
-   `aorern.org`. As buscas que trazem visitas passam a aparecer também no GA4.
+5. **Ligar ao Search Console** (com a conta Google que verificou o domínio): Links de produtos
+   (Ligações de produtos) → **Links do Search Console** → **Vincular** → Escolher contas →
+   `aorern.org` → Confirmar → Próximo → stream **AORE/RN** → Próximo → **Enviar**.
+   Para ver as buscas no GA4: Relatórios → **Biblioteca** → card "Search Console" → ⋮ →
+   **Publicar** (aparece a seção Search Console no menu; os dados levam alguns dias).
+
+O aviso "A recolha de dados não está ativa para o seu Website" some sozinho depois da primeira
+visita de alguém que clicou em Aceitar (pode levar até 48 h).
 
 ### Não contar as próprias visitas
 

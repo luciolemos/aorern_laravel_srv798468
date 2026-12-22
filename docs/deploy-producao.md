@@ -126,7 +126,11 @@ Copiado do emotion-laravel e adaptado:
 - `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`,
   `TRUSTED_PROXIES=*`, `SESSION_SECURE_COOKIE=true`;
 - SMTP: o mesmo do desenvolvimento (decisão 4);
-- `SITE_*`: e-mails, telefone e WhatsApp da associação.
+- `SITE_*`: e-mails, telefone e WhatsApp da associação; `SITE_GA4_ID` (Google Analytics,
+  `docs/google-analytics.md`).
+
+O `.env` deve terminar com uma quebra de linha: um `echo ... >> .env` num arquivo sem ela gruda a
+variável nova no fim da última linha (aconteceu em 22/12/2026, ver `docs/google-analytics.md`).
 
 Com o `.env` criado em `public_html/.env`, rodar a Action com **"Só verificar"** e corrigir o que o
 pré-voo apontar (pasta real do site, PHP do site, `.env`, banco, HTTPS).
@@ -235,8 +239,12 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
 - **Guardião (assistente virtual com IA):** o código já vai no pacote, mas ele só aparece com
   `ANTHROPIC_API_KEY` no `.env` de produção. Criar a chave em console.anthropic.com, definir lá um
   limite de gasto mensal e colar no `.env` (por SSH, conferindo o prompt `u586998430`). Não precisa
-  publicar de novo: vale no próximo acesso. Para desligar, apagar a linha.
-- **Google Search Console** (propriedade de domínio por DNS) e envio do endereço do site.
+  publicar de novo: vale no próximo acesso. Para desligar, apagar a linha. Feito; a chave foi
+  trocada em 22/12/2026 (a antiga ficou exposta).
+- **Google Search Console:** feito em 22/12/2026 (domínio verificado por DNS, `sitemap.xml`
+  enviado). Roteiro: `docs/google-search-console.md`.
+- **Google Analytics (GA4)** com aviso de cookies: ligado em 22/12/2026 (`SITE_GA4_ID`), retenção
+  de 14 meses, vinculado ao Search Console. Roteiro: `docs/google-analytics.md`.
 - **Desenvolvimento:** decisão 3 aplicada em 21/12/2026: dados pessoais trocados por fictícios
   (`sudo -u www-data php artisan dados:ficticios`) e `MAIL_MAILER=log` no `.env` da VPS.
 - **Rotina:** desenvolver na `main` → PR `main` → `producao` → a Action publica. Nunca editar

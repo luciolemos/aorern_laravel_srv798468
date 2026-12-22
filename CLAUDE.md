@@ -17,6 +17,8 @@ Converse e escreva textos (interface, documentos, commits) em **português**.
   associados) não existe aqui, e vice-versa. **Nunca** importe o banco do desenvolvimento na
   produção: apagaria o que foi lançado lá. Migrações que apagam ou transformam dados pedem cuidado
   redobrado.
+- Produção com Google Search Console e Google Analytics (GA4, só com consentimento; ligado por
+  `SITE_GA4_ID` no `.env`). Roteiros: `docs/google-search-console.md` e `docs/google-analytics.md`.
 - Fotos e arquivos enviados pelo painel (`public/uploads/`) e documentos de filiação
   (`storage/app/private/`) existem só no servidor de cada ambiente, fora do Git. O envio da
   produção os protege.
@@ -24,6 +26,9 @@ Converse e escreva textos (interface, documentos, commits) em **português**.
   `producao`, restrito à branch `producao`). Comandos no servidor são rodados pelo usuário.
   A mesma pessoa tem outra conta Hostinger (`u372181157`, de outro projeto): ao passar comandos
   SSH, peça para conferir que o prompt mostra `u586998430`.
+- **`.env` da produção por SSH:** antes de acrescentar uma variável, garanta a quebra de linha no
+  fim (`[ -n "$(tail -c1 .env)" ] && echo >> .env`) e faça uma cópia. Nunca peça para mostrar o
+  arquivo nem linhas com chaves (no máximo `grep -n NOME .env | cut -c1-30`).
 
 ## Como publicar
 

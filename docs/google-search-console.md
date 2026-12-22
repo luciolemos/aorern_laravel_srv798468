@@ -4,6 +4,14 @@ O Search Console mostra como o aorern.org aparece nas buscas do Google: por quai
 pessoas chegam, quais páginas estão indexadas e se há algum erro. Não usa cookies nem coleta dado
 dos visitantes, por isso não muda a Política de Privacidade.
 
+## Situação
+
+- Propriedade de **Domínio** `aorern.org` verificada em **22/12/2026**, pelo registro TXT
+  `google-site-verification=...` no DNS da Hostinger. **Não apague esse registro**: o Google confere
+  de tempos em tempos e a propriedade perde a verificação.
+- `sitemap.xml` enviado em 22/12/2026.
+- Vinculado ao Google Analytics (`docs/google-analytics.md`) em 22/12/2026.
+
 ## O que o site já faz sozinho
 
 - **`https://aorern.org/sitemap.xml`**: lista das páginas públicas, gerada a cada acesso:
