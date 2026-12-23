@@ -28,35 +28,101 @@ use Illuminate\View\View;
  */
 class MemberAreaController extends Controller
 {
+    /** Início: avisos que pedem ação, resumo (anuidade, carteirinha, turma) e aniversariantes de hoje. */
     public function show(Request $request): View
     {
-        /** @var User $user */
-        $user = $request->user();
-        $member = $user->member?->load('activeCard.member', 'latestCard', 'boardMemberships.position', 'boardMemberships.term', 'annualFeePayments');
-        $active = $member?->status === MemberStatus::Ativo;
+        [$user, $member, $active] = $this->context($request);
 
-        return view('site.member.area', [
+        $birthdays = $active ? $this->birthdaysOfMonth() : collect();
+
+        return view('site.member.home', [
             'user' => $user,
             'member' => $member,
-            'community' => $active,
-            'birthdays' => $active ? $this->birthdaysOfMonth() : collect(),
-            'classmates' => $active ? $this->classmates($member) : collect(),
+            'active' => $active,
             'cardAlert' => $this->cardAlert($member),
-            'documents' => $active ? Document::grouped(DocumentVisibility::Members) : collect(),
-            'accounts' => $active ? $this->accounts($request) : null,
-            'accountsDocuments' => $active ? Document::accountability() : collect(),
+            'birthdaysToday' => $birthdays->filter(fn (Member $m) => $m->isBirthday() && $m->id !== $member?->id)->values(),
+            'classmatesCount' => $active ? $this->classmates($member)->count() : 0,
         ]);
+    }
+
+    /** Meus dados: identificação, dados pessoais, formação e plano de chamada (editável). */
+    public function profile(Request $request): View
+    {
+        [$user, $member] = $this->context($request, required: true);
+        $member->load('boardMemberships.position', 'boardMemberships.term');
+
+        return view('site.member.profile', ['user' => $user, 'member' => $member]);
+    }
+
+    public function feePage(Request $request): View
+    {
+        [, $member, $active] = $this->context($request, required: true);
+        abort_unless($active || $member->annualFeePayments->isNotEmpty(), 403, 'A anuidade é dos associados ativos.');
+
+        return view('site.member.fee', ['member' => $member]);
     }
 
     /**
      * Prestação de contas das anuidades para os associados ativos: só números agregados do ano escolhido
-     * (?contas=2027), nunca nomes de quem pagou ou deve.
+     * (?contas=2027), nunca nomes de quem pagou ou deve, e os documentos da pasta de prestação de contas.
      */
-    private function accounts(Request $request): FeeReport
+    public function accountsPage(Request $request): View
     {
+        [, $member] = $this->context($request, active: true);
         $year = (int) $request->query('contas');
 
-        return new FeeReport(in_array($year, FeeReport::years(), true) ? $year : FeeReport::defaultYear());
+        return view('site.member.accounts', [
+            'member' => $member,
+            'accounts' => new FeeReport(in_array($year, FeeReport::years(), true) ? $year : FeeReport::defaultYear()),
+            'accountsDocuments' => Document::accountability(),
+            'documents' => Document::grouped(DocumentVisibility::Members),
+        ]);
+    }
+
+    public function documents(Request $request): View
+    {
+        $this->context($request, active: true);
+
+        return view('site.member.documents', ['documents' => Document::grouped(DocumentVisibility::Members)]);
+    }
+
+    /** Aniversariantes do mês e "Minha turma", com a autorização para aparecer nas listas. */
+    public function classmatesPage(Request $request): View
+    {
+        [, $member] = $this->context($request, active: true);
+
+        return view('site.member.classmates', [
+            'member' => $member,
+            'birthdays' => $this->birthdaysOfMonth(),
+            'classmates' => $this->classmates($member),
+        ]);
+    }
+
+    /** Senha e, para quem tem cadastro, as autorizações de aparecer nas listas e mostrar o WhatsApp. */
+    public function account(Request $request): View
+    {
+        [$user, $member] = $this->context($request);
+
+        return view('site.member.account', ['user' => $user, 'member' => $member]);
+    }
+
+    /**
+     * Usuário, associado (com o que o menu e os avisos usam) e se está ativo. required: precisa de cadastro de
+     * associado; active: precisa estar ativo (páginas da associação e "entre associados").
+     *
+     * @return array{0: User, 1: ?Member, 2: bool}
+     */
+    private function context(Request $request, bool $required = false, bool $active = false): array
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $member = $user->member?->load('activeCard.member', 'latestCard', 'annualFeePayments');
+        $isActive = $member?->status === MemberStatus::Ativo;
+
+        abort_if(($required || $active) && ! $member, 404);
+        abort_if($active && ! $isActive, 403, 'Só para associados ativos.');
+
+        return [$user, $member, $isActive];
     }
 
     /**
@@ -224,9 +290,8 @@ class MemberAreaController extends Controller
 
     public function card(Request $request): View
     {
-        $member = $request->user()->member?->load('activeCard');
-        abort_unless($member?->activeCard, 404);
+        [, $member] = $this->context($request, required: true);
 
-        return view('site.member.card', ['member' => $member, 'card' => $member->activeCard]);
+        return view('site.member.card', ['member' => $member, 'card' => $member->activeCard, 'cardAlert' => $this->cardAlert($member)]);
     }
 }

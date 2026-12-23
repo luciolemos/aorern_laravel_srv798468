@@ -3,12 +3,12 @@
     números agregados (nunca nomes, LGPD), e os documentos das pastas de prestação de contas. Só @php em linha.
 --}}
 @php($r = $accounts)
-<section id="prestacao-de-contas" class="card scroll-mt-28 p-6 sm:p-8">
+<section class="card p-6 sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Prestação de contas</h2>
+        <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Anuidades de {{ $r->year }}</h2>
         <nav class="flex flex-wrap gap-1" aria-label="Ano da anuidade">
             @foreach (\App\Support\FeeReport::years() as $option)
-                <a href="{{ route('member.area', ['contas' => $option]) }}#prestacao-de-contas"
+                <a href="{{ route('member.accounts', ['contas' => $option]) }}"
                     @if ($option === $r->year) aria-current="true" @endif
                     @class([
                         'rounded-md px-3 py-1 font-mono text-xs tracking-wider',
@@ -19,7 +19,7 @@
         </nav>
     </div>
 
-    <p class="mt-1 text-sm text-stone-600">Anuidades de {{ $r->year }}. Só pagamentos confirmados pela tesouraria; posição em {{ now()->format('d/m/Y') }}.</p>
+    <p class="mt-1 text-sm text-stone-600">Só pagamentos confirmados pela tesouraria; posição em {{ now()->format('d/m/Y') }}.</p>
 
     <dl class="mt-5 grid gap-3 sm:grid-cols-3">
         <div class="rounded-lg bg-stone-50 p-4 ring-1 ring-stone-200">
@@ -63,7 +63,7 @@
                 @endforeach
             </ul>
             @if ($documents->isNotEmpty())
-                <a href="#documentos" class="mt-3 inline-block text-sm text-olive-700 underline">Ver todos os documentos dos associados</a>
+                <a href="{{ route('member.documents') }}" class="mt-3 inline-block text-sm text-olive-700 underline">Ver todos os documentos dos associados</a>
             @endif
         @endif
     </div>

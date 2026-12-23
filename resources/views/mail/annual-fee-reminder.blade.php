@@ -15,7 +15,7 @@ A sua anuidade de **{{ $year }}** vence em **{{ $due->format('d/m/Y') }}**.
 
 Depois de pagar, envie o comprovante pela área do associado. A tesouraria confere e você recebe a confirmação por e-mail.
 
-<x-mail::button :url="route('member.area').'#anuidade'">Enviar o comprovante</x-mail::button>
+<x-mail::button :url="route('member.fee')">Enviar o comprovante</x-mail::button>
 
 Pelo estatuto, o sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade; quem não paga até o vencimento fica suspenso até regularizar.
 

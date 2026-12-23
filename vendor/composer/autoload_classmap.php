@@ -5093,6 +5093,7 @@ return array(
     'App\\Support\\FeeReport' => $baseDir . '/app/Support/FeeReport.php',
     'App\\Support\\FeeSituation' => $baseDir . '/app/Support/FeeSituation.php',
     'App\\Support\\InstitutionalMenu' => $baseDir . '/app/Support/InstitutionalMenu.php',
+    'App\\Support\\MemberNav' => $baseDir . '/app/Support/MemberNav.php',
     'App\\Support\\MilitaryDates' => $baseDir . '/app/Support/MilitaryDates.php',
     'App\\Support\\Municipalities' => $baseDir . '/app/Support/Municipalities.php',
     'App\\Support\\PanelNotifier' => $baseDir . '/app/Support/PanelNotifier.php',

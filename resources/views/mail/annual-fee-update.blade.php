@@ -15,7 +15,7 @@ A tesouraria **confirmou** o pagamento da sua anuidade de **{{ $p->year }}** ({{
 
 Obrigado por manter a AORE/RN em dia.
 
-<x-mail::button :url="route('member.area')">Ver minha área</x-mail::button>
+<x-mail::button :url="route('member.fee')">Ver minha anuidade</x-mail::button>
 @break
 
 @case('refused')
@@ -29,7 +29,7 @@ A tesouraria não pôde confirmar o comprovante da anuidade de **{{ $p->year }}*
 
 Você pode enviar outro comprovante pela área do associado.
 
-<x-mail::button :url="route('member.area')">Enviar outro comprovante</x-mail::button>
+<x-mail::button :url="route('member.fee')">Enviar outro comprovante</x-mail::button>
 @break
 
 @case('sent')

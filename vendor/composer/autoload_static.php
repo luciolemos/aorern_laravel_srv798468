@@ -5830,6 +5830,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'App\\Support\\FeeReport' => __DIR__ . '/../..' . '/app/Support/FeeReport.php',
         'App\\Support\\FeeSituation' => __DIR__ . '/../..' . '/app/Support/FeeSituation.php',
         'App\\Support\\InstitutionalMenu' => __DIR__ . '/../..' . '/app/Support/InstitutionalMenu.php',
+        'App\\Support\\MemberNav' => __DIR__ . '/../..' . '/app/Support/MemberNav.php',
         'App\\Support\\MilitaryDates' => __DIR__ . '/../..' . '/app/Support/MilitaryDates.php',
         'App\\Support\\Municipalities' => __DIR__ . '/../..' . '/app/Support/Municipalities.php',
         'App\\Support\\PanelNotifier' => __DIR__ . '/../..' . '/app/Support/PanelNotifier.php',

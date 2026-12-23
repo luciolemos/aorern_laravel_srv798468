@@ -16,7 +16,6 @@
                 </p>
             @endif
             @include('site.member._card-data', ['card' => $member->activeCard])
-            <a href="{{ route('member.card') }}" class="btn-primary mt-4 w-full">Abrir carteirinha</a>
         @elseif ($member?->latestCard)
             @include('site.member._card-data', ['card' => $member->latestCard])
             <p class="mt-3 text-sm text-stone-600">Esta carteirinha não vale mais. <a href="{{ route('contact') }}" class="font-semibold text-olive-700 underline">Fale com a secretaria</a> para emitir uma nova.</p>
