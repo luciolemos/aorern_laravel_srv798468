@@ -20,6 +20,11 @@ class DocumentFolder extends Model
         });
     }
 
+    protected function casts(): array
+    {
+        return ['accountability' => 'boolean'];
+    }
+
     public function documents(): HasMany
     {
         return $this->hasMany(Document::class);

@@ -82,6 +82,19 @@ class Document extends Model
             ->values();
     }
 
+    /**
+     * Documentos das pastas de prestação de contas que o associado ativo pode abrir (públicos e só associados),
+     * os mais recentes primeiro: aparecem no card "Prestação de contas" da área do associado.
+     */
+    public static function accountability(int $limit = 6): Collection
+    {
+        return static::query()
+            ->whereHas('folder', fn (Builder $q) => $q->where('accountability', true))
+            ->whereIn('visibility', [DocumentVisibility::Public, DocumentVisibility::Members])
+            ->orderByRaw('published_on is null')->orderByDesc('published_on')->orderBy('title')
+            ->limit($limit)->get();
+    }
+
     /** Quem pode abrir o arquivo: público todos; só associados, ativos e equipe; oculto, só a equipe. */
     public function isViewableBy(?User $user): bool
     {

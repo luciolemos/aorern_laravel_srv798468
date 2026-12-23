@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Panel\ApplicationDocumentController;
 use App\Http\Controllers\Panel\FeeReceiptController;
+use App\Http\Controllers\Panel\FeeReportCsvController;
 use App\Http\Controllers\Site;
 use Illuminate\Support\Facades\Route;
 
@@ -67,4 +68,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/painel-arquivos/filiacao/{application}/{index}', ApplicationDocumentController::class)
         ->whereNumber('index')->name('panel.application-document');
     Route::get('/painel-arquivos/anuidade/{payment}', FeeReceiptController::class)->name('panel.fee-receipt');
+    Route::get('/painel-arquivos/arrecadacao.csv', FeeReportCsvController::class)->name('panel.fee-report.csv');
 });

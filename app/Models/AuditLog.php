@@ -96,7 +96,7 @@ class AuditLog extends Model
         'birth_city' => 'cidade de nascimento', 'birth_state' => 'UF de nascimento', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número do endereço', 'address_complement' => 'complemento', 'district' => 'bairro', 'city' => 'cidade', 'state' => 'UF', 'mother_name' => 'nome da mãe', 'father_name' => 'nome do pai', 'photo' => 'foto',
         'npor_year' => 'ano do NPOR', 'npor_class' => 'turma', 'military_number' => 'número de aluno', 'rank' => 'posto',
         'branch' => 'arma', 'military_situation' => 'situação militar', 'share_with_members' => 'visível para associados', 'memorial_consent' => 'carômetro in memoriam', 'status_since' => 'na situação desde',
-        'amount' => 'valor', 'paid_on' => 'data do pagamento', 'method' => 'forma de pagamento', 'receipt' => 'comprovante', 'review_note' => 'motivo', 'member_id' => 'associado', 'sent_by_member' => 'enviado pelo associado',
+        'amount' => 'valor', 'paid_on' => 'data do pagamento', 'method' => 'forma de pagamento', 'receipt' => 'comprovante', 'review_note' => 'motivo', 'member_id' => 'associado', 'sent_by_member' => 'enviado pelo associado', 'accountability' => 'pasta de prestação de contas',
         'joined_on' => 'data de filiação', 'notes' => 'observações', 'admin_notes' => 'notas internas', 'documents' => 'documentos',
         'password' => 'senha', 'app_authentication_secret' => 'verificação em duas etapas', 'avatar' => 'foto da conta',
         'post_category_id' => 'categoria', 'excerpt' => 'resumo', 'body' => 'texto', 'cover' => 'capa', 'review_note' => 'nota de revisão',
