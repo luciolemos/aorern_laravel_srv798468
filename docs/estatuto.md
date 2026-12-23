@@ -1,7 +1,9 @@
 # Estatuto Social e o sistema
 
-Resumo do **Estatuto Social da AORE/RN** (aprovado em 05/08/2015 e registrado em 26/08/2016) no que afeta o site e o painel. O PDF fica com a Diretoria; pode ser
-publicado em **Documentos oficiais** pelo painel.
+Resumo do **Estatuto Social da AORE/RN** (aprovado em 05/08/2015 e registrado em 26/08/2016) no que afeta o site e o painel. O texto completo
+está no sistema (Administração → Estatuto, transcrito do PDF registrado no 2º Ofício de Notas de Natal/RN,
+nº 9854) e aparece em `/institucional/estatuto` depois de publicado. O PDF registrado pode ser publicado em
+**Documentos oficiais** e ligado à versão.
 
 ## O que o sistema já segue
 

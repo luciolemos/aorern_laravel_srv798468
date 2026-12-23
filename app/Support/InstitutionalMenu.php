@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\StatuteVersion;
 use Illuminate\Support\Collection;
 
 /**
@@ -56,6 +57,16 @@ class InstitutionalMenu
             ];
         }
 
+        if (static::hasStatute()) {
+            $groups['AORE/RN'][] = [
+                'label' => 'Estatuto Social',
+                'title' => 'Estatuto Social',
+                'tagline' => 'O texto do Estatuto, com busca e impressão.',
+                'url' => route('institutional.statute'),
+                'active' => request()->routeIs('institutional.statute'),
+            ];
+        }
+
         $groups['Símbolos'][] = [
             'label' => 'Documentos oficiais',
             'title' => 'Documentos oficiais',
@@ -65,5 +76,11 @@ class InstitutionalMenu
         ];
 
         return $groups;
+    }
+
+    /** Há versão do Estatuto publicada (uma consulta por requisição). */
+    public static function hasStatute(): bool
+    {
+        return once(fn () => StatuteVersion::query()->whereNotNull('published_at')->exists());
     }
 }

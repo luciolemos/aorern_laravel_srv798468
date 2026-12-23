@@ -24,6 +24,9 @@ class SitemapController extends Controller
 
         $urls[] = ['loc' => route('institutional.index'), 'priority' => '0.7'];
         $urls[] = ['loc' => route('institutional.documents'), 'priority' => '0.6'];
+        if (\App\Support\InstitutionalMenu::hasStatute()) {
+            $urls[] = ['loc' => route('institutional.statute'), 'priority' => '0.6'];
+        }
         foreach (InstitutionalMenu::pages()->keys() as $slug) {
             $urls[] = ['loc' => InstitutionalMenu::url($slug), 'priority' => '0.6'];
         }

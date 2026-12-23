@@ -560,16 +560,49 @@ Menu **Administração → Histórico de atividades** (só administradores). Mos
 
 - **Entradas:** quem entrou e saiu do painel, e as **tentativas de entrada recusadas** (com o e-mail digitado; a senha nunca é guardada).
 - **Cadastros:** o que a equipe **criou, alterou ou excluiu** em associados, filiações, carteirinhas, diretoria, notícias, galeria, documentos, turmas, links úteis, patrocinadores, mensagens e usuários.
-- **Ações com nome próprio:** aprovar, recusar ou pedir complemento de filiação; emitir e revogar carteirinha; publicar, tirar do ar e devolver notícia; trocar senha, mudar perfil e zerar 2FA de usuário.
+- **Ações com nome próprio:** aprovar, recusar ou pedir complemento de filiação; emitir e revogar carteirinha; publicar, tirar do ar e devolver notícia; publicar versão do Estatuto; trocar senha, mudar perfil e zerar 2FA de usuário.
 - **Consultas a dados pessoais:** abrir a ficha de um associado ou um pedido de filiação.
 
 Cada linha traz **quando**, **quem** (com o perfil), **o que** (e em qual registro), os **detalhes** e a **origem** (IP e aparelho, como "Chrome no Android").
 
 - Em **Detalhes**, situação, perfil, publicação, categoria, matrícula, datas e vagas aparecem com **antes → depois**. **Dados pessoais** (CPF, RG, telefone, e-mail, nomes dos pais, textos, fotos) aparecem só pelo nome do campo, **sem o conteúdo** (LGPD).
 - Em **vermelho**, os alertas: tentativa de entrada recusada, 2FA zerado e exclusão de associado, de filiação ou de usuário.
-- **Filtros:** período (padrão: últimos 30 dias), tipo, pessoa e "só alertas". O **Tipo** segue os grupos do menu: Entradas no painel; Associados, filiações e carteirinhas; Diretoria; **Notícias** (notícias e categorias); **Memória** (galeria, turmas do NPOR, documentos e pastas); **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores); Usuários e perfis.
+- **Filtros:** período (padrão: últimos 30 dias), tipo, pessoa e "só alertas". O **Tipo** segue os grupos do menu: Entradas no painel; Associados, filiações e carteirinhas; Diretoria; **Notícias** (notícias e categorias); **Memória e Estatuto** (galeria, turmas do NPOR, documentos, pastas e versões do Estatuto); **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores); Usuários e perfis.
 - Ficam de fora as ações do **público** (pedido de filiação e mensagens pelo site) e as do **associado** na área dele.
 - Os registros **não podem ser editados nem apagados** pelo sistema.
+
+### 10.2 Estatuto Social
+
+Menu **Administração → Estatuto** (só administradores). Guarda o **texto do Estatuto** que aparece no site em
+**Institucional → Estatuto Social** (`/institucional/estatuto`), com **uma versão por reforma**.
+
+| Situação | O que significa |
+|---|---|
+| **Rascunho** | Não aparece no site. Só a equipe vê, pelo botão **Ver** ou **Pré-visualizar**. |
+| **Em vigor no site** | A versão publicada mais recente: é a que o site mostra. |
+| **Anterior** | Versão que já valeu, guardada para consulta. |
+
+- **Publicar:** a versão passa a aparecer no site no lugar da atual, que vira **Anterior**. Confira o texto com o
+  documento registrado antes. A publicação entra no histórico de atividades.
+- **Reforma aprovada em assembleia:** abra a versão em vigor e use **⋮ → Nova versão a partir desta**. O texto é
+  copiado como rascunho; lance as mudanças, preencha a data da assembleia, a do registro e o resumo em **O que mudou**,
+  e publique depois do registro em cartório.
+- **Correção de digitação** na versão em vigor: edite e salve; a mudança aparece no site na hora.
+- **PDF registrado:** escolha o documento cadastrado em **Memória → Documentos** (o original digitalizado). Ele só
+  aparece no site se o documento for **público**.
+- **Como escrever o texto:** um parágrafo por linha.
+  - `## CAPÍTULO I — Dos Objetivos` abre um capítulo, com o rótulo e o título separados por travessão (—);
+  - uma linha que começa com `**Art. 4º**` (ou `**Artigo 43**`) abre um artigo e ganha endereço próprio
+    (`/institucional/estatuto#art-4`), usado no sumário e no botão de copiar o link;
+  - `# TÍTULO` abre uma parte (ex.: "DA ASSOCIAÇÃO E SEUS FINS");
+  - `---` separa o fecho (local, data e assinaturas);
+  - para começar uma linha com traço (listas do Art. 47 e 79), escreva `\-`.
+
+**No site**, a página tem sumário por capítulo, **busca** (palavra ou número do artigo), link de cada artigo e o botão
+**Imprimir ou salvar em PDF**, que gera uma versão limpa em A4 com o número das páginas. Um aviso lembra que o texto é
+de referência: **vale o Estatuto registrado em cartório**.
+
+> A transcrição do Estatuto de 2015 entrou como **rascunho** em 23/12/2026: confira com o PDF registrado e publique.
 
 ---
 
