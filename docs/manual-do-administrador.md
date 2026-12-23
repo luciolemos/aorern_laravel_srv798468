@@ -180,7 +180,7 @@ A anuidade segue o **Estatuto Social**: vale **1/10 do salário mínimo**, sem c
 | **Honorário** | **Facultativa** (Art. 9) | Não (Art. 23, § 2º) |
 | **Aluno** | **Isento** até a declaração de Aspirante (Art. 10) | Não (Art. 8, e) |
 
-- Na ficha, **Quadro social → Anuidade** mostra a regra da categoria e, para quem paga obrigatoriamente, a situação. Na lista, a coluna **Anuidade** mostra a situação (ou "Facultativa"/"Isento").
+- Na ficha, **Quadro social → Anuidade** mostra a regra da categoria e, para quem paga obrigatoriamente, a situação. Na lista, a coluna **Anuidade** mostra a situação (ou "Facultativa"/"Isento"). Quem não está ativo não é cobrado: **falecidos** aparecem como "Não se aplica"; **licenciados** e **desligados**, como "Sem cobrança" (passe o mouse para ver desde quando). Na ficha, ao mudar a situação, o campo Anuidade explica o mesmo.
 - Cadastros antigos como **Provisório** ou **Veterano** seguem a regra dos efetivos até a troca de categoria (seção 5.3).
 
 #### Situação de quem paga obrigatoriamente
