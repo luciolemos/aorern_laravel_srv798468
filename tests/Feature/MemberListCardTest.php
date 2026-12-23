@@ -73,4 +73,23 @@ class MemberListCardTest extends TestCase
             ->assertCanSeeTableRecords([$soRevogada])
             ->assertCanNotSeeTableRecords([$reemitida]);
     }
+
+    public function test_anuidade_de_quem_nao_esta_ativo_nao_aparece_como_cobrada(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+
+        $ativo = $this->member('Ana Ativa', '52998224725');
+        $falecido = $this->member('Bruno Falecido', '11144477735');
+        $falecido->update(['status' => 'falecido']);
+        $licenciado = $this->member('Carla Licenciada', '39053344705');
+        $licenciado->update(['status' => 'licenciado', 'status_since' => '2026-05-10']);
+
+        $this->assertSame('Não se aplica', MemberResource::inactiveFee($falecido->fresh()->status, null)['label']);
+        $this->assertStringContainsString('desde 10/05/2026', MemberResource::inactiveFee($licenciado->fresh()->status, $licenciado->fresh()->status_since)['tooltip']);
+
+        Livewire::test(ListMembers::class)
+            ->assertTableColumnStateNotSet('annual_fee', 'Não se aplica', $ativo)
+            ->filterTable('status', 'falecido')->assertTableColumnStateSet('annual_fee', 'Não se aplica', $falecido)
+            ->filterTable('status', 'licenciado')->assertTableColumnStateSet('annual_fee', 'Sem cobrança', $licenciado);
+    }
 }

@@ -179,6 +179,10 @@ class MemberResource extends Resource
                             Placeholder::make('annual_fee')->label('Anuidade')
                                 ->content(function (Get $get, ?Member $record) {
                                     $category = $get('category') instanceof MemberCategory ? $get('category') : MemberCategory::tryFrom((string) $get('category'));
+                                    $status = $get('status') instanceof MemberStatus ? $get('status') : MemberStatus::tryFrom((string) $get('status'));
+                                    if ($status && $status !== MemberStatus::Ativo) {
+                                        return static::inactiveFee($status, $record?->status === $status ? $record->status_since : null)['tooltip'];
+                                    }
                                     $text = $category ? $category->annualFee()->getLabel().'. '.$category->annualFee()->description() : '—';
                                     // Situação dos pagamentos (Anuidades, abaixo): só para a categoria gravada.
                                     $situation = $record && $record->category === $category ? $record->feeSituation() : null;
@@ -240,9 +244,15 @@ class MemberResource extends Resource
                 TextColumn::make('category')->label('Categoria')->badge(),
                 TextColumn::make('status')->label('Situação')->badge(),
                 // Anuidade obrigatória: a situação (em dia, a vencer, suspenso, afastado); as demais: facultativa ou isento.
+                // Ativos: situação dos pagamentos (ou a regra da categoria). Licenciado, desligado e falecido não são cobrados.
                 TextColumn::make('annual_fee')->label('Anuidade')->badge()
-                    ->state(fn (Member $record) => $record->feeSituation()?->standing ?? $record->annualFee())
-                    ->tooltip(fn (Member $record) => $record->feeSituation()?->summary() ?? $record->annualFee()->description())
+                    ->state(fn (Member $record) => $record->status !== MemberStatus::Ativo
+                        ? static::inactiveFee($record->status, $record->status_since)['label']
+                        : ($record->feeSituation()?->standing ?? $record->annualFee()))
+                    ->color(fn (Member $record, $state) => $record->status !== MemberStatus::Ativo ? 'gray' : ($state instanceof \Filament\Support\Contracts\HasColor ? $state->getColor() : 'gray'))
+                    ->tooltip(fn (Member $record) => $record->status !== MemberStatus::Ativo
+                        ? static::inactiveFee($record->status, $record->status_since)['tooltip']
+                        : ($record->feeSituation()?->summary() ?? $record->annualFee()->description()))
                     ->toggleable(),
                 // Situação da última carteirinha emitida: válida, a vencer (60 dias, o mesmo aviso da área do associado), vencida ou revogada.
                 TextColumn::make('card_status')->label('Carteirinha')->badge()
@@ -326,6 +336,23 @@ class MemberResource extends Resource
      * Filtro "Anuidade": a situação é calculada (pagamentos confirmados e vencimentos), não está numa coluna;
      * por isso filtra pelos ids calculados entre os associados ativos (a AORE/RN tem poucas centenas).
      */
+    /**
+     * Anuidade de quem não está ativo: não é cobrada. Falecido: "Não se aplica"; licenciado (afastado
+     * a pedido, Art. 14) e desligado: "Sem cobrança", com a data desde quando.
+     *
+     * @return array{label: string, tooltip: string}
+     */
+    public static function inactiveFee(MemberStatus $status, ?\Carbon\CarbonInterface $since): array
+    {
+        $from = $since ? ' desde '.$since->format('d/m/Y') : '';
+
+        return match ($status) {
+            MemberStatus::Falecido => ['label' => 'Não se aplica', 'tooltip' => 'Associado falecido: a anuidade não é cobrada.'],
+            MemberStatus::Licenciado => ['label' => 'Sem cobrança', 'tooltip' => 'Licenciado'.$from.': a anuidade não é cobrada enquanto estiver afastado (Estatuto, Art. 14). Volta a contar no reingresso.'],
+            default => ['label' => 'Sem cobrança', 'tooltip' => 'Desligado'.$from.': a anuidade não é cobrada.'],
+        };
+    }
+
     public static function filterByFee(Builder $query, ?string $value): Builder
     {
         if (blank($value)) {
