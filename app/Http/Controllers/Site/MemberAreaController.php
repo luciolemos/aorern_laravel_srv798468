@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Enums\BoardTermStatus;
 use App\Enums\DocumentVisibility;
+use App\Enums\FeePaymentMethod;
 use App\Enums\MemberStatus;
 use App\Models\Document;
 use App\Models\Member;
 use App\Models\User;
+use App\Services\AnnualFeeWorkflow;
 use App\Support\Address;
 use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
@@ -29,7 +31,7 @@ class MemberAreaController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        $member = $user->member?->load('activeCard', 'latestCard', 'boardMemberships.position', 'boardMemberships.term');
+        $member = $user->member?->load('activeCard.member', 'latestCard', 'boardMemberships.position', 'boardMemberships.term', 'annualFeePayments');
         $active = $member?->status === MemberStatus::Ativo;
 
         return view('site.member.area', [
@@ -92,9 +94,13 @@ class MemberAreaController extends Controller
             ->sortBy(fn (Member $m) => [(int) $m->military_number ?: PHP_INT_MAX, $m->name])->values();
     }
 
-    /** Aviso de carteirinha vencida ou a vencer em até 60 dias. */
+    /** Aviso de carteirinha suspensa pela anuidade, vencida ou a vencer em até 60 dias. */
     private function cardAlert(?Member $member): ?array
     {
+        if ($member?->activeCard && ! $member->isInGoodStanding()) {
+            return ['tone' => 'danger', 'text' => 'Sua carteirinha aparece como suspensa na validação até a anuidade em atraso ser paga (Estatuto, Art. 96).'];
+        }
+
         $until = $member?->activeCard?->valid_until?->copy()->endOfDay();
         if (! $until) {
             return null;
@@ -176,6 +182,30 @@ class MemberAreaController extends Controller
         $request->user()->update(['password' => $data['password']]);
 
         return back()->with('status', 'Senha alterada.');
+    }
+
+    /**
+     * Comprovante de anuidade enviado pelo associado: fica aguardando a conferência da tesouraria, que
+     * confirma ou recusa com motivo (o associado recebe e-mail nos dois casos).
+     */
+    public function fee(Request $request, AnnualFeeWorkflow $workflow): RedirectResponse
+    {
+        $member = $request->user()->member?->load('annualFeePayments');
+        abort_unless($member, 404);
+        $years = $member->payableYears();
+
+        $data = $request->validate([
+            'year' => ['required', 'integer', 'in:'.implode(',', $years ?: [0])],
+            'amount' => ['required', 'numeric', 'min:1', 'max:99999'],
+            'paid_on' => ['required', 'date', 'before_or_equal:today', 'after:2000-01-01'],
+            'method' => ['required', 'in:'.implode(',', array_keys(FeePaymentMethod::forMembers()))],
+            'receipt' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ], ['year.in' => 'Escolha um dos anos em aberto.'], ['year' => 'ano', 'amount' => 'valor', 'paid_on' => 'data do pagamento', 'method' => 'forma de pagamento', 'receipt' => 'comprovante', 'notes' => 'observação']);
+
+        $workflow->submit($member, $data, $request->file('receipt'));
+
+        return back()->with('status', 'Comprovante enviado. A tesouraria vai conferir e você recebe a resposta por e-mail.');
     }
 
     public function card(Request $request): View

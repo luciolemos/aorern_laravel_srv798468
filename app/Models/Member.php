@@ -11,6 +11,7 @@ use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\UppercasesNames;
 use App\Models\Concerns\OptimizesUploads;
 use App\Support\Cpf;
+use App\Support\FeeSituation;
 use Carbon\CarbonInterface;
 use App\Support\Phone;
 use Illuminate\Database\Eloquent\Builder;
@@ -140,7 +141,55 @@ class Member extends Model
     /** Anuidade pela categoria (Estatuto, Art. 9 a 11): obrigatória, facultativa ou isento. */
     public function annualFee(): AnnualFee
     {
-        return ($this->category ?? MemberCategory::Provisorio)->annualFee();
+        return ($this->category ?? MemberCategory::Efetivo)->annualFee();
+    }
+
+    public function annualFeePayments(): HasMany
+    {
+        return $this->hasMany(AnnualFeePayment::class)->orderByDesc('year')->orderByDesc('id');
+    }
+
+    /** Situação da anuidade obrigatória (em dia, a vencer, suspenso, afastado); null se não se aplica. */
+    public function feeSituation(?CarbonInterface $on = null): ?FeeSituation
+    {
+        return FeeSituation::for($this, $on);
+    }
+
+    /**
+     * Em dia com o estatuto (Art. 11 e 96): quem não tem anuidade obrigatória está sempre em dia; os demais,
+     * enquanto não houver anuidade vencida sem pagamento.
+     */
+    public function isInGoodStanding(?CarbonInterface $on = null): bool
+    {
+        return $this->feeSituation($on)?->standing->inGoodStanding() ?? true;
+    }
+
+    /** Pode votar e ser votado agora: ativo, categoria com voto (Art. 23, § 2º) e em dia (Art. 11 e 55, § 3º). */
+    public function canVote(?CarbonInterface $on = null): bool
+    {
+        return $this->status === MemberStatus::Ativo && ($this->category?->canVote() ?? false) && $this->isInGoodStanding($on);
+    }
+
+    /**
+     * Anos que o associado pode pagar pela área dele: os em aberto (obrigatória) ou o ano corrente (facultativa),
+     * sem os que já têm comprovante aguardando conferência.
+     *
+     * @return list<int>
+     */
+    public function payableYears(?CarbonInterface $on = null): array
+    {
+        $on ??= now();
+        $pending = $this->annualFeePayments->where('status', \App\Enums\FeePaymentStatus::Pendente)->pluck('year')->map(fn ($y) => (int) $y)->all();
+
+        $years = match (true) {
+            $this->status !== MemberStatus::Ativo => [],
+            $this->annualFee() === AnnualFee::Obrigatoria => $this->feeSituation($on)?->unpaidYears() ?? [],
+            $this->annualFee() === AnnualFee::Facultativa && $on->year >= FeeSituation::startYear()
+                && ! in_array($on->year, FeeSituation::paidYears($this), true) => [$on->year],
+            default => [],
+        };
+
+        return array_values(array_diff($years, $pending));
     }
 
     public function isDeceased(): bool

@@ -48,11 +48,19 @@ class DigitalCard extends Model
         $query->where('status', DigitalCardStatus::Ativa);
     }
 
-    /** Status considerando a validade (uma carteirinha vencida aparece como expirada). */
+    /**
+     * Status considerando a validade (uma carteirinha vencida aparece como expirada) e a anuidade: pelo
+     * estatuto (Art. 96) a carteira vale enquanto o associado estiver em dia; com anuidade vencida, aparece
+     * como suspensa até o pagamento ser confirmado.
+     */
     public function effectiveStatus(): DigitalCardStatus
     {
         if ($this->status === DigitalCardStatus::Ativa && $this->valid_until?->endOfDay()->isPast()) {
             return DigitalCardStatus::Expirada;
+        }
+
+        if ($this->status === DigitalCardStatus::Ativa && $this->member && ! $this->member->isInGoodStanding()) {
+            return DigitalCardStatus::Suspensa;
         }
 
         return $this->status;

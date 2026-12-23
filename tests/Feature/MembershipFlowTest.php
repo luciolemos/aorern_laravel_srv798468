@@ -205,7 +205,7 @@ class MembershipFlowTest extends TestCase
         $workflow->reject($application, 'Documentos inconsistentes.', null);
 
         $this->expectException(DomainException::class);
-        $workflow->approve($application->fresh(), MemberCategory::Provisorio, null, null);
+        $workflow->approve($application->fresh(), MemberCategory::Efetivo, null, null);
     }
 
     public function test_complementation_round_trip(): void

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Panel\ApplicationDocumentController;
+use App\Http\Controllers\Panel\FeeReceiptController;
 use App\Http\Controllers\Site;
 use Illuminate\Support\Facades\Route;
 
@@ -61,7 +62,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/associado/privacidade', [Site\MemberAreaController::class, 'privacy'])->name('member.privacy');
     Route::get('/associado/carometro', [Site\MemberAreaController::class, 'roster'])->name('member.roster');
     Route::get('/associado/carteirinha', [Site\MemberAreaController::class, 'card'])->name('member.card');
+    Route::post('/associado/anuidade', [Site\MemberAreaController::class, 'fee'])->middleware('throttle:10,60')->name('member.fee');
 
     Route::get('/painel-arquivos/filiacao/{application}/{index}', ApplicationDocumentController::class)
         ->whereNumber('index')->name('panel.application-document');
+    Route::get('/painel-arquivos/anuidade/{payment}', FeeReceiptController::class)->name('panel.fee-receipt');
 });
