@@ -7,7 +7,7 @@
 {{-- Pílula com texto no topo da página; depois de rolar (ou com o rodapé à vista) vira só o rosto (data-compact).
      Com o mouse em cima (ou foco pelo teclado), o rosto abre a pílula de novo. O selo "IA" fica sempre no canto. --}}
 <button type="button" data-assistant-open data-assistant-launcher aria-haspopup="dialog" aria-controls="assistente"
-    class="group fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-sm border border-gold-500/40 bg-olive-950 py-2 pr-5 pl-2 text-left text-white shadow-xl shadow-black/30 transition-all duration-300 hover:border-gold-500 data-compact:gap-0 data-compact:pr-2 data-compact:hover:gap-3 data-compact:hover:pr-5 data-compact:focus-visible:gap-3 data-compact:focus-visible:pr-5 motion-reduce:transition-none sm:right-6 sm:bottom-6">
+    class="group fixed print:hidden right-4 bottom-4 z-40 flex items-center gap-3 rounded-sm border border-gold-500/40 bg-olive-950 py-2 pr-5 pl-2 text-left text-white shadow-xl shadow-black/30 transition-all duration-300 hover:border-gold-500 data-compact:gap-0 data-compact:pr-2 data-compact:hover:gap-3 data-compact:hover:pr-5 data-compact:focus-visible:gap-3 data-compact:focus-visible:pr-5 motion-reduce:transition-none sm:right-6 sm:bottom-6">
     <span class="relative shrink-0">
         <img src="{{ $avatar }}" alt="" width="40" height="40" class="size-10 rounded-sm">
         <span class="absolute -right-1.5 -bottom-1.5 rounded-sm bg-gold-500 px-1 font-mono text-[0.5625rem] leading-3.5 text-olive-950 ring-2 ring-olive-950" aria-hidden="true">IA</span>
@@ -20,7 +20,7 @@
 </button>
 
 <div id="assistente" role="dialog" aria-modal="true" aria-labelledby="assistente-titulo" hidden data-assistant-panel
-    class="fixed inset-x-3 bottom-3 z-50 flex max-h-[min(40rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-sm bg-white shadow-2xl ring-1 ring-olive-950/20 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96">
+    class="fixed print:hidden inset-x-3 bottom-3 z-50 flex max-h-[min(40rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-sm bg-white shadow-2xl ring-1 ring-olive-950/20 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96">
     <div data-assistant data-endpoint="{{ route('assistant.ask') }}" data-history="{{ route('assistant.history') }}" data-token="{{ csrf_token() }}" class="flex min-h-0 flex-1 flex-col">
         <div class="h-1 bg-gradient-to-r from-olive-600 via-gold-500 to-olive-600"></div>
         <div class="flex items-center gap-3 bg-olive-950 px-4 py-3 text-white">

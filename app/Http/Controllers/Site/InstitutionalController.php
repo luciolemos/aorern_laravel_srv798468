@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Site;
 use App\Enums\DocumentVisibility;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\StatuteVersion;
 use App\Models\UsefulLink;
 use App\Support\InstitutionalMenu;
+use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /** Páginas institucionais (textos em config/institutional.php) e documentos oficiais. */
@@ -56,6 +59,34 @@ class InstitutionalController extends Controller
     {
         return view('site.institutional.documents', [
             'folders' => Document::grouped(DocumentVisibility::Public),
+        ]);
+    }
+
+    /**
+     * Estatuto Social: a versão publicada mais recente. A equipe do painel pré-visualiza
+     * rascunhos e versões anteriores com ?versao=ID. Sem versão publicada, vai aos documentos.
+     */
+    public function statute(Request $request): View|RedirectResponse
+    {
+        $current = StatuteVersion::current();
+        $version = $current;
+
+        if ($request->filled('versao')) {
+            $staff = $request->user()?->canAccessPanel(Filament::getPanel('admin')) ?? false;
+            abort_unless($staff, 404);
+            $version = StatuteVersion::query()->findOrFail($request->integer('versao'));
+        }
+
+        if ($version === null) {
+            return redirect()->route('institutional.documents');
+        }
+
+        $version->loadMissing('document');
+
+        return view('site.institutional.statute', [
+            'version' => $version,
+            'statute' => $version->parsed(),
+            'preview' => ! $version->is($current),
         ]);
     }
 }

@@ -601,3 +601,64 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
         setTimeout(() => { button.textContent = label; }, 2000);
     });
 });
+
+// Estatuto Social: busca que ignora acentos (ou o número do artigo), sumário que acompanha a
+// busca, link de cada artigo copiado no ícone e impressão sempre com o texto inteiro.
+document.querySelectorAll('[data-statute]').forEach((page) => {
+    const search = page.querySelector('[data-statute-search]');
+    const count = page.querySelector('[data-statute-count]');
+    const empty = page.querySelector('[data-statute-empty]');
+    const closing = page.querySelector('[data-statute-closing]');
+    const articles = [...page.querySelectorAll('[data-statute-article]')];
+    const chapters = [...page.querySelectorAll('[data-statute-chapter]')];
+    const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+    const apply = () => {
+        const query = normalize(search.value);
+        const number = query.match(/^(?:art(?:igo)?\.?\s*)?(\d+)[ºo°]?$/);
+        const terms = query.split(/\s+/).filter(Boolean);
+        let shown = 0;
+        articles.forEach((article) => {
+            const match = number ? article.dataset.number === number[1] : terms.every((term) => article.dataset.search.includes(term));
+            article.hidden = !match;
+            shown += match ? 1 : 0;
+        });
+        chapters.forEach((chapter) => {
+            const visible = chapter.querySelector('[data-statute-article]:not([hidden])') !== null;
+            chapter.hidden = !visible;
+            const toc = page.querySelector(`[data-toc-for="${chapter.dataset.statuteChapter}"]`);
+            if (toc) toc.hidden = !visible;
+        });
+        if (closing) closing.hidden = query !== '';
+        empty.classList.toggle('hidden', shown > 0);
+        count.textContent = query === '' ? `${articles.length} artigos` : `${shown} de ${articles.length} artigos`;
+    };
+
+    search.addEventListener('input', apply);
+    window.addEventListener('beforeprint', () => {
+        if (search.value !== '') {
+            search.value = '';
+            apply();
+        }
+    });
+
+    page.addEventListener('click', async (event) => {
+        const link = event.target.closest('[data-copy-link]');
+        if (!link) return;
+        event.preventDefault();
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        url.search = window.location.search;
+        history.replaceState(null, '', url.hash);
+        try {
+            await navigator.clipboard.writeText(url.href);
+            link.title = 'Link copiado';
+            link.classList.add('text-olive-700', 'opacity-100');
+            setTimeout(() => {
+                link.title = link.getAttribute('aria-label');
+                link.classList.remove('text-olive-700', 'opacity-100');
+            }, 1800);
+        } catch {
+            // Sem acesso à área de transferência: o endereço da barra já aponta para o artigo.
+        }
+    });
+});

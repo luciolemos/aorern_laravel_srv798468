@@ -287,6 +287,39 @@
         margin: 12mm;
     }
 
+    /* Estatuto: A4 em pé, número da página no rodapé, artigo curto não se parte. */
+    .statute-doc {
+        page: statute;
+        font-size: 10.5pt;
+    }
+
+    .statute-doc article {
+        break-inside: avoid-page;
+    }
+
+    .statute-doc .statute-chapter {
+        break-after: avoid-page;
+    }
+
+    @page statute {
+        size: A4 portrait;
+        margin: 16mm 16mm 18mm;
+
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 8pt;
+            color: #78716c;
+        }
+
+        @bottom-left {
+            content: "AORE/RN · Estatuto Social";
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 8pt;
+            color: #78716c;
+        }
+    }
+
     /* Manual de identidade visual: A4 deitado (layout largo) e blocos inteiros. */
     .brand-manual {
         page: brand;

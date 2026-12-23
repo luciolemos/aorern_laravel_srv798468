@@ -27,6 +27,7 @@ Route::get('/galeria/{album:slug}', [Site\GalleryController::class, 'show'])->na
 
 Route::get('/institucional', [Site\InstitutionalController::class, 'index'])->name('institutional.index');
 Route::get('/institucional/documentos', [Site\InstitutionalController::class, 'documents'])->name('institutional.documents');
+Route::get('/institucional/estatuto', [Site\InstitutionalController::class, 'statute'])->name('institutional.statute');
 Route::get('/institucional/{page}', [Site\InstitutionalController::class, 'show'])->name('institutional.show');
 
 Route::get('/contato', [Site\ContactController::class, 'create'])->name('contact');

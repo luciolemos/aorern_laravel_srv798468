@@ -101,6 +101,9 @@
                     <li><a class="text-olive-700 hover:underline" href="{{ route('news.index') }}">Notícias</a></li>
                     <li><a class="text-olive-700 hover:underline" href="{{ route('board') }}">Diretoria</a></li>
                     <li><a class="text-olive-700 hover:underline" href="{{ route('institutional.documents') }}">Documentos oficiais</a></li>
+                    @if (\App\Support\InstitutionalMenu::hasStatute())
+                        <li><a class="text-olive-700 hover:underline" href="{{ route('institutional.statute') }}">Estatuto Social</a></li>
+                    @endif
                 </ul>
             </section>
         @endif
