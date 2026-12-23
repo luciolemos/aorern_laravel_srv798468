@@ -45,7 +45,7 @@ class MemberCommunityTest extends TestCase
         $this->member(['war_name' => 'OUTRATURMA', 'rank' => 'Ten', 'birth_date' => '1990-03-05', 'npor_year' => '2011', 'share_with_members' => true]);
         $this->member(['war_name' => 'DESLIGADO', 'rank' => 'Ten', 'birth_date' => '1990-03-06', 'status' => 'desligado', 'share_with_members' => true]);
 
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($viewer->user)->get(route('member.classmates'))->assertOk()
             ->assertSee('Aniversariantes de março')
             ->assertSeeInOrder(['OUTRATURMA', '05/03', 'SOUZA', '23/03'])
             ->assertSee('Nº 7')->assertSee('Artilharia')
@@ -60,7 +60,7 @@ class MemberCommunityTest extends TestCase
         $viewer = $this->member(withUser: true);
         $this->member(['war_name' => 'OUTRATURMA', 'rank' => 'Ten', 'npor_year' => '2011', 'share_with_members' => true]);
 
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($viewer->user)->get(route('member.classmates'))->assertOk()
             ->assertSee('Nenhum colega da turma de 2010 aparece aqui ainda');
     }
 
@@ -85,7 +85,7 @@ class MemberCommunityTest extends TestCase
         $this->member(['war_name' => 'COMZAP', 'rank' => 'Ten', 'birth_date' => '1988-03-23', 'phone' => '84988887777', 'share_with_members' => true, 'share_phone_with_members' => true]);
         $this->member(['war_name' => 'SEMZAP', 'rank' => 'Ten', 'birth_date' => '1988-03-24', 'phone' => '84977776666', 'share_with_members' => true]);
 
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($viewer->user)->get(route('member.classmates'))->assertOk()
             ->assertSee('https://wa.me/5584988887777?text='.rawurlencode('Feliz aniversário, Ten COMZAP! Um abraço da turma da AORE/RN.'), false)
             ->assertSee('https://wa.me/5584988887777?text='.rawurlencode('Olá, Ten COMZAP!'), false)
             ->assertDontSee('5584977776666');
@@ -104,7 +104,7 @@ class MemberCommunityTest extends TestCase
         $viewer->refresh();
         $this->assertTrue($viewer->share_phone_with_members);
         $this->assertSame('2026-03-10', $viewer->share_phone_with_members_at->toDateString());
-        $this->get(route('member.area'))->assertSee('Ocultar meu WhatsApp');
+        $this->get(route('member.account'))->assertSee('Ocultar meu WhatsApp');
 
         $this->put(route('member.privacy'), ['share_with_members' => '0']);
         $viewer->refresh();
@@ -116,7 +116,8 @@ class MemberCommunityTest extends TestCase
     {
         $viewer = $this->member(['status' => 'licenciado'], withUser: true);
 
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()->assertDontSee('Aniversariantes de');
+        $this->actingAs($viewer->user)->get(route('member.classmates'))->assertForbidden();
+        $this->get(route('member.area'))->assertOk()->assertDontSee(route('member.classmates'));
     }
 
     public function test_parabens_no_dia_do_aniversario(): void

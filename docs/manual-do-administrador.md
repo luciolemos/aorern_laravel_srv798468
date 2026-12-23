@@ -284,22 +284,31 @@ Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias o
 
 ### 5.7 O que o associado vê na área dele
 
-Na área do associado, o próprio associado confere o cadastro completo. A página segue esta ordem, cada parte no seu card:
+A área do associado funciona como um **painel**: uma faixa com foto, nome, matrícula, categoria e situação, e um **menu lateral** com uma página para cada assunto. No celular, o menu fica recolhido no botão **Menu da área**, no alto.
 
-- **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada, **anuidade** da categoria (com o valor e o vencimento, quando obrigatória) e cargo na diretoria atual.
-- **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
-- **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
-- **Prestação de contas** (associados ativos, antes dos documentos): escolha do ano da anuidade, com **arrecadado**, **adimplência** e quantos estão **em dia**, só números somados, **nunca nomes** de quem pagou ou deve. Abaixo, **Relatórios da tesouraria**: os documentos da pasta de prestação de contas (seção 7.4). É a mesma conta do relatório **Arrecadação** do painel (seção 5.4).
-- **Anuidade** (associados ativos): situação, valor e vencimento; chave PIX; formulário para **enviar o comprovante** (ano, valor, data, forma e arquivo PDF ou imagem); aviso de comprovante aguardando conferência; e o histórico, com o motivo das recusas.
-- **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
+| Grupo | Página | O que tem |
+|---|---|---|
+| | **Início** | Avisos que pedem ação (anuidade a vencer ou vencida, comprovante recusado ou em conferência, carteirinha vencendo), três cartões-resumo (anuidade, carteirinha, minha turma) e os aniversariantes do dia |
+| Meu cadastro | **Meus dados** | Identificação (com anuidade da categoria e cargo na diretoria atual), dados pessoais (CPF e RG **mascarados**, com o botão **Mostrar documentos**), dados da formação e **Plano de chamada** (celular e endereço, editáveis) |
+| | **Carteirinha** | O cartão (frente e verso, imprimir), número, expedição, validade e situação. Se não há carteirinha válida, explica o que fazer |
+| | **Anuidade** | Situação, valor e vencimento, chave PIX, **envio do comprovante** e histórico com o motivo das recusas |
+| Associação | **Prestação de contas** | Escolha do ano: **arrecadado**, **adimplência** e quantos estão **em dia**, só números somados, **nunca nomes**; e **Relatórios da tesouraria** (pasta de prestação de contas, seção 7.4). Mesma conta do relatório **Arrecadação** (seção 5.4) |
+| | **Documentos** | Os documentos "Só associados" (seção 7.4), com busca e filtros |
+| Entre associados | **Carômetro** | A seguir |
+| | **Turma e aniversários** | Aniversariantes do mês e Minha turma |
+| Conta | **Senha e privacidade** | Troca de senha e as autorizações de aparecer nas listas e de mostrar o WhatsApp |
 
-Depois vêm **Plano de chamada** (celular e endereço), **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes, Minha turma e o botão **Ver o carômetro**, a seguir). O carômetro também está nos **Atalhos**, ao lado.
+O menu marca **Anuidade** com "Em atraso", "Recusado" ou "Em conferência", e **Carteirinha** com "Vence logo", "Vencida" ou "Suspensa", quando for o caso.
 
-O associado só altera, ele mesmo, o celular e o endereço (em **Plano de chamada**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
+**Quem vê o quê:** os grupos **Associação** e **Entre associados**, e a página **Anuidade**, são só de associados **ativos**. Licenciados, desligados e falecidos veem Início, Meus dados, Carteirinha e Senha (e Anuidade, se tiverem pagamentos registrados). Uma conta sem cadastro de associado vê só Início e Senha.
+
+Os links antigos para a página única (por exemplo, `/associado#anuidade`, em e-mails já enviados) levam à página nova.
+
+O associado só altera, ele mesmo, o celular e o endereço (em **Meus dados → Plano de chamada**, com preenchimento pelo CEP) e a senha. Os outros dados só a secretaria corrige, pelo painel: se ele pedir correção pelo contato, ajuste a ficha dele em **Associados**.
 
 #### Aniversariantes, Minha turma e carômetro
 
-Os associados **ativos** veem, na área deles, duas listas e uma página:
+Os associados **ativos** veem, na página **Turma e aniversários**, duas listas e, na página **Carômetro**, as fotos:
 
 - **Aniversariantes do mês:** foto, posto e nome de guerra, ano do NPOR, número de aluno, arma e o **dia e mês** do aniversário. O ano de nascimento e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
 - **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
@@ -307,7 +316,7 @@ Os associados **ativos** veem, na área deles, duas listas e uma página:
 
 **Falecidos no carômetro (in memoriam).** Quando a ficha passa para a situação **Falecido**, o associado que tinha autorizado aparecer **continua no carômetro**, na turma e na posição dele, com a foto em preto e branco e a tarja **IN MEMORIAM**. O WhatsApp dele some, e ele sai dos aniversariantes e de Minha turma. Quem **não** autorizou em vida só aparece se a família consentir: na ficha dele, com a situação **Falecido**, ligue **Mostrar no carômetro (in memoriam)** e salve. A opção só existe para falecidos, fica registrada com a data e entra no histórico de atividades. Ligue-a **somente com o consentimento da família**; se a família pedir para retirar, desligue.
 
-**Só entra nas listas e no carômetro quem autorizou** (é a mesma autorização). A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
+**Só entra nas listas e no carômetro quem autorizou** (é a mesma autorização). A opção "Aparecer para os associados" vem **desligada** e só o próprio associado liga ou desliga, na área dele, em **Senha e privacidade** (LGPD: data de nascimento é dado pessoal). Na ficha do associado, no painel, a linha **Aparece para os associados** mostra se ele autorizou e desde quando. A secretaria não altera essa opção.
 
 **WhatsApp nas listas: outra autorização.** Quem aparece nas listas pode, além disso, ligar **Mostrar meu WhatsApp**. Aí surge um ícone do WhatsApp ao lado do nome dele: em **Aniversariantes**, a mensagem de parabéns já vai escrita; em **Minha turma** e no **carômetro**, um "Olá". Como o ícone revela o número do celular, essa autorização é separada, vem **desligada** e só o próprio associado liga ou desliga. Quem sai das listas tem o WhatsApp desligado junto. Na ficha, a linha **WhatsApp para os associados** mostra se ele autorizou e desde quando.
 
@@ -407,7 +416,7 @@ Menu **Memória → Documentos**. Estatuto, atas, ofícios, formulários, arquiv
 | Opção | Onde aparece |
 |---|---|
 | **Público** | Página **Institucional → Documentos**, para qualquer pessoa. O Guardião também conhece esses documentos. |
-| **Só associados** | Só na **área do associado**, no card **Documentos dos associados**, para associados **ativos**. Quem abrir o endereço sem ter entrado é levado ao login. Bom para atas e relatórios internos. |
+| **Só associados** | Só na **área do associado**, na página **Documentos**, para associados **ativos**. Quem abrir o endereço sem ter entrado é levado ao login. Bom para atas e relatórios internos. |
 | **Oculto** | Só aqui no painel. Use para rascunhos e documentos antigos que saíram do site. |
 
 6. **Data do documento**: a lista mostra os mais recentes primeiro e o site tem filtro por ano.
@@ -420,7 +429,7 @@ Na lista do painel, filtre por **Pasta**, **Quem vê** e **Ano**, e busque pelo 
 
 **Pastas:** em **Memória → Pastas de documentos** você renomeia as pastas e define a ordem em que aparecem no site (arraste pelo ícone ⇅). Pasta sem documento visível não aparece. Uma pasta só pode ser excluída depois de vazia: mova os documentos para outra pasta antes.
 
-**Pasta de prestação de contas.** Ao editar uma pasta, ligue **Pasta de prestação de contas** (por exemplo, numa pasta "Prestação de contas"). Os documentos dela marcados como **Público** ou **Só associados** aparecem também no card **Prestação de contas** da área do associado, em **Relatórios da tesouraria** (os 6 mais recentes). Publique ali os balancetes, o relatório anual da tesouraria e o parecer do Conselho Fiscal. Documentos ocultos continuam só no painel. Na lista de pastas, o ícone de cédulas mostra qual está marcada.
+**Pasta de prestação de contas.** Ao editar uma pasta, ligue **Pasta de prestação de contas** (por exemplo, numa pasta "Prestação de contas"). Os documentos dela marcados como **Público** ou **Só associados** aparecem também na página **Prestação de contas** da área do associado, em **Relatórios da tesouraria** (os 6 mais recentes). Publique ali os balancetes, o relatório anual da tesouraria e o parecer do Conselho Fiscal. Documentos ocultos continuam só no painel. Na lista de pastas, o ícone de cédulas mostra qual está marcada.
 
 ### 7.5 Patrocinadores e apoiadores
 

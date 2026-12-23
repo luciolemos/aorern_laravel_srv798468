@@ -26,7 +26,7 @@ class MemberAreaDataTest extends TestCase
             'status' => 'ativo', 'category' => 'efetivo',
         ]);
 
-        $this->actingAs($user)->get(route('member.area'))->assertOk()
+        $this->actingAs($user)->get(route('member.profile'))->assertOk()
             ->assertSee('Dados pessoais')->assertSee('Dados da formação')
             ->assertSee('***.982.247-**')
             ->assertSee('data-full="529.982.247-25"', false)
@@ -35,7 +35,7 @@ class MemberAreaDataTest extends TestCase
             ->assertSee('cadastro@example.com')->assertSee('acesso@example.com')
             ->assertSee('MARIA DE TAL')->assertSee('JOSÉ DE TAL')
             ->assertSee('Reserva não remunerada')
-            ->assertSeeInOrder(['Dados pessoais', 'Dados da formação', 'Plano de chamada', 'Trocar senha', 'Entre associados']);
+            ->assertSeeInOrder(['Dados pessoais', 'Dados da formação', 'Plano de chamada']);
     }
 
     private function memberWithUser(): Member
@@ -54,11 +54,12 @@ class MemberAreaDataTest extends TestCase
         $member->digitalCards()->delete();
         $card = DigitalCard::issueFor($member, now()->addYear());
 
-        $this->actingAs($member->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($member->user)->get(route('member.card'))->assertOk()
             ->assertSee($card->code)
             ->assertSee($card->issued_at->format('d/m/Y'))
             ->assertSee($card->valid_until->format('d/m/Y'))
-            ->assertSee('Abrir carteirinha');
+            ->assertSee('Imprimir');
+        $this->get(route('member.area'))->assertOk()->assertSee('Nº '.$card->code);
     }
 
     public function test_carteirinha_revogada_aparece_com_a_situacao_e_sem_botao(): void
@@ -68,11 +69,11 @@ class MemberAreaDataTest extends TestCase
         $card = DigitalCard::issueFor($member);
         $card->revoke('Teste.');
 
-        $this->actingAs($member->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($member->user)->get(route('member.card'))->assertOk()
             ->assertSee($card->code)
             ->assertSee('Revogada em '.now()->format('d/m/Y'))
             ->assertSee('Esta carteirinha não vale mais')
-            ->assertDontSee('Abrir carteirinha');
+            ->assertDontSee('Imprimir');
     }
 
     public function test_associado_atualiza_o_proprio_endereco(): void
@@ -86,7 +87,7 @@ class MemberAreaDataTest extends TestCase
 
         $member->refresh();
         $this->assertSame(['84988887777', '59064740', 'Rua Exemplo', '10', null, 'Centro'], [$member->phone, $member->postal_code, $member->street, $member->address_number, $member->address_complement, $member->district]);
-        $this->get(route('member.area'))->assertSee('value="59064-740"', false);
+        $this->get(route('member.profile'))->assertSee('value="59064-740"', false);
     }
 
     public function test_consulta_de_cep_no_viacep(): void

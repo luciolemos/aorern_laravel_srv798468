@@ -82,10 +82,10 @@ class AnnualFeeTest extends TestCase
     {
         $member = $this->member(['category' => 'fundador']);
 
-        $this->actingAs($member->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($member->user)->get(route('member.profile'))->assertOk()
             ->assertSee('Anuidade')
-            ->assertSee('Facultativa')
-            ->assertSee('Para sócio fundador a anuidade é facultativa');
+            ->assertSee('Facultativa');
+        $this->get(route('member.fee'))->assertOk()->assertSee('Para sócio fundador a anuidade é facultativa');
     }
 
     public function test_situacao_guarda_desde_quando(): void
