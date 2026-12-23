@@ -626,8 +626,7 @@ document.querySelectorAll('[data-statute]').forEach((page) => {
         chapters.forEach((chapter) => {
             const visible = chapter.querySelector('[data-statute-article]:not([hidden])') !== null;
             chapter.hidden = !visible;
-            const toc = page.querySelector(`[data-toc-for="${chapter.dataset.statuteChapter}"]`);
-            if (toc) toc.hidden = !visible;
+            page.querySelectorAll(`[data-toc-for="${chapter.dataset.statuteChapter}"]`).forEach((toc) => { toc.hidden = !visible; });
         });
         if (closing) closing.hidden = query !== '';
         empty.classList.toggle('hidden', shown > 0);
@@ -643,6 +642,11 @@ document.querySelectorAll('[data-statute]').forEach((page) => {
     });
 
     page.addEventListener('click', async (event) => {
+        // Celular: escolher um capítulo no sumário recolhe a lista.
+        if (event.target.closest('[data-statute-toc] a')) {
+            page.querySelector('[data-statute-toc]').open = false;
+            return;
+        }
         const link = event.target.closest('[data-copy-link]');
         if (!link) return;
         event.preventDefault();

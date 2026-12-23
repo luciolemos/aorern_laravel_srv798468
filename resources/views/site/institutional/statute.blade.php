@@ -33,12 +33,13 @@
                 </div>
                 <p class="mt-2 font-mono text-xs text-stone-500" data-statute-count aria-live="polite">{{ $statute->articleCount() }} artigos</p>
 
-                <details class="group mt-3 lg:mt-4 lg:flex lg:min-h-0 lg:flex-col" data-statute-toc open>
-                    <summary class="flex cursor-pointer list-none items-center justify-between font-display text-sm font-semibold tracking-wider text-olive-900 uppercase lg:pointer-events-none">
+                {{-- Celular: sumário recolhível --}}
+                <details class="group mt-3 lg:hidden" data-statute-toc>
+                    <summary class="flex cursor-pointer list-none items-center justify-between font-display text-sm font-semibold tracking-wider text-olive-900 uppercase">
                         Sumário
-                        @svg('heroicon-o-chevron-down', 'size-4 transition group-open:rotate-180 lg:hidden')
+                        @svg('heroicon-o-chevron-down', 'size-4 transition group-open:rotate-180')
                     </summary>
-                    <ol class="mt-2 space-y-0.5 overflow-y-auto pr-1 text-sm lg:min-h-0">
+                    <ol class="mt-2 max-h-[60vh] space-y-0.5 overflow-y-auto pr-1 text-sm">
                         @foreach ($statute->chapters as $chapter)
                             <li data-toc-for="{{ $chapter['id'] }}">
                                 <a href="#{{ $chapter['id'] }}" class="block rounded-md px-2 py-1.5 text-stone-700 transition hover:bg-stone-100 hover:text-olive-900">
@@ -49,6 +50,19 @@
                         @endforeach
                     </ol>
                 </details>
+
+                {{-- Computador: sumário com rolagem própria, dentro do cartão --}}
+                <p class="mt-4 hidden font-display text-sm font-semibold tracking-wider text-olive-900 uppercase lg:block">Sumário</p>
+                <ol class="-mr-2 mt-2 hidden min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain pr-2 text-sm lg:block">
+                        @foreach ($statute->chapters as $chapter)
+                            <li data-toc-for="{{ $chapter['id'] }}">
+                                <a href="#{{ $chapter['id'] }}" class="block rounded-md px-2 py-1.5 text-stone-700 transition hover:bg-stone-100 hover:text-olive-900">
+                                    <span class="block font-mono text-[0.65rem] tracking-[0.2em] text-gold-700 uppercase">{{ $chapter['label'] }} · {{ \App\Support\StatuteDocument::range($chapter) }}</span>
+                                    <span class="leading-snug">{{ $chapter['title'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                </ol>
             </div>
         </aside>
 
