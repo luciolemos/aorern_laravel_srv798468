@@ -24,6 +24,7 @@ publicado em **Documentos oficiais** pelo painel.
 - **Voto** (`Member::canVote()`): fundadores, efetivos e beneméritos ativos e em dia. O filtro "Com direito a
   voto" da lista de associados dá a lista de adimplentes dos editais (Art. 25, V e Art. 57, c).
 - **Carteirinha** suspensa na validação enquanto houver anuidade vencida (Art. 96), sem mostrar o motivo.
+- **Lembrete por e-mail** 30 e 7 dias antes do vencimento (`anuidade:lembretes`, todo dia às 9h na produção).
 
 ## Decisões da Diretoria (23/12/2026)
 
