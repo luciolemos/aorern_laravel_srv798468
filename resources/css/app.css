@@ -98,6 +98,13 @@
         @apply font-display tracking-wide text-balance;
     }
 
+    /* Tailwind 4 deixa os botões com a seta; no site, tudo que é clicável mostra a mãozinha. */
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    summary {
+        cursor: pointer;
+    }
+
     ::selection {
         @apply bg-gold-400 text-olive-950;
     }
