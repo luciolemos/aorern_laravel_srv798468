@@ -13,27 +13,35 @@ publicado em **Documentos oficiais** pelo painel.
 | Ciência das regras no pedido de admissão (Art. 8, b) | Bloco **Anuidade** no formulário (`annual_fee_acknowledged_at`) |
 | Afastamento e reingresso (Art. 14) | Situação **Licenciado/Desligado** e **Na situação atual desde** (`status_since`) |
 
-## Para o controle financeiro (fase 2)
+## Controle financeiro (fase 2)
 
-- Registro de **anuidades por associado e por ano social** (1/1 a 31/12, Art. 3): valor, data do
-  pagamento e comprovante (Art. 50, a e d: o Diretor Financeiro passa recibos e controla as anuidades).
-- Situação calculada a cada ano: **em dia**, **suspenso** (anuidade obrigatória não paga até 31/03,
-  Art. 18, d: não participa de atividades) e **afastado** (duas seguidas em aberto, Art. 18, e: volta
-  por novo cadastro, pagando duas anuidades).
-- **Lista de adimplentes** para os editais de assembleia e eleição (Art. 25, V e Art. 57, c) e para
-  o quórum (Art. 27).
-- **Carteira de identificação** com validade indeterminada **enquanto em dia** (Art. 96). Hoje a
-  carteirinha tem data de validade escolhida pela secretaria; com o financeiro, a validade pode
-  acompanhar a anuidade paga.
+- **Pagamentos por associado e por ano** (`annual_fee_payments`): valor, data, forma e comprovante (Art. 50,
+  a e d). O associado envia o comprovante pela área dele; a tesouraria confirma ou recusa com motivo, ou lança
+  direto o que recebeu. Só o confirmado conta.
+- **Situação calculada** (`App\Support\FeeSituation`): em dia, a vencer, **suspenso** (anuidade obrigatória
+  vencida sem pagamento, Art. 18, d) e **afastado** (duas seguidas em aberto, Art. 18, e). O sistema não desliga
+  ninguém: o afastamento fica marcado para a Diretoria decidir.
+- **Voto** (`Member::canVote()`): fundadores, efetivos e beneméritos ativos e em dia. O filtro "Com direito a
+  voto" da lista de associados dá a lista de adimplentes dos editais (Art. 25, V e Art. 57, c).
+- **Carteirinha** suspensa na validação enquanto houver anuidade vencida (Art. 96), sem mostrar o motivo.
 
-## Divergências que dependem da Diretoria
+## Decisões da Diretoria (23/12/2026)
 
 - **Quem pode ser efetivo:** o Art. 8, b fala em ex-alunos de **NPOR e CPOR de todo o Brasil**. O
-  formulário do site aceita só formados no **NPOR do 16º BI Mtz** (declaração obrigatória).
-- **Categorias:** o estatuto prevê fundadores, efetivos, honorários, beneméritos e alunos (Art. 8).
-  O sistema também tem **Provisório** e **Veterano**, que seguem a regra dos efetivos.
-- **Nome do CNOR:** o estatuto usa "Conselho Nacional de Oficiais **R/2 do Brasil**"; o site usa
-  "Conselho Nacional de Oficiais **da Reserva**" (a página do CNOR fala de troca de nome em 2015).
+  formulário do site **continua aceitando só formados no NPOR do 16º BI Mtz** (declaração obrigatória).
+- **Categorias:** só as do estatuto (Art. 8): fundadores, efetivos, honorários, beneméritos e alunos.
+  **Provisório** e **Veterano** saíram da escolha; os cadastros antigos nelas recebem uma categoria do
+  estatuto na próxima edição (o padrão novo é Efetivo).
+- **Anuidade no sistema** começa em **2027** (vence em 31/03/2027); antes disso não há registro de pagamentos.
+- **Pagamento:** o associado envia o comprovante pela área dele, e a tesouraria confere.
+- **Efeito de suspenso e afastado:** aviso no painel e na área do associado, e carteirinha suspensa na
+  validação. O afastamento não desliga o associado sozinho.
+- **Ano de entrada** (o estatuto não trata): quem entra depois de 31/03 tem 30 dias para pagar a anuidade do ano.
+- **Nome do CNOR:** o site mantém "Conselho Nacional de Oficiais **da Reserva**" (o estatuto usa
+  "R/2 do Brasil"; a página do CNOR fala de troca de nome em 2015).
+
+## Diferença mantida de propósito
+
 - **Dados da carteira:** o Art. 96 lista filiação, nascimento, CPF, identidade civil e militar. A
   carteirinha digital mostra menos, de propósito (LGPD: ela é exibida a terceiros pelo QR code); ver
   o manual do administrador, seção 5.6.

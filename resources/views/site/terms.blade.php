@@ -1,4 +1,4 @@
-<x-legal title="Termos de Uso" kicker="Regras do portal" updated="22/12/2026">
+<x-legal title="Termos de Uso" kicker="Regras do portal" updated="23/12/2026">
     <h2>1. Aceitação</h2>
     <p>Ao usar este portal, você declara ciência destes termos e da <a href="{{ route('privacy') }}">Política de Privacidade</a>.</p>
 
@@ -15,9 +15,10 @@
 
     <h2 id="anuidade">4. Anuidade</h2>
     <ul>
-        <li>Pelo Estatuto Social, a anuidade é de <strong>1/10 do salário mínimo</strong>, sem centavos, e vence em <strong>31 de março</strong> de cada ano. A forma de pagamento é informada pela secretaria.</li>
+        <li>Pelo Estatuto Social, a anuidade é de <strong>1/10 do salário mínimo</strong>, sem centavos, e vence em <strong>31 de março</strong> de cada ano. Quem se filia depois de 31 de março tem 30 dias, a contar da aprovação, para pagar a anuidade daquele ano.</li>
+        <li>O associado paga pelos dados informados na área do associado e envia o comprovante por lá. A tesouraria confere e confirma, ou recusa com o motivo; só o pagamento confirmado conta.</li>
         <li>É obrigatória para os sócios efetivos e beneméritos, facultativa para os fundadores e honorários e não é cobrada dos alunos até a declaração de Aspirante.</li>
-        <li>O sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade. Quem não paga até 31 de março é suspenso; com duas anuidades seguidas em aberto, é afastado e volta por novo cadastro, pagando duas anuidades.</li>
+        <li>O sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade. Quem não paga até 31 de março é suspenso; com duas anuidades seguidas em aberto, é afastado e volta por novo cadastro, pagando duas anuidades. Enquanto houver anuidade vencida sem pagamento, a carteirinha digital aparece como suspensa na validação (Estatuto, Art. 96).</li>
     </ul>
 
     <h2>5. Uso adequado</h2>

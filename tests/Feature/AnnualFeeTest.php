@@ -85,7 +85,7 @@ class AnnualFeeTest extends TestCase
         $this->actingAs($member->user)->get(route('member.area'))->assertOk()
             ->assertSee('Anuidade')
             ->assertSee('Facultativa')
-            ->assertSee('Pagamento facultativo para sócio fundador');
+            ->assertSee('Para sócio fundador a anuidade é facultativa');
     }
 
     public function test_situacao_guarda_desde_quando(): void
@@ -114,5 +114,27 @@ class AnnualFeeTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertSame('2026-03-01', $member->fresh()->status_since->toDateString());
+    }
+
+    public function test_provisorio_e_veterano_sairam_da_escolha_de_categoria(): void
+    {
+        $this->assertSame(['efetivo', 'fundador', 'honorario', 'benemerito', 'aluno'], array_keys(MemberCategory::statutoryOptions()));
+        $this->assertTrue(MemberCategory::Veterano->isLegacy());
+        $this->assertNotContains(MemberCategory::Veterano, MemberCategory::Efetivo->allowedNext());
+
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        $member = $this->member(['category' => 'provisorio']);
+
+        // Cadastro antigo: o campo abre vazio e exige uma categoria do estatuto.
+        Livewire::test(EditMember::class, ['record' => $member->getKey()])
+            ->assertFormSet(['category' => null])
+            ->assertSee('categoria que não existe no estatuto')
+            ->call('save')
+            ->assertHasFormErrors(['category' => 'required'])
+            ->fillForm(['category' => 'efetivo'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame(MemberCategory::Efetivo, $member->fresh()->category);
     }
 }

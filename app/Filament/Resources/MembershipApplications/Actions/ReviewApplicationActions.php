@@ -34,10 +34,10 @@ class ReviewApplicationActions
             ->visible(fn (MembershipApplication $record) => static::canReview($record))
             ->modalHeading('Aprovar filiação')
             ->modalDescription('Cria o cadastro de associado e a conta de acesso à área do associado (com a senha que ele escolheu). O acesso ao painel não é concedido aqui.')
-            ->fillForm(['category' => MemberCategory::Provisorio->value])
+            ->fillForm(['category' => MemberCategory::Efetivo->value])
             ->schema([
                 Select::make('category')->label('Categoria de sócio')
-                    ->options(MemberCategory::class)
+                    ->options(MemberCategory::statutoryOptions())
                     ->required()
                     ->native(false),
                 Textarea::make('note')->label('Mensagem ao associado (opcional)')

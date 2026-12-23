@@ -33,15 +33,10 @@
                                 <div><dt class="text-stone-500">Categoria</dt><dd class="font-semibold">{{ $member->category->getLabel() }}</dd></div>
                                 <div><dt class="text-stone-500">Situação</dt><dd class="font-semibold">{{ $member->status->getLabel() }}</dd></div>
                                 <div><dt class="text-stone-500">Associado desde</dt><dd class="font-semibold">{{ $member->joined_on?->format('d/m/Y') ?? '—' }}</dd></div>
-                                {{-- Anuidade pela categoria (Estatuto, Art. 9 a 11). A situação dos pagamentos vem com o financeiro. --}}
+                                {{-- Anuidade pela categoria (Estatuto, Art. 9 a 11) e, se obrigatória, a situação dos pagamentos (seção Anuidade). --}}
                                 <div>
                                     <dt class="text-stone-500">Anuidade</dt>
-                                    <dd class="font-semibold">{{ $member->annualFee()->getLabel() }}</dd>
-                                    <dd class="text-xs text-stone-500">{{ match ($member->annualFee()) {
-                                        \App\Enums\AnnualFee::Obrigatoria => \App\Enums\AnnualFee::amountText().', vence em 31 de março',
-                                        \App\Enums\AnnualFee::Facultativa => 'Pagamento facultativo para '.mb_strtolower($member->category->getLabel()),
-                                        \App\Enums\AnnualFee::Isenta => 'Até a declaração de Aspirante',
-                                    } }}</dd>
+                                    <dd class="font-semibold">{{ $member->annualFee()->getLabel() }}@if ($member->feeSituation()) · <a href="#anuidade" class="text-olive-700 underline">{{ $member->feeSituation()->standing->getLabel() }}</a>@endif</dd>
                                 </div>
                                 @foreach ($member->boardMemberships->filter(fn ($m) => $m->term?->status === \App\Enums\BoardTermStatus::Active) as $seat)
                                     <div><dt class="text-stone-500">Diretoria</dt><dd class="font-semibold">{{ $seat->position->name }}</dd></div>
@@ -52,6 +47,10 @@
                 </section>
 
                 @include('site.member._card-box', ['class' => 'lg:hidden'])
+
+                @if ($member->status === \App\Enums\MemberStatus::Ativo || $member->annualFeePayments->isNotEmpty())
+                    @include('site.member._fee')
+                @endif
 
                 <section class="card p-6 sm:p-8" data-sensitive-group>
                     <div class="flex flex-wrap items-center justify-between gap-3">

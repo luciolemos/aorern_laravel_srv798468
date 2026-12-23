@@ -1,7 +1,7 @@
 @php($hasAssistant = app(\App\Services\SiteAssistant::class)->isEnabled())
 @php($assistantName = config('assistant.name'))
 @php($hasAnalytics = filled(config('site.analytics.ga4')))
-<x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="22/12/2026">
+<x-legal title="Política de Privacidade" kicker="Proteção de dados" updated="23/12/2026">
     <p>Este documento explica como o portal da AORE/RN trata dados pessoais de visitantes, interessados, solicitantes de filiação e associados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
 
     <h2>1. Quais dados tratamos</h2>
@@ -9,6 +9,7 @@
         <li><strong>Formulário de contato:</strong> nome, e-mail, telefone (opcional), assunto e mensagem.</li>
         <li><strong>Pedido de filiação:</strong> dados pessoais (nome, CPF, RG, data de nascimento, naturalidade, filiação), plano de chamada (telefone e, se você informar, endereço), dados da formação (ano e turma do NPOR, número de aluno, posto/graduação, nome de guerra, arma/quadro/serviço e situação militar), foto, documentos de comprovação (comprovante de conclusão do NPOR, como o Certificado de Declaração de Aspirante a Oficial ou o diploma, e, se você enviar, documento de identidade), a declaração de ciência da anuidade, e-mail e senha (guardada apenas de forma criptografada).</li>
         <li><strong>Área do associado:</strong> os dados acima, a categoria de sócio, a situação (ativo, licenciado, desligado ou falecido) e desde quando, a matrícula e a carteirinha digital.</li>
+        <li id="anuidade"><strong>Anuidade:</strong> os pagamentos (ano, valor, data e forma de pagamento), o comprovante que você envia pela área do associado e a situação calculada a partir deles (em dia, a vencer, suspenso ou afastado). O comprovante fica guardado fora do site público e só a equipe do painel o abre.</li>
         @if ($hasAssistant)
             <li id="assistente"><strong>Perguntas feitas ao {{ $assistantName }}</strong>, o assistente virtual do site: o texto que você escreve e as respostas. O {{ $assistantName }} é uma <strong>inteligência artificial</strong> que responde dúvidas gerais sobre a AORE/RN com base no conteúdo publicado no portal; as respostas podem ter erros e não substituem o atendimento da secretaria. A conversa fica só na sua sessão (some quando a sessão expira ou ao clicar em "Nova conversa") e não é gravada em outro lugar do portal. Para responder, o texto é enviado à Anthropic, empresa que fornece o modelo de IA. Não escreva dados pessoais nas perguntas.</li>
         @endif
@@ -51,7 +52,7 @@
     @endif
 
     <h2>5. O que é público</h2>
-    <p>A página de validação da carteirinha (acessada pelo QR code) mostra apenas nome, matrícula, categoria e validade. Membros da diretoria têm nome, cargo e foto publicados na página Diretoria.</p>
+    <p>A página de validação da carteirinha (acessada pelo QR code) mostra apenas nome, matrícula, categoria, validade e se ela está válida, suspensa, vencida ou revogada, sem o motivo. Membros da diretoria têm nome, cargo e foto publicados na página Diretoria.</p>
     <p>As listas de aniversariantes e de "Minha turma" e o <strong>carômetro</strong> não são públicos: aparecem só para associados ativos logados, e só com quem ativou essa opção na área do associado (foto, posto e nome de guerra, nome completo, arma, ano do NPOR e número de aluno, cargo na diretoria em exercício e, nas listas de aniversariantes, dia e mês do aniversário). É uma única opção para as listas e o carômetro; ela vem desligada e pode ser desligada a qualquer momento.</p>
     <p><strong>Associados falecidos.</strong> Quem autorizou em vida continua no carômetro, in memoriam, com a foto em preto e branco, e sai das listas de aniversariantes e de turma. Quem não autorizou só aparece no carômetro se a família consentir, registrado pela secretaria. A família pode pedir a retirada a qualquer momento, pelo e-mail indicado na seção 7.</p>
     <p>Em separado, quem aparece nessas listas pode escolher mostrar o próprio <strong>WhatsApp</strong>: os associados logados passam a ver um botão para chamá-lo, e por ele ficam sabendo o número do celular. Essa opção também vem desligada, é ligada só pelo próprio associado e se desliga a qualquer momento (e junto com a outra).</p>

@@ -26,7 +26,7 @@ class AuditLog extends Model
      */
     public const CATEGORIES = [
         'entradas' => ['label' => 'Entradas no painel', 'actions' => ['login.', 'logout']],
-        'associados' => ['label' => 'Associados, filiações e carteirinhas', 'actions' => ['member.', 'membership_application.', 'digital_card.']],
+        'associados' => ['label' => 'Associados, filiações, carteirinhas e anuidades', 'actions' => ['member.', 'membership_application.', 'digital_card.', 'annual_fee_payment.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
         'noticias' => ['label' => 'Notícias', 'actions' => ['post.', 'post_category.']],
         'memoria' => ['label' => 'Memória', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.']],
@@ -42,6 +42,7 @@ class AuditLog extends Model
         'member' => 'associado',
         'membership_application' => 'filiação',
         'digital_card' => 'carteirinha',
+        'annual_fee_payment' => 'pagamento de anuidade',
         'board_term' => 'mandato',
         'board_position' => 'cargo da diretoria',
         'board_membership' => 'integrante da diretoria',
@@ -73,6 +74,8 @@ class AuditLog extends Model
         'membership_application.complement_requested' => 'Pediu complemento da filiação',
         'digital_card.issued' => 'Emitiu carteirinha',
         'digital_card.revoked' => 'Revogou carteirinha',
+        'annual_fee_payment.confirmed' => 'Confirmou pagamento de anuidade',
+        'annual_fee_payment.refused' => 'Recusou comprovante de anuidade',
         'post.published' => 'Publicou notícia',
         'post.unpublished' => 'Tirou notícia do ar',
         'post.submitted' => 'Enviou notícia para revisão',
@@ -93,6 +96,7 @@ class AuditLog extends Model
         'birth_city' => 'cidade de nascimento', 'birth_state' => 'UF de nascimento', 'postal_code' => 'CEP', 'street' => 'logradouro', 'address_number' => 'número do endereço', 'address_complement' => 'complemento', 'district' => 'bairro', 'city' => 'cidade', 'state' => 'UF', 'mother_name' => 'nome da mãe', 'father_name' => 'nome do pai', 'photo' => 'foto',
         'npor_year' => 'ano do NPOR', 'npor_class' => 'turma', 'military_number' => 'número de aluno', 'rank' => 'posto',
         'branch' => 'arma', 'military_situation' => 'situação militar', 'share_with_members' => 'visível para associados', 'memorial_consent' => 'carômetro in memoriam', 'status_since' => 'na situação desde',
+        'amount' => 'valor', 'paid_on' => 'data do pagamento', 'method' => 'forma de pagamento', 'receipt' => 'comprovante', 'review_note' => 'motivo', 'member_id' => 'associado', 'sent_by_member' => 'enviado pelo associado',
         'joined_on' => 'data de filiação', 'notes' => 'observações', 'admin_notes' => 'notas internas', 'documents' => 'documentos',
         'password' => 'senha', 'app_authentication_secret' => 'verificação em duas etapas', 'avatar' => 'foto da conta',
         'post_category_id' => 'categoria', 'excerpt' => 'resumo', 'body' => 'texto', 'cover' => 'capa', 'review_note' => 'nota de revisão',

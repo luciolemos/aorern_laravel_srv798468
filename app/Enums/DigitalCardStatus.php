@@ -11,12 +11,16 @@ enum DigitalCardStatus: string implements HasColor, HasLabel
     case Revogada = 'revogada';
     case Expirada = 'expirada';
 
+    /** Nunca gravada: calculada quando o associado não está em dia com a anuidade (Estatuto, Art. 96). */
+    case Suspensa = 'suspensa';
+
     public function getLabel(): string
     {
         return match ($this) {
             self::Ativa => 'Válida',
             self::Revogada => 'Revogada',
             self::Expirada => 'Expirada',
+            self::Suspensa => 'Suspensa',
         };
     }
 
@@ -26,6 +30,7 @@ enum DigitalCardStatus: string implements HasColor, HasLabel
             self::Ativa => 'success',
             self::Revogada => 'danger',
             self::Expirada => 'gray',
+            self::Suspensa => 'warning',
         };
     }
 }
