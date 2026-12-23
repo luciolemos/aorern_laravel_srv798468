@@ -599,7 +599,8 @@ Menu **Administração → Estatuto** (só administradores). Guarda o **texto do
   - para começar uma linha com traço (listas do Art. 47 e 79), escreva `\-`.
 
 **No site**, a página tem sumário por capítulo, **busca** (palavra ou número do artigo), link de cada artigo e o botão
-**Imprimir ou salvar em PDF**, que gera uma versão limpa em A4 com o número das páginas. Um aviso lembra que o texto é
+**Imprimir ou salvar em PDF**, que gera uma versão em A4 com capa (marca, nome da versão, datas, cartório e QR code
+para a página online), sumário, cada capítulo em página nova e o número das páginas no rodapé. Um aviso lembra que o texto é
 de referência: **vale o Estatuto registrado em cartório**.
 
 > A transcrição do Estatuto de 2015 entrou como **rascunho** em 23/12/2026: confira com o PDF registrado e publique.
