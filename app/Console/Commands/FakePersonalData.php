@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\UserRole;
+use App\Models\DigitalCard;
 use App\Models\Member;
 use Faker\Factory;
 use Faker\Generator;
@@ -190,12 +191,14 @@ class FakePersonalData extends Command
                 continue;
             }
 
+            DigitalCard::deletePhotoCopy($snapshot['photo'] ?? null);
             DB::table('digital_cards')->where('id', $card->id)->update(['snapshot' => json_encode([
                 ...$snapshot,
                 'name' => $member->name,
                 'display_name' => $member->displayName(),
                 'registration' => $member->registration,
                 'photo' => null,
+                'photo_source' => null,
             ])]);
             $count++;
         }

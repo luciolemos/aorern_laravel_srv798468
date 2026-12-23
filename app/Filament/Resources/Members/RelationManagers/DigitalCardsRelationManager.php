@@ -12,10 +12,12 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 
 /**
  * Carteirinhas do associado. Emitir uma nova revoga a anterior; o associado vê a válida
@@ -39,6 +41,12 @@ class DigitalCardsRelationManager extends RelationManager
         return true;
     }
 
+    /** Cartão (frente e verso) num iframe com o CSS do site, igual ao da área do associado. */
+    private static function preview(string $url, string $title): HtmlString
+    {
+        return new HtmlString('<iframe src="'.e($url).'" title="'.e($title).'" loading="lazy" class="block w-full rounded-lg" style="height: 23rem; border: 0; color-scheme: normal;" onload="this.style.height = this.contentDocument.body.scrollHeight + \'px\'"></iframe>');
+    }
+
     public function table(Table $table): Table
     {
         $manages = fn () => auth()->user() instanceof User && auth()->user()->managesMembers();
@@ -60,7 +68,11 @@ class DigitalCardsRelationManager extends RelationManager
                     ->visible($manages)
                     ->disabled(fn () => $this->getOwnerRecord()->status !== MemberStatus::Ativo)
                     ->tooltip(fn () => $this->getOwnerRecord()->status !== MemberStatus::Ativo ? 'Só para associados ativos.' : null)
-                    ->modalDescription('Grava os dados atuais (nome, foto, categoria, matrícula). Uma carteirinha válida anterior é revogada.')
+                    ->modalDescription(fn () => 'Grava os dados atuais (nome, foto, categoria, matrícula). Uma carteirinha válida anterior é revogada.'
+                        .(blank($this->getOwnerRecord()->photo) ? ' Atenção: o associado está sem foto na ficha.' : ''))
+                    ->modalContent(fn () => static::preview(route('panel.card-draft', $this->getOwnerRecord()), 'Como vai ficar'))
+                    ->modalWidth(Width::Large)
+                    ->modalSubmitActionLabel('Emitir')
                     ->fillForm(['valid_until' => now()->addYears(2)->endOfYear()->toDateString()])
                     ->schema([
                         DatePicker::make('valid_until')->label('Validade')->required()->after('today'),
@@ -73,6 +85,20 @@ class DigitalCardsRelationManager extends RelationManager
                     }),
             ])
             ->recordActions([
+                Action::make('card')
+                    ->label('Ver carteirinha')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->color('gray')
+                    ->modalHeading(fn (DigitalCard $record) => 'Carteirinha '.$record->code)
+                    ->modalDescription(fn (DigitalCard $record) => match (true) {
+                        $record->photoMissing() => 'A foto desta carteirinha não está mais no servidor (a da ficha foi trocada). Emita uma nova para corrigir.',
+                        $record->photoChanged() => 'A foto da ficha mudou depois da emissão. Para a carteirinha mostrar a nova, emita outra.',
+                        default => 'Como o associado vê na área dele. Clique no cartão para ver o verso.',
+                    })
+                    ->modalContent(fn (DigitalCard $record) => static::preview(route('panel.card-preview', $record), 'Carteirinha '.$record->code))
+                    ->modalWidth(Width::Large)
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Fechar'),
                 Action::make('open')
                     ->label('Abrir validação')
                     ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
