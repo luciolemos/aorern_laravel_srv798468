@@ -4,9 +4,11 @@ namespace App\Support;
 
 use App\Enums\PostStatus;
 use App\Enums\UserRole;
+use App\Filament\Resources\AnnualFeePayments\AnnualFeePaymentResource;
 use App\Filament\Resources\ContactMessages\ContactMessageResource;
 use App\Filament\Resources\MembershipApplications\MembershipApplicationResource;
 use App\Filament\Resources\Posts\PostResource;
+use App\Models\AnnualFeePayment;
 use App\Models\ContactMessage;
 use App\Models\MembershipApplication;
 use App\Models\Post;
@@ -47,6 +49,19 @@ class PanelNotifier
             'info',
             fn () => MembershipApplicationResource::getUrl('view', ['record' => $application], panel: 'admin'),
             'Analisar',
+        );
+    }
+
+    public static function feePaymentSent(AnnualFeePayment $payment): void
+    {
+        static::send(
+            static::managers(),
+            'Comprovante de anuidade',
+            "{$payment->member?->name} · anuidade {$payment->year} · {$payment->amountText()}",
+            'heroicon-o-banknotes',
+            'warning',
+            fn () => AnnualFeePaymentResource::getUrl(panel: 'admin'),
+            'Conferir',
         );
     }
 

@@ -55,8 +55,8 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 | Perfil | O que pode fazer |
 |---|---|
 | **Administrador** | Tudo, inclusive criar contas, trocar perfis e zerar a verificação em duas etapas. |
-| **Gerente** | Conteúdo do site, associados, filiações e diretoria. Publica notícias. |
-| **Operador** | Escreve notícias e cuida da galeria, documentos e patrocinadores. Só **consulta** associados e filiações. As notícias dele passam pela revisão de um gerente. |
+| **Gerente** | Conteúdo do site, associados, filiações, anuidades e diretoria. Publica notícias. |
+| **Operador** | Escreve notícias e cuida da galeria, documentos e patrocinadores. Só **consulta** associados, filiações e anuidades. As notícias dele passam pela revisão de um gerente. |
 | **Associado** | Não entra no painel. Usa apenas a área do associado no site. |
 
 > **Diretoria ganha acesso automaticamente.** Quando um associado ocupa um cargo da diretoria num mandato **em exercício**, ele recebe o perfil definido para o cargo (gerente ou operador). Quando o mandato termina, a conta volta a ser de associado. O perfil de administrador nunca é alterado automaticamente.
@@ -117,7 +117,7 @@ Menu **Associados → Associados**.
 
 ### 5.1 Lista e busca
 
-Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Provisório, Efetivo, Honorário, Fundador, Benemérito, Veterano, Aluno), **situação** (Ativo, Licenciado, Desligado, Falecido), **carteirinha** (Válida, Vence em até 60 dias, Vencida, Revogada, Sem carteirinha) e **ano do NPOR**.
+Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem ver por **categoria** (Efetivo, Fundador, Honorário, Benemérito, Aluno; as antigas Provisório e Veterano aparecem marcadas como "(antiga)" enquanto houver alguém nelas), **situação** (Ativo, Licenciado, Desligado, Falecido), **carteirinha** (Válida, Vence em até 60 dias, Vencida, Revogada, Sem carteirinha) e **ano do NPOR**.
 
 > A lista abre mostrando **só os associados ativos**. Para ver licenciados, desligados ou falecidos, mude o filtro **Situação**.
 
@@ -161,13 +161,15 @@ A **foto** é usada na carteirinha. Use uma foto quadrada, com o rosto centraliz
 
 ### 5.3 Mudar a categoria
 
-As mudanças de categoria seguem uma regra:
+As categorias são as do **Estatuto Social** (Art. 8): Efetivo, Fundador, Honorário, Benemérito e Aluno. Um cadastro novo e um pedido aprovado começam como **Efetivo**. As mudanças seguem uma regra:
 
-- **Provisório** pode ir para qualquer categoria.
-- **Efetivo** pode ir para Honorário, Fundador, Benemérito ou Veterano.
+- **Efetivo** pode ir para Honorário, Fundador ou Benemérito.
 - **Aluno** só pode ir para Efetivo.
+- Fundador, Honorário e Benemérito são definitivas.
 
-### 5.4 Anuidade e data da situação
+**Provisório e Veterano** não existem no estatuto e saíram da escolha (decisão da Diretoria, 23/12/2026). Os cadastros antigos nessas categorias continuam como estavam até alguém editar: ao abrir a ficha, o campo **Categoria** vem vazio, com um aviso, e é preciso escolher uma categoria do estatuto para salvar. Para achar os que faltam, use o filtro **Categoria** da lista.
+
+### 5.4 Anuidade: regras, pagamentos e situação
 
 A anuidade segue o **Estatuto Social**: vale **1/10 do salário mínimo**, sem centavos (Art. 46, f), e vence em **31 de março** de cada ano. Quem paga vem da **categoria**, sem campo para escolher:
 
@@ -178,11 +180,39 @@ A anuidade segue o **Estatuto Social**: vale **1/10 do salário mínimo**, sem c
 | **Honorário** | **Facultativa** (Art. 9) | Não (Art. 23, § 2º) |
 | **Aluno** | **Isento** até a declaração de Aspirante (Art. 10) | Não (Art. 8, e) |
 
-- Na ficha, **Quadro social → Anuidade** mostra a regra da categoria escolhida. Na lista, ligue a coluna **Anuidade** pelo ícone de colunas.
-- **Provisório** e **Veterano** não existem no estatuto (Art. 8) e seguem a regra dos efetivos.
-- Pelo estatuto, o efetivo que não paga até 31/03 fica **suspenso**; com duas anuidades seguidas em aberto, é **afastado** e volta por novo cadastro pagando duas (Art. 18, d e e). O registro dos pagamentos e essas situações virão com o **controle financeiro**.
+- Na ficha, **Quadro social → Anuidade** mostra a regra da categoria e, para quem paga obrigatoriamente, a situação. Na lista, a coluna **Anuidade** mostra a situação (ou "Facultativa"/"Isento").
+- Cadastros antigos como **Provisório** ou **Veterano** seguem a regra dos efetivos até a troca de categoria (seção 5.3).
+
+#### Situação de quem paga obrigatoriamente
+
+O sistema calcula a situação a partir dos **pagamentos confirmados**. Ninguém precisa marcar nada:
+
+| Situação | Quando | Efeito |
+|---|---|---|
+| **Em dia** | Todas as anuidades pagas | Vota, é votado e a carteirinha vale |
+| **A vencer** | A anuidade do ano ainda está no prazo | Igual a em dia |
+| **Suspenso** | Uma anuidade vencida sem pagamento (Art. 18, d) | Não vota; a carteirinha aparece como **suspensa** na validação (Art. 96) |
+| **Afastado** | Duas anuidades **seguidas** em aberto (Art. 18, e) | Igual a suspenso. Pelo estatuto, volta por novo cadastro pagando duas: a decisão é da Diretoria, e o sistema **não** desliga ninguém sozinho |
+
+- **Prazo:** 31 de março. Quem entra (ou volta a ficar ativo) depois de 31/03 tem **30 dias** a partir da data de **Na situação atual desde** para pagar a anuidade daquele ano.
+- **Início:** o sistema cobra a partir da anuidade de **2027** (decisão da Diretoria, 23/12/2026; `SITE_ANUIDADE_INICIO` no `.env`). Até 31/03/2027, todos os efetivos aparecem como **A vencer**.
+- Só vale para associados **ativos**. Licenciados, desligados e falecidos não têm situação de anuidade.
+- **Filtro Anuidade** na lista: em dia, a vencer, suspenso, afastado e **Com direito a voto (em dia)**. É a lista de adimplentes para os editais de assembleia e eleição (Art. 25, V e Art. 57, c): fundadores, efetivos e beneméritos ativos e em dia.
+
+#### Conferir comprovantes e lançar pagamentos
+
+Menu **Associados → Anuidades**. O número ao lado do menu conta os comprovantes **aguardando conferência**. Todos do painel consultam; **gerente e administrador** conferem e lançam.
+
+- **Comprovante enviado pelo associado:** chega como **Aguardando conferência**, com aviso no sininho e e-mail para a secretaria. Abra o **Comprovante**, confira o valor no extrato e clique em **Confirmar** ou **Recusar**. Para recusar, escreva o motivo: o associado recebe por e-mail e pode enviar outro. Só o pagamento **confirmado** conta para a situação.
+- **Pagamento recebido pela tesouraria** (dinheiro, ou PIX sem comprovante enviado): **Lançar pagamento** com associado, ano, valor, data, forma e, se houver, o comprovante. Entra já confirmado, em nome de quem lançou.
+- O mesmo histórico aparece na ficha do associado, na parte **Anuidades**, com o botão **Lançar pagamento** já preso a ele.
+- O sistema não deixa confirmar **dois pagamentos do mesmo ano** para o mesmo associado.
+- Os comprovantes ficam fora do site público e só abrem para quem entra no painel. Confirmações, recusas, lançamentos e exclusões entram no histórico de atividades.
+
+#### Data da situação e valor
 - **Na situação atual desde** (abaixo de Situação) é preenchida com a data do dia quando a situação muda (Ativo, Licenciado, Desligado, Falecido). Se a mudança foi em outro dia, corrija: é a data em que a anuidade começa ou deixa de ser cobrada. Os associados ativos cadastrados antes de 22/12/2026 ficaram com a data de filiação; nos outros, preencha quando souber.
-- O valor em reais aparece no formulário de filiação e na área do associado quando o salário mínimo está configurado (`SITE_SALARIO_MINIMO` no `.env`, atualizado todo ano em janeiro); sem ele, aparece só "1/10 do salário mínimo vigente".
+- O valor em reais aparece no formulário de filiação, na área do associado e no lançamento quando o salário mínimo está configurado (`SITE_SALARIO_MINIMO` no `.env`, atualizado todo ano em janeiro); sem ele, aparece só "1/10 do salário mínimo vigente".
+- A **chave PIX** e o favorecido mostrados ao associado vêm de `SITE_ANUIDADE_PIX` e `SITE_ANUIDADE_PIX_NOME` no `.env`. Sem eles, a área do associado pede para falar com a secretaria.
 
 ### 5.5 Dar acesso ao site a um associado antigo
 
@@ -235,6 +265,8 @@ Os dados são os do momento da emissão. Se o associado mudar de nome, categoria
 
 Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
 
+**Carteirinha suspensa pela anuidade.** Pelo estatuto, a carteira vale enquanto o associado estiver em dia (Art. 96). Com anuidade vencida sem pagamento (seção 5.4), a validação pelo QR code mostra **Carteirinha suspensa** e "Situação a regularizar com a secretaria", **sem dizer o motivo** (a página é pública). Não é preciso revogar nem emitir outra: quando o pagamento é confirmado, ela volta a aparecer como válida. O associado vê o motivo na área dele.
+
 ### 5.7 O que o associado vê na área dele
 
 Na área do associado, o próprio associado confere o cadastro completo. A página segue esta ordem, cada parte no seu card:
@@ -242,6 +274,7 @@ Na área do associado, o próprio associado confere o cadastro completo. A pági
 - **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada, **anuidade** da categoria (com o valor e o vencimento, quando obrigatória) e cargo na diretoria atual.
 - **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
+- **Anuidade** (associados ativos): situação, valor e vencimento; chave PIX; formulário para **enviar o comprovante** (ano, valor, data, forma e arquivo PDF ou imagem); aviso de comprovante aguardando conferência; e o histórico, com o motivo das recusas.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
 Depois vêm **Plano de chamada** (celular e endereço), **Trocar senha**, **Documentos dos associados** (os documentos marcados "Só associados", seção 7.4; o card só aparece para associados ativos e quando há algum) e, por último, **Entre associados** (aniversariantes, Minha turma e o botão **Ver o carômetro**, a seguir). O carômetro também está nos **Atalhos**, ao lado.
@@ -525,6 +558,9 @@ Todos saem do endereço oficial **aorern.oficial@gmail.com**, com a identidade v
 | O solicitante complementa | Secretaria | Filiação complementada |
 | A filiação é aprovada | Novo associado | Boas-vindas, matrícula e como entrar |
 | A filiação é rejeitada | Solicitante | Comunicação da decisão |
+| O associado envia comprovante de anuidade | Secretaria | Comprovante de anuidade, com link para conferir |
+| A tesouraria confirma o pagamento | Associado | Anuidade confirmada |
+| A tesouraria recusa o comprovante | Associado | O motivo e o link para enviar outro |
 | Alguém usa "Esqueceu sua senha?" | A própria pessoa | Link para nova senha |
 
 Se um e-mail não chegar, peça para a pessoa olhar a **caixa de spam** ou **lixo eletrônico**.

@@ -65,6 +65,7 @@ class FakePersonalData extends Command
             'associados' => $this->members(),
             'pedidos de filiação' => $this->applications(),
             'carteirinhas' => $this->cards(),
+            'comprovantes de anuidade' => $this->feeReceipts(),
             'contas de associados' => $this->associateUsers(),
             'mensagens do site' => $this->contactMessages(),
             'linhas do histórico' => $this->auditLogs(),
@@ -121,6 +122,28 @@ class FakePersonalData extends Command
         }
 
         return count($this->identities);
+    }
+
+    /** Comprovantes de anuidade são documentos bancários: troca cada um pelo PDF de exemplo, e as observações somem. */
+    private function feeReceipts(): int
+    {
+        $count = 0;
+
+        foreach (DB::table('annual_fee_payments')->get() as $payment) {
+            if (is_string($payment->receipt) && str_starts_with($payment->receipt, 'anuidades/') && ! str_contains($payment->receipt, '..')) {
+                Storage::disk('private')->delete($payment->receipt);
+            }
+            Storage::disk('private')->put(self::PLACEHOLDER, $this->placeholderPdf());
+
+            DB::table('annual_fee_payments')->where('id', $payment->id)->update([
+                'receipt' => $payment->receipt ? self::PLACEHOLDER : null,
+                'notes' => null,
+                'review_note' => $payment->review_note ? 'Motivo de exemplo.' : null,
+            ]);
+            $count++;
+        }
+
+        return $count;
     }
 
     private function applications(): int

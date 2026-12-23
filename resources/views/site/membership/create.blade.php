@@ -105,10 +105,10 @@
                     </div>
                     <div class="border border-sand-300 bg-sand-50/60 p-4">
                         <p class="font-display text-xs font-semibold tracking-[0.12em] text-olive-900 uppercase">Pagamento</p>
-                        <p class="mt-1 font-semibold">Informado pela secretaria após a aprovação</p>
+                        <p class="mt-1 font-semibold">Pela área do associado, após a aprovação</p>
                     </div>
                 </div>
-                <p class="mt-4 text-sm text-stone-600">Pelo estatuto, o sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade. Quem não paga até 31 de março é suspenso e, com duas anuidades seguidas em aberto, afastado.</p>
+                <p class="mt-4 text-sm text-stone-600">Pelo estatuto, o sócio efetivo vota, é votado e participa das assembleias estando em dia com a anuidade. Quem não paga até 31 de março é suspenso e, com duas anuidades seguidas em aberto, afastado. Quem se filia depois de 31 de março tem 30 dias, a contar da aprovação, para pagar a anuidade do ano.</p>
                 <label class="mt-4 flex gap-3 text-sm text-stone-700">
                     <input type="checkbox" name="annual_fee" value="1" required class="mt-0.5 size-4 rounded border-stone-300 text-olive-600" @checked(old('annual_fee'))>
                     <span>Estou ciente da anuidade da AORE/RN e das regras do <a class="text-olive-700 underline" href="{{ route('terms') }}#anuidade" target="_blank">estatuto</a> sobre o pagamento.<span class="text-red-700" aria-hidden="true"> *</span></span>

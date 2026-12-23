@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Members;
 
 use App\Enums\DigitalCardStatus;
+use App\Enums\FeeStanding;
 use App\Enums\MemberCategory;
 use App\Enums\MemberStatus;
 use App\Filament\Concerns\ManagersWrite;
@@ -161,16 +162,28 @@ class MemberResource extends Resource
                                     ? 'Gerada do ano do NPOR e do número de aluno. Se eles forem corrigidos, a matrícula é refeita ao salvar.'
                                     : 'Gerada automaticamente do ano do NPOR e do número de aluno (AAAA-NN). Sem esses dados: ASSOC-ano-sequência.'),
                             Select::make('category')->label('Categoria')
-                                ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::class)
-                                ->default(MemberCategory::Provisorio->value)
-                                ->helperText('Provisório pode ir para qualquer categoria; efetivo só para honorário, fundador, benemérito ou veterano; aluno só para efetivo.')
+                                ->options(fn (?Member $record) => $record?->category?->nextOptions() ?? MemberCategory::statutoryOptions())
+                                ->default(MemberCategory::Efetivo->value)
+                                // Categoria antiga (Provisório, Veterano): o campo abre vazio para a equipe escolher uma do estatuto.
+                                ->afterStateHydrated(function (Select $component, $state) {
+                                    $category = $state instanceof MemberCategory ? $state : MemberCategory::tryFrom((string) $state);
+                                    if ($category?->isLegacy()) {
+                                        $component->state(null);
+                                    }
+                                })
+                                ->helperText(fn (?Member $record) => $record?->category?->isLegacy()
+                                    ? 'Este cadastro estava como '.$record->category->getLabel().', categoria que não existe no estatuto. Escolha uma das categorias do estatuto.'
+                                    : 'Efetivo só pode ir para honorário, fundador ou benemérito; aluno só para efetivo. As demais são definitivas.')
                                 ->required()->native(false)->live(),
                             // Anuidade pelo estatuto: vem da categoria (MemberCategory::annualFee). Os pagamentos vêm no financeiro.
                             Placeholder::make('annual_fee')->label('Anuidade')
-                                ->content(function (Get $get) {
+                                ->content(function (Get $get, ?Member $record) {
                                     $category = $get('category') instanceof MemberCategory ? $get('category') : MemberCategory::tryFrom((string) $get('category'));
+                                    $text = $category ? $category->annualFee()->getLabel().'. '.$category->annualFee()->description() : '—';
+                                    // Situação dos pagamentos (Anuidades, abaixo): só para a categoria gravada.
+                                    $situation = $record && $record->category === $category ? $record->feeSituation() : null;
 
-                                    return $category ? $category->annualFee()->getLabel().'. '.$category->annualFee()->description() : '—';
+                                    return $situation ? $text.' Situação: '.$situation->standing->getLabel().'. '.$situation->summary() : $text;
                                 }),
                             Select::make('status')->label('Situação')->options(MemberStatus::class)
                                 ->default(MemberStatus::Ativo->value)->required()->native(false)->live(),
@@ -214,7 +227,7 @@ class MemberResource extends Resource
     {
         return $table
             ->defaultSort('name')
-            ->modifyQueryUsing(fn (Builder $query) => $query->with(['latestCard', 'user']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['latestCard', 'user', 'annualFeePayments']))
             ->columns([
                 ImageColumn::make('photo')->label('')->disk('site')->circular()->imageSize(40),
                 TextColumn::make('name')->label('Nome')->searchable(['name', 'war_name', 'cpf', 'email'])->sortable()->weight('medium')
@@ -226,10 +239,11 @@ class MemberResource extends Resource
                 ViewColumn::make('contact')->label('Contato')->view('filament.columns.member-contact')->toggleable(),
                 TextColumn::make('category')->label('Categoria')->badge(),
                 TextColumn::make('status')->label('Situação')->badge(),
+                // Anuidade obrigatória: a situação (em dia, a vencer, suspenso, afastado); as demais: facultativa ou isento.
                 TextColumn::make('annual_fee')->label('Anuidade')->badge()
-                    ->state(fn (Member $record) => $record->annualFee())
-                    ->tooltip(fn (Member $record) => $record->annualFee()->description())
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->state(fn (Member $record) => $record->feeSituation()?->standing ?? $record->annualFee())
+                    ->tooltip(fn (Member $record) => $record->feeSituation()?->summary() ?? $record->annualFee()->description())
+                    ->toggleable(),
                 // Situação da última carteirinha emitida: válida, a vencer (60 dias, o mesmo aviso da área do associado), vencida ou revogada.
                 TextColumn::make('card_status')->label('Carteirinha')->badge()
                     ->state(fn (Member $record) => static::cardSummary($record)['label'])
@@ -247,8 +261,16 @@ class MemberResource extends Resource
                 TextColumn::make('joined_on')->label('Adesão')->date('d/m/Y')->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('category')->label('Categoria')->options(MemberCategory::class),
+                SelectFilter::make('category')->label('Categoria')
+                    // As categorias antigas só aparecem no filtro enquanto houver cadastro nelas, para a equipe achá-los.
+                    ->options(fn () => MemberCategory::statutoryOptions() + collect(MemberCategory::cases())
+                        ->filter(fn (MemberCategory $c) => $c->isLegacy() && Member::query()->where('category', $c->value)->exists())
+                        ->mapWithKeys(fn (MemberCategory $c) => [$c->value => $c->getLabel().' (antiga)'])->all()),
                 SelectFilter::make('status')->label('Situação')->options(MemberStatus::class)->default(MemberStatus::Ativo->value),
+                SelectFilter::make('fee')->label('Anuidade')
+                    ->options(collect(FeeStanding::cases())->mapWithKeys(fn (FeeStanding $s) => [$s->value => $s->getLabel()])->all()
+                        + ['voters' => 'Com direito a voto (em dia)'])
+                    ->query(fn (Builder $query, array $data) => static::filterByFee($query, $data['value'] ?? null)),
                 SelectFilter::make('card')->label('Carteirinha')
                     ->options([
                         'valid' => 'Válida',
@@ -273,7 +295,7 @@ class MemberResource extends Resource
      */
     public static function cardSummary(Member $member): array
     {
-        $card = $member->latestCard;
+        $card = $member->latestCard?->setRelation('member', $member);
 
         if (! $card) {
             return ['label' => 'Sem carteirinha', 'color' => 'gray', 'detail' => null];
@@ -289,11 +311,32 @@ class MemberResource extends Resource
             return ['label' => 'Vencida', 'color' => 'danger', 'detail' => $until ? 'em '.$until->format('d/m/Y') : null];
         }
 
+        if ($card->effectiveStatus() === DigitalCardStatus::Suspensa) {
+            return ['label' => 'Suspensa', 'color' => 'warning', 'detail' => 'anuidade em atraso'];
+        }
+
         if ($until && today()->diffInDays($until, false) <= 60) {
             return ['label' => 'Vence em breve', 'color' => 'warning', 'detail' => 'até '.$until->format('d/m/Y')];
         }
 
         return ['label' => 'Válida', 'color' => 'success', 'detail' => $until ? 'até '.$until->format('d/m/Y') : 'sem validade'];
+    }
+
+    /**
+     * Filtro "Anuidade": a situação é calculada (pagamentos confirmados e vencimentos), não está numa coluna;
+     * por isso filtra pelos ids calculados entre os associados ativos (a AORE/RN tem poucas centenas).
+     */
+    public static function filterByFee(Builder $query, ?string $value): Builder
+    {
+        if (blank($value)) {
+            return $query;
+        }
+
+        $ids = Member::query()->where('status', MemberStatus::Ativo)->with('annualFeePayments')->get()
+            ->filter(fn (Member $m) => $value === 'voters' ? $m->canVote() : $m->feeSituation()?->standing->value === $value)
+            ->modelKeys();
+
+        return $query->whereKey($ids);
     }
 
     /** Filtro "Carteirinha": olha a carteirinha ativa e, para revogada, a falta de outra ativa. */
@@ -317,6 +360,7 @@ class MemberResource extends Resource
     {
         return [
             RelationManagers\DigitalCardsRelationManager::class,
+            RelationManagers\AnnualFeePaymentsRelationManager::class,
         ];
     }
 

@@ -31,7 +31,7 @@ trait RecordsActivity
     private static array $activityValueFields = [
         'status', 'is_published', 'is_active', 'is_featured', 'role', 'category', 'registration', 'panel_role',
         'seats', 'type', 'group', 'valid_until', 'starts_on', 'ends_on', 'published_on', 'event_date', 'year',
-        'npor_year', 'military_situation', 'rank', 'share_with_members', 'status_since',
+        'npor_year', 'military_situation', 'rank', 'share_with_members', 'status_since', 'amount', 'paid_on', 'method',
     ];
 
     public static function bootRecordsActivity(): void

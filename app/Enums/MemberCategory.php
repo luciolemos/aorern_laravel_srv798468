@@ -8,8 +8,11 @@ use Filament\Support\Contracts\HasLabel;
 /**
  * Categoria do sócio (o antigo "status associativo").
  *
- * Provisório pode ir para qualquer categoria; efetivo só "sobe" (honorário, fundador,
- * benemérito, veterano); aluno só vira efetivo; as demais são definitivas.
+ * Pelo estatuto (Art. 8) as categorias são fundador, efetivo, honorário, benemérito e aluno. Efetivo só
+ * "sobe" (honorário, fundador, benemérito); aluno só vira efetivo; as demais são definitivas.
+ *
+ * Provisório e Veterano não existem no estatuto e saíram da escolha (decisão da Diretoria, 23/12/2026).
+ * Ficam aqui só para ler cadastros antigos: ao editar um deles, a equipe escolhe uma categoria do estatuto.
  */
 enum MemberCategory: string implements HasColor, HasLabel
 {
@@ -44,12 +47,30 @@ enum MemberCategory: string implements HasColor, HasLabel
         };
     }
 
+    /** @return list<self> categorias do estatuto (Art. 8), as únicas que podem ser escolhidas */
+    public static function statutory(): array
+    {
+        return [self::Efetivo, self::Fundador, self::Honorario, self::Benemerito, self::Aluno];
+    }
+
+    /** Categoria antiga, fora do estatuto: só existe em cadastros anteriores. */
+    public function isLegacy(): bool
+    {
+        return ! in_array($this, self::statutory(), true);
+    }
+
+    /** @return array<string, string> opções de categoria para um cadastro novo ou um pedido aprovado */
+    public static function statutoryOptions(): array
+    {
+        return collect(self::statutory())->mapWithKeys(fn (self $c) => [$c->value => $c->getLabel()])->all();
+    }
+
     /** @return list<self> */
     public function allowedNext(): array
     {
         return match ($this) {
-            self::Provisorio => self::cases(),
-            self::Efetivo => [self::Efetivo, self::Honorario, self::Fundador, self::Benemerito, self::Veterano],
+            self::Provisorio, self::Veterano => self::statutory(),
+            self::Efetivo => [self::Efetivo, self::Honorario, self::Fundador, self::Benemerito],
             self::Aluno => [self::Aluno, self::Efetivo],
             default => [$this],
         };
@@ -69,7 +90,7 @@ enum MemberCategory: string implements HasColor, HasLabel
     /**
      * Anuidade pelo estatuto: facultativa para fundadores e honorários (Art. 9), isenta para alunos até a
      * declaração de Aspirante (Art. 10) e obrigatória para os demais (efetivos e beneméritos, Art. 11).
-     * Provisório e Veterano não existem no estatuto (Art. 8): seguem a regra dos efetivos.
+     * Cadastros antigos como Provisório ou Veterano seguem a regra dos efetivos até a troca de categoria.
      */
     public function annualFee(): AnnualFee
     {

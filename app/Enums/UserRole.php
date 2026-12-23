@@ -31,8 +31,8 @@ enum UserRole: string implements HasColor, HasDescription, HasLabel
     {
         return match ($this) {
             self::Admin => 'Acesso total, inclusive usuários e perfis.',
-            self::Gerente => 'Conteúdo, associados, filiações e diretoria.',
-            self::Operador => 'Conteúdo do site; consulta associados e filiações.',
+            self::Gerente => 'Conteúdo, associados, filiações, anuidades e diretoria.',
+            self::Operador => 'Conteúdo do site; consulta associados, filiações e anuidades.',
             self::Associado => 'Sem painel: só a área do associado no site.',
         };
     }
