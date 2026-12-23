@@ -14,13 +14,51 @@
         </x-page-header>
     </div>
 
-    {{-- Cabeçalho só da impressão --}}
-    <header class="hidden print:block">
-        <p class="font-mono text-xs tracking-[0.3em] text-olive-700 uppercase">{{ config('site.short_name') }} · {{ config('site.name') }}</p>
-        <h1 class="stencil mt-2 text-3xl text-olive-950">Estatuto Social</h1>
-        <p class="mt-1 text-sm text-stone-600">{{ $version->title }}{{ $dates ? ', '.$dates : '' }}.</p>
-        <p class="mt-1 text-xs text-stone-500">Texto de referência. Vale o Estatuto registrado em cartório. Impresso de {{ route('institutional.statute') }} em {{ now()->format('d/m/Y') }}.</p>
-    </header>
+    {{-- Impressão: capa (página 1) e sumário (página 2). Na tela, não aparecem. --}}
+    <section class="statute-cover hidden print:flex" aria-hidden="true">
+        <img src="{{ asset('images/brand/kit/01-marca-nominal/aorern-nome-completo-positivo.svg') }}" alt="AORE/RN" class="w-[64mm]">
+
+        <div>
+            <p class="font-mono text-[9pt] tracking-[0.35em] text-gold-700 uppercase">// Documento institucional</p>
+            <h1 class="stencil mt-[4mm] text-[46pt] leading-[0.95] text-olive-950">Estatuto<br>Social</h1>
+            <div class="mt-[6mm] flex items-center"><span class="h-[0.6mm] w-[38mm] bg-gold-500"></span><span class="size-[2.4mm] rotate-45 bg-gold-500"></span></div>
+            <p class="mt-[6mm] font-display text-[17pt] font-semibold tracking-wide text-olive-800 uppercase">{{ $version->title }}</p>
+            <dl class="mt-[5mm] grid grid-cols-[auto_1fr] gap-x-[5mm] gap-y-[1.5mm] text-[10pt] text-stone-700">
+                @if ($version->approved_on)<dt class="font-mono text-[8pt] tracking-[0.2em] text-stone-500 uppercase">Aprovado</dt><dd>em assembleia, {{ $version->approved_on->format('d/m/Y') }}</dd>@endif
+                @if ($version->registered_on)<dt class="font-mono text-[8pt] tracking-[0.2em] text-stone-500 uppercase">Registrado</dt><dd>{{ $version->registered_on->format('d/m/Y') }}</dd>@endif
+                @if ($version->registry)<dt class="font-mono text-[8pt] tracking-[0.2em] text-stone-500 uppercase">Cartório</dt><dd>{{ $version->registry }}</dd>@endif
+            </dl>
+        </div>
+
+        <div class="space-y-[6mm]">
+            <p class="font-display text-[10pt] tracking-[0.12em] text-olive-800 uppercase">
+                Fundada em {{ config('site.founded_on') }} · Filiada ao {{ config('site.affiliation.short') }} · CNPJ {{ config('site.cnpj') }}
+            </p>
+            <div class="flex items-end gap-[5mm] border-t border-gold-500/50 pt-[5mm]">
+                <div class="w-[24mm] shrink-0 [&_svg]:block [&_svg]:size-full">{!! \App\Support\QrCode::svg(route('institutional.statute'), 140) !!}</div>
+                <div class="text-[8.5pt] leading-snug text-stone-600">
+                    <p class="font-semibold text-olive-900">Versão online, sempre atualizada</p>
+                    <p class="font-mono text-[8pt]">{{ preg_replace('#^https?://#', '', route('institutional.statute')) }}</p>
+                    <p class="mt-[2mm]">Texto de referência. Em caso de divergência, vale o Estatuto registrado em cartório. Impresso em {{ now()->format('d/m/Y') }}.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="statute-print-toc hidden print:block" aria-hidden="true">
+        <p class="font-mono text-[8pt] tracking-[0.3em] text-gold-700 uppercase">// Estatuto Social · {{ $version->title }}</p>
+        <h2 class="stencil mt-[3mm] text-[26pt] text-olive-950">Sumário</h2>
+        <div class="mt-[3mm] flex items-center"><span class="h-[0.5mm] w-[24mm] bg-gold-500"></span><span class="size-[1.8mm] rotate-45 bg-gold-500"></span></div>
+        <ol class="mt-[8mm] text-[10.5pt]">
+            @foreach ($statute->chapters as $chapter)
+                <li class="flex items-baseline gap-[3mm] border-b border-dotted border-stone-300 py-[2.2mm]">
+                    <span class="w-[30mm] shrink-0 font-mono text-[8pt] tracking-[0.15em] text-gold-700 uppercase">{{ $chapter['label'] }}</span>
+                    <span class="flex-1 text-stone-800">{{ $chapter['title'] }}</span>
+                    <span class="shrink-0 font-mono text-[8pt] text-stone-500">{{ \App\Support\StatuteDocument::range($chapter) }}</span>
+                </li>
+            @endforeach
+        </ol>
+    </nav>
 
     <section class="container-site mt-10 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] print:mt-6 print:block" data-statute>
         {{-- Sumário e busca --}}
