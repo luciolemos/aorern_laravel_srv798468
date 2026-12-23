@@ -493,6 +493,7 @@ No canto de baixo das páginas públicas do site aparece o botão **"Dúvidas? F
 | As turmas do NPOR | **Turmas do NPOR**, só as marcadas **Publicada no site** |
 | As 15 notícias mais recentes (título, data e resumo) | **Notícias** com situação **Publicada** |
 | Os documentos oficiais (título, pasta, data e resumo) | **Documentos** marcados como **Público** (os "Só associados" e ocultos ele não vê) |
+| O **Estatuto Social** inteiro: responde citando o artigo e o link dele | **Administração → Estatuto**, a versão **Em vigor no site** (rascunhos não entram) |
 | Os patrocinadores | **Patrocinadores** com **Exibir no site** ligado |
 | Missão, valores, visão, NPOR, canções, links, como se filiar e contatos | Textos fixos do site (mudam só com o responsável técnico) |
 
@@ -500,13 +501,16 @@ Rascunhos, notícias agendadas para o futuro e conteúdo despublicado ficam de f
 
 **O que ele não faz, de propósito:**
 - **Não tem acesso ao painel:** cadastros, pedidos de filiação, carteirinhas e mensagens. Para saber a situação de um pedido, ele indica a página **Acompanhar filiação**; para o resto, o contato da secretaria.
-- **Não informa valores** (anuidade, contribuições) nem prazos que não estejam no site.
+- **Não informa valores** nem prazos que não estejam no site. A anuidade ele explica pelo Estatuto (1/10 do salário mínimo, vence em 31/03) e, com o salário mínimo configurado, informa o valor em reais.
+- **Sobre o Estatuto, só diz o que o texto diz:** cita o artigo, lembra que vale o registrado em cartório e, em casos pessoais (punição, exclusão, elegibilidade) ou dúvida de interpretação, encaminha à secretaria ou à Diretoria.
 - **Não fala em nome do Exército nem da diretoria**, não dá orientação jurídica nem sobre convocação ou situação militar de alguém, e **não opina sobre política**.
 - **Não guarda dados pessoais:** se o visitante escrever CPF, telefone ou senha, ele pede para não enviar por ali e indica o formulário de contato ou o WhatsApp.
 
 **As conversas não ficam guardadas.** Duram só enquanto o visitante está no site e **não aparecem no painel**: a equipe não lê o que foi perguntado. A Política de Privacidade explica isso ao visitante.
 
 **Limites contra abuso e gasto:** cada visitante pode fazer até 6 perguntas por minuto e 40 por dia, e o site todo responde até 300 perguntas por dia. Passado o limite, o Guardião pede que a pessoa use o formulário de contato ou o WhatsApp.
+
+**Saudação:** ao abrir, o Guardião se apresenta e oferece três perguntas prontas ("Como me filiar?", "Quem pode votar?", "Como funciona a anuidade?"), que somem depois da primeira pergunta e voltam em **Nova conversa**. Sem Estatuto publicado, a saudação não o menciona e as sugestões mudam.
 
 **Ligar, desligar e custo:** o Guardião não tem configuração no painel. Quem liga, desliga e acompanha o gasto (há um teto mensal definido na conta da Anthropic) é o **responsável técnico**.
 

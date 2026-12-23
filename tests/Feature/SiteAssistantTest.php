@@ -164,4 +164,38 @@ class SiteAssistantTest extends TestCase
         $this->assertStringNotContainsString('Rascunho', $instructions);
         $this->assertSame($instructions, (new SiteAssistant)->instructions(), 'As instruções precisam ser idênticas a cada pedido para o cache funcionar.');
     }
+
+    public function test_guardiao_conhece_o_estatuto_publicado(): void
+    {
+        $sem = (new SiteAssistant)->instructions();
+        $this->assertStringContainsString('O texto do Estatuto ainda não está publicado', $sem, 'O rascunho da migração não entra.');
+        $this->assertStringNotContainsString('Art. 96', $sem);
+
+        \App\Models\StatuteVersion::query()->sole()->update(['published_at' => now()]);
+        config(['site.annual_fee.minimum_wage' => '1627']);
+        $instructions = (new SiteAssistant)->instructions();
+
+        $this->assertStringContainsString('## Estatuto Social', $instructions);
+        $this->assertStringContainsString('### CAPÍTULO IV — Dos Associados', $instructions);
+        $this->assertStringContainsString('Art. 96 – Da identificação dos associados', $instructions);
+        $this->assertStringNotContainsString('**Art.', $instructions, 'Sem marcação de negrito.');
+        $this->assertStringContainsString(route('institutional.statute').'#art-11', $instructions);
+        $this->assertStringContainsString('R$ 162 (1/10 do salário mínimo)', $instructions);
+        $this->assertStringContainsString('11. Estatuto Social', $instructions);
+    }
+
+    public function test_saudacao_cita_o_estatuto_e_traz_sugestoes(): void
+    {
+        $this->enableAssistant();
+        $this->get(route('home'))->assertOk()
+            ->assertSee('data-assistant-suggestion', false)
+            ->assertSee('Como me filiar?')
+            ->assertDontSee('Quem pode votar?');
+
+        \App\Models\StatuteVersion::query()->sole()->update(['published_at' => now()]);
+        $this->get(route('home'))->assertOk()
+            ->assertSee('indicando o artigo')
+            ->assertSee('Quem pode votar?')
+            ->assertSee('Como funciona a anuidade?');
+    }
 }

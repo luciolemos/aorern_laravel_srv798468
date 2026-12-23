@@ -6,7 +6,7 @@
 |--------------------------------------------------------------------------
 |
 | Responde dúvidas gerais sobre a AORE/RN (história, missão, filiação,
-| diretoria, turmas, notícias e documentos), com base no conteúdo publicado
+| diretoria, turmas, notícias, documentos e o Estatuto Social), com base no conteúdo publicado
 | no site. Não consulta cadastros nem pedidos de filiação: encaminha para a
 | secretaria.
 |

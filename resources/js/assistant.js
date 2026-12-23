@@ -49,6 +49,10 @@ export function initAssistant() {
     const field = form.querySelector('textarea');
     const submit = form.querySelector('button[type="submit"]');
     const resetButton = assistant.querySelector('[data-assistant-reset]');
+    const suggestions = assistant.querySelector('[data-assistant-suggestions]');
+    const showSuggestions = (show) => {
+        if (suggestions) suggestions.hidden = !show;
+    };
     const launchers = document.querySelectorAll('[data-assistant-open]');
     let waiting = false;
     let startNewConversation = false;
@@ -125,6 +129,7 @@ export function initAssistant() {
                 }
             });
             resetButton.hidden = messages.length === 0;
+            showSuggestions(messages.length === 0);
         } catch {
             /* Sem histórico: a conversa começa do zero. */
         }
@@ -156,6 +161,7 @@ export function initAssistant() {
             return;
         }
 
+        showSuggestions(false);
         addMessage(question, 'visitor');
         field.value = '';
         waiting = true;
@@ -221,6 +227,13 @@ export function initAssistant() {
 
     field.addEventListener('input', refreshComposer);
 
+    suggestions?.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-assistant-suggestion]');
+        if (!button || waiting) return;
+        field.value = button.textContent.trim();
+        ask();
+    });
+
     field.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault();
@@ -237,6 +250,7 @@ export function initAssistant() {
         log.querySelectorAll('.assistant-message:not(:first-child)').forEach((message) => message.remove());
         startNewConversation = true;
         resetButton.hidden = true;
+        showSuggestions(true);
         field.focus();
     });
 }

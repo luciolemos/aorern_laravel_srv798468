@@ -81,6 +81,11 @@ class InstitutionalMenu
     /** Há versão do Estatuto publicada (uma consulta por requisição). */
     public static function hasStatute(): bool
     {
-        return once(fn () => StatuteVersion::query()->whereNotNull('published_at')->exists());
+        $attributes = request()->attributes;
+        if (! $attributes->has('statute.published')) {
+            $attributes->set('statute.published', StatuteVersion::query()->whereNotNull('published_at')->exists());
+        }
+
+        return $attributes->get('statute.published');
     }
 }
