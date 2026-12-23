@@ -7,6 +7,8 @@ use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -38,6 +40,8 @@ class DocumentFolderResource extends Resource
     {
         return $schema->columns(1)->components([
             TextInput::make('name')->label('Nome')->required()->maxLength(80),
+            Toggle::make('accountability')->label('Pasta de prestação de contas')
+                ->helperText('Os documentos desta pasta (públicos ou só associados) aparecem também no card "Prestação de contas" da área do associado: balancetes, relatórios da tesouraria, parecer do Conselho Fiscal.'),
         ]);
     }
 
@@ -49,6 +53,7 @@ class DocumentFolderResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Nome')->weight('medium'),
                 TextColumn::make('documents_count')->label('Documentos')->counts('documents'),
+                IconColumn::make('accountability')->label('Prestação de contas')->boolean()->trueIcon(Heroicon::OutlinedBanknotes)->falseIcon(null),
             ])
             ->recordActions([
                 EditAction::make(),

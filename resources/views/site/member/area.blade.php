@@ -149,8 +149,12 @@
                 </form>
             </section>
 
+            @if ($accounts)
+                @include('site.member._accounts')
+            @endif
+
             @if ($documents->isNotEmpty())
-                <section class="card p-6 sm:p-8">
+                <section id="documentos" class="card scroll-mt-28 p-6 sm:p-8">
                     <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Documentos dos associados</h2>
                     <p class="mt-1 mb-6 text-sm text-stone-600">Atas, relatórios e outros arquivos de uso interno, só para associados ativos. Os links só abrem para quem entrou com a senha.</p>
                     @include('site.institutional._documents', ['folders' => $documents])

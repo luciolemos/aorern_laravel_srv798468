@@ -24,6 +24,7 @@ publicado em **Documentos oficiais** pelo painel.
 - **Voto** (`Member::canVote()`): fundadores, efetivos e beneméritos ativos e em dia. O filtro "Com direito a
   voto" da lista de associados dá a lista de adimplentes dos editais (Art. 25, V e Art. 57, c).
 - **Carteirinha** suspensa na validação enquanto houver anuidade vencida (Art. 96), sem mostrar o motivo.
+- **Relatório de arrecadação** por ano da anuidade (Associados → Arrecadação), com planilha CSV (prestação de contas, Art. 50). Na área do associado, o card **Prestação de contas** mostra os mesmos totais, sem nomes, e os documentos da pasta marcada como prestação de contas.
 - **Lembrete por e-mail** 30 e 7 dias antes do vencimento (`anuidade:lembretes`, todo dia às 9h na produção).
 
 ## Decisões da Diretoria (23/12/2026)
