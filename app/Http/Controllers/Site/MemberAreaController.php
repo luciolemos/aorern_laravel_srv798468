@@ -11,6 +11,7 @@ use App\Models\Document;
 use App\Models\Member;
 use App\Models\User;
 use App\Services\AnnualFeeWorkflow;
+use App\Support\FeeReport;
 use App\Support\Address;
 use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
@@ -42,7 +43,20 @@ class MemberAreaController extends Controller
             'classmates' => $active ? $this->classmates($member) : collect(),
             'cardAlert' => $this->cardAlert($member),
             'documents' => $active ? Document::grouped(DocumentVisibility::Members) : collect(),
+            'accounts' => $active ? $this->accounts($request) : null,
+            'accountsDocuments' => $active ? Document::accountability() : collect(),
         ]);
+    }
+
+    /**
+     * Prestação de contas das anuidades para os associados ativos: só números agregados do ano escolhido
+     * (?contas=2027), nunca nomes de quem pagou ou deve.
+     */
+    private function accounts(Request $request): FeeReport
+    {
+        $year = (int) $request->query('contas');
+
+        return new FeeReport(in_array($year, FeeReport::years(), true) ? $year : FeeReport::defaultYear());
     }
 
     /**

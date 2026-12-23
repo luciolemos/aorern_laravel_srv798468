@@ -210,6 +210,20 @@ Menu **Associados → Anuidades**. O número ao lado do menu conta os comprovant
 - **Lembrete por e-mail:** todo dia às 9h, o sistema avisa quem tem anuidade obrigatória do ano em aberto: um e-mail **30 dias** antes do vencimento e outro **7 dias** antes, com o valor, a chave PIX e o link para enviar o comprovante. Cada aviso sai uma vez só por ano. Quem já pagou ou já enviou o comprovante não recebe. Ninguém precisa fazer nada no painel.
 - Os comprovantes ficam fora do site público e só abrem para quem entra no painel. Confirmações, recusas, lançamentos e exclusões entram no histórico de atividades.
 
+#### Relatório de arrecadação
+
+Menu **Associados → Arrecadação**. Escolha o ano da anuidade nas abas. Todos do painel consultam.
+
+- **Arrecadado:** soma dos pagamentos **confirmados** daquela anuidade, inclusive as contribuições facultativas de fundadores e honorários. Conta pelo **ano da anuidade**: a anuidade de 2027 paga em dezembro de 2026 entra em 2027.
+- **Previsto:** associados ativos de anuidade obrigatória que já devem aquele ano × o valor da anuidade.
+- **Adimplência:** quantos desses já pagaram.
+- **Aguardando conferência:** comprovantes enviados e ainda não confirmados. Não entram no arrecadado.
+- **Por mês do pagamento** e **por forma de pagamento**, para conferir com o extrato.
+- **Em aberto:** quem ainda deve aquele ano, com link para a ficha e a situação (ou "Comprovante aguardando").
+- **Baixar planilha (CSV):** todos os pagamentos do ano (matrícula, nome, valor, data, forma, situação, quem conferiu). Abre no Excel ou no Google Planilhas. A planilha tem nomes de associados: guarde-a só onde a diretoria tem acesso.
+
+O previsto e a adimplência usam o quadro **de hoje**: quem saiu do quadro não entra na conta, mas o que pagou continua no arrecadado.
+
 #### Data da situação e valor
 - **Na situação atual desde** (abaixo de Situação) é preenchida com a data do dia quando a situação muda (Ativo, Licenciado, Desligado, Falecido). Se a mudança foi em outro dia, corrija: é a data em que a anuidade começa ou deixa de ser cobrada. Os associados ativos cadastrados antes de 22/12/2026 ficaram com a data de filiação; nos outros, preencha quando souber.
 - O valor em reais aparece no formulário de filiação, na área do associado e no lançamento quando o salário mínimo está configurado (`SITE_SALARIO_MINIMO` no `.env`, atualizado todo ano em janeiro); sem ele, aparece só "1/10 do salário mínimo vigente".
@@ -275,6 +289,7 @@ Na área do associado, o próprio associado confere o cadastro completo. A pági
 - **Identificação:** foto, nome, posto e nome de guerra, matrícula, categoria, situação, data de entrada, **anuidade** da categoria (com o valor e o vencimento, quando obrigatória) e cargo na diretoria atual.
 - **Dados pessoais:** CPF e RG (aparecem **mascarados**, e o botão **Mostrar documentos** exibe os números completos), data de nascimento, naturalidade (cidade/UF de nascimento), e-mail do cadastro, e-mail de acesso ao site (quando for diferente) e filiação.
 - **Dados da formação:** posto/graduação, nome de guerra, arma/quadro, ano e turma do NPOR, número de aluno e situação militar.
+- **Prestação de contas** (associados ativos, antes dos documentos): escolha do ano da anuidade, com **arrecadado**, **adimplência** e quantos estão **em dia**, só números somados, **nunca nomes** de quem pagou ou deve. Abaixo, **Relatórios da tesouraria**: os documentos da pasta de prestação de contas (seção 7.4). É a mesma conta do relatório **Arrecadação** do painel (seção 5.4).
 - **Anuidade** (associados ativos): situação, valor e vencimento; chave PIX; formulário para **enviar o comprovante** (ano, valor, data, forma e arquivo PDF ou imagem); aviso de comprovante aguardando conferência; e o histórico, com o motivo das recusas.
 - **Carteirinha digital** (no quadro ao lado, ou no alto no celular): número da última carteirinha emitida, data de expedição, validade e situação. Se ela foi revogada ou venceu, o quadro mostra isso e orienta a falar com a secretaria para emitir uma nova.
 
@@ -404,6 +419,8 @@ Na lista do painel, filtre por **Pasta**, **Quem vê** e **Ano**, e busque pelo 
 **No site**, os documentos aparecem agrupados por pasta, com busca, filtro de pastas, de **formato** (PDF, Word, Imagem...) e de **ano**. Cada linha mostra formato, tamanho e data.
 
 **Pastas:** em **Memória → Pastas de documentos** você renomeia as pastas e define a ordem em que aparecem no site (arraste pelo ícone ⇅). Pasta sem documento visível não aparece. Uma pasta só pode ser excluída depois de vazia: mova os documentos para outra pasta antes.
+
+**Pasta de prestação de contas.** Ao editar uma pasta, ligue **Pasta de prestação de contas** (por exemplo, numa pasta "Prestação de contas"). Os documentos dela marcados como **Público** ou **Só associados** aparecem também no card **Prestação de contas** da área do associado, em **Relatórios da tesouraria** (os 6 mais recentes). Publique ali os balancetes, o relatório anual da tesouraria e o parecer do Conselho Fiscal. Documentos ocultos continuam só no painel. Na lista de pastas, o ícone de cédulas mostra qual está marcada.
 
 ### 7.5 Patrocinadores e apoiadores
 
