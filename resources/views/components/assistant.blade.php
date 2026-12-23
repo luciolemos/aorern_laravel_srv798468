@@ -41,7 +41,22 @@
         </div>
 
         <div data-assistant-log aria-live="polite" class="min-h-48 flex-1 space-y-3 overflow-y-auto bg-sand-50 px-4 py-4 text-sm leading-relaxed">
-            <p class="assistant-message mr-8 rounded-sm border-l-2 border-gold-500 bg-white px-4 py-2.5 text-stone-800 shadow-sm">Olá! Sou o {{ $name }}, assistente virtual da {{ config('site.short_name') }}. Posso explicar o que é a associação, como funciona a filiação e contar sobre a diretoria, as turmas do NPOR, as notícias e os documentos. Qual é a sua dúvida?</p>
+            @php($statute = \App\Support\InstitutionalMenu::hasStatute())
+            <p class="assistant-message mr-8 rounded-sm border-l-2 border-gold-500 bg-white px-4 py-2.5 text-stone-800 shadow-sm">
+                <strong class="font-semibold text-olive-900">Olá! Sou o {{ $name }}, assistente virtual da {{ config('site.short_name') }}.</strong>
+                @if ($statute)
+                    Respondo dúvidas sobre a associação, a filiação, a diretoria, as turmas do NPOR e o Estatuto Social, indicando o artigo. Por onde começamos?
+                @else
+                    Tire suas dúvidas sobre a associação, a filiação, a diretoria e as turmas do NPOR. Como posso ajudar?
+                @endif
+            </p>
+            {{-- Perguntas prontas: enviam ao tocar e somem depois da primeira pergunta (voltam em "Nova conversa"). --}}
+            <div data-assistant-suggestions class="flex flex-wrap gap-2 pl-1" role="group" aria-label="Sugestões de perguntas">
+                @foreach (array_filter(['Como me filiar?', $statute ? 'Quem pode votar?' : 'Quem é a diretoria?', $statute ? 'Como funciona a anuidade?' : 'Onde fica a sede?']) as $suggestion)
+                    <button type="button" data-assistant-suggestion
+                        class="rounded-full border border-olive-300 bg-white px-3 py-1.5 text-xs font-medium text-olive-800 transition hover:border-gold-500 hover:bg-gold-300/30">{{ $suggestion }}</button>
+                @endforeach
+            </div>
         </div>
 
         <form data-assistant-form class="border-t border-sand-200 bg-white px-3 pt-3">
