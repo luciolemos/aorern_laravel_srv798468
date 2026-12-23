@@ -29,7 +29,7 @@ class AuditLog extends Model
         'associados' => ['label' => 'Associados, filiações, carteirinhas e anuidades', 'actions' => ['member.', 'membership_application.', 'digital_card.', 'annual_fee_payment.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
         'noticias' => ['label' => 'Notícias', 'actions' => ['post.', 'post_category.']],
-        'memoria' => ['label' => 'Memória', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.']],
+        'memoria' => ['label' => 'Memória e Estatuto', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.', 'statute_version.']],
         'site' => ['label' => 'Site e contato', 'actions' => ['contact_message.', 'useful_link.', 'link_group.', 'sponsor.']],
         'contas' => ['label' => 'Usuários e perfis', 'actions' => ['user.']],
     ];
@@ -58,6 +58,7 @@ class AuditLog extends Model
         'link_group' => 'grupo de links',
         'contact_message' => 'mensagem do site',
         'user' => 'usuário',
+        'statute_version' => 'versão do Estatuto',
     ];
 
     /** Ações com texto próprio; as demais saem de verbo + tipo ("Alterou associado"). */
@@ -84,6 +85,7 @@ class AuditLog extends Model
         'user.two_factor_reset' => 'Zerou a verificação em duas etapas do usuário',
         'user.role_changed' => 'Mudou o perfil do usuário',
         'contact_message.replied' => 'Respondeu a mensagem do site',
+        'statute_version.published' => 'Publicou versão do Estatuto',
     ];
 
     private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];
@@ -110,6 +112,7 @@ class AuditLog extends Model
         'reply_body' => 'resposta', 'replied_at' => 'respondida em', 'replied_by' => 'respondida por',
         'url' => 'endereço', 'link_group_id' => 'grupo',
         'document_folder_id' => 'pasta', 'visibility' => 'visibilidade',
+        'approved_on' => 'aprovação', 'registered_on' => 'registro', 'registry' => 'cartório', 'document_id' => 'PDF registrado', 'change_summary' => 'o que mudou',
     ];
 
     protected static function booted(): void
