@@ -5777,6 +5777,7 @@ class ComposerStaticInitc2516389ed597d9e88bf2699957e1d04
         'App\\Filament\\Widgets\\OverviewStats' => __DIR__ . '/../..' . '/app/Filament/Widgets/OverviewStats.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\Panel\\ApplicationDocumentController' => __DIR__ . '/../..' . '/app/Http/Controllers/Panel/ApplicationDocumentController.php',
+        'App\\Http\\Controllers\\Panel\\CardPreviewController' => __DIR__ . '/../..' . '/app/Http/Controllers/Panel/CardPreviewController.php',
         'App\\Http\\Controllers\\Panel\\FeeReceiptController' => __DIR__ . '/../..' . '/app/Http/Controllers/Panel/FeeReceiptController.php',
         'App\\Http\\Controllers\\Panel\\FeeReportCsvController' => __DIR__ . '/../..' . '/app/Http/Controllers/Panel/FeeReportCsvController.php',
         'App\\Http\\Controllers\\Site\\AssistantController' => __DIR__ . '/../..' . '/app/Http/Controllers/Site/AssistantController.php',

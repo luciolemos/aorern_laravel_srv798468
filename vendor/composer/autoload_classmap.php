@@ -5040,6 +5040,7 @@ return array(
     'App\\Filament\\Widgets\\OverviewStats' => $baseDir . '/app/Filament/Widgets/OverviewStats.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
     'App\\Http\\Controllers\\Panel\\ApplicationDocumentController' => $baseDir . '/app/Http/Controllers/Panel/ApplicationDocumentController.php',
+    'App\\Http\\Controllers\\Panel\\CardPreviewController' => $baseDir . '/app/Http/Controllers/Panel/CardPreviewController.php',
     'App\\Http\\Controllers\\Panel\\FeeReceiptController' => $baseDir . '/app/Http/Controllers/Panel/FeeReceiptController.php',
     'App\\Http\\Controllers\\Panel\\FeeReportCsvController' => $baseDir . '/app/Http/Controllers/Panel/FeeReportCsvController.php',
     'App\\Http\\Controllers\\Site\\AssistantController' => $baseDir . '/app/Http/Controllers/Site/AssistantController.php',

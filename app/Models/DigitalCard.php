@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -25,6 +26,9 @@ class DigitalCard extends Model
     protected $guarded = ['id'];
 
     public const NUMBER_SUFFIX = '-AORE/RN';
+
+    /** Cópias das fotos (no disco "site"), uma por carteirinha. */
+    public const PHOTO_FOLDER = 'uploads/carteirinhas';
 
     protected function casts(): array
     {
@@ -100,15 +104,65 @@ class DigitalCard extends Model
             'issued_at' => now(),
             'valid_until' => $validUntil ?? now()->addYears(2)->endOfYear(),
             'snapshot' => [
-                'name' => $member->name,
-                'display_name' => $member->displayName(),
-                'registration' => $member->registration,
-                'category' => $member->category->getLabel(),
-                'npor_year' => $member->npor_year,
-                'branch' => $member->branch,
-                'photo' => $member->photo,
+                ...static::snapshotOf($member),
+                'photo' => static::copyPhoto($member->photo),
+                'photo_source' => $member->photo,
             ],
         ]);
+    }
+
+    /** Dados que vão para a carteirinha. A prévia do painel usa os mesmos, antes de emitir. */
+    public static function snapshotOf(Member $member): array
+    {
+        return [
+            'name' => $member->name,
+            'display_name' => $member->displayName(),
+            'registration' => $member->registration,
+            'category' => $member->category?->getLabel(),
+            'npor_year' => $member->npor_year,
+            'branch' => $member->branch,
+            'photo' => $member->photo,
+        ];
+    }
+
+    /**
+     * Copia a foto do associado para um arquivo só da carteirinha. Trocar a foto na ficha apaga o arquivo
+     * antigo; sem a cópia, a carteirinha já emitida ficaria sem foto.
+     */
+    private static function copyPhoto(?string $path): ?string
+    {
+        $disk = Storage::disk('site');
+        if (blank($path) || str_contains($path, '..') || ! $disk->exists($path)) {
+            return null;
+        }
+
+        $copy = self::PHOTO_FOLDER.'/'.Str::random(40).'.'.(pathinfo($path, PATHINFO_EXTENSION) ?: 'jpg');
+
+        return $disk->copy($path, $copy) ? $copy : null;
+    }
+
+    /** Apaga as cópias de foto das carteirinhas (associado excluído ou dados fictícios). */
+    public static function deletePhotoCopy(?string $path): void
+    {
+        if (filled($path) && str_starts_with($path, self::PHOTO_FOLDER.'/') && ! str_contains($path, '..')) {
+            Storage::disk('site')->delete($path);
+        }
+    }
+
+    /** A foto gravada na carteirinha não está mais no servidor (carteirinhas emitidas antes da cópia). */
+    public function photoMissing(): bool
+    {
+        $photo = $this->snapshot['photo'] ?? null;
+
+        return filled($photo) && ! Storage::disk('site')->exists($photo);
+    }
+
+    /** A ficha do associado tem outra foto desde a emissão. */
+    public function photoChanged(): bool
+    {
+        $source = array_key_exists('photo_source', $this->snapshot ?? []) ? $this->snapshot['photo_source'] : ($this->snapshot['photo'] ?? null);
+
+        return $this->member !== null && $source !== $this->member->photo;
     }
 
     public function revoke(string $reason): void
