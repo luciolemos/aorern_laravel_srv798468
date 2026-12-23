@@ -207,6 +207,7 @@ Menu **Associados → Anuidades**. O número ao lado do menu conta os comprovant
 - **Pagamento recebido pela tesouraria** (dinheiro, ou PIX sem comprovante enviado): **Lançar pagamento** com associado, ano, valor, data, forma e, se houver, o comprovante. Entra já confirmado, em nome de quem lançou.
 - O mesmo histórico aparece na ficha do associado, na parte **Anuidades**, com o botão **Lançar pagamento** já preso a ele.
 - O sistema não deixa confirmar **dois pagamentos do mesmo ano** para o mesmo associado.
+- **Lembrete por e-mail:** todo dia às 9h, o sistema avisa quem tem anuidade obrigatória do ano em aberto: um e-mail **30 dias** antes do vencimento e outro **7 dias** antes, com o valor, a chave PIX e o link para enviar o comprovante. Cada aviso sai uma vez só por ano. Quem já pagou ou já enviou o comprovante não recebe. Ninguém precisa fazer nada no painel.
 - Os comprovantes ficam fora do site público e só abrem para quem entra no painel. Confirmações, recusas, lançamentos e exclusões entram no histórico de atividades.
 
 #### Data da situação e valor
@@ -558,6 +559,7 @@ Todos saem do endereço oficial **aorern.oficial@gmail.com**, com a identidade v
 | O solicitante complementa | Secretaria | Filiação complementada |
 | A filiação é aprovada | Novo associado | Boas-vindas, matrícula e como entrar |
 | A filiação é rejeitada | Solicitante | Comunicação da decisão |
+| Faltam 30 e 7 dias para vencer a anuidade (sem pagamento nem comprovante) | Associado | Valor, chave PIX e link para enviar o comprovante |
 | O associado envia comprovante de anuidade | Secretaria | Comprovante de anuidade, com link para conferir |
 | A tesouraria confirma o pagamento | Associado | Anuidade confirmada |
 | A tesouraria recusa o comprovante | Associado | O motivo e o link para enviar outro |

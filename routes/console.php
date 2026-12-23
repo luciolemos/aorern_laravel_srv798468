@@ -16,3 +16,10 @@ Schedule::command('deploy:concluir')
     ->everyMinute()
     ->withoutOverlapping()
     ->when(fn (): bool => file_exists(base_path('REVISION')));
+
+// Lembrete por e-mail da anuidade a vencer (30 e 7 dias antes; ver anuidade:lembretes). Só na produção
+// (arquivo REVISION), às 9h de Fortaleza.
+Schedule::command('anuidade:lembretes')
+    ->dailyAt('09:00')
+    ->withoutOverlapping()
+    ->when(fn (): bool => file_exists(base_path('REVISION')));

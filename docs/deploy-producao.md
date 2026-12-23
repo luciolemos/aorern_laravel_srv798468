@@ -189,6 +189,10 @@ envio**, para o site já entrar no ar com o conteúdo, sem passar pelo ar com o 
    cd /home/u586998430/domains/aorern.org/public_html && /opt/alt/php84/usr/bin/php artisan schedule:run >> /dev/null 2>&1
    ```
 
+   O agendador (`routes/console.php`) roda o `deploy:concluir` de reserva e, todo dia às 9h, o
+   `anuidade:lembretes` (e-mail 30 e 7 dias antes do vencimento da anuidade). Sem esse cron, os
+   lembretes não saem. Para ver quem receberia hoje, sem enviar: `php artisan anuidade:lembretes --simular`.
+
 6. Cópias apagadas da VPS e da Hostinger.
 
 ## Fase 4: conferência logo após a publicação
