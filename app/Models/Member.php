@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 /** Associado da AORE/RN (quadro social). */
@@ -51,6 +52,14 @@ class Member extends Model
             if ($member->isDirty('status') && ! $member->isDirty('status_since')) {
                 $member->status_since = $member->exists ? today() : ($member->joined_on ?? today());
             }
+        });
+
+        // As carteirinhas saem junto pelo banco (cascade), sem eventos: as cópias das fotos são apagadas aqui.
+        static::deleting(function (Member $member): void {
+            $photos = $member->digitalCards()->pluck('snapshot')
+                ->map(fn ($snapshot) => (is_array($snapshot) ? $snapshot : json_decode((string) $snapshot, true))['photo'] ?? null)
+                ->filter()->all();
+            DB::afterCommit(fn () => array_map(DigitalCard::deletePhotoCopy(...), $photos));
         });
     }
 

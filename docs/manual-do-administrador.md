@@ -247,7 +247,8 @@ Para criar: abra o associado e clique em **Criar acesso** (o botão só aparece 
 
 Dentro do cadastro do associado, na parte **Carteirinhas**:
 
-- **Emitir carteirinha:** gera uma carteirinha nova com **QR code** de validação. Se havia uma anterior, ela é revogada automaticamente.
+- **Emitir carteirinha:** gera uma carteirinha nova com **QR code** de validação. Se havia uma anterior, ela é revogada automaticamente. A janela mostra, antes de confirmar, **como vai ficar**: frente e verso com os dados e a foto atuais da ficha (o QR code só é gerado na emissão). Confira o enquadramento da foto antes de emitir.
+- **Ver carteirinha:** abre a carteirinha emitida exatamente como o associado a vê na área dele, com o botão **Virar** para ver o verso. Avisa se a foto da ficha mudou depois da emissão, ou se a foto da carteirinha não está mais no servidor; nos dois casos, emita uma nova.
 - **Revogar:** cancela a carteirinha, por exemplo em caso de desligamento. É preciso informar o motivo.
 - **Abrir validação:** mostra a página pública que aparece quando alguém lê o QR code.
 
@@ -276,7 +277,7 @@ Ela tem o formato de cartão de crédito (85,6 × 54 mm), com frente e verso, e 
 
 **Opcionais, ainda não incluídos:** assinatura do associado (comum só em carteira impressa) e tipo sanguíneo (útil em eventos e atividades de campo, mas é dado de saúde, sensível na LGPD, e exigiria um campo novo no cadastro com o consentimento do associado).
 
-Os dados são os do momento da emissão. Se o associado mudar de nome, categoria ou foto, **emita uma carteirinha nova** para que ela mostre os dados atualizados. A nova recebe outro número e a anterior é revogada, mas continua registrada com o número dela. Assim dá para dizer, por exemplo, que a matrícula 2010-10 possui a carteirinha nº 000002 e que a nº 000001 foi revogada.
+Os dados são os do momento da emissão. Se o associado mudar de nome, categoria ou foto, **emita uma carteirinha nova** para que ela mostre os dados atualizados. A nova recebe outro número e a anterior é revogada, mas continua registrada com o número dela. A foto é **copiada** para a carteirinha na emissão: trocar a foto na ficha depois não apaga a da carteirinha já emitida. (Carteirinhas emitidas antes de 23/12/2026 não tinham essa cópia e podem ter ficado sem foto quando a da ficha foi trocada: o **Ver carteirinha** avisa, e basta emitir uma nova.) Assim dá para dizer, por exemplo, que a matrícula 2010-10 possui a carteirinha nº 000002 e que a nº 000001 foi revogada.
 
 Na área do associado, a carteirinha mostra um **aviso** quando faltam 60 dias ou menos para vencer, e outro, em vermelho, quando já venceu. Os dois orientam o associado a pedir uma nova à secretaria.
 
