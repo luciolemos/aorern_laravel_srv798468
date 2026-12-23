@@ -9,9 +9,9 @@
 @php($pending = $payments->where('status', \App\Enums\FeePaymentStatus::Pendente))
 @php($pixKey = config('site.annual_fee.pix_key'))
 @php($pixName = config('site.annual_fee.pix_name'))
-<section id="anuidade" class="card scroll-mt-28 p-6 sm:p-8">
+<section class="card p-6 sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Anuidade</h2>
+        <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Situação</h2>
         @if ($situation)
             <span @class([
                 'rounded-full px-3 py-1 font-mono text-xs tracking-wider uppercase',
@@ -59,7 +59,7 @@
                 <p class="mt-2 text-sm text-stone-600">Para os dados de pagamento, <a href="{{ route('contact') }}" class="text-olive-700 underline">fale com a secretaria</a>.</p>
             @endif
 
-            <form method="post" action="{{ route('member.fee') }}" enctype="multipart/form-data" class="mt-5 grid gap-5 sm:grid-cols-2">
+            <form method="post" action="{{ route('member.fee.store') }}" enctype="multipart/form-data" class="mt-5 grid gap-5 sm:grid-cols-2">
                 @csrf
                 <x-field name="year" label="Anuidade de" required :options="array_combine($years, $years)" :value="count($years) === 1 ? $years[0] : null" />
                 <x-field name="amount" label="Valor pago (R$)" type="number" step="0.01" min="1" required :value="\App\Enums\AnnualFee::amount()" />

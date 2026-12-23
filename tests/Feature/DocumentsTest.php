@@ -144,13 +144,13 @@ class DocumentsTest extends TestCase
         $this->document('Ata reservada', DocumentVisibility::Members);
         $this->document('Estatuto social', DocumentVisibility::Public);
 
-        $this->actingAs($this->associate())->get(route('member.area'))->assertOk()
-            ->assertSee('Documentos dos associados')
+        $this->actingAs($this->associate())->get(route('member.documents'))->assertOk()
             ->assertSee('Ata reservada')
             ->assertDontSee('Estatuto social');
+        $this->get(route('member.area'))->assertSee(route('member.documents'));
 
-        $this->actingAs($this->associate('licenciado'))->get(route('member.area'))->assertOk()
-            ->assertDontSee('Documentos dos associados');
+        $this->actingAs($this->associate('licenciado'))->get(route('member.documents'))->assertForbidden();
+        $this->get(route('member.area'))->assertOk()->assertDontSee(route('member.documents'));
     }
 
     public function test_painel_envia_arquivo_para_a_pasta_privada(): void

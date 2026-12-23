@@ -57,13 +57,20 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/sair', [Site\AuthController::class, 'destroy'])->name('logout');
+    // Painel do associado: uma página por assunto, com o menu lateral (resources/views/site/member/_nav.blade.php).
     Route::get('/associado', [Site\MemberAreaController::class, 'show'])->name('member.area');
+    Route::get('/associado/dados', [Site\MemberAreaController::class, 'profile'])->name('member.profile');
     Route::put('/associado/dados', [Site\MemberAreaController::class, 'update'])->name('member.update');
+    Route::get('/associado/carteirinha', [Site\MemberAreaController::class, 'card'])->name('member.card');
+    Route::get('/associado/anuidade', [Site\MemberAreaController::class, 'feePage'])->name('member.fee');
+    Route::post('/associado/anuidade', [Site\MemberAreaController::class, 'fee'])->middleware('throttle:10,60')->name('member.fee.store');
+    Route::get('/associado/prestacao-de-contas', [Site\MemberAreaController::class, 'accountsPage'])->name('member.accounts');
+    Route::get('/associado/documentos', [Site\MemberAreaController::class, 'documents'])->name('member.documents');
+    Route::get('/associado/carometro', [Site\MemberAreaController::class, 'roster'])->name('member.roster');
+    Route::get('/associado/turma', [Site\MemberAreaController::class, 'classmatesPage'])->name('member.classmates');
+    Route::get('/associado/conta', [Site\MemberAreaController::class, 'account'])->name('member.account');
     Route::put('/associado/senha', [Site\MemberAreaController::class, 'password'])->name('member.password');
     Route::put('/associado/privacidade', [Site\MemberAreaController::class, 'privacy'])->name('member.privacy');
-    Route::get('/associado/carometro', [Site\MemberAreaController::class, 'roster'])->name('member.roster');
-    Route::get('/associado/carteirinha', [Site\MemberAreaController::class, 'card'])->name('member.card');
-    Route::post('/associado/anuidade', [Site\MemberAreaController::class, 'fee'])->middleware('throttle:10,60')->name('member.fee');
 
     Route::get('/painel-arquivos/filiacao/{application}/{index}', ApplicationDocumentController::class)
         ->whereNumber('index')->name('panel.application-document');

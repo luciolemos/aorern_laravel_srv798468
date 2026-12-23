@@ -3,14 +3,8 @@
     Busca e filtros por turma e arma pelo resources/js/app.js (data-link-list).
 --}}
 @php($mine = (string) $member->npor_year)
-<x-layouts.site title="Carômetro">
-    <x-page-header title="Carômetro" kicker="Área do associado">
-        <p class="mt-3 max-w-2xl text-sand-200">Os associados que aceitaram aparecer para os outros associados, por turma do NPOR e, dentro da turma, pelo número de aluno. Os que já partiram seguem com a turma, in memoriam.</p>
-    </x-page-header>
-
-    <div class="container-site mt-10 space-y-8">
-        <a href="{{ route('member.area') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-olive-700 hover:underline">@svg('heroicon-m-arrow-left', 'size-4') Voltar à área do associado</a>
-
+<x-layouts.member title="Carômetro" current="roster" lead="Os associados que aceitaram aparecer para os outros associados, por turma do NPOR e, dentro da turma, pelo número de aluno. Os que já partiram seguem com a turma, in memoriam.">
+    <div class="space-y-8">
         @unless ($member->share_with_members)
             <form method="post" action="{{ route('member.privacy') }}" class="rounded-lg border border-gold-500/60 bg-gold-300/15 p-4 text-sm sm:flex sm:items-center sm:gap-4">
                 @csrf @method('put')
@@ -114,4 +108,4 @@
             </div>
         @endif
     </div>
-</x-layouts.site>
+</x-layouts.member>

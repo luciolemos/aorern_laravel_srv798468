@@ -1,15 +1,20 @@
 @php
-    $s = $card->snapshot;
-    $validUntil = $card->valid_until;
+    $s = $card?->snapshot ?? [];
+    $validUntil = $card?->valid_until;
 @endphp
-<x-layouts.site title="Carteirinha digital">
-    <section class="container-site flex flex-col items-center py-12">
-        <p class="kicker print:hidden">// Identificação de associado</p>
-        <h1 class="section-title mt-2 text-center print:hidden">Carteirinha digital</h1>
+<x-layouts.member title="Carteirinha" current="card" lead="Identificação de associado da AORE/RN. Toque no cartão para ver o verso; quem ler o QR code confere a validade na página oficial.">
+    @if ($cardAlert && $card)
+        <x-member-alert :tone="$cardAlert['tone']" :href="route('contact')" action="Falar com a secretaria">{{ $cardAlert['text'] }}</x-member-alert>
+    @endif
+
+    @if (! $card)
+        @include('site.member._card-box', ['cardAlert' => null])
+    @else
+    <section class="flex flex-col items-center">
 
         {{-- Cartão no formato ISO ID-1 (85,6 × 54 mm, o de cartão de crédito). Frente e verso viram com um clique.
              Tamanhos em cqw: tudo escala junto com a largura do cartão. --}}
-        <div class="@container mt-8 w-full max-w-[480px] [perspective:1600px] print:mt-0">
+        <div class="@container w-full max-w-[480px] [perspective:1600px] print:mt-0">
             <div id="carteirinha" data-card
                 class="relative aspect-[85.6/53.98] w-full cursor-pointer transition-transform duration-700 [transform-style:preserve-3d] data-[flipped]:[transform:rotateY(180deg)] motion-reduce:transition-none print:aspect-auto print:cursor-auto print:![transform:none]"
                 role="button" tabindex="0" aria-pressed="false" aria-label="Carteirinha digital. Clique para ver o verso.">
@@ -108,11 +113,14 @@
             </div>
         </div>
 
-        <p class="mt-6 max-w-md text-center text-sm text-stone-500 print:hidden">Toque no cartão para ver o verso. Quem ler o QR code confere a validade na página oficial da AORE/RN.</p>
-        <div class="mt-4 flex w-full max-w-[480px] flex-col gap-3 sm:w-auto sm:flex-row print:hidden">
+        <div class="mt-6 flex w-full max-w-[480px] flex-col gap-3 sm:w-auto sm:flex-row print:hidden">
             <button type="button" data-card-flip class="btn-outline">@svg('heroicon-o-arrow-path', 'size-4') Virar</button>
             <button type="button" onclick="window.print()" class="btn-outline">@svg('heroicon-o-printer', 'size-4') Imprimir</button>
-            <a href="{{ route('member.area') }}" class="btn-primary">Voltar</a>
+        </div>
+
+        <div class="card mt-8 w-full max-w-[480px] p-5 print:hidden">
+            @include('site.member._card-data', ['card' => $card])
         </div>
     </section>
-</x-layouts.site>
+    @endif
+</x-layouts.member>

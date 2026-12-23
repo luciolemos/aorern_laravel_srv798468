@@ -118,20 +118,21 @@ class FeeReportTest extends TestCase
         $doc('Rascunho do balancete', DocumentVisibility::Hidden, $folder);
         $doc('Ata da assembleia', DocumentVisibility::Members, $other);
 
-        $this->actingAs($m['paid']->user)->get(route('member.area', ['contas' => 2027]))->assertOk()
+        $this->actingAs($m['paid']->user)->get(route('member.accounts', ['contas' => 2027]))->assertOk()
             ->assertSee('Prestação de contas')
             ->assertSee('R$ 486,00')
             ->assertSee('50%')
             ->assertSee('Balancete do 1º trimestre')
             ->assertDontSee('Rascunho do balancete')
-            ->assertSeeInOrder(['Prestação de contas', 'Relatórios da tesouraria', 'Balancete do 1º trimestre', 'Documentos dos associados'])
+            ->assertSeeInOrder(['Prestação de contas', 'Relatórios da tesouraria', 'Balancete do 1º trimestre'])
             // Sem nomes de quem deve.
             ->assertDontSee($m['open']->name);
 
         // Ano fora da lista cai no padrão; desligado não vê o card.
-        $this->get(route('member.area', ['contas' => 1990]))->assertOk()->assertSee('Anuidades de 2027');
+        $this->get(route('member.accounts', ['contas' => 1990]))->assertOk()->assertSee('Anuidades de 2027');
         $gone = $this->member(['status' => 'desligado']);
-        $this->actingAs($gone->user)->get(route('member.area'))->assertOk()->assertDontSee('Relatórios da tesouraria');
+        $this->actingAs($gone->user)->get(route('member.accounts'))->assertForbidden();
+        $this->get(route('member.area'))->assertOk()->assertDontSee('Prestação de contas');
 
         Carbon::setTestNow();
     }

@@ -91,9 +91,8 @@ class MemberRosterTest extends TestCase
     {
         $viewer = $this->member(withUser: true);
 
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()
-            ->assertSee(route('member.roster'))
-            ->assertSee('Você não aparece nestas listas nem no carômetro');
+        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()->assertSee(route('member.roster'));
+        $this->get(route('member.classmates'))->assertOk()->assertSee('Você não aparece nestas listas nem no carômetro');
     }
 
     public function test_falecido_segue_no_carometro_in_memoriam(): void
@@ -113,7 +112,7 @@ class MemberRosterTest extends TestCase
             ->assertDontSee('Chamar Cap SAUDOSO no WhatsApp');
 
         // Fora dos aniversariantes e de Minha turma.
-        $this->actingAs($viewer->user)->get(route('member.area'))->assertOk()->assertDontSee('SAUDOSO');
+        $this->actingAs($viewer->user)->get(route('member.classmates'))->assertOk()->assertDontSee('SAUDOSO');
     }
 
     public function test_secretaria_marca_o_consentimento_da_familia_so_para_falecido(): void

@@ -123,12 +123,12 @@ class AnnualFeePaymentTest extends TestCase
         config(['site.annual_fee.pix_key' => 'tesouraria@exemplo.test']);
         $member = $this->member();
 
-        $this->actingAs($member->user)->get(route('member.area'))->assertOk()
+        $this->actingAs($member->user)->get(route('member.fee'))->assertOk()
             ->assertSee('Anuidade de 2027 vence em 31/03/2027')
             ->assertSee('tesouraria@exemplo.test')
             ->assertSee('Enviar comprovante');
 
-        $this->post(route('member.fee'), [
+        $this->post(route('member.fee.store'), [
             'year' => 2027, 'amount' => '162', 'paid_on' => '2027-02-09', 'method' => 'pix',
             'receipt' => UploadedFile::fake()->create('comprovante.pdf', 80, 'application/pdf'),
         ])->assertSessionHasNoErrors()->assertRedirect();
@@ -141,7 +141,7 @@ class AnnualFeePaymentTest extends TestCase
 
         // Com o comprovante aguardando, o ano sai da lista para pagar (sem envio em dobro).
         $this->assertSame([], $member->fresh()->payableYears());
-        $this->post(route('member.fee'), [
+        $this->post(route('member.fee.store'), [
             'year' => 2027, 'amount' => '162', 'paid_on' => '2027-02-09', 'method' => 'pix',
             'receipt' => UploadedFile::fake()->create('outro.pdf', 80, 'application/pdf'),
         ])->assertSessionHasErrors('year');
@@ -176,7 +176,8 @@ class AnnualFeePaymentTest extends TestCase
         Mail::assertSent(AnnualFeeUpdate::class, fn ($m) => $m->type === 'refused');
         $this->assertSame([2027], $member->fresh()->payableYears());
 
-        $this->actingAs($member->user)->get(route('member.area'))->assertSee('Valor diferente do extrato.');
+        $this->actingAs($member->user)->get(route('member.fee'))->assertSee('Valor diferente do extrato.');
+        $this->get(route('member.area'))->assertSee('Enviar outro comprovante');
     }
 
     public function test_tesouraria_lanca_pagamento_confirmado_sem_duplicar_o_ano(): void

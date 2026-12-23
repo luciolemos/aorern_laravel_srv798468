@@ -83,7 +83,7 @@ class MemberAccessTest extends TestCase
 
         $colega = User::factory()->create(['role' => UserRole::Associado]);
         Member::create(['user_id' => $colega->id, 'registration' => '2010-10', 'name' => 'Colega', 'cpf' => '11144477735', 'status' => 'ativo', 'category' => 'efetivo', 'npor_year' => '2010', 'military_number' => '10']);
-        $this->actingAs($colega)->get(route('member.area'))->assertOk()->assertSee('FULANO');
+        $this->actingAs($colega)->get(route('member.classmates'))->assertOk()->assertSee('FULANO');
     }
 
     public function test_salvar_sem_mudar_ano_nem_numero_nao_mexe_na_matricula(): void
