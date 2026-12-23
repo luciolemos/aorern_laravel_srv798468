@@ -2,8 +2,8 @@
 
 Este manual explica, passo a passo, como usar o painel administrativo do site da AORE/RN. Não é preciso saber nada de informática além de usar um navegador e o celular.
 
-> **Endereço do painel:** `https://srv798468.hstgr.cloud/aorern-laravel/painel`
-> O site público fica no mesmo endereço, sem o `/painel` no fim.
+> **Endereço do painel:** `https://aorern.org/painel`
+> O site público fica em `https://aorern.org`. Se uma página não mostrar uma mudança recente, recarregue com **Ctrl+Shift+R** (no celular, feche e abra a aba).
 
 ---
 
@@ -54,7 +54,7 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 
 | Perfil | O que pode fazer |
 |---|---|
-| **Administrador** | Tudo, inclusive criar contas, trocar perfis e zerar a verificação em duas etapas. |
+| **Administrador** | Tudo, inclusive criar contas, trocar perfis, zerar a verificação em duas etapas e editar o texto do Estatuto. |
 | **Gerente** | Conteúdo do site, associados, filiações, anuidades e diretoria. Publica notícias. |
 | **Operador** | Escreve notícias e cuida da galeria, documentos e patrocinadores. Só **consulta** associados, filiações e anuidades. As notícias dele passam pela revisão de um gerente. |
 | **Associado** | Não entra no painel. Usa apenas a área do associado no site. |
@@ -310,6 +310,7 @@ O associado só altera, ele mesmo, o celular e o endereço (em **Meus dados → 
 
 Os associados **ativos** veem, na página **Turma e aniversários**, duas listas e, na página **Carômetro**, as fotos:
 
+- **Aniversariantes de hoje** (no **Início**): só aparece nos dias em que alguém faz aniversário, com foto, posto e nome de guerra e o WhatsApp para dar os parabéns (quando autorizado). O próprio aniversariante não se vê na lista.
 - **Aniversariantes do mês:** foto, posto e nome de guerra, ano do NPOR, número de aluno, arma e o **dia e mês** do aniversário. O ano de nascimento e a idade nunca aparecem. No dia do aniversário, o próprio associado vê uma mensagem de parabéns.
 - **Minha turma:** os colegas do mesmo ano do NPOR que também são associados, com foto, posto e nome de guerra, arma e número de aluno.
 - **Carômetro** (página própria, em `/associado/carometro`): a foto de todos os associados que aparecem para os outros, agrupados por **turma do NPOR** (a mais recente primeiro) e, dentro de cada turma, pelo **número de aluno**. Cada cartão mostra foto, posto e nome de guerra, nome completo, arma e, para quem está na diretoria em exercício, o cargo. Tem busca por nome e filtros por turma e por arma; a turma do próprio associado e o cartão dele aparecem destacados. Quem não tem ano do NPOR na ficha fica em "Turma não informada", no fim. Fotos e postos vêm da ficha do associado: para corrigir, ajuste a ficha em **Associados**.
@@ -429,6 +430,8 @@ Na lista do painel, filtre por **Pasta**, **Quem vê** e **Ano**, e busque pelo 
 
 **Pastas:** em **Memória → Pastas de documentos** você renomeia as pastas e define a ordem em que aparecem no site (arraste pelo ícone ⇅). Pasta sem documento visível não aparece. Uma pasta só pode ser excluída depois de vazia: mova os documentos para outra pasta antes.
 
+**Estatuto Social.** O PDF registrado do Estatuto fica aqui, como documento **Público**. O texto do Estatuto, com busca e impressão, é cuidado em **Administração → Estatuto** (seção 10.2), onde a versão em vigor aponta para esse PDF.
+
 **Pasta de prestação de contas.** Ao editar uma pasta, ligue **Pasta de prestação de contas** (por exemplo, numa pasta "Prestação de contas"). Os documentos dela marcados como **Público** ou **Só associados** aparecem também na página **Prestação de contas** da área do associado, em **Relatórios da tesouraria** (os 6 mais recentes). Publique ali os balancetes, o relatório anual da tesouraria e o parecer do Conselho Fiscal. Documentos ocultos continuam só no painel. Na lista de pastas, o ícone de cédulas mostra qual está marcada.
 
 ### 7.5 Patrocinadores e apoiadores
@@ -543,7 +546,7 @@ Clique no seu avatar (canto superior direito) → **Meu perfil e segurança**. A
 
 ---
 
-## 10. Usuários (somente administrador)
+## 10. Usuários, histórico e Estatuto (somente administrador)
 
 Menu **Administração → Usuários**.
 
@@ -567,7 +570,7 @@ Cada linha traz **quando**, **quem** (com o perfil), **o que** (e em qual regist
 
 - Em **Detalhes**, situação, perfil, publicação, categoria, matrícula, datas e vagas aparecem com **antes → depois**. **Dados pessoais** (CPF, RG, telefone, e-mail, nomes dos pais, textos, fotos) aparecem só pelo nome do campo, **sem o conteúdo** (LGPD).
 - Em **vermelho**, os alertas: tentativa de entrada recusada, 2FA zerado e exclusão de associado, de filiação ou de usuário.
-- **Filtros:** período (padrão: últimos 30 dias), tipo, pessoa e "só alertas". O **Tipo** segue os grupos do menu: Entradas no painel; Associados, filiações e carteirinhas; Diretoria; **Notícias** (notícias e categorias); **Memória e Estatuto** (galeria, turmas do NPOR, documentos, pastas e versões do Estatuto); **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores); Usuários e perfis.
+- **Filtros:** período (padrão: últimos 30 dias), tipo, pessoa e "só alertas". O **Tipo** segue os grupos do menu: Entradas no painel; Associados, filiações, carteirinhas e anuidades; Diretoria; **Notícias** (notícias e categorias); **Memória e Estatuto** (galeria, turmas do NPOR, documentos, pastas e versões do Estatuto); **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores); Usuários e perfis.
 - Ficam de fora as ações do **público** (pedido de filiação e mensagens pelo site) e as do **associado** na área dele.
 - Os registros **não podem ser editados nem apagados** pelo sistema.
 
@@ -603,7 +606,9 @@ Menu **Administração → Estatuto** (só administradores). Guarda o **texto do
 para a página online), sumário, cada capítulo em página nova e o número das páginas no rodapé. Um aviso lembra que o texto é
 de referência: **vale o Estatuto registrado em cartório**.
 
-> A transcrição do Estatuto de 2015 entrou como **rascunho** em 23/12/2026: confira com o PDF registrado e publique.
+> O texto em vigor é a transcrição do Estatuto de 2015, publicada em 23/12/2026. Ela mantém a redação do original, inclusive
+> deslizes do documento registrado (o capítulo da reforma numerado "XIII", alíneas do Art. 13 que pulam de d para i).
+> Corrija-os só se a Diretoria decidir; o texto do site deve seguir o registrado.
 
 ---
 
