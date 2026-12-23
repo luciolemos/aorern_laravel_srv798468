@@ -281,16 +281,55 @@
     body {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+        background: #fff;
     }
 
     @page {
         margin: 12mm;
     }
 
-    /* Estatuto: A4 em pé, número da página no rodapé, artigo curto não se parte. */
+    /* Estatuto: capa clara (página própria, sem rodapé), sumário e um capítulo por página. */
+    .statute-cover {
+        page: statute-cover;
+        box-sizing: border-box;
+        height: 270mm;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16mm 15mm 14mm;
+        break-after: page;
+        background-color: #fff;
+        background-image:
+            linear-gradient(var(--color-gold-500), var(--color-gold-500)), linear-gradient(var(--color-gold-500), var(--color-gold-500)),
+            linear-gradient(var(--color-gold-500), var(--color-gold-500)), linear-gradient(var(--color-gold-500), var(--color-gold-500)),
+            linear-gradient(var(--color-gold-500), var(--color-gold-500)), linear-gradient(var(--color-gold-500), var(--color-gold-500)),
+            linear-gradient(var(--color-gold-500), var(--color-gold-500)), linear-gradient(var(--color-gold-500), var(--color-gold-500)),
+            url('../images/textura-topografica.svg');
+        background-repeat: no-repeat;
+        background-size: 16mm 0.8mm, 0.8mm 16mm, 16mm 0.8mm, 0.8mm 16mm, 16mm 0.8mm, 0.8mm 16mm, 16mm 0.8mm, 0.8mm 16mm, cover;
+        background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right, center;
+    }
+
+    @page statute-cover {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    .statute-print-toc {
+        page: statute;
+        break-after: page;
+    }
+
     .statute-doc {
         page: statute;
         font-size: 10.5pt;
+    }
+
+    .statute-doc [data-statute-chapter] {
+        break-before: page;
+    }
+
+    .statute-doc [data-statute-closing] {
+        break-inside: avoid-page;
     }
 
     .statute-doc article {

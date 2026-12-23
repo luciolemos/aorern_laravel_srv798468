@@ -129,8 +129,8 @@
             </div>
         </div>
 
-        <nav id="menu-mobile" class="hidden border-t border-white/10 lg:hidden" aria-label="Principal (celular)">
-            <div class="container-site grid gap-1 py-3">
+        <nav id="menu-mobile" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain border-t border-white/10 lg:hidden" aria-label="Principal (celular)">
+            <div class="container-site grid gap-1 pt-3 pb-24">
                 @foreach ($nav as $item)
                     @php $current = request()->routeIs($item['active']); @endphp
                     @if ($item['mega'] ?? false)
@@ -144,9 +144,9 @@
                                 @foreach ($institutional as $group => $items)
                                     <div>
                                         <p class="font-display text-sm font-semibold tracking-[0.12em] text-gold-300 uppercase">{{ $group }}</p>
-                                        <ul class="mt-1 grid">
+                                        <ul class="mt-1 grid grid-cols-2 gap-x-4">
                                             @foreach ($items as $link)
-                                                <li><a href="{{ $link['url'] }}" @class(['block py-1.5', 'text-gold-300' => $link['active'], 'text-sand-100' => ! $link['active']]) @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a></li>
+                                                <li><a href="{{ $link['url'] }}" @class(['block py-1.5 leading-snug', 'text-gold-300' => $link['active'], 'text-sand-100' => ! $link['active']]) @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a></li>
                                             @endforeach
                                         </ul>
                                     </div>
