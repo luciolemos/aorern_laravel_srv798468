@@ -38,8 +38,12 @@ class SponsorLinksTest extends TestCase
             'youtube' => 'https://www.youtube.com/@lojaexemplo',
             'linkedin' => 'https://www.linkedin.com/company/loja-exemplo',
             'phone' => 'tel:+558432000000',
-            'email' => 'mailto:contato@exemplo.com',
+            'email' => 'mailto:contato@exemplo.com?subject=Contato%20pelo%20site%20da%20AORE%2FRN',
         ], array_column($sponsor->links(), 'url', 'key'));
+
+        // Telefone e e-mail aparecem escritos e são copiados ao clicar.
+        $this->assertSame(['phone' => '(84) 3200-0000', 'email' => 'contato@exemplo.com'], array_column($sponsor->links(), 'copy', 'key'));
+        $this->assertSame('(84) 3200-0000', array_column($sponsor->links(), 'label', 'key')['phone']);
     }
 
     public function test_ignora_enderecos_invalidos_e_campos_vazios(): void
@@ -79,6 +83,7 @@ class SponsorLinksTest extends TestCase
             'instagram' => 'padariaexemplo',
             'whatsapp' => '84999990000',
             'whatsapp_message' => 'Quero o cardápio da {nome}',
+            'email' => 'contato@padaria.com',
         ]);
 
         $this->get('/')->assertOk()
@@ -88,6 +93,9 @@ class SponsorLinksTest extends TestCase
             ->assertSee('href="https://wa.me/5584999990000?text=Quero%20o%20card%C3%A1pio%20da%20Padaria%20Exemplo"', false)
             // Os contatos ficam só na ficha, não sob a logo.
             ->assertDontSee('aria-label="Contatos de Padaria Exemplo"', false)
+            ->assertSee('data-copy="contato@padaria.com"', false)
+            ->assertSee('data-copied="E-mail copiado"', false)
+            ->assertSee('href="mailto:contato@padaria.com?subject=Contato%20pelo%20site%20da%20AORE%2FRN"', false)
             ->assertSee('sponsors/banner.webp')
             ->assertSee('Pães e bolos desde 1990.');
     }

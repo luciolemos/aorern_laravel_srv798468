@@ -269,9 +269,13 @@
                             @if ($links)
                                 <div class="mt-5 flex flex-wrap gap-2">
                                     @foreach ($links as $link)
+                                        {{-- Telefone e e-mail: mostram o número/endereço e o copiam ao clicar (app.js, data-copy),
+                                             além de tentar abrir o discador ou o programa de e-mail. --}}
                                         <a href="{{ $link['url'] }}" @if (str_starts_with($link['url'], 'http')) target="_blank" rel="noopener sponsored" @endif
-                                            class="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-olive-800 ring-1 ring-sand-200 transition hover:bg-olive-700 hover:text-white hover:ring-olive-700">
-                                            @svg($link['icon'], 'size-4') {{ $link['label'] }}
+                                            @isset($link['copy']) data-copy="{{ $link['copy'] }}" data-copied="{{ $link['copied'] }}" title="Clique para copiar" @endisset
+                                            class="inline-flex max-w-full items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-olive-800 ring-1 ring-sand-200 transition hover:bg-olive-700 hover:text-white hover:ring-olive-700">
+                                            @svg($link['icon'], 'size-4 shrink-0') <span class="min-w-0 break-all" data-copy-label>{{ $link['label'] }}</span>
+                                            @isset($link['copy'])@svg('heroicon-o-document-duplicate', 'size-4 shrink-0 opacity-60')@endisset
                                         </a>
                                     @endforeach
                                 </div>
