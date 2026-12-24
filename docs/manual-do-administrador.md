@@ -443,7 +443,7 @@ Menu **Site e contato → Patrocinadores**. Nome, descrição, logotipo e banner
 
 **Logo nivelada automaticamente.** Ao salvar, o sistema trata a logo para ela ficar do mesmo tamanho das outras no site:
 
-- **fundo de cor sólida** (branco, cinza, preto...) vira transparente;
+- **fundo de cor sólida** (branco, cinza, preto...) vira transparente, inclusive no miolo das letras (o meio do "a", do "o", do "B"). Áreas grandes da mesma cor dentro do desenho ficam, porque podem fazer parte da logo;
 - as **margens vazias** são recortadas;
 - a logo vai para uma moldura padrão, com o tamanho ajustado pelo **peso visual**: uma logo larga fica mais baixa e uma quadrada maior, e lado a lado parecem do mesmo tamanho.
 

@@ -61,6 +61,37 @@ class SponsorLogoTest extends TestCase
         $this->assertGreaterThan(150, $center[2]);
     }
 
+    public function test_fundo_preso_dentro_das_letras_sai_so_em_area_pequena(): void
+    {
+        // Fundo cinza; um anel azul com miolo cinza pequeno e um quadro azul com miolo cinza grande (> 3%).
+        $image = imagecreatetruecolor(400, 200);
+        $gray = imagecolorallocate($image, 232, 232, 232);
+        $blue = imagecolorallocate($image, 30, 60, 200);
+        imagefill($image, 0, 0, $gray);
+        imagefilledrectangle($image, 20, 60, 80, 120, $blue);
+        imagefilledrectangle($image, 40, 80, 60, 100, $gray);
+        imagefilledrectangle($image, 200, 20, 380, 180, $blue);
+        imagefilledrectangle($image, 220, 40, 360, 160, $gray);
+        ob_start();
+        imagepng($image);
+        Storage::fake('site')->put('uploads/patrocinadores/miolo.png', (string) ob_get_clean());
+
+        $path = SponsorLogo::normalize('uploads/patrocinadores/miolo.png');
+
+        // O recorte vai de x=20 a 380 e y=20 a 180 (360 × 160), centralizado na moldura.
+        $map = function (int $x, int $y) use ($path): array {
+            [$w, $h] = getimagesizefromstring(Storage::disk('site')->get($path));
+            $scale = min(540 / 360, 230 / 160, sqrt(62000 / (360 / 160)) / 160);
+            $ox = intdiv($w - (int) round(360 * $scale), 2);
+            $oy = intdiv($h - (int) round(160 * $scale), 2);
+
+            return $this->pixel($path, $ox + (int) (($x - 20) * $scale), $oy + (int) (($y - 20) * $scale));
+        };
+        $this->assertSame(127, $map(50, 90)[3], 'Miolo pequeno: transparente.');
+        $this->assertLessThan(10, $map(290, 100)[3], 'Miolo grande: fica, pode ser parte do desenho.');
+        $this->assertLessThan(10, $map(30, 70)[3], 'O desenho azul fica.');
+    }
+
     public function test_logo_transparente_e_so_recortada_e_centralizada(): void
     {
         Storage::fake('site')->put('uploads/patrocinadores/logo.png', $this->png(null));
