@@ -439,7 +439,19 @@ Na lista do painel, filtre por **Pasta**, **Quem vê** e **Ano**, e busque pelo 
 
 > **A seção está oculta no site.** Desde 21/12/2026, a seção **Patrocinadores e parceiros** da página inicial só aparece quando a configuração do servidor tem `SITE_SHOW_SPONSORS=true` (no arquivo `.env`). Enquanto isso, os patrocinadores podem ser cadastrados e preparados normalmente aqui no painel: nada aparece para os visitantes, nem nas respostas do Guardião. Para exibir, peça a quem administra o servidor para ligar a opção; vale no próximo acesso, sem publicar de novo.
 
-Menu **Site e contato → Patrocinadores**. Nome, descrição, logotipo e banner. **Logotipo com fundo transparente** (PNG ou WebP) fica melhor. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
+Menu **Site e contato → Patrocinadores**. Nome, descrição, logotipo e banner. Se o apoio for só temporário, desligue **Exibir no site** em vez de apagar.
+
+**Logo nivelada automaticamente.** Ao salvar, o sistema trata a logo para ela ficar do mesmo tamanho das outras no site:
+
+- **fundo de cor sólida** (branco, cinza, preto...) vira transparente;
+- as **margens vazias** são recortadas;
+- a logo vai para uma moldura padrão, com o tamanho ajustado pelo **peso visual**: uma logo larga fica mais baixa e uma quadrada maior, e lado a lado parecem do mesmo tamanho.
+
+Fundo de foto, degradê ou textura não sai: nesses casos, peça ao patrocinador a logo em **PNG com fundo transparente** (ou SVG). Também não é limpa a "sujeira" em volta de uma logo mal recortada; se aparecer, peça um arquivo melhor.
+
+**Fundo da logo no site: Claro ou Escuro.** Escolha **Escuro** para logos brancas ou feitas para fundo preto: o cartão no site fica oliva-escuro, com cantoneiras douradas. As demais ficam no cartão branco (**Claro**, o padrão). Na lista do painel, a miniatura já aparece com o fundo escolhido.
+
+Logos cadastradas antes de 24/12/2026 não foram tratadas. Para nivelar essas, reenvie a logo no patrocinador, ou peça a quem administra o servidor para rodar `php artisan patrocinadores:nivelar-logos` (o arquivo original fica guardado no servidor).
 
 Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
 
@@ -534,7 +546,7 @@ Ao lado de cada link o site mostra para onde ele leva (ex.: `eb.mil.br`, `gov.br
 
 - **Capa de notícia:** horizontal, 16:9, com pelo menos 1200 px de largura.
 - **Foto de associado:** quadrada, rosto no centro, fundo neutro.
-- **Logotipo de patrocinador:** fundo transparente.
+- **Logotipo de patrocinador:** de preferência com fundo transparente; fundo de cor sólida é removido sozinho (seção 7.5).
 - **Não use fotos de internet sem permissão.** Fotos de tropa devem ser do **Exército Brasileiro**, com licença livre (veja o manual de identidade visual).
 - O sistema converte e reduz as imagens automaticamente. Não é preciso editar antes.
 - **Para trocar uma imagem**, remova a atual no campo (botão **×**), envie a nova e clique em **Salvar**. A imagem antiga é apagada sozinha depois que a nova é gravada. Se a prévia não aparecer, recarregue a página (F5).
