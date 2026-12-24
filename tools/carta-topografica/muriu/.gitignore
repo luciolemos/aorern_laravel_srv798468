@@ -1,0 +1,7 @@
+tiles/
+*.npy
+osm.json
+*.svg
+desk.json
+cel.json
+*.png
