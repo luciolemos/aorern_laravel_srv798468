@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\RecordsActivity;
 use App\Models\Concerns\DeletesReplacedUploads;
 use App\Models\Concerns\OptimizesUploads;
+use App\Support\SponsorLogo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -16,15 +17,28 @@ class Sponsor extends Model
 
     protected $guarded = ['id'];
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['logo_dark' => false];
+
     /** @var list<string> */
     protected array $uploadColumns = ['logo', 'banner'];
 
     /** @var array<string, array{0:int,1:?int,2:bool}> */
-    protected array $uploadSizes = ['logo' => [480, null, false], 'banner' => [1600, null, false]];
+    protected array $uploadSizes = ['banner' => [1600, null, false]];
+
+    protected static function booted(): void
+    {
+        // A logo não passa pelo otimizador comum: é nivelada (fundo sólido removido, recorte e moldura padrão).
+        static::saving(function (Sponsor $sponsor): void {
+            if (filled($sponsor->logo) && $sponsor->isDirty('logo')) {
+                $sponsor->logo = SponsorLogo::normalize($sponsor->logo);
+            }
+        });
+    }
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean'];
+        return ['is_active' => 'boolean', 'logo_dark' => 'boolean'];
     }
 
     public function scopeActive(Builder $query): void

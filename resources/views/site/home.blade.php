@@ -237,12 +237,13 @@
         <section class="container-site mt-20">
             <p class="kicker text-center">// 06 · Apoio</p>
             <h2 class="section-title mt-2 text-center">Patrocinadores e parceiros</h2>
-            {{-- Cada patrocinador: a logo abre a ficha com banner, descrição e contatos. --}}
+            {{-- Cada patrocinador: a logo abre a ficha com banner, descrição e contatos. As logos chegam niveladas
+                 (moldura 600 × 300 com margem, App\Support\SponsorLogo); as feitas para fundo escuro ganham cartão oliva. --}}
             <div class="mt-8 flex flex-wrap items-stretch justify-center gap-6">
                 @foreach ($sponsors as $sponsor)
                     @php($links = $sponsor->links())
                     <button type="button" data-sponsor-open="patrocinador-{{ $sponsor->id }}" aria-haspopup="dialog"
-                        title="Conhecer {{ $sponsor->name }}" class="card group flex h-28 w-52 cursor-pointer items-center justify-center p-5 focus-visible:outline-2 focus-visible:outline-olive-600">
+                        title="Conhecer {{ $sponsor->name }}" @class(['card group flex h-28 w-52 cursor-pointer items-center justify-center p-2 focus-visible:outline-2 focus-visible:outline-olive-600', 'border-olive-900! bg-olive-950! [--corner:var(--color-gold-500)]' => $sponsor->logo_dark])>
                         <img src="{{ $sponsor->logoUrl() }}" alt="{{ $sponsor->name }}" class="max-h-full max-w-full object-contain" loading="lazy">
                     </button>
 
@@ -254,7 +255,7 @@
                         @endif
                         <div class="p-6">
                             <div class="flex items-center gap-4">
-                                <div class="flex h-14 w-24 shrink-0 items-center justify-center rounded-sm bg-white p-1 ring-1 ring-sand-200">
+                                <div @class(['flex h-14 w-28 shrink-0 items-center justify-center rounded-sm p-0.5 ring-1', 'bg-olive-950 ring-olive-900' => $sponsor->logo_dark, 'bg-white ring-sand-200' => ! $sponsor->logo_dark])>
                                     <img src="{{ $sponsor->logoUrl() }}" alt="" class="max-h-full max-w-full object-contain" loading="lazy">
                                 </div>
                                 <div class="min-w-0">

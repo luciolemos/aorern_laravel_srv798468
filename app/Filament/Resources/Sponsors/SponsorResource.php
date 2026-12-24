@@ -10,7 +10,9 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
@@ -49,8 +51,13 @@ class SponsorResource extends Resource
             TextInput::make('name')->label('Nome')->required()->maxLength(160),
             Toggle::make('is_active')->label('Exibir no site')->default(true)->inline(false),
             Textarea::make('description')->label('Descrição curta')->rows(2)->maxLength(500)->columnSpanFull(),
-            static::imageUpload('logo', 'Logo', 'patrocinadores')->required()
-                ->helperText('Fundo transparente (PNG ou WebP) fica melhor.'),
+            Group::make([
+                static::imageUpload('logo', 'Logo', 'patrocinadores')->required()
+                    ->helperText('Ao salvar, a logo é nivelada com as outras: fundo de cor sólida removido, margens recortadas e tamanho ajustado. Fundo transparente (PNG, WebP ou SVG convertido) dá o melhor resultado.'),
+                ToggleButtons::make('logo_dark')->label('Fundo da logo no site')->boolean('Escuro', 'Claro')->grouped()->default(false)
+                    ->icons([1 => Heroicon::OutlinedMoon, 0 => Heroicon::OutlinedSun])->colors([1 => 'primary', 0 => 'primary'])
+                    ->helperText('Escuro (oliva) para logos brancas ou feitas para fundo preto; claro (branco) para as demais.'),
+            ]),
             static::imageUpload('banner', 'Banner (opcional)', 'patrocinadores')
                 ->imageEditor()->imageEditorAspectRatioOptions(['3:1'])
                 ->helperText('Horizontal, 3:1. Aparece na ficha que abre ao clicar na logo, no site.'),
@@ -83,7 +90,8 @@ class SponsorResource extends Resource
             ->defaultSort('sort')
             ->reorderable('sort')
             ->columns([
-                ImageColumn::make('logo')->label('')->disk('site')->imageHeight(40),
+                ImageColumn::make('logo')->label('')->disk('site')->imageHeight(40)
+                    ->extraImgAttributes(fn (Sponsor $record) => ['class' => 'rounded-sm', 'style' => $record->logo_dark ? 'background:#14180c' : 'background:#fff;outline:1px solid #e7e0c9']),
                 TextColumn::make('name')->label('Nome')->searchable()->weight('medium')->description(fn (Sponsor $record) => $record->website),
                 ToggleColumn::make('is_active')->label('No site'),
             ])
