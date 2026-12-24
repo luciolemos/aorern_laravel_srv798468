@@ -396,6 +396,24 @@ document.querySelectorAll('[data-sponsor-open]').forEach((button) => {
     });
 });
 
+// Telefone e e-mail dos patrocinadores (data-copy): o clique copia o número/endereço e avisa, sem
+// impedir o tel:/mailto: (no celular abre o discador ou o app de e-mail; no computador, muitas vezes
+// nada abre, e o visitante já tem o contato copiado para colar).
+document.querySelectorAll('[data-copy]').forEach((link) => {
+    const label = link.querySelector('[data-copy-label]');
+    const original = label?.textContent ?? '';
+    let timer;
+    link.addEventListener('click', () => {
+        navigator.clipboard?.writeText(link.dataset.copy).then(() => {
+            if (!label) return;
+            label.textContent = link.dataset.copied || 'Copiado';
+            link.setAttribute('aria-live', 'polite');
+            clearTimeout(timer);
+            timer = setTimeout(() => { label.textContent = original; }, 2500);
+        }).catch(() => {});
+    });
+});
+
 // Aviso flutuante: some depois de alguns segundos (pausa com o mouse em cima) ou no X.
 document.querySelectorAll('[data-toast]').forEach((toast) => {
     const close = () => {

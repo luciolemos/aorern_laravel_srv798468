@@ -453,7 +453,7 @@ Fundo de foto, degradê ou textura não sai: nesses casos, peça ao patrocinador
 
 Logos cadastradas antes de 24/12/2026 não foram tratadas. Para nivelar essas, reenvie a logo no patrocinador, ou peça a quem administra o servidor para rodar `php artisan patrocinadores:nivelar-logos` (o arquivo original fica guardado no servidor).
 
-Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão.
+Na página inicial, cada patrocinador aparece num cartão só com a logo. Os contatos preenchidos em **Contatos e redes sociais** (site, Instagram, Facebook, WhatsApp, TikTok, YouTube, LinkedIn, telefone e e-mail) aparecem como botões na ficha que abre ao clicar na logo. Quem não tem site pode ter só as redes. Campo vazio não vira botão. **Telefone** e **e-mail** aparecem escritos no próprio botão (ex.: "(84) 3200-0000") e são **copiados** ao clicar, com o aviso "Telefone copiado" ou "E-mail copiado": no celular, o clique também abre o discador ou o app de e-mail; no computador, onde muitas vezes nada abre, o visitante já tem o contato para colar. O e-mail já vem com o assunto *"Contato pelo site da AORE/RN"*.
 
 - **Instagram, Facebook, TikTok e YouTube:** pode pôr só o perfil (`@padaria` ou `padaria`) ou o endereço completo.
 - **Site e LinkedIn:** endereço completo, começando com `https://`.

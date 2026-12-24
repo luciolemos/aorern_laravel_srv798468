@@ -83,7 +83,7 @@ class Sponsor extends Model
     /**
      * Botões de contato do patrocinador no site, na ordem de exibição, só os preenchidos.
      *
-     * @return list<array{key: string, label: string, url: string, icon: string}>
+     * @return list<array{key: string, label: string, url: string, icon: string, copy?: string, copied?: string}>
      */
     public function links(): array
     {
@@ -97,9 +97,33 @@ class Sponsor extends Model
             ['key' => 'tiktok', 'label' => 'TikTok', 'url' => static::profileUrl($this->tiktok, 'https://www.tiktok.com/@'), 'icon' => 'rede-tiktok'],
             ['key' => 'youtube', 'label' => 'YouTube', 'url' => static::profileUrl($this->youtube, 'https://www.youtube.com/@'), 'icon' => 'rede-youtube'],
             ['key' => 'linkedin', 'label' => 'LinkedIn', 'url' => static::webUrl($this->linkedin), 'icon' => 'rede-linkedin'],
-            ['key' => 'phone', 'label' => 'Telefone', 'url' => $phone !== '' ? 'tel:+'.(strlen($phone) <= 11 ? '55'.$phone : $phone) : null, 'icon' => 'heroicon-o-phone'],
-            ['key' => 'email', 'label' => 'E-mail', 'url' => filter_var($this->email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$this->email : null, 'icon' => 'heroicon-o-envelope'],
+            // Telefone e e-mail mostram o número/endereço e o copiam ao clicar: no computador, tel: e mailto:
+            // muitas vezes não abrem nada (quem usa e-mail pelo navegador não tem programa de e-mail).
+            ['key' => 'phone', 'label' => static::formatPhone($phone), 'url' => $phone !== '' ? 'tel:+'.(strlen($phone) <= 11 ? '55'.$phone : $phone) : null, 'icon' => 'heroicon-o-phone',
+                'copy' => static::formatPhone($phone), 'copied' => 'Telefone copiado'],
+            ['key' => 'email', 'label' => (string) $this->email, 'url' => $this->emailUrl(), 'icon' => 'heroicon-o-envelope',
+                'copy' => (string) $this->email, 'copied' => 'E-mail copiado'],
         ], fn (array $link) => $link['url'] !== null));
+    }
+
+    /** Assunto que já vem escrito no e-mail, para o patrocinador saber de onde veio o contato. */
+    public const EMAIL_SUBJECT = 'Contato pelo site da AORE/RN';
+
+    public function emailUrl(): ?string
+    {
+        $email = trim((string) $this->email);
+
+        return filter_var($email, FILTER_VALIDATE_EMAIL) ? 'mailto:'.$email.'?subject='.rawurlencode(static::EMAIL_SUBJECT) : null;
+    }
+
+    /** Ex.: 84999990000 → (84) 99999-0000; 8432000000 → (84) 3200-0000. Outros formatos ficam como vieram. */
+    protected static function formatPhone(string $digits): string
+    {
+        return match (strlen($digits)) {
+            11 => sprintf('(%s) %s-%s', substr($digits, 0, 2), substr($digits, 2, 5), substr($digits, 7)),
+            10 => sprintf('(%s) %s-%s', substr($digits, 0, 2), substr($digits, 2, 4), substr($digits, 6)),
+            default => $digits,
+        };
     }
 
     /** Endereço completo (só http/https: nada de javascript: e afins). */
