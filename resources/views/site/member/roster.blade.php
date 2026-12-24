@@ -74,20 +74,30 @@
                                             <span class="flex size-full items-center justify-center text-olive-400">@svg('heroicon-o-user', 'size-16')</span>
                                         @endif
                                         @if ($memoriam)
-                                            <span class="absolute top-2 left-2 rounded-sm bg-stone-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-sand-200">IN MEMORIAM</span>
+                                            <span class="absolute top-2 left-2 hidden rounded-sm bg-stone-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-sand-200 sm:block">IN MEMORIAM</span>
                                         @elseif ($p->military_number)
-                                            <span class="absolute top-2 left-2 rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300">Nº {{ $p->military_number }}</span>
+                                            <span class="absolute top-2 left-2 hidden rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300 sm:block">Nº {{ $p->military_number }}</span>
                                         @endif
                                         @if ($me)
-                                            <span class="absolute top-2 right-2 rounded-sm bg-gold-500 px-1.5 py-0.5 font-mono text-xs font-bold tracking-widest text-olive-950">VOCÊ</span>
+                                            <span class="absolute top-2 right-2 hidden rounded-sm bg-gold-500 px-1.5 py-0.5 font-mono text-xs font-bold tracking-widest text-olive-950 sm:block">VOCÊ</span>
                                         @endif
                                     </div>
-                                    <div class="mt-3 flex flex-1 items-start gap-2">
+                                    {{-- No celular a foto é pequena: número, in memoriam e "você" ficam numa linha abaixo dela, sem cobrir o rosto. --}}
+                                    @if ($p->military_number || $memoriam || $me)
+                                        <div class="mt-2 flex flex-wrap gap-1 font-mono text-[11px] leading-none tracking-wider sm:hidden">
+                                            @if ($p->military_number)<span class="rounded-sm bg-olive-950 px-1.5 py-1 text-gold-300">Nº {{ $p->military_number }}</span>@endif
+                                            @if ($memoriam)<span class="rounded-sm bg-stone-800 px-1.5 py-1 text-sand-200">IN MEMORIAM</span>@endif
+                                            @if ($me)<span class="rounded-sm bg-gold-500 px-1.5 py-1 font-bold text-olive-950">VOCÊ</span>@endif
+                                        </div>
+                                    @endif
+                                    <div class="mt-2 flex flex-1 items-start gap-2 sm:mt-3">
                                         <div class="min-w-0 flex-1">
                                             <p class="font-display text-base leading-tight font-semibold tracking-wide text-olive-950 uppercase">{{ $p->displayName() }}</p>
                                             @if ($p->displayName() !== $p->name)<p class="mt-0.5 text-xs text-stone-500">{{ $p->name }}</p>@endif
-                                            @php($line = collect([$memoriam && $p->military_number ? 'Nº '.$p->military_number : null, $p->branch])->filter())
-                                            @if ($line->isNotEmpty())<p class="mt-1 text-xs text-stone-600">{{ $line->implode(' · ') }}</p>@endif
+                                            {{-- In memoriam, o número sai da foto e vem para cá (no celular ele já está na linha de selos). --}}
+                                            @if (($memoriam && $p->military_number) || $p->branch)
+                                                <p class="mt-1 text-xs text-stone-600">@if ($memoriam && $p->military_number)<span class="hidden sm:inline">Nº {{ $p->military_number }}{{ $p->branch ? ' · ' : '' }}</span>@endif{{ $p->branch }}</p>
+                                            @endif
                                             @foreach ($seats as $seat)
                                                 <p class="mt-1.5 inline-block rounded-sm bg-olive-900 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-gold-300 uppercase">{{ $seat }}</p>
                                             @endforeach
