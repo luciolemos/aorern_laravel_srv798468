@@ -57,16 +57,20 @@
                                 {{ $year === '' ? 'Turma não informada' : 'Turma NPOR '.$year }}
                                 @if ($year !== '' && (string) $year === $mine)<span class="ml-2 align-middle font-mono text-xs font-normal tracking-widest text-gold-600">MINHA TURMA</span>@endif
                             </h2>
-                            <span class="ml-auto font-mono text-xs text-stone-500" data-link-count>{{ $people->count() }} {{ $people->count() === 1 ? 'associado' : 'associados' }}</span>
+                            <span class="ml-auto hidden font-mono text-xs text-stone-500 sm:inline" data-link-count>{{ $people->count() }} {{ $people->count() === 1 ? 'associado' : 'associados' }}</span>
+                            {{-- No celular: posição na faixa deslizante (atualizada pelo app.js). --}}
+                            <span class="ml-auto font-mono text-xs text-stone-500 sm:hidden" data-roster-position aria-live="polite">1 / {{ $people->count() }}</span>
                         </div>
-                        <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                        {{-- Celular: faixa que desliza para o lado, um card por vez (85% da largura, a beirada do próximo aparece).
+                             Tablet e computador: grade. A ordem é a do número de aluno, crescente. --}}
+                        <ul data-roster-strip class="-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 xl:grid-cols-5 [&::-webkit-scrollbar]:hidden">
                             @foreach ($people as $p)
                                 @php($me = $p->id === $member->id)
                                 @php($memoriam = $p->isDeceased())
                                 @php($seats = $p->boardMemberships->map(fn ($s) => $s->position?->name)->filter())
                                 <li data-link-item data-year="{{ $year }}" data-branch="{{ $p->branch }}"
                                     data-search="{{ Str::lower(Str::ascii(collect([$p->rank, $p->war_name, $p->name, $p->branch, $seats->implode(' '), $memoriam ? 'in memoriam falecido' : null])->filter()->implode(' '))) }}"
-                                    @class(['card flex flex-col p-3', 'ring-2 ring-gold-500' => $me])>
+                                    @class(['card flex w-[85%] shrink-0 snap-start flex-col p-3 sm:w-auto', 'ring-2 ring-gold-500' => $me])>
                                     <div class="relative aspect-[4/5] overflow-hidden rounded-sm bg-olive-100">
                                         @if ($p->photoUrl())
                                             <img src="{{ $p->photoUrl() }}" alt="Foto de {{ $p->displayName() }}" @class(['size-full object-cover', 'grayscale' => $memoriam]) loading="lazy">
@@ -76,7 +80,7 @@
                                         @if ($memoriam)
                                             <span class="absolute top-2 left-2 hidden rounded-sm bg-stone-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-sand-200 sm:block">IN MEMORIAM</span>
                                         @elseif ($p->military_number)
-                                            <span class="absolute top-2 left-2 hidden rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300 sm:block">Nº {{ $p->military_number }}</span>
+                                            <span class="absolute top-2 left-2 hidden rounded-sm bg-olive-950/85 px-1.5 py-0.5 font-mono text-xs tracking-wider text-gold-300 sm:block">Al {{ $p->military_number }}</span>
                                         @endif
                                         @if ($me)
                                             <span class="absolute top-2 right-2 hidden rounded-sm bg-gold-500 px-1.5 py-0.5 font-mono text-xs font-bold tracking-widest text-olive-950 sm:block">VOCÊ</span>
@@ -85,7 +89,7 @@
                                     {{-- No celular a foto é pequena: número, in memoriam e "você" ficam numa linha abaixo dela, sem cobrir o rosto. --}}
                                     @if ($p->military_number || $memoriam || $me)
                                         <div class="mt-2 flex flex-wrap gap-1 font-mono text-[11px] leading-none tracking-wider sm:hidden">
-                                            @if ($p->military_number)<span class="rounded-sm bg-olive-950 px-1.5 py-1 text-gold-300">Nº {{ $p->military_number }}</span>@endif
+                                            @if ($p->military_number)<span class="rounded-sm bg-olive-950 px-1.5 py-1 text-gold-300">Al {{ $p->military_number }}</span>@endif
                                             @if ($memoriam)<span class="rounded-sm bg-stone-800 px-1.5 py-1 text-sand-200">IN MEMORIAM</span>@endif
                                             @if ($me)<span class="rounded-sm bg-gold-500 px-1.5 py-1 font-bold text-olive-950">VOCÊ</span>@endif
                                         </div>
@@ -94,9 +98,9 @@
                                         <div class="min-w-0 flex-1">
                                             <p class="font-display text-base leading-tight font-semibold tracking-wide text-olive-950 uppercase">{{ $p->displayName() }}</p>
                                             @if ($p->displayName() !== $p->name)<p class="mt-0.5 text-xs text-stone-500">{{ $p->name }}</p>@endif
-                                            {{-- In memoriam, o número sai da foto e vem para cá (no celular ele já está na linha de selos). --}}
-                                            @if (($memoriam && $p->military_number) || $p->branch)
-                                                <p class="mt-1 text-xs text-stone-600">@if ($memoriam && $p->military_number)<span class="hidden sm:inline">Nº {{ $p->military_number }}{{ $p->branch ? ' · ' : '' }}</span>@endif{{ $p->branch }}</p>
+                                            {{-- In memoriam, o número de aluno sai da foto e vem para cá (no celular ele já está na linha de selos). --}}
+                                            @if ($memoriam && $p->military_number)
+                                                <p class="mt-1 hidden text-xs text-stone-600 sm:block">Al {{ $p->military_number }}</p>
                                             @endif
                                             @foreach ($seats as $seat)
                                                 <p class="mt-1.5 inline-block rounded-sm bg-olive-900 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-gold-300 uppercase">{{ $seat }}</p>

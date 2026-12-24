@@ -456,6 +456,7 @@ document.querySelectorAll('[data-link-list]').forEach((list) => {
             shown += count;
         });
         empty.hidden = shown > 0;
+        list.dispatchEvent(new CustomEvent('link-list:filtered'));
     };
 
     search.addEventListener('input', apply);
@@ -465,6 +466,34 @@ document.querySelectorAll('[data-link-list]').forEach((list) => {
         chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
         apply();
     }));
+});
+
+// Carômetro no celular: cada turma é uma faixa que desliza para o lado (data-roster-strip). O contador
+// "3 / 25" (data-roster-position) mostra o card à vista entre os que a busca e os filtros deixam visíveis.
+document.querySelectorAll('[data-roster-strip]').forEach((strip) => {
+    const position = strip.closest('[data-link-group]')?.querySelector('[data-roster-position]');
+    if (!position) {
+        return;
+    }
+    const update = () => {
+        const items = [...strip.querySelectorAll('[data-link-item]')].filter((item) => !item.hidden);
+        const left = strip.getBoundingClientRect().left;
+        const current = items.findIndex((item) => {
+            const box = item.getBoundingClientRect();
+            return box.left - left >= -box.width / 2;
+        });
+        position.textContent = items.length ? `${(current === -1 ? items.length - 1 : current) + 1} / ${items.length}` : '';
+    };
+    let frame = 0;
+    strip.addEventListener('scroll', () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+    }, { passive: true });
+    strip.closest('[data-link-list]')?.addEventListener('link-list:filtered', () => {
+        strip.scrollLeft = 0;
+        update();
+    });
+    update();
 });
 
 // Prévia da foto escolhida num campo de arquivo (data-image-preview): mostra o recorte quadrado

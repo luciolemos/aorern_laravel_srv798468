@@ -106,7 +106,7 @@ class MemberRosterTest extends TestCase
         $this->member(['war_name' => 'LICENCIADO', 'rank' => 'Ten', 'status' => 'licenciado', 'share_with_members' => true, 'memorial_consent' => true]);
 
         $this->actingAs($viewer->user)->get(route('member.roster'))->assertOk()
-            ->assertSee('Cap SAUDOSO')->assertSee('IN MEMORIAM')->assertSeeInOrder(['Nº 9 · ', 'Cavalaria'])
+            ->assertSee('Cap SAUDOSO')->assertSee('IN MEMORIAM')->assertSee('Al 9')->assertDontSee('Nº 9')
             ->assertSee('Ten FAMILIAAUTORIZOU')
             ->assertDontSee('SEMAUTORIZACAO')->assertDontSee('LICENCIADO')
             ->assertDontSee('Chamar Cap SAUDOSO no WhatsApp');
