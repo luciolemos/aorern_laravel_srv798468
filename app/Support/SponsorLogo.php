@@ -10,7 +10,8 @@ use Throwable;
 /**
  * Nivela a logo de um patrocinador enviada pelo painel, para todas ficarem do mesmo tamanho no site:
  *
- * 1. fundo de cor sólida (branco, cinza, preto...) vira transparente, a partir das bordas;
+ * 1. fundo de cor sólida (branco, cinza, preto...) vira transparente, a partir das bordas, e também
+ *    no miolo das letras (áreas pequenas da mesma cor presas dentro do desenho);
  * 2. as margens vazias são recortadas;
  * 3. a logo vai para uma moldura de 600 × 300 com fundo transparente, ajustada pelo peso visual
  *    (área): uma logo larga fica mais baixa e uma quadrada maior, e lado a lado parecem do mesmo tamanho.
@@ -115,8 +116,9 @@ class SponsorLogo
 
     /**
      * Se os quatro cantos são opacos e da mesma cor, apaga essa cor a partir das bordas (como o balde
-     * de tinta, só o fundo ligado à borda: o miolo de letras da mesma cor fica). A franja de transição
-     * logo ao lado do fundo ganha transparência parcial, para não sobrar contorno.
+     * de tinta). Depois apaga também a mesma cor presa dentro do desenho, como o miolo do "a" ou do "B",
+     * mas só em áreas pequenas (até 3% da imagem): uma área grande da mesma cor pode ser parte da logo.
+     * A franja de transição ao lado do fundo apagado ganha transparência parcial, para não sobrar contorno.
      */
     private static function removeSolidBackground(GdImage $image): void
     {
@@ -135,58 +137,83 @@ class SponsorLogo
             array_sum(array_column($corners, 1)) / 4,
             array_sum(array_column($corners, 2)) / 4,
         ];
-
+        $isBackground = fn (array $c) => $c[3] === 127 || static::distance($c, $bg) <= self::TOLERANCE;
         $clear = imagecolorallocatealpha($image, 0, 0, 0, 127);
         $seen = str_repeat("\0", $w * $h);
-        $stack = [];
+        $edge = [];
+
+        // Percorre a área de fundo ligada às sementes; devolve os pixels dela e a franja em volta.
+        $fill = function (array $stack) use ($image, $w, $h, $isBackground, &$seen): array {
+            $area = [];
+            $border = [];
+            while ($stack) {
+                $i = array_pop($stack);
+                if ($seen[$i] !== "\0") {
+                    continue;
+                }
+                $c = static::rgba($image, $i % $w, intdiv($i, $w));
+                if (! $isBackground($c)) {
+                    $border[$i] = $c;
+
+                    continue;
+                }
+                $seen[$i] = "\1";
+                $area[] = $i;
+                $x = $i % $w;
+                if ($x > 0) {
+                    $stack[] = $i - 1;
+                }
+                if ($x < $w - 1) {
+                    $stack[] = $i + 1;
+                }
+                if ($i >= $w) {
+                    $stack[] = $i - $w;
+                }
+                if ($i < ($h - 1) * $w) {
+                    $stack[] = $i + $w;
+                }
+            }
+
+            return [$area, $border];
+        };
+        $erase = function (array $area, array $border) use ($image, $w, $clear, &$edge): void {
+            foreach ($area as $i) {
+                imagesetpixel($image, $i % $w, intdiv($i, $w), $clear);
+            }
+            $edge += $border;
+        };
+
+        // 1. Fundo ligado às bordas.
+        $seeds = [];
         for ($x = 0; $x < $w; $x++) {
-            $stack[] = $x;
-            $stack[] = ($h - 1) * $w + $x;
+            $seeds[] = $x;
+            $seeds[] = ($h - 1) * $w + $x;
         }
         for ($y = 0; $y < $h; $y++) {
-            $stack[] = $y * $w;
-            $stack[] = $y * $w + $w - 1;
+            $seeds[] = $y * $w;
+            $seeds[] = $y * $w + $w - 1;
         }
+        $erase(...$fill($seeds));
 
-        $edge = [];
-        while ($stack) {
-            $i = array_pop($stack);
-            if ($seen[$i] !== "\0") {
+        // 2. A mesma cor presa dentro do desenho, em áreas pequenas.
+        $limit = (int) ($w * $h * 0.03);
+        for ($i = 0, $n = $w * $h; $i < $n; $i++) {
+            if ($seen[$i] !== "\0" || ! $isBackground(static::rgba($image, $i % $w, intdiv($i, $w)))) {
                 continue;
             }
-            $seen[$i] = "\1";
-            $x = $i % $w;
-            $y = intdiv($i, $w);
-            $c = static::rgba($image, $x, $y);
-
-            if ($c[3] < 127 && static::distance($c, $bg) > self::TOLERANCE) {
-                $edge[] = [$x, $y, $c];
-
-                continue;
-            }
-
-            imagesetpixel($image, $x, $y, $clear);
-            if ($x > 0) {
-                $stack[] = $i - 1;
-            }
-            if ($x < $w - 1) {
-                $stack[] = $i + 1;
-            }
-            if ($y > 0) {
-                $stack[] = $i - $w;
-            }
-            if ($y < $h - 1) {
-                $stack[] = $i + $w;
+            [$area, $border] = $fill([$i]);
+            if (count($area) <= $limit) {
+                $erase($area, $border);
             }
         }
 
         // Franja: quanto mais perto da cor do fundo, mais transparente.
-        foreach ($edge as [$x, $y, $c]) {
+        foreach ($edge as $i => $c) {
             $d = static::distance($c, $bg);
             $keep = min(1, ($d - self::TOLERANCE) / (1.5 * self::TOLERANCE));
             if ($keep < 1) {
                 $alpha = (int) round(127 - (127 - $c[3]) * $keep);
-                imagesetpixel($image, $x, $y, imagecolorallocatealpha($image, $c[0], $c[1], $c[2], $alpha));
+                imagesetpixel($image, $i % $w, intdiv($i, $w), imagecolorallocatealpha($image, $c[0], $c[1], $c[2], $alpha));
             }
         }
     }
