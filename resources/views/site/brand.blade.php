@@ -525,18 +525,19 @@
 
                 @include('site._google-profile')
 
-                {{-- Wallpapers: gerados a partir da textura topográfica (ver docs/identidade-visual.md) --}}
+                {{-- Wallpapers: Carta de Muriú, gerada de dados abertos (ver tools/carta-topografica/muriu) --}}
                 <div id="wallpapers" class="mt-8 scroll-mt-24 bg-olive-950 p-6 sm:p-8">
-                    <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Wallpapers · carta topográfica</p>
-                    <p class="mt-2 max-w-2xl text-sm text-sand-200">A carta topográfica como papel de parede, sem nomes nem marcas, de uso livre: curvas de nível, pontos cotados, igreja, cemitério, pedreira, vértice e RN.</p>
+                    <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Wallpapers · carta de Muriú</p>
+                    <p class="mt-2 max-w-2xl text-sm text-sand-200">Uma carta topográfica do litoral de Muriú, em Ceará-Mirim/RN, como papel de parede, de uso livre: curvas de nível do relevo real, lagoas, litoral, estradas e nomes dos lugares, com quadrícula UTM de 1 km.</p>
+                    <p class="mt-2 max-w-2xl font-mono text-[0.7rem] tracking-wider text-sand-300 uppercase">Relevo: SRTM · Dados: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline decoration-gold-500/50 underline-offset-2 hover:text-gold-300">OpenStreetMap</a></p>
                     <div class="mt-6 grid items-start gap-6 md:grid-cols-[4fr_1fr]">
                         @foreach ([
-                            ['computador-4k', 'Computador', '3840 × 2160 · PNG · 2,6 MB', 'aspect-video', ''],
-                            ['celular', 'Celular', '1290 × 2796 · PNG · 1,1 MB', 'aspect-[1290/2796]', ''],
+                            ['computador-4k', 'Computador', '3840 × 2160 · PNG · 4,2 MB', 'aspect-video', ''],
+                            ['celular', 'Celular', '1290 × 2796 · PNG · 2,1 MB', 'aspect-[1290/2796]', ''],
                         ] as [$file, $label, $meta, $ratio, $width])
                             <figure class="flex flex-col {{ $width }}">
                                 <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png") }}" download class="block ring-1 ring-gold-500/30 transition hover:ring-gold-400">
-                                    <img src="{{ asset("images/wallpapers/carta-topografica-{$file}-previa.webp") }}" alt="Wallpaper de carta topográfica para {{ mb_strtolower($label) }}" class="{{ $ratio }} w-full object-cover">
+                                    <img src="{{ asset("images/wallpapers/carta-topografica-{$file}-previa.webp") }}" alt="Wallpaper com a carta topográfica de Muriú para {{ mb_strtolower($label) }}" class="{{ $ratio }} w-full object-cover">
                                 </a>
                                 <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3">
                                     <span>

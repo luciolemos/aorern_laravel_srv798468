@@ -166,9 +166,9 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 
 ### Carta topográfica e grade tática
 
-- **Curvas de nível** douradas e bem suaves (cerca de 18 % de opacidade) sobre o verde escuro, no topo das páginas, no rodapé e nas telas de login.
-- **Símbolos de carta**, no mesmo dourado: pontos cotados, cotas nas curvas mestras, vértice de triangulação, RN, igreja, cemitério, pedreira, caixa d'água, casas e caminhos tracejados. A curva é interrompida sob cada rótulo, como numa carta impressa. O centro da imagem fica sem símbolos, livre para os formulários.
-- **Wallpapers** para computador e celular, feitos com a mesma carta, para baixar na página de identidade visual. Não levam nome nem marca, para poderem ser usados livremente.
+- **Textura de fundo** (`textura-topografica.svg`): a **Carta de Muriú**, o litoral de Muriú, em Ceará-Mirim/RN, desenhado a partir de dados abertos (relevo SRTM e OpenStreetMap). Só traços dourados bem suaves sobre o verde escuro: curvas de nível reais (mais fortes a cada 20 m), lagoas, litoral com o mar hachurado e as estradas principais tracejadas. Sem nomes nem rótulos, para não disputar com os títulos. Aparece no topo das páginas, no rodapé, nas telas de login, na carteirinha e nas capas impressas; como não tem preenchimento escuro, funciona também sobre fundo branco.
+- **Wallpapers** para computador e celular, para baixar na página de identidade visual: a mesma carta, completa, com quadrícula UTM de 1 km, coordenadas, escala e só nomes geográficos (localidades, lagoas, oceano).
+- **Regras da carta:** não leva a marca nem limites ou nomes de áreas militares, e não copia cartas oficiais (BDGEx/DSG). O crédito "© colaboradores do OpenStreetMap" é obrigatório e aparece nos wallpapers e na página de identidade visual.
 - **Grade tática:** linhas finas a cada 48 px, quase invisíveis.
 - Nunca sobre fundo claro nem atrás de texto longo.
 
@@ -291,7 +291,7 @@ Em **/identidade-visual → Arquivos → Perfil da Empresa no Google** ficam a c
 | Tema do painel | `resources/css/filament/admin/theme.css` |
 | Tema dos e-mails | `resources/views/vendor/mail/html/themes/aorern.css` |
 | Textura topográfica | `resources/images/textura-topografica.svg` |
-| Gerador da textura e dos wallpapers | `tools/carta-topografica/` |
+| Gerador da textura e dos wallpapers (Carta de Muriú) | `tools/carta-topografica/muriu/` |
 | Wallpapers | `public/images/wallpapers/` |
 | Capa do Perfil do Google (fonte e JPG) | `tools/perfil-google/capa.html`, `public/images/brand/google/` |
 | Datas militares do início | `config/military_dates.php` |

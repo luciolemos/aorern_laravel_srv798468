@@ -1,0 +1,11 @@
+[out:json][timeout:90];
+(
+  way["natural"="water"](-5.66,-35.40,-5.47,-35.19);
+  relation["natural"="water"](-5.66,-35.40,-5.47,-35.19);
+  way["natural"="coastline"](-5.66,-35.40,-5.47,-35.19);
+  way["highway"~"^(primary|secondary|tertiary|unclassified|track|residential)$"](-5.66,-35.40,-5.47,-35.19);
+  way["waterway"](-5.66,-35.40,-5.47,-35.19);
+  node["place"](-5.66,-35.40,-5.47,-35.19);
+  way["natural"~"^(beach|sand|dune)$"](-5.66,-35.40,-5.47,-35.19);
+);
+out geom;

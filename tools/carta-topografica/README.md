@@ -1,38 +1,33 @@
-# Carta topográfica da AORE/RN
+# Carta topográfica da AORE/RN: Carta de Muriú
 
-Este é o fundo de "carta topográfica" usado no site, no painel e nos wallpapers. É feito de curvas de nível com símbolos de convenção cartográfica: pontos cotados, cotas nas curvas mestras, vértice, RN, igreja, cemitério, pedreira, caixa d'água, casas e caminhos.
+A "carta topográfica" do site é o litoral de Muriú, em Ceará-Mirim/RN, desenhado a partir de dados abertos: relevo SRTM e OpenStreetMap. Dela saem dois produtos:
 
-## Arquivos
+- **Textura de fundo** (`textura-topografica.svg`, 1600 × 900): só traços dourados translúcidos, sem nomes. Usada pela classe `bg-topo` (topo das páginas, rodapé, login, carteirinha, capas impressas) e pelas telas simples do painel.
+- **Wallpapers** (computador 3840 × 2160 e celular 1290 × 2796): a carta completa, com nomes geográficos, quadrícula UTM de 1 km, coordenadas, escala e créditos.
+
+## Arquivos (pasta `muriu/`)
 
 | Arquivo | Para que serve |
 |---|---|
-| `curvas-de-nivel.svg` | Só as curvas de nível, sem símbolos. É a base de tudo. |
-| `analisa.py` | Lê as curvas e grava `rings.json` (anéis, áreas, aninhamento). |
-| `gera.py` | Gera `textura-topografica.svg`: curvas + símbolos, com a curva interrompida sob cada rótulo. |
-| `wallpapers.mjs` | Gera os wallpapers em PNG (computador 3840×2160 e celular 1290×2796). Sem nomes nem marcas, para uso livre: só a carta, a seta do norte e a escala. |
+| `osm.overpass` | Consulta ao OpenStreetMap: lagoas, litoral, praias, estradas, rios e nomes de lugares. |
+| `relevo.py` | Baixa o relevo SRTM em blocos Terrarium (AWS, nível 14) e grava `dem.npy`. |
+| `carta.py` | Desenha a carta em SVG: curvas de nível (marching squares sobre o relevo suavizado), mar, lagoas, estradas e quadrícula UTM. Com `TEXTURA=1`, grava a versão compacta da textura. |
+| `wallpapers.mjs` | Põe nomes, coordenadas, seta do norte, escala e créditos, e fotografa os wallpapers em PNG. |
+| `gera.sh` | Faz tudo: copia a textura para `resources/images/` e `public/images/` e grava os PNGs e as prévias em `public/images/wallpapers/`. |
 
 ## Como refazer
 
-Rode os comandos dentro desta pasta:
-
 ```bash
-python3 analisa.py
-python3 gera.py
-cp textura-topografica.svg ../../resources/images/
-cp textura-topografica.svg ../../public/images/
-cd ../.. && npm run build
+cd muriu && sh gera.sh
+cd ../../.. && npm run build && php artisan view:clear
 ```
 
-Para mudar símbolos, posições ou cotas, edite `gera.py`. A faixa central da imagem (x entre 540 e 1060) fica sem símbolos, porque é ali que ficam os formulários de entrar e é a parte que aparece no celular.
+Precisa de Python 3 com numpy e Pillow, do ImageMagick, de `npm install` (fontes de `node_modules/@fontsource`) e do Playwright, que vem de `/var/www/aorern/node_modules` (ajuste o `import` em `wallpapers.mjs` se mudar de servidor). Os dados baixados (`osm.json`, `dem.npy`, `tiles/`) e os arquivos intermediários ficam fora do Git; apague `osm.json` e `dem.npy` para baixar de novo.
 
-### Wallpapers
+## Regras
 
-`wallpapers.mjs` precisa do Playwright. Este projeto não tem o Playwright; o script o carrega de `/var/www/aorern/node_modules`. Se mudar de servidor, ajuste o `import` na primeira linha.
-
-As fontes vêm de `node_modules/@fontsource`, então rode `npm install` antes. Os PNGs são gravados na pasta passada como argumento:
-
-```bash
-node wallpapers.mjs ../../public/images/wallpapers
-```
-
-Depois do script, refaça as prévias da página de identidade visual. São os arquivos `*-previa.webp`, com 1440 px de largura para o computador e 540 px para o celular. Os PNGs são servidos em cores completas, sem reduzir a paleta: com a paleta reduzida o dourado desbota.
+- Só nomes geográficos (localidades, lagoas, oceano). Sem limites nem nomes de áreas militares e sem copiar cartas oficiais (BDGEx/DSG): tudo é redesenhado dos dados abertos.
+- O crédito "© colaboradores do OpenStreetMap" é exigido pela licença (ODbL). Vai nos wallpapers e na página de identidade visual.
+- A textura não tem preenchimentos escuros, porque também é usada sobre fundo branco (capa do estatuto e da canção).
+- Os nomes mostrados nos wallpapers estão em `ESTILO`, no `wallpapers.mjs`; os recortes (longitudes e latitude central), no `gera.sh`.
+- Os PNGs são servidos em cores completas, sem reduzir a paleta: com a paleta reduzida o dourado desbota.
