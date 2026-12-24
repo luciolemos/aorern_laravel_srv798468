@@ -220,13 +220,14 @@
             </div>
         </div>
         <div class="relative border-t border-white/10">
-            {{-- Com o Guardião no ar, a margem direita deixa o ícone flutuante fora dos links. --}}
-            <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pr-20 sm:py-8 sm:pr-24 2xl:pr-8' => $assistantOn])>
+            {{-- Com o Guardião no ar, o ícone flutuante não pode cobrir os links: no celular, espaço embaixo
+                 (o ícone fica abaixo do último link); a partir do tablet, margem à direita. --}}
+            <div @class(['container-site flex flex-col gap-2 py-5 font-mono text-xs tracking-wider text-sand-400 sm:flex-row sm:items-center sm:justify-between', 'pb-24 sm:py-8 sm:pr-24 2xl:pr-8' => $assistantOn])>
                 <div class="grid gap-1">
                     <p>© {{ date('Y') }} {{ config('site.short_name') }}. Entidade civil sem fins lucrativos, fundada em 1993 e filiada ao <a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}" class="underline-offset-2 hover:text-gold-300 hover:underline" title="{{ config('site.affiliation.name') }}">{{ config('site.affiliation.short') }}</a>.</p>
                     <p class="text-sand-400/80">Desenvolvido por <a class="text-sand-300 hover:text-white" href="https://natalcode.com.br" target="_blank" rel="noopener">NatalCode - Soluções Digitais</a></p>
                 </div>
-                <p class="flex gap-4">
+                <p class="flex flex-wrap gap-x-4 gap-y-2 whitespace-nowrap">
                     <a class="hover:text-white" href="{{ route('privacy') }}">Privacidade</a>
                     <a class="hover:text-white" href="{{ route('terms') }}">Termos de uso</a>
                     <a class="hover:text-white" href="{{ route('brand') }}">Identidade visual</a>
