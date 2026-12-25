@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Storage;
  * desfeito (rollback), o registro continua apontando para uma imagem que ainda existe.
  *
  * O model declara: protected array $uploadColumns = ['image'];
+ * Para guardar um arquivo que outro registro ainda usa, o model sobrescreve keepsUpload().
  */
 trait DeletesReplacedUploads
 {
@@ -37,8 +38,14 @@ trait DeletesReplacedUploads
 
     protected static function deleteUpload(?string $path): void
     {
-        if (filled($path) && str_starts_with($path, 'uploads/') && ! str_contains($path, '..')) {
+        if (filled($path) && str_starts_with($path, 'uploads/') && ! str_contains($path, '..') && ! static::keepsUpload($path)) {
             Storage::disk('site')->delete($path);
         }
+    }
+
+    /** Arquivo ainda usado por outro registro: não é apagado. */
+    protected static function keepsUpload(string $path): bool
+    {
+        return false;
     }
 }
