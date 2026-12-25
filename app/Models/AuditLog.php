@@ -89,6 +89,7 @@ class AuditLog extends Model
         'report.assembly_printed' => 'Imprimiu a lista para assembleia',
         'report.assembly_exported' => 'Baixou a planilha da lista para assembleia',
         'report.incomplete_exported' => 'Baixou a planilha de cadastro incompleto',
+        'report.birthdays_printed' => 'Imprimiu a lista de aniversariantes',
     ];
 
     private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];

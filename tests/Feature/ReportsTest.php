@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Filament\Pages\AssemblyRollPage;
+use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
 use App\Filament\Pages\MemberBoardPage;
 use App\Models\AnnualFeePayment;
@@ -12,6 +13,7 @@ use App\Models\Member;
 use App\Models\NporClass;
 use App\Models\User;
 use App\Support\AssemblyRoll;
+use App\Support\Birthdays;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
@@ -170,11 +172,38 @@ class ReportsTest extends TestCase
         $this->get(route('panel.reports.board'))->assertOk()->assertSee('Quadro de associados')->assertSee('Turma Tiradentes')->assertDontSee('FUNDADOR');
     }
 
+    public function test_aniversariantes_do_mes_e_folha_so_com_quem_autorizou(): void
+    {
+        $this->member('BRUNO AUTORIZOU', ['birth_date' => '1980-03-20', 'share_with_members' => true, 'rank' => 'Ten', 'war_name' => 'BRUNO', 'npor_year' => '2001']);
+        $this->member('ANA AUTORIZOU', ['birth_date' => '1985-03-05', 'share_with_members' => true]);
+        $this->member('CAIO NAO AUTORIZOU', ['birth_date' => '1990-03-12']);
+        $this->member('DORA DE ABRIL', ['birth_date' => '1990-04-01', 'share_with_members' => true]);
+        $this->member('ELIS DESLIGADA', ['birth_date' => '1990-03-01', 'share_with_members' => true, 'status' => 'desligado']);
+        $this->member('SEM DATA');
+
+        $birthdays = new Birthdays(3);
+        $this->assertSame(['ANA AUTORIZOU', 'CAIO NAO AUTORIZOU', 'BRUNO AUTORIZOU'], $birthdays->members->pluck('name')->all());
+        $this->assertSame(['ANA AUTORIZOU', 'BRUNO AUTORIZOU'], $birthdays->shared()->pluck('name')->all());
+        $this->assertSame(1, Birthdays::withoutBirthDate());
+        $this->assertSame('março', $birthdays->monthName());
+
+        $this->actingAs($this->staff());
+        Livewire::withQueryParams(['mes' => 3])->test(BirthdaysPage::class)
+            ->assertSee('Aniversariantes de março (3)')->assertSee('CAIO NAO AUTORIZOU')->assertSee('Não vai para a folha')->assertDontSee('DORA DE ABRIL')
+            ->set('month', 4)->assertSee('DORA DE ABRIL')->assertDontSee('CAIO NAO AUTORIZOU');
+
+        $this->get(route('panel.reports.birthdays', ['mes' => 3]))->assertOk()
+            ->assertSee('Aniversariantes de março')->assertSeeInOrder(['05/03', 'ANA AUTORIZOU', '20/03', 'Ten BRUNO', 'Turma 2001'])
+            ->assertDontSee('CAIO NAO AUTORIZOU')->assertDontSee('1980')->assertDontSee('1985');
+        $this->assertTrue(AuditLog::where('action', 'report.birthdays_printed')->exists());
+    }
+
     public function test_so_a_equipe_acessa(): void
     {
         $this->actingAs(User::factory()->create(['role' => UserRole::Associado]));
         $this->get(route('panel.reports.assembly'))->assertForbidden();
         $this->get(route('panel.reports.incomplete.csv'))->assertForbidden();
         $this->get(route('panel.reports.board'))->assertForbidden();
+        $this->get(route('panel.reports.birthdays'))->assertForbidden();
     }
 }
