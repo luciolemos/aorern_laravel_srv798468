@@ -19,7 +19,7 @@
             </p>
         </div>
         <p class="mt-3 text-sm text-gray-500">
-            A lista impressa leva só quem autorizou aparecer, na própria área do associado. Os demais estão aqui para a equipe dar os parabéns, mas não vão para a folha.
+            A lista impressa, para o mural da sede e os grupos de WhatsApp da associação, leva só quem autorizou aparecer, na própria área do associado (a política de privacidade prevê esse uso). Os demais estão aqui para a equipe dar os parabéns, mas não vão para a folha.
         </p>
     </x-filament::section>
 

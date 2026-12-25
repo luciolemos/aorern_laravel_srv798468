@@ -91,6 +91,8 @@ class AuditLog extends Model
         'report.incomplete_exported' => 'Baixou a planilha de cadastro incompleto',
         'report.birthdays_printed' => 'Imprimiu a lista de aniversariantes',
         'report.applications_exported' => 'Baixou a planilha do relatório de filiações',
+        'report.roster_printed' => 'Imprimiu a lista nominal de associados',
+        'report.roster_exported' => 'Baixou a planilha da lista nominal de associados',
     ];
 
     private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];
