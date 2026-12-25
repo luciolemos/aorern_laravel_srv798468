@@ -26,7 +26,7 @@ class AuditLog extends Model
      */
     public const CATEGORIES = [
         'entradas' => ['label' => 'Entradas no painel', 'actions' => ['login.', 'logout']],
-        'associados' => ['label' => 'Associados, filiações, carteirinhas e anuidades', 'actions' => ['member.', 'membership_application.', 'digital_card.', 'annual_fee_payment.']],
+        'associados' => ['label' => 'Associados, filiações, carteirinhas e anuidades', 'actions' => ['member.', 'membership_application.', 'digital_card.', 'annual_fee_payment.', 'report.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
         'noticias' => ['label' => 'Notícias', 'actions' => ['post.', 'post_category.']],
         'memoria' => ['label' => 'Memória e Estatuto', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.', 'statute_version.']],
@@ -86,6 +86,9 @@ class AuditLog extends Model
         'user.role_changed' => 'Mudou o perfil do usuário',
         'contact_message.replied' => 'Respondeu a mensagem do site',
         'statute_version.published' => 'Publicou versão do Estatuto',
+        'report.assembly_printed' => 'Imprimiu a lista para assembleia',
+        'report.assembly_exported' => 'Baixou a planilha da lista para assembleia',
+        'report.incomplete_exported' => 'Baixou a planilha de cadastro incompleto',
     ];
 
     private const VERBS = ['created' => 'Criou', 'updated' => 'Alterou', 'deleted' => 'Excluiu', 'viewed' => 'Abriu'];

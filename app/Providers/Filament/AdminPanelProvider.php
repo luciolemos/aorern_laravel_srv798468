@@ -80,6 +80,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make('Associados'),
+                NavigationGroup::make('Relatórios'),
                 NavigationGroup::make('Diretoria'),
                 NavigationGroup::make('Notícias'),
                 NavigationGroup::make('Memória'),

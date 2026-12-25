@@ -324,6 +324,33 @@ Os associados **ativos** veem, na página **Turma e aniversários**, duas listas
 
 As listas e o carômetro não aparecem no site público. Associados licenciados e desligados não aparecem neles; os falecidos aparecem só no carômetro, como explicado acima.
 
+### 5.8 Relatórios
+
+Menu **Relatórios**. Todos da equipe consultam. Cada planilha baixada ou lista impressa fica registrada no **Histórico de atividades** (seção 10.1), porque leva nomes de associados para fora do painel.
+
+**Lista para assembleia.** Mostra quem tem **direito a voto** numa data, pelas regras do Estatuto:
+
+- votam os associados **ativos** das categorias **Fundador**, **Efetivo** e **Benemérito** (Art. 23, § 2º), **em dia com a anuidade** na data da assembleia (Art. 11 e 18);
+- marque **É eleição** quando for votar a diretoria: aí só valem os pagamentos feitos até **30 dias antes** da data (Art. 55, § 3º). Quem pagou depois disso aparece em "Sem direito a voto";
+- só conta pagamento **confirmado** pela tesouraria. Se houver comprovante aguardando conferência, a página avisa com os nomes: confira em **Anuidades** antes de imprimir;
+- quem não vota aparece à parte, com o motivo (categoria ou anuidade). Pode participar da assembleia, sem votar.
+
+Escolha a data e clique em **Imprimir lista de presença**: abre uma folha A4 com os que votam (com espaço para assinatura), os que não votam e linhas em branco para outros presentes. Use o botão **Imprimir** da folha, ou salve em PDF pelo navegador. A folha não traz CPF nem outros dados pessoais. **Baixar planilha (CSV)** traz a mesma lista para o Excel, com a coluna "Direito a voto" e o motivo. O total de quem vota serve para conferir o quórum e para o edital (Art. 25 e 57). Antes de 2027, quando a cobrança começa, todos os fundadores, efetivos e beneméritos ativos aparecem em dia.
+
+**Cadastro incompleto.** Lista os associados **ativos** com dados faltando na ficha e diz só **o que falta**, nunca o valor dos dados. As abas filtram por pendência, com a quantidade de cada uma:
+
+| Pendência | O que atrapalha |
+|---|---|
+| Sem Ano do NPOR | Fica fora da contagem da turma, do carômetro e de "Minha turma". Não vale para honorários e beneméritos. |
+| Sem número de aluno | Fica sem o "Al" e fora da ordem no carômetro. Só para quem tem Ano do NPOR. |
+| Sem foto | Carteirinha e carômetro sem foto. |
+| Sem data de nascimento | Fica fora dos aniversariantes. |
+| Sem telefone / Sem e-mail | Sem WhatsApp para contato; não recebe os e-mails do sistema. |
+| Sem acesso ao site | Não entra na área do associado. Crie o acesso pela ficha (seção 5.5). |
+| Categoria fora do Estatuto | Provisório ou Veterano: escolha uma categoria do Estatuto (seção 5.3). |
+
+Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz uma coluna por pendência, marcada com "Falta", para dividir o trabalho na secretaria.
+
 ---
 
 ## 6. Diretoria
