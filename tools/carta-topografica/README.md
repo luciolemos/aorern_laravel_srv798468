@@ -30,4 +30,5 @@ Precisa de Python 3 com numpy e Pillow, do ImageMagick, de `npm install` (fontes
 - O crédito "© colaboradores do OpenStreetMap" é exigido pela licença (ODbL). Vai nos wallpapers e na página de identidade visual.
 - A textura não tem preenchimentos escuros, porque também é usada sobre fundo branco (capa do estatuto e da canção).
 - Os nomes mostrados nos wallpapers estão em `ESTILO`, no `wallpapers.mjs`; os recortes (longitudes e latitude central), no `gera.sh`.
+- Ao trocar os wallpapers, aumente o `?v=` dos endereços deles em `resources/views/site/brand.blade.php`: o servidor manda os navegadores guardarem as imagens por 7 dias.
 - Os PNGs são servidos em cores completas, sem reduzir a paleta: com a paleta reduzida o dourado desbota.

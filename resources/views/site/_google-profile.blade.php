@@ -26,7 +26,7 @@
     <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[3fr_1fr]">
         <figure class="flex flex-col">
             <a href="{{ asset('images/brand/google/aorern-capa-google-2048x1152.jpg') }}" download class="block ring-1 ring-olive-950/10 transition hover:ring-gold-500">
-                <img src="{{ asset('images/brand/google/aorern-capa-google-2048x1152.jpg') }}" alt="Capa do Perfil da Empresa no Google" class="aspect-video w-full object-cover" loading="lazy">
+                <img src="{{ asset('images/brand/google/aorern-capa-google-previa.webp') }}" alt="Capa do Perfil da Empresa no Google" class="aspect-video w-full object-cover" loading="lazy">
             </a>
             <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-3">
                 <span class="font-mono text-xs tracking-wider text-stone-500 uppercase">Capa · 2048 × 1152 · JPG · tudo no miolo, porque o Google corta</span>
