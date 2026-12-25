@@ -5,11 +5,13 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Filament\Pages\ApplicationsReportPage;
 use App\Filament\Pages\AssemblyRollPage;
+use App\Filament\Pages\CardsReportPage;
 use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
 use App\Filament\Pages\MemberBoardPage;
 use App\Models\AnnualFeePayment;
 use App\Models\AuditLog;
+use App\Models\DigitalCard;
 use App\Models\Member;
 use App\Models\MembershipApplication;
 use App\Models\NporClass;
@@ -17,6 +19,7 @@ use App\Models\User;
 use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
+use App\Support\CardsReport;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
@@ -252,6 +255,48 @@ class ReportsTest extends TestCase
         $this->assertStringNotContainsString('DO ANO PASSADO', $csv);
         $this->assertStringNotContainsString('pedido1@exemplo.com', $csv);
         $this->assertTrue(AuditLog::where('action', 'report.applications_exported')->exists());
+    }
+
+    public function test_relatorio_de_carteirinhas(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-05-10 10:00'));
+        $card = fn (Member $m, string $until) => DigitalCard::issueFor($m, CarbonImmutable::parse($until));
+
+        $this->pay($ok = $this->member('EM ORDEM'), '2027-02-10');
+        $card($ok, '2028-12-31');
+        $this->member('SEM CARTEIRINHA');
+        $this->pay($expired = $this->member('VENCIDA'), '2027-02-10');
+        $card($expired, '2027-04-30');
+        $this->pay($soon = $this->member('VENCE LOGO'), '2027-02-10');
+        $card($soon, '2027-06-30');
+        $this->pay($changed = $this->member('MUDOU CATEGORIA'), '2027-02-10');
+        $card($changed, '2028-12-31');
+        $changed->update(['category' => 'benemerito']);
+        $card($suspended = $this->member('SEM ANUIDADE'), '2028-12-31');
+        $card($left = $this->member('DESLIGADO COM CARTAO'), '2028-12-31');
+        $left->update(['status' => 'desligado']);
+        $card($revoked = $this->member('DESLIGADO REVOGADO'), '2028-12-31');
+        $revoked->activeCard->revoke('Desligamento.');
+        $revoked->update(['status' => 'desligado']);
+
+        $report = new CardsReport;
+        $issues = $report->rows->mapWithKeys(fn ($r) => [$r['member']->name => $r['issues']])->all();
+        $this->assertSame([
+            'DESLIGADO COM CARTAO' => ['revoke'],
+            'MUDOU CATEGORIA' => ['outdated'],
+            'SEM ANUIDADE' => ['suspended'],
+            'SEM CARTEIRINHA' => ['none'],
+            'VENCE LOGO' => ['expiring'],
+            'VENCIDA' => ['expired'],
+        ], $issues);
+        $this->assertSame(['mudou: categoria'], $report->rows->firstWhere('member.name', 'MUDOU CATEGORIA')['details']);
+        $this->assertSame(['ficha sem foto'], $report->rows->firstWhere('member.name', 'SEM CARTEIRINHA')['details']);
+        $this->assertSame(1, $report->ok);
+        $this->assertSame(5, CardsReport::validCount());   // em ordem, vence logo, mudou, sem anuidade, desligado
+
+        $this->actingAs($this->staff());
+        Livewire::test(CardsReportPage::class)->assertSee('SEM CARTEIRINHA')->assertDontSee('EM ORDEM')->assertDontSee('DESLIGADO REVOGADO')
+            ->set('check', 'revoke')->assertSee('DESLIGADO COM CARTAO')->assertDontSee('SEM CARTEIRINHA');
     }
 
     public function test_so_a_equipe_acessa(): void
