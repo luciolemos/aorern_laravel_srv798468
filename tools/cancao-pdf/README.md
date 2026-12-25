@@ -3,8 +3,9 @@
 `public/docs/hino-aorern.pdf` sai da view `resources/views/print/cancao-aorern.blade.php`, que lê a letra de
 `config/institutional.php` (a mesma da página /institucional/cancao-aorern). Se a letra mudar, gere o PDF de novo.
 
-O PDF segue a identidade do site (AORE/RN em Saira Stencil One, faixa verde-oliva com carta topográfica,
-refrões destacados em areia com filete dourado) e não usa selo, enquanto a marca gráfica não for definida.
+O PDF é pensado para imprimir e fotocopiar: fundo branco, sem faixa escura, carta topográfica nem grade.
+Cabeçalho só com texto (AORE/RN em Saira Stencil One, título, subtítulo e parâmetros musicais) e um filete
+separando da letra; refrões com filete dourado à esquerda e texto em negrito, sem fundo. Não usa selo.
 
 ## Como gerar
 
