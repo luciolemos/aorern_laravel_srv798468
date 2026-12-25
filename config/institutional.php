@@ -386,13 +386,6 @@ return [
         ],
         'lyrics' => [
             [
-                'title' => 'Introdução (falado + musical crescente)',
-                'lines' => [
-                    'Tropa, sentido!',
-                    'Olhar à direita!!!!',
-                ],
-            ],
-            [
                 'title' => 'Verso 1',
                 'lines' => [
                     'AORE Natal, firmes na missão,',
@@ -483,8 +476,6 @@ return [
                     'Nossa bandeira é servir e vencer,',
                     'Reserva que inspira, exemplo de ação,',
                     'Guardando os valores da nossa nação!',
-                    '',
-                    'Tropa, descansar!!!!',
                 ],
             ],
         ],
