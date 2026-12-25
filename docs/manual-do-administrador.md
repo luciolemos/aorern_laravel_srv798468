@@ -339,6 +339,13 @@ Menu **Relatórios**. Todos da equipe consultam. Cada planilha baixada ou lista 
 
 **Imprimir quadro** abre a mesma informação numa folha A4, para imprimir ou salvar em PDF.
 
+**Turmas.** Cada turma do NPOR com o **ano**, o **nome** e quantos associados tem: ativos, licenciados, desligados, falecidos e o total. Conta pelo **Ano do NPOR** da ficha, como a página Turmas do site (lá aparecem só os ativos). A lista junta:
+
+- as turmas cadastradas em **Memória → Turmas**, mesmo as que ainda não têm associados. As não publicadas aparecem marcadas; o nome abre a turma para editar;
+- os anos que têm associados mas **nenhuma turma cadastrada**, em destaque: esses associados não aparecem no site até a turma ser cadastrada. A página traz o link para cadastrar.
+
+No alto: turmas cadastradas, ativos em turmas, anos sem turma cadastrada e ativos sem Ano do NPOR. **Imprimir** abre a tabela numa folha A4; **Baixar planilha (CSV)** traz a mesma tabela. Só contagens, sem nomes, por isso não entram no histórico.
+
 **Lista para assembleia.** Mostra quem tem **direito a voto** numa data, pelas regras do Estatuto:
 
 - votam os associados **ativos** das categorias **Fundador**, **Efetivo** e **Benemérito** (Art. 23, § 2º), **em dia com a anuidade** na data da assembleia (Art. 11 e 18);
