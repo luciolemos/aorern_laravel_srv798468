@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Filament\Pages\ApplicationsReportPage;
 use App\Filament\Pages\AssemblyRollPage;
 use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
@@ -10,8 +11,10 @@ use App\Filament\Pages\MemberBoardPage;
 use App\Models\AnnualFeePayment;
 use App\Models\AuditLog;
 use App\Models\Member;
+use App\Models\MembershipApplication;
 use App\Models\NporClass;
 use App\Models\User;
+use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
 use App\Support\IncompleteRecords;
@@ -198,6 +201,59 @@ class ReportsTest extends TestCase
         $this->assertTrue(AuditLog::where('action', 'report.birthdays_printed')->exists());
     }
 
+    private function application(string $name, string $createdAt, string $status = 'pendente', ?string $reviewedAt = null, ?string $complementedAt = null): MembershipApplication
+    {
+        static $n = 0;
+        $n++;
+
+        return MembershipApplication::forceCreate([
+            'name' => $name, 'email' => "pedido{$n}@exemplo.com", 'password' => 'x', 'cpf' => str_pad((string) (500 + $n), 11, '0', STR_PAD_LEFT),
+            'rg' => '1', 'birth_date' => '1990-01-01', 'phone' => '84911112222', 'city' => 'Natal', 'state' => 'RN',
+            'npor_year' => '2012', 'military_number' => '15', 'war_name' => 'X', 'rank' => 'Asp Of', 'branch' => 'Infantaria',
+            'photo' => 'uploads/filiacao/x.webp', 'documents' => [], 'terms_accepted_at' => $createdAt, 'status' => $status,
+            'created_at' => $createdAt, 'updated_at' => $createdAt, 'reviewed_at' => $reviewedAt, 'complemented_at' => $complementedAt,
+        ]);
+    }
+
+    public function test_relatorio_de_filiacoes(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-03-20 10:00'));
+        $this->application('APROVADO RAPIDO', '2027-01-05 09:00', 'aprovada', '2027-01-07 15:00');
+        $this->application('APROVADO LENTO', '2027-01-20 09:00', 'aprovada', '2027-02-19 15:00');
+        $this->application('REJEITADO', '2027-02-01 09:00', 'rejeitada', '2027-02-11 15:00');
+        $this->application('PENDENTE ANTIGO', '2027-03-01 09:00');
+        $this->application('PENDENTE NOVO', '2027-03-18 09:00');
+        $this->application('COMPLEMENTADO', '2027-02-20 09:00', 'pendente', '2027-02-25 09:00', '2027-03-15 09:00');
+        $this->application('AGUARDA SOLICITANTE', '2027-03-02 09:00', 'complementacao', '2027-03-10 09:00');
+        $this->application('DO ANO PASSADO', '2026-12-20 09:00', 'aprovada', '2027-01-04 09:00');
+
+        $report = new ApplicationsReport(CarbonImmutable::parse('2027-01-01'), CarbonImmutable::parse('2027-03-20'));
+        $this->assertSame(7, $report->received->count());
+        $this->assertSame(3, $report->approved());   // inclui o pedido de 2026 decidido em janeiro
+        $this->assertSame(1, $report->rejected());
+        $this->assertSame(['average' => 14.3, 'median' => 12.5, 'max' => 30], $report->decisionDays());   // 2, 30, 10 e 15 dias
+
+        $months = collect($report->byMonth())->map(fn ($r) => [$r['month']->format('m'), $r['received'], $r['approved'], $r['rejected']])->all();
+        $this->assertSame([['01', 2, 2, 0], ['02', 2, 1, 1], ['03', 3, 0, 0]], $months);
+
+        $open = ApplicationsReport::open();
+        $this->assertSame(['PENDENTE ANTIGO', 'COMPLEMENTADO', 'PENDENTE NOVO', 'AGUARDA SOLICITANTE'], $open->pluck('application.name')->all());
+        $this->assertSame([19, 5, 2, 10], $open->pluck('days')->all());
+        $this->assertSame([true, false, false, false], $open->pluck('late')->all());
+
+        $this->actingAs($this->staff());
+        Livewire::withQueryParams(['de' => '2027-01-01', 'ate' => '2027-03-20'])->test(ApplicationsReportPage::class)
+            ->assertSee('Em aberto agora (4)')->assertSee('PENDENTE ANTIGO')->assertSee('há 19 dias')->assertSee('14,3')
+            ->assertDontSee('84911112222')
+            ->set('from', '2027-03-01')->assertSee('Março de 2027')->assertDontSee('Janeiro de 2027');
+
+        $csv = $this->get(route('panel.reports.applications.csv', ['de' => '2027-01-01', 'ate' => '2027-03-20']))->assertOk()->streamedContent();
+        $this->assertStringContainsString('05/01/2027;"APROVADO RAPIDO";2012;Aprovada;07/01/2027;2', $csv);
+        $this->assertStringNotContainsString('DO ANO PASSADO', $csv);
+        $this->assertStringNotContainsString('pedido1@exemplo.com', $csv);
+        $this->assertTrue(AuditLog::where('action', 'report.applications_exported')->exists());
+    }
+
     public function test_so_a_equipe_acessa(): void
     {
         $this->actingAs(User::factory()->create(['role' => UserRole::Associado]));
@@ -205,5 +261,6 @@ class ReportsTest extends TestCase
         $this->get(route('panel.reports.incomplete.csv'))->assertForbidden();
         $this->get(route('panel.reports.board'))->assertForbidden();
         $this->get(route('panel.reports.birthdays'))->assertForbidden();
+        $this->get(route('panel.reports.applications.csv'))->assertForbidden();
     }
 }
