@@ -33,8 +33,10 @@ class NporClassesTest extends TestCase
         $this->get(route('npor-classes'))
             ->assertOk()
             ->assertSeeInOrder(['2019', '2008', 'Turma Tiradentes', 'Estágio de selva.'])
-            ->assertSee('2 associados na AORE/RN')   // 2008: só os ativos
-            ->assertSee('1 associado na AORE/RN')     // 2019: sem turma cadastrada, só o ano
+            ->assertSee('2 associados')               // 2008: só os ativos
+            ->assertSee('1 associado')                // 2019: sem turma cadastrada, só o ano
+            ->assertSee('<details class="group" data-turma>', false)  // 2008 tem texto: a linha abre
+            ->assertSee('Turma 2019')
             ->assertDontSee('Turma Oculta')
             ->assertDontSee('turma-1999', false)       // despublicada some, mesmo com associado
             ->assertDontSee('Ana Secreta');            // nunca mostra nomes

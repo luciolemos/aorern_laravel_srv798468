@@ -713,3 +713,15 @@ document.querySelectorAll('[data-statute]').forEach((page) => {
         }
     });
 });
+
+// Turmas do NPOR (/turmas): link com #turma-2010 abre a linha daquela turma.
+const openTurmaFromHash = () => {
+    const item = location.hash.startsWith('#turma-') ? document.getElementById(location.hash.slice(1)) : null;
+    const details = item?.querySelector('details[data-turma]');
+    if (details) {
+        details.open = true;
+        item.scrollIntoView({ block: 'start' });
+    }
+};
+openTurmaFromHash();
+window.addEventListener('hashchange', openTurmaFromHash);
