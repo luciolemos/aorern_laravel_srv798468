@@ -10,6 +10,7 @@ use App\Filament\Pages\ClassesReportPage;
 use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
 use App\Filament\Pages\MemberBoardPage;
+use App\Filament\Pages\MemberRosterPage;
 use App\Models\AnnualFeePayment;
 use App\Models\AuditLog;
 use App\Models\DigitalCard;
@@ -326,6 +327,39 @@ class ReportsTest extends TestCase
         $csv = $this->get(route('panel.reports.classes.csv'))->assertOk()->streamedContent();
         $this->assertStringContainsString('2010;"Turma Tiradentes";Sim;2;0;1;0;3', $csv);
         $this->assertStringContainsString('2015;;Não;1;0;0;0;1', $csv);
+    }
+
+    public function test_lista_nominal_so_para_gerente_com_cpf_mascarado_na_tela(): void
+    {
+        $this->member('ANA NOMINAL', ['cpf' => '52998224725', 'phone' => '84988887777', 'email' => 'ana@exemplo.com', 'birth_date' => '1980-03-05',
+            'joined_on' => '2019-04-01', 'npor_year' => '2010', 'street' => 'Rua Fictícia', 'address_number' => '10', 'city' => 'Natal', 'state' => 'RN', 'postal_code' => '59000000']);
+        $this->member('BIA HONORARIA', ['category' => 'honorario']);
+        $this->member('CAIO DESLIGADO', ['status' => 'desligado']);
+
+        $this->assertSame(['ANA NOMINAL', 'BIA HONORARIA'], (new \App\Support\MemberRoster)->members->pluck('name')->all());
+        $this->assertSame(['CAIO DESLIGADO'], (new \App\Support\MemberRoster('desligado'))->members->pluck('name')->all());
+        $this->assertCount(3, (new \App\Support\MemberRoster('todos'))->members);
+        $this->assertSame(['BIA HONORARIA'], (new \App\Support\MemberRoster('ativo', 'honorario'))->members->pluck('name')->all());
+        $this->assertSame(['ANA NOMINAL'], (new \App\Support\MemberRoster('ativo', null, null, '224.725'))->members->pluck('name')->all());
+
+        // Operador consulta associados, mas não a lista com dados pessoais completos
+        $this->actingAs($this->staff());
+        $this->assertFalse(MemberRosterPage::canAccess());
+        $this->get(route('panel.reports.roster'))->assertForbidden();
+        $this->get(route('panel.reports.roster.csv'))->assertForbidden();
+
+        $this->actingAs(User::factory()->create(['role' => UserRole::Gerente, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        Livewire::test(MemberRosterPage::class)->assertSee('ANA NOMINAL')->assertSee('***.982.247-**')->assertDontSee('529.982.247-25')
+            ->assertSee('(84) 98888-7777')->assertSee('05/03/1980')->assertSee('01/04/2019')->assertDontSee('CAIO DESLIGADO')
+            ->set('status', 'todos')->assertSee('CAIO DESLIGADO');
+
+        $this->get(route('panel.reports.roster', ['situacao' => 'ativo']))->assertOk()
+            ->assertSee('529.982.247-25')->assertSee('Rua Fictícia, 10')->assertSee('CEP 59000-000')->assertSee('Documento com dados pessoais')->assertDontSee('CAIO DESLIGADO');
+        $csv = $this->get(route('panel.reports.roster.csv', ['situacao' => 'ativo']))->assertOk()->streamedContent();
+        $this->assertStringContainsString('"ANA NOMINAL"', $csv);
+        $this->assertStringContainsString('529.982.247-25', $csv);
+        $this->assertStringContainsString('ana@exemplo.com', $csv);
+        $this->assertSame(['report.roster_printed', 'report.roster_exported'], AuditLog::where('action', 'like', 'report.roster%')->orderBy('id')->pluck('action')->all());
     }
 
     public function test_so_a_equipe_acessa(): void

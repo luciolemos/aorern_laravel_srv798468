@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers\Panel;
 
+use App\Filament\Pages\ApplicationsReportPage;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
-use App\Filament\Pages\ApplicationsReportPage;
 use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
 use App\Support\ClassesReport;
+use App\Support\Cpf;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
+use App\Support\MemberRoster;
+use App\Support\Phone;
 use Carbon\CarbonImmutable;
 use Filament\Facades\Filament;
 use Illuminate\Http\Request;
@@ -25,6 +28,40 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class ReportController extends Controller
 {
+    /** Lista nominal com dados pessoais completos: só gerentes e administradores, registrada no histórico. */
+    public function roster(Request $request): View
+    {
+        $roster = $this->rosterFor($request);
+        AuditLog::record('report.roster_printed', details: ['filtros' => $roster->description(forLog: true), 'associados' => $roster->members->count()]);
+
+        return view('print.lista-nominal', ['roster' => $roster]);
+    }
+
+    public function rosterCsv(Request $request): StreamedResponse
+    {
+        $roster = $this->rosterFor($request);
+        AuditLog::record('report.roster_exported', details: ['filtros' => $roster->description(forLog: true), 'associados' => $roster->members->count()]);
+
+        return $this->csv('lista-nominal-'.now()->format('Y-m-d').'.csv',
+            ['Matrícula', 'Nome', 'Nome de guerra', 'Posto', 'CPF', 'Categoria', 'Situação', 'Associado desde', 'Nascimento', 'Telefone', 'E-mail',
+                'Logradouro', 'Número', 'Complemento', 'Bairro', 'Cidade', 'UF', 'CEP', 'Ano do NPOR', 'Número de aluno'],
+            $roster->members->map(fn ($m) => [
+                $m->registration, $m->name, $m->war_name, $m->rank, filled($m->cpf) ? Cpf::format($m->cpf) : '', $m->category?->getLabel(), $m->status?->getLabel(),
+                $m->joined_on?->format('d/m/Y'), $m->birth_date?->format('d/m/Y'), filled($m->phone) ? Phone::format($m->phone) : '', $m->email,
+                $m->street, $m->address_number, $m->address_complement, $m->district, $m->city, $m->state, $m->postal_code, $m->npor_year, $m->military_number,
+            ]));
+    }
+
+    private function rosterFor(Request $request): MemberRoster
+    {
+        $user = auth()->user();
+        abort_unless($user instanceof User && $user->canAccessPanel(Filament::getPanel('admin')) && $user->managesMembers(), 403);
+
+        return new MemberRoster(
+            $request->query('situacao', 'ativo'), $request->query('categoria'), $request->query('turma'), $request->query('busca'),
+        );
+    }
+
     public function board(): View
     {
         $this->authorizeStaff();
