@@ -492,7 +492,12 @@ Menu **Memória → Turmas do NPOR**. Alimenta a página **Turmas** do site: as 
 2. Envie uma **foto da turma** (de preferência na horizontal) e escreva um **texto** curto: comandante, número de formandos, fatos marcantes.
 3. Se a turma tiver um álbum na galeria, escolha-o em **Álbum da galeria**. O site mostra o link **Fotos da turma**.
 
-**A contagem de associados é automática.** O sistema conta os associados **ativos** cujo **Ano do NPOR**, no cadastro, é igual ao ano da turma. O site mostra só **quantos** são, nunca os nomes.
+**A contagem de associados é automática.** O sistema conta os associados com a situação **Ativo** cujo **Ano do NPOR**, no cadastro, é igual ao ano da turma. O site mostra só **quantos** são, nunca os nomes. Ficam de fora da contagem:
+
+- quem está **licenciado**, **desligado** ou **falecido**;
+- quem está com o **Ano do NPOR** em branco. O campo é opcional porque sócios honorários e beneméritos não têm ano de formação. Para um ex-aluno do NPOR, preencha o ano ao cadastrar pelo painel: o pedido de filiação já traz o ano, mas o cadastro direto não. Sem o ano, ele também não aparece na turma do carômetro nem em "Minha turma".
+
+Se uma turma mostrar menos associados do que deveria, ative a coluna **NPOR** na lista de **Associados** (ícone de colunas, acima da tabela) e procure quem está com o ano vazio ou errado.
 
 **Anos sem turma cadastrada também aparecem.** Se houver associados ativos de um ano sem turma cadastrada, o ano aparece mesmo assim, só com a contagem. Para esconder um ano, cadastre a turma e desligue **Publicada no site**.
 
