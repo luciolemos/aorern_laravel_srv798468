@@ -80,13 +80,25 @@
             @if (! empty($page['lyrics']))
                 <section class="card bg-olive-50/50 p-6 sm:p-10">
                     <h2 class="font-display text-2xl font-semibold tracking-wide text-olive-900 uppercase">{{ $page['lyrics_heading'] ?? 'Letra' }}</h2>
-                    <div class="mt-6 grid gap-8 sm:grid-cols-2">
-                        @foreach ($page['lyrics'] as $stanza)
-                            <div>
+                    {{-- Letra em colunas que se leem de cima para baixo (como numa folha de canto), sem quebrar estrofes.
+                         O refrão ganha um filete dourado; indicações entre parênteses saem em itálico. --}}
+                    <div class="mt-6 gap-12 md:columns-2">
+                        @foreach (collect($page['lyrics'])->map(fn ($s) => $s + ['chorus' => str_starts_with(mb_strtolower($s['title'] ?? ''), 'refrão')]) as $stanza)
+                            <div @class(['mb-8 break-inside-avoid', 'border-l-2 border-gold-500 pl-5' => $stanza['chorus']])>
                                 @if (! empty($stanza['title']))
-                                    <p class="text-xs font-semibold tracking-[0.2em] text-olive-600 uppercase">{{ $stanza['title'] }}</p>
+                                    <p @class(['text-xs font-semibold tracking-[0.2em] uppercase', 'text-gold-700' => $stanza['chorus'], 'text-olive-600' => ! $stanza['chorus']])>{{ $stanza['title'] }}</p>
                                 @endif
-                                <p class="mt-2 leading-relaxed whitespace-pre-line text-stone-800">{{ implode("\n", $stanza['lines'] ?? []) }}</p>
+                                <div @class(['mt-2 leading-relaxed', 'font-medium text-olive-900' => $stanza['chorus'], 'text-stone-800' => ! $stanza['chorus']])>
+                                    @foreach ($stanza['lines'] ?? [] as $line)
+                                        @if ($line === '')
+                                            <div class="h-3"></div>
+                                        @elseif (str_starts_with($line, '('))
+                                            <p class="text-sm font-normal text-stone-500 italic">{{ $line }}</p>
+                                        @else
+                                            <p>{{ $line }}</p>
+                                        @endif
+                                    @endforeach
+                                </div>
                             </div>
                         @endforeach
                     </div>
