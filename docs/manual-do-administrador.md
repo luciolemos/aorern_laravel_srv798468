@@ -378,6 +378,19 @@ Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz um
 
 **Baixar planilha (CSV)** traz os pedidos recebidos no período: data, nome, Ano do NPOR, situação, data da última decisão e dias até ela. Sem CPF, e-mail ou telefone. Cada planilha fica no **Histórico de atividades**.
 
+**Carteirinhas.** Mostra o que fazer com as carteirinhas (seção 5.6). No alto: quantas carteirinhas estão válidas, quantos ativos estão em ordem, quantos não têm carteirinha e quantos precisam de uma nova. As abas filtram por situação:
+
+| Situação | O que fazer |
+|---|---|
+| Falta emitir | Associado ativo sem carteirinha válida. Emita na ficha; a lista avisa quando a ficha não tem foto. |
+| Vencida | Passou da validade: emita uma nova. |
+| Vence em breve | Vence nos próximos 60 dias (o associado já vê o aviso na área dele). Emita uma nova quando ele pedir, ou antes. |
+| Desatualizada | Nome, matrícula, categoria, turma, arma ou foto mudaram depois da emissão. A lista diz o que mudou. Emita uma nova. |
+| Suspensa pela anuidade | Anuidade vencida. Não precisa fazer nada: volta a valer quando o pagamento for confirmado. |
+| Revogar (não está ativo) | Licenciado, desligado ou falecido com carteirinha ainda válida. Revogue na ficha, informando o motivo. |
+
+Clique no nome para abrir a ficha e emitir ou revogar. A página não tem impressão nem planilha.
+
 ---
 
 ## 6. Diretoria
