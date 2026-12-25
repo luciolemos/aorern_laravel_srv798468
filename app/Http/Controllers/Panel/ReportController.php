@@ -9,6 +9,7 @@ use App\Filament\Pages\ApplicationsReportPage;
 use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
+use App\Support\ClassesReport;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
@@ -39,6 +40,25 @@ class ReportController extends Controller
         AuditLog::record('report.birthdays_printed', details: ['mês' => $birthdays->monthName(), 'na lista' => $birthdays->shared()->count()]);
 
         return view('print.aniversariantes', ['birthdays' => $birthdays]);
+    }
+
+    public function classes(): View
+    {
+        $this->authorizeStaff();
+
+        return view('print.turmas', ['report' => new ClassesReport]);
+    }
+
+    public function classesCsv(): StreamedResponse
+    {
+        $this->authorizeStaff();
+        $statuses = ClassesReport::statuses();
+
+        return $this->csv('turmas-'.now()->format('Y-m-d').'.csv',
+            ['Ano', 'Turma', 'Cadastrada no painel', ...array_values($statuses), 'Total'],
+            (new ClassesReport)->rows->map(fn ($r) => [
+                $r['year'], $r['class']?->name, $r['class'] ? 'Sim' : 'Não', ...array_values($r['counts']), $r['total'],
+            ]));
     }
 
     public function assembly(Request $request): View

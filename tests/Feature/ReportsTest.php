@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Filament\Pages\ApplicationsReportPage;
 use App\Filament\Pages\AssemblyRollPage;
 use App\Filament\Pages\CardsReportPage;
+use App\Filament\Pages\ClassesReportPage;
 use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
 use App\Filament\Pages\MemberBoardPage;
@@ -20,6 +21,7 @@ use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
 use App\Support\CardsReport;
+use App\Support\ClassesReport;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
@@ -299,6 +301,33 @@ class ReportsTest extends TestCase
             ->set('check', 'revoke')->assertSee('DESLIGADO COM CARTAO')->assertDontSee('SEM CARTEIRINHA');
     }
 
+    public function test_relatorio_de_turmas(): void
+    {
+        NporClass::create(['year' => '2010', 'name' => 'Turma Tiradentes']);
+        NporClass::create(['year' => '2020', 'name' => 'Turma Caxias', 'is_published' => false]);
+        $this->member('ANA 2010', ['npor_year' => '2010']);
+        $this->member('BIA 2010', ['npor_year' => '2010']);
+        $this->member('CAIO 2010 DESLIGADO', ['npor_year' => '2010', 'status' => 'desligado']);
+        $this->member('DANI 2015', ['npor_year' => '2015']);
+        $this->member('EDU SEM ANO');
+
+        $report = new ClassesReport;
+        $rows = $report->rows->map(fn ($r) => [$r['year'], $r['class']?->name, $r['counts']['ativo'], $r['counts']['desligado'], $r['total']])->all();
+        $this->assertSame([['2020', 'Turma Caxias', 0, 0, 0], ['2015', null, 1, 0, 1], ['2010', 'Turma Tiradentes', 2, 1, 3]], $rows);
+        $this->assertSame(2, $report->registered());
+        $this->assertSame(['2015'], $report->missing()->pluck('year')->all());
+        $this->assertSame(3, $report->totals()['counts']['ativo']);
+        $this->assertSame(1, ClassesReport::activeWithoutYear());
+
+        $this->actingAs($this->staff());
+        Livewire::test(ClassesReportPage::class)->assertSee('Turma Tiradentes')->assertSee('(não publicada)')->assertSee('Sem turma cadastrada')
+            ->assertSee('O ano 2015 tem')->assertDontSee('ANA 2010');
+        $this->get(route('panel.reports.classes'))->assertOk()->assertSeeInOrder(['2020', 'Turma Caxias', '2015', '2010', 'Turma Tiradentes'])->assertDontSee('ANA 2010');
+        $csv = $this->get(route('panel.reports.classes.csv'))->assertOk()->streamedContent();
+        $this->assertStringContainsString('2010;"Turma Tiradentes";Sim;2;0;1;0;3', $csv);
+        $this->assertStringContainsString('2015;;Não;1;0;0;0;1', $csv);
+    }
+
     public function test_so_a_equipe_acessa(): void
     {
         $this->actingAs(User::factory()->create(['role' => UserRole::Associado]));
@@ -307,5 +336,7 @@ class ReportsTest extends TestCase
         $this->get(route('panel.reports.board'))->assertForbidden();
         $this->get(route('panel.reports.birthdays'))->assertForbidden();
         $this->get(route('panel.reports.applications.csv'))->assertForbidden();
+        $this->get(route('panel.reports.classes'))->assertForbidden();
+        $this->get(route('panel.reports.classes.csv'))->assertForbidden();
     }
 }
