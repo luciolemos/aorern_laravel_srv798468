@@ -20,9 +20,7 @@
                     <a href="{{ route('about') }}" class="btn-ghost-light px-6 py-3 text-base">@svg('heroicon-o-map', 'size-5') Conheça a associação</a>
                 </div>
             </div>
-            {{-- Ficha de identificação (dossiê). Alternativas guardadas em public/images:
-                 combatente-silhueta.svg (ilustração própria), grupo-de-combate.webp e combatente-infantaria.webp (DECEx, CC0)
-                 e combatente-selva.webp (Exército Brasileiro, CC BY 2.0 — exige crédito). --}}
+            {{-- Ficha de identificação (dossiê). --}}
             <div class="hidden justify-end lg:flex">
                 <figure class="relative w-full max-w-lg">
                     <div class="relative overflow-hidden bg-olive-950/80 px-9 pt-7 pb-8 shadow-2xl ring-1 ring-gold-500/30 backdrop-blur-sm">

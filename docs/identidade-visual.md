@@ -208,11 +208,7 @@ Traço fino, monocromáticos (conjunto Heroicons "outline"). Em **dourado dentro
 | Perfil oficial do Exército no Flickr (licença CC BY 2.0) | Livre **com crédito** | **Obrigatório:** "Foto: Exército Brasileiro · CC BY 2.0" |
 | Qualquer outra | Verificar foto a foto | Na dúvida, **não use** |
 
-Imagens já aprovadas e guardadas no site (`public/images`):
-
-- `grupo-de-combate.webp` e `combatente-infantaria.webp` (DECEx, CC0);
-- `combatente-selva.webp` (Exército Brasileiro, CC BY 2.0, exige crédito);
-- `combatente-silhueta.svg` (ilustração própria, sem restrição).
+A página de identidade visual mostra só essas regras, sem fotos de exemplo, para ficar leve. As fotos de tropa que ficavam guardadas no site e não eram usadas foram retiradas em 25/12/2026 (continuam no histórico do Git).
 
 ### Fotos de pessoas
 

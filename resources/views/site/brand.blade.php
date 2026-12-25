@@ -337,31 +337,18 @@
                 Prefira cenas de campo, instrução e formação. Tratamento: leve sépia, menos saturação e mais contraste.
             </p>
 
-            <div class="mt-8 grid gap-6 md:grid-cols-2">
-                <figure>
-                    <img src="{{ asset('images/grupo-de-combate.webp') }}" alt="Foto original de grupo de combate" class="aspect-[4/3] w-full object-cover">
-                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Original</figcaption>
-                </figure>
-                <figure>
-                    <img src="{{ asset('images/grupo-de-combate.webp') }}" alt="A mesma foto com o tratamento da identidade" class="aspect-[4/3] w-full object-cover contrast-110 saturate-[.7] sepia-[.3]">
-                    <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Com o tratamento da identidade</figcaption>
-                </figure>
-            </div>
-
-            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {{-- Sem fotos de exemplo: a página fica leve. Fontes e créditos aceitos: --}}
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
-                    ['grupo-de-combate.webp', 'DECEx · Exército Brasileiro', 'CC0 · crédito opcional'],
-                    ['combatente-infantaria.webp', 'DECEx · Exército Brasileiro', 'CC0 · crédito opcional'],
-                    ['combatente-selva.webp', 'Exército Brasileiro', 'CC BY 2.0 · crédito obrigatório'],
-                    ['combatente-silhueta.svg', 'Ilustração AORE/RN', 'Própria · sem restrição'],
-                ] as [$file, $author, $license])
-                    <figure class="card overflow-hidden">
-                        <img src="{{ asset('images/'.$file) }}" alt="" class="aspect-[4/3] w-full bg-olive-900 object-cover">
-                        <figcaption class="p-3">
-                            <p class="text-sm font-semibold text-olive-950">{{ $author }}</p>
-                            <p class="font-mono text-[0.7rem] tracking-wider text-stone-500 uppercase">{{ $license }}</p>
-                        </figcaption>
-                    </figure>
+                    ['Associados e eventos da AORE/RN', 'Da associação', 'Crédito: "Foto: AORE/RN"'],
+                    ['DECEx / Exército no Wikimedia Commons', 'CC0 · domínio público', 'Crédito opcional: "Foto: DECEx · Exército Brasileiro"'],
+                    ['Perfil oficial do Exército no Flickr', 'CC BY 2.0 · livre com crédito', 'Crédito obrigatório: "Foto: Exército Brasileiro · CC BY 2.0"'],
+                ] as [$source, $license, $credit])
+                    <div class="card p-4">
+                        <p class="text-sm font-semibold text-olive-950">{{ $source }}</p>
+                        <p class="mt-1 font-mono text-[0.7rem] tracking-wider text-stone-500 uppercase">{{ $license }}</p>
+                        <p class="mt-2 text-sm text-stone-600">{{ $credit }}</p>
+                    </div>
                 @endforeach
             </div>
             <p class="mt-6 text-sm text-stone-600"><strong>Não use</strong> fotos genéricas de bancos de imagem com tropas estrangeiras. Na dúvida sobre a licença, não use.</p>
@@ -515,7 +502,7 @@
                             <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Foto de perfil · 1080 px</figcaption>
                         </figure>
                         <figure class="flex flex-col">
-                            <div class="flex flex-1 items-center justify-center bg-olive-950"><img src="{{ asset('images/brand/kit/05-redes-sociais/aorern-capa-facebook-1640x624.jpg') }}" alt="Capa para o Facebook" class="w-full"></div>
+                            <div class="flex flex-1 items-center justify-center bg-olive-950"><img src="{{ asset('images/brand/aorern-capa-facebook-previa.webp') }}" alt="Capa para o Facebook" class="w-full" loading="lazy"></div>
                             <figcaption class="mt-2 font-mono text-xs tracking-wider text-stone-500 uppercase">Capa do Facebook</figcaption>
                         </figure>
                     </div>
@@ -525,7 +512,8 @@
 
                 @include('site._google-profile')
 
-                {{-- Wallpapers: Carta de Muriú, gerada de dados abertos (ver tools/carta-topografica/muriu) --}}
+                {{-- Wallpapers: Carta de Muriú, gerada de dados abertos (ver tools/carta-topografica/muriu).
+                     O ?v= fura o cache dos navegadores (7 dias): aumente-o ao trocar as imagens. --}}
                 <div id="wallpapers" class="mt-8 scroll-mt-24 bg-olive-950 p-6 sm:p-8">
                     <p class="font-mono text-xs tracking-[0.25em] text-gold-300 uppercase">// Wallpapers · carta de Muriú</p>
                     <p class="mt-2 max-w-2xl text-sm text-sand-200">Uma carta topográfica do litoral de Muriú, em Ceará-Mirim/RN, como papel de parede, de uso livre: curvas de nível do relevo real, lagoas, litoral, estradas e nomes dos lugares, com quadrícula UTM de 1 km.</p>
@@ -536,15 +524,15 @@
                             ['celular', 'Celular', '1290 × 2796 · PNG · 2,1 MB', 'aspect-[1290/2796]', ''],
                         ] as [$file, $label, $meta, $ratio, $width])
                             <figure class="flex flex-col {{ $width }}">
-                                <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png") }}" download class="block ring-1 ring-gold-500/30 transition hover:ring-gold-400">
-                                    <img src="{{ asset("images/wallpapers/carta-topografica-{$file}-previa.webp") }}" alt="Wallpaper com a carta topográfica de Muriú para {{ mb_strtolower($label) }}" class="{{ $ratio }} w-full object-cover">
+                                <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png").'?v=2' }}" download="carta-topografica-{{ $file }}.png" class="block ring-1 ring-gold-500/30 transition hover:ring-gold-400">
+                                    <img src="{{ asset("images/wallpapers/carta-topografica-{$file}-previa.webp").'?v=2' }}" alt="Wallpaper com a carta topográfica de Muriú para {{ mb_strtolower($label) }}" class="{{ $ratio }} w-full object-cover">
                                 </a>
                                 <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3">
                                     <span>
                                         <span class="block font-display text-base font-bold tracking-[0.1em] text-white uppercase">{{ $label }}</span>
                                         <span class="block font-mono text-[0.7rem] tracking-wider text-sand-300 uppercase">{{ $meta }}</span>
                                     </span>
-                                    <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png") }}" download class="btn-gold px-4 py-2 text-sm">
+                                    <a href="{{ asset("images/wallpapers/carta-topografica-{$file}.png").'?v=2' }}" download="carta-topografica-{{ $file }}.png" class="btn-gold px-4 py-2 text-sm">
                                         @svg('heroicon-o-arrow-down-tray', 'size-4') Baixar
                                     </a>
                                 </figcaption>
