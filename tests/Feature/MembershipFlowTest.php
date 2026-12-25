@@ -138,6 +138,46 @@ class MembershipFlowTest extends TestCase
             ->assertSessionHasErrors('postal_code');
     }
 
+    public function test_trocar_a_foto_do_associado_guarda_a_foto_enviada_na_filiacao(): void
+    {
+        $this->post(route('membership.store'), $this->payload())->assertSessionHasNoErrors();
+        $application = MembershipApplication::sole();
+        $sent = $application->photo;
+        $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, null, null);
+        $this->assertSame($sent, $member->photo);
+
+        Storage::disk('site')->put('uploads/associados/nova.webp', 'x');
+        $member->update(['photo' => 'uploads/associados/nova.webp']);
+
+        Storage::disk('site')->assertExists($sent);
+        $this->assertSame($sent, $application->fresh()->displayPhoto());
+
+        // Uma foto que só o associado usava continua sendo apagada ao ser trocada.
+        Storage::disk('site')->put('uploads/associados/outra.webp', 'y');
+        $member->update(['photo' => 'uploads/associados/outra.webp']);
+        Storage::disk('site')->assertMissing('uploads/associados/nova.webp');
+    }
+
+    public function test_filiacao_sem_o_arquivo_da_foto_mostra_a_foto_atual_do_associado(): void
+    {
+        $this->post(route('membership.store'), $this->payload())->assertSessionHasNoErrors();
+        $application = MembershipApplication::sole();
+        $member = app(MembershipWorkflow::class)->approve($application, MemberCategory::Efetivo, null, null);
+
+        // Como aconteceu antes da correção: o arquivo do pedido foi apagado ao trocar a foto do associado.
+        Storage::disk('site')->delete($application->photo);
+        Storage::disk('site')->put('uploads/associados/nova.webp', 'x');
+        $member->forceFill(['photo' => 'uploads/associados/nova.webp'])->saveQuietly();
+
+        $application = $application->fresh();
+        $this->assertSame('uploads/associados/nova.webp', $application->displayPhoto());
+        $this->assertStringEndsWith('uploads/associados/nova.webp', $application->photoUrl());
+
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        \Livewire\Livewire::test(\App\Filament\Resources\MembershipApplications\Pages\ListMembershipApplications::class, ['activeTab' => 'aprovadas'])
+            ->assertSee('uploads/associados/nova.webp');
+    }
+
     public function test_application_requires_npor_16bi_declaration(): void
     {
         $this->post(route('membership.store'), $this->payload(['npor_16bi' => null]))
