@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\User;
 use App\Support\AssemblyRoll;
 use App\Support\IncompleteRecords;
+use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
 use Filament\Facades\Filament;
 use Illuminate\Http\Request;
@@ -14,11 +15,19 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Saídas dos relatórios do painel (folha para imprimir e planilhas CSV). Só a equipe do painel; cada saída
- * fica no histórico de atividades, porque leva nomes de associados para fora do painel (LGPD).
+ * Saídas dos relatórios do painel (folhas para imprimir e planilhas CSV). Só a equipe do painel. As que levam
+ * nomes de associados para fora do painel ficam no histórico de atividades (LGPD); o quadro de associados,
+ * só com contagens, não.
  */
 class ReportController extends Controller
 {
+    public function board(): View
+    {
+        $this->authorizeStaff();
+
+        return view('print.quadro-associados', ['board' => new MemberBoard]);
+    }
+
     public function assembly(Request $request): View
     {
         $roll = $this->roll($request);
