@@ -88,9 +88,24 @@ class MembershipApplication extends Model
         $query->whereIn('status', ApplicationStatus::open());
     }
 
+    /**
+     * Foto para exibir: a enviada no pedido; se o arquivo não existe mais (ex.: apagado ao trocar
+     * a foto do associado antes desta correção), a foto atual do associado.
+     */
+    public function displayPhoto(): ?string
+    {
+        if (filled($this->photo) && Storage::disk('site')->exists($this->photo)) {
+            return $this->photo;
+        }
+
+        return $this->member?->photo ?: $this->photo;
+    }
+
     public function photoUrl(): ?string
     {
-        return filled($this->photo) ? Storage::disk('site')->url($this->photo) : null;
+        $photo = $this->displayPhoto();
+
+        return filled($photo) ? Storage::disk('site')->url($photo) : null;
     }
 
     /** Histórico: aprovar, recusar e pedir complemento têm nome próprio. */

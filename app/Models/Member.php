@@ -63,6 +63,15 @@ class Member extends Model
         });
     }
 
+    /**
+     * Na aprovação, o associado passa a usar o mesmo arquivo da foto enviada na filiação.
+     * Trocar ou apagar a foto do associado não apaga esse arquivo: ele é o registro do pedido.
+     */
+    protected static function keepsUpload(string $path): bool
+    {
+        return MembershipApplication::where('photo', $path)->exists();
+    }
+
     protected function casts(): array
     {
         return [

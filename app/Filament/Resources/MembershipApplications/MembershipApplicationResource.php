@@ -137,7 +137,7 @@ class MembershipApplicationResource extends Resource
                 Grid::make(1)->columnSpan(1)->schema([
                     Section::make('Situação')
                         ->schema([
-                            ImageEntry::make('photo')->hiddenLabel()->disk('site')->imageHeight(180)->extraImgAttributes(['class' => 'rounded-lg object-cover']),
+                            ImageEntry::make('photo')->hiddenLabel()->disk('site')->state(fn (MembershipApplication $record) => $record->displayPhoto())->imageHeight(180)->extraImgAttributes(['class' => 'rounded-lg object-cover']),
                             TextEntry::make('status')->label('Situação')->badge(),
                             TextEntry::make('category')->label('Categoria')->badge()
                                 ->visible(fn (MembershipApplication $record) => $record->status === ApplicationStatus::Aprovada),
@@ -167,7 +167,7 @@ class MembershipApplicationResource extends Resource
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                ImageColumn::make('photo')->label('')->disk('site')->circular()->imageSize(40),
+                ImageColumn::make('photo')->label('')->disk('site')->state(fn (MembershipApplication $record) => $record->displayPhoto())->circular()->imageSize(40),
                 TextColumn::make('name')->label('Nome')->searchable()->weight('medium')
                     ->description(fn (MembershipApplication $record) => trim("{$record->rank} {$record->war_name}")),
                 TextColumn::make('cpf')->label('CPF')->formatStateUsing(fn ($state) => Cpf::format($state))->searchable()->toggleable(isToggledHiddenByDefault: true),
