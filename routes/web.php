@@ -4,6 +4,7 @@ use App\Http\Controllers\Panel\ApplicationDocumentController;
 use App\Http\Controllers\Panel\CardPreviewController;
 use App\Http\Controllers\Panel\FeeReceiptController;
 use App\Http\Controllers\Panel\FeeReportCsvController;
+use App\Http\Controllers\Panel\ReportController;
 use App\Http\Controllers\Site;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +79,9 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('index')->name('panel.application-document');
     Route::get('/painel-arquivos/anuidade/{payment}', FeeReceiptController::class)->name('panel.fee-receipt');
     Route::get('/painel-arquivos/arrecadacao.csv', FeeReportCsvController::class)->name('panel.fee-report.csv');
+    Route::get('/painel-arquivos/relatorios/assembleia', [ReportController::class, 'assembly'])->name('panel.reports.assembly');
+    Route::get('/painel-arquivos/relatorios/assembleia.csv', [ReportController::class, 'assemblyCsv'])->name('panel.reports.assembly.csv');
+    Route::get('/painel-arquivos/relatorios/cadastro-incompleto.csv', [ReportController::class, 'incompleteCsv'])->name('panel.reports.incomplete.csv');
     Route::get('/painel-arquivos/carteirinha/{card}', [CardPreviewController::class, 'card'])->name('panel.card-preview');
     Route::get('/painel-arquivos/associado/{member}/carteirinha-previa', [CardPreviewController::class, 'draft'])->name('panel.card-draft');
 });
