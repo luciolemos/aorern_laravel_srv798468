@@ -1,5 +1,5 @@
-<x-layouts.site :title="$album->name.' · Galeria'" :description="$album->description">
-    <x-page-header :title="$album->name" kicker="Galeria" :crumbs="['Galeria' => route('gallery.index'), $album->name => null]"
+<x-layouts.site :title="collect([$album->name, $album->yearLabel(), 'Galeria'])->filter()->implode(' · ')" :description="$album->description">
+    <x-page-header :title="$album->name" :kicker="collect(['Galeria', $album->yearLabel()])->filter()->implode(' · ')" :crumbs="['Galeria' => route('gallery.index'), $album->name => null]"
         :lead="collect([$album->event_date?->translatedFormat('d \d\e F \d\e Y'), $album->description])->filter()->implode(' · ')" />
 
     <section class="container-site mt-10">

@@ -396,10 +396,18 @@ Menu **Notícias → Categorias**. Crie ou renomeie as categorias, como "Eventos
 
 Menu **Memória → Galeria**.
 
-1. **Novo álbum:** informe o nome, a data do evento e uma descrição curta.
+1. **Novo álbum:** informe o nome, o **ano**, a data do evento e uma descrição curta.
 2. Salve e, na parte **Fotos**, clique em **Enviar fotos**. Dá para mandar **até 40 fotos de uma vez**, com até 4 MB cada. O sistema reduz e otimiza as imagens sozinho.
 3. Em cada foto, você pode escrever uma **legenda** de até 1.000 caracteres. Use **Enter** para separar o contexto da lista de nomes, por exemplo "Da esquerda para a direita: …". O site respeita essas quebras de linha.
 4. A opção **Publicado no site** já vem ligada. Desligue enquanto o álbum não estiver pronto. Na lista de álbuns, a chave **No site** liga e desliga rapidamente.
+
+**Como os álbuns aparecem no site.** A página **Galeria** separa os álbuns em **Turmas do NPOR** e **Eventos e acervo**, do **ano mais recente para o mais antigo**, com busca (por turma, evento ou ano), filtro por ano e botões para mostrar só um dos grupos. Cada álbum mostra o ano num selo sobre a capa. O sistema descobre o ano e o grupo sozinho:
+
+- **Ano:** o campo **Ano** do álbum (para álbum de turma, o ano da formação). Se ficar vazio, vale o ano da turma que usa o álbum (campo **Álbum da galeria**, na turma) e, por último, o ano da **data do evento**. Álbum sem nenhum deles (ex.: "Acervo histórico") fica no fim. A lista de álbuns do painel mostra a coluna **Ano**. Os álbuns que já existiam em 25/12/2026 receberam o ano sozinhos, pela turma ligada ou pelo ano no começo do nome; confira na lista.
+- **Grupo:** é de **Turmas do NPOR** o álbum ligado a uma turma ou com a palavra "Turma" no nome; os demais vão para **Eventos e acervo**.
+- **Ordem da lista do painel** (arrastar pelo ícone ⇅): vale só entre álbuns do mesmo ano.
+
+Como o ano aparece no selo da capa e no topo da página do álbum, ele **não precisa estar no nome**: "Turma Humaitá" com o ano 1985 fica melhor que "1985 - Turma Humaitá". Renomear um álbum não muda o endereço dele (`/galeria/...`), então links já compartilhados continuam funcionando. Mantenha a palavra **Turma** no nome dos álbuns de turma. A **data do evento** é a da solenidade ou do encontro; não use a data em que as fotos foram enviadas.
 
 No site, cada foto abre num visualizador com a legenda embaixo e as miniaturas do álbum. O botão **Ampliar** mostra só a foto, com zoom para ver detalhes. O endereço indica a foto aberta, por exemplo `…/galeria/acervo-historico#foto-3`. Mande esse link para abrir direto aquela foto, com a legenda.
 
