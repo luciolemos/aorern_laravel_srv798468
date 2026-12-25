@@ -362,6 +362,13 @@ Escolha a data e clique em **Imprimir lista de presença**: abre uma folha A4 co
 
 Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz uma coluna por pendência, marcada com "Falta", para dividir o trabalho na secretaria.
 
+**Aniversariantes.** Escolha o mês e veja os associados **ativos** que fazem aniversário nele, por dia, com o dia e o mês (nunca o ano nem a idade). Clique no nome para abrir a ficha; o link **WhatsApp** abre a conversa com uma mensagem de parabéns já escrita. Cada nome traz uma marca:
+
+- **Autorizou aparecer**: o associado ligou, na área dele, a opção de aparecer aos outros associados (a mesma das listas e do carômetro, seção 5.7);
+- **Não vai para a folha**: não autorizou. Ele aparece aqui só para a equipe dar os parabéns.
+
+**Imprimir lista** abre uma folha A4 com **só quem autorizou**: dia, posto e nome de guerra, nome e turma. Ninguém que não autorizou vai para o papel. Cada impressão fica no **Histórico de atividades**. Quem não tem data de nascimento não aparece em nenhum mês: a página mostra quantos são, e eles estão em **Cadastro incompleto**.
+
 ---
 
 ## 6. Diretoria
