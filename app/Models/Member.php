@@ -109,6 +109,12 @@ class Member extends Model
         return $this->hasMany(BoardMembership::class);
     }
 
+    /** Dias em que usou a área do associado (relatório "Acessos dos associados"). */
+    public function visits(): HasMany
+    {
+        return $this->hasMany(MemberVisit::class);
+    }
+
     public function digitalCards(): HasMany
     {
         return $this->hasMany(DigitalCard::class);

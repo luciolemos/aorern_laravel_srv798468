@@ -11,11 +11,13 @@ use App\Filament\Pages\BirthdaysPage;
 use App\Filament\Pages\IncompleteRecordsPage;
 use App\Filament\Pages\MemberBoardPage;
 use App\Filament\Pages\MemberRosterPage;
+use App\Filament\Pages\MemberVisitsPage;
 use App\Models\AnnualFeePayment;
 use App\Models\AuditLog;
 use App\Models\DigitalCard;
 use App\Models\Member;
 use App\Models\MembershipApplication;
+use App\Models\MemberVisit;
 use App\Models\NporClass;
 use App\Models\User;
 use App\Support\ApplicationsReport;
@@ -25,6 +27,7 @@ use App\Support\CardsReport;
 use App\Support\ClassesReport;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
+use App\Support\MemberVisitsReport;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -360,6 +363,45 @@ class ReportsTest extends TestCase
         $this->assertStringContainsString('529.982.247-25', $csv);
         $this->assertStringContainsString('ana@exemplo.com', $csv);
         $this->assertSame(['report.roster_printed', 'report.roster_exported'], AuditLog::where('action', 'like', 'report.roster%')->orderBy('id')->pluck('action')->all());
+    }
+
+    public function test_acessos_dos_associados(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-03-15 10:00'));
+        $account = fn (array $attrs = []) => User::factory()->create($attrs + ['role' => UserRole::Associado, 'last_login_at' => null]);
+
+        $ana = $this->member('ANA USA', ['user_id' => ($anaUser = $account())->id]);
+        $this->member('BRUNO SUMIDO', ['user_id' => $account(['last_login_at' => '2026-07-01 08:00'])->id]);
+        $this->member('CARLA NUNCA', ['user_id' => $account()->id]);
+        $this->member('DANI SEM CONTA');
+        $this->member('EDU BLOQUEADO', ['user_id' => $account(['is_active' => false])->id]);
+        $this->member('FABIO DESLIGADO', ['status' => 'desligado', 'user_id' => $account()->id]);
+
+        // A área do associado anota o dia uma vez só, mesmo com várias páginas
+        $this->actingAs($anaUser)->get(route('member.area'))->assertOk();
+        $this->get(route('member.profile'))->assertOk();
+        $this->assertSame(1, MemberVisit::where('member_id', $ana->id)->count());
+        MemberVisit::create(['member_id' => $ana->id, 'visited_on' => '2027-01-20']);
+        MemberVisit::create(['member_id' => $ana->id, 'visited_on' => '2025-12-01']); // mais de 12 meses
+
+        $report = new MemberVisitsReport;
+        $this->assertSame(['recent' => 1, 'away' => 1, 'never' => 1, 'no_account' => 2], $report->counts());
+        $ana = $report->rows->firstWhere('member.name', 'ANA USA');
+        $this->assertSame(['2027-03-15', 1, 2], [$ana['last']->toDateString(), $ana['days30'], $ana['days90']]);
+        $this->assertSame(1, $report->thisMonth());
+        $this->assertSame([1, 0, 1], array_column(array_slice($report->byMonth(), 0, 3), 'members'));
+        $this->assertNull($report->rows->firstWhere('member.name', 'FABIO DESLIGADO'));
+
+        // Registros com mais de 12 meses são apagados
+        $this->artisan('model:prune', ['--model' => [MemberVisit::class]])->assertSuccessful();
+        $this->assertSame(['2027-01-20', '2027-03-15'], MemberVisit::orderBy('visited_on')->pluck('visited_on')->map->toDateString()->all());
+
+        // Só gerentes e administradores
+        $this->actingAs($this->staff());
+        $this->assertFalse(MemberVisitsPage::canAccess());
+        $this->actingAs(User::factory()->create(['role' => UserRole::Gerente, 'app_authentication_secret' => 'JBSWY3DPEHPK3PXP']));
+        Livewire::test(MemberVisitsPage::class)->assertSee('ANA USA')->assertSee('CARLA NUNCA')->assertSee('Conta bloqueada')
+            ->set('group', 'never')->assertSee('CARLA NUNCA')->assertDontSee('BRUNO SUMIDO');
     }
 
     public function test_so_a_equipe_acessa(): void
