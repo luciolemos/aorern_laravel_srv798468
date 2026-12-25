@@ -32,55 +32,51 @@
             @endif
         </section>
 
-        {{-- Linha do tempo --}}
+        {{-- Lista compacta: uma linha por turma; a que tem foto, texto ou álbum abre (details) e mostra o resto.
+             As fotos ficam dentro do details fechado e só carregam quando a turma é aberta. --}}
         <section class="container-site mt-12">
             @foreach ($decades as $decade => $items)
-                <h2 id="decada-{{ $decade }}" class="scroll-mt-24 font-mono text-xs tracking-[0.3em] text-gold-600 uppercase @if (! $loop->first) mt-14 @endif">// Década de {{ $decade }}</h2>
+                <h2 id="decada-{{ $decade }}" class="scroll-mt-24 font-mono text-xs tracking-[0.3em] text-gold-600 uppercase @if (! $loop->first) mt-12 @endif">// Década de {{ $decade }}</h2>
 
-                <ol class="relative mt-6 border-l-2 border-olive-200 pl-6 sm:pl-10">
+                <ul class="mt-4 divide-y divide-sand-200 border-y border-sand-200 bg-white">
                     @foreach ($items as $t)
                         @php($class = $t['class'])
-                        <li id="turma-{{ $t['year'] }}" class="relative scroll-mt-24 pb-10 last:pb-0">
-                            {{-- marco na linha --}}
-                            <span class="absolute top-2 -left-[calc(1.5rem+7px)] size-3 rotate-45 bg-gold-500 ring-4 ring-sand-50 sm:-left-[calc(2.5rem+7px)]" aria-hidden="true"></span>
-
-                            <div class="grid gap-5 md:grid-cols-[9rem_1fr] md:gap-8">
-                                <div>
-                                    <p class="font-stencil text-5xl leading-none text-olive-900">{{ $t['year'] }}</p>
-                                    @if ($class?->name)
-                                        <p class="mt-2 font-display text-sm font-semibold tracking-[0.12em] text-gold-700 uppercase">{{ $class->name }}</p>
-                                    @endif
-                                </div>
-
-                                <article class="card overflow-hidden">
-                                    @if ($class?->photoUrl())
-                                        <img src="{{ $class->photoUrl() }}" alt="Foto da turma {{ $t['year'] }} do NPOR" class="aspect-[16/9] w-full object-cover md:aspect-[21/9]" loading="lazy">
-                                    @endif
-                                    <div class="p-5 sm:p-6">
-                                        @if ($class?->description)
-                                            <p class="text-stone-700">{{ $class->description }}</p>
+                        @php($album = $class?->album?->is_published ? $class->album : null)
+                        @php($expandable = $class?->photoUrl() || filled($class?->description) || $album)
+                        <li id="turma-{{ $t['year'] }}" class="scroll-mt-24">
+                            @if ($expandable)
+                                <details class="group" data-turma>
+                                    <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 transition hover:bg-olive-50/60 sm:gap-6 sm:px-6 [&::-webkit-details-marker]:hidden">
+                                        @include('site._npor-class-row')
+                                        @svg('heroicon-m-chevron-down', 'size-5 shrink-0 text-olive-600 transition group-open:rotate-180')
+                                    </summary>
+                                    <div class="grid gap-5 border-t border-sand-200 bg-sand-50/60 px-4 py-5 sm:px-6 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-8">
+                                        @if ($class?->photoUrl())
+                                            <a href="{{ $class->photoUrl() }}" target="_blank" rel="noopener" class="block ring-1 ring-olive-950/10 transition hover:ring-gold-500" title="Abrir a foto em tamanho cheio">
+                                                <img src="{{ $class->photoUrl() }}" alt="Foto da turma {{ $t['year'] }} do NPOR" class="aspect-[4/3] w-full object-cover" loading="lazy">
+                                            </a>
                                         @endif
-                                        <div @class(['flex flex-wrap items-center justify-between gap-3', 'mt-4 border-t border-sand-200 pt-4' => $class?->description])>
-                                            <p class="flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-olive-700 uppercase">
-                                                @svg('heroicon-o-user-group', 'size-4 text-gold-600')
-                                                @if ($t['members'] > 0)
-                                                    {{ $t['members'] }} {{ $t['members'] === 1 ? 'associado' : 'associados' }} na AORE/RN
-                                                @else
-                                                    Nenhum associado ainda
-                                                @endif
-                                            </p>
-                                            @if ($class?->album?->is_published)
-                                                <a href="{{ route('gallery.show', $class->album) }}" class="inline-flex items-center gap-1.5 font-display text-sm font-semibold tracking-[0.1em] text-olive-700 uppercase hover:text-gold-700">
+                                        <div @class(['md:col-span-2' => ! $class?->photoUrl()])>
+                                            @if (filled($class?->description))
+                                                <p class="leading-relaxed text-stone-700">{{ $class->description }}</p>
+                                            @endif
+                                            @if ($album)
+                                                <a href="{{ route('gallery.show', $album) }}" @class(['btn-outline', 'mt-4' => filled($class?->description)])>
                                                     @svg('heroicon-o-photo', 'size-4') Fotos da turma
                                                 </a>
                                             @endif
                                         </div>
                                     </div>
-                                </article>
-                            </div>
+                                </details>
+                            @else
+                                <div class="flex items-center gap-4 px-4 py-4 sm:gap-6 sm:px-6">
+                                    @include('site._npor-class-row')
+                                    <span class="size-5 shrink-0" aria-hidden="true"></span>
+                                </div>
+                            @endif
                         </li>
                     @endforeach
-                </ol>
+                </ul>
             @endforeach
         </section>
     @endif

@@ -486,7 +486,7 @@ Menu **Site e contato → Mensagens do site**.
 
 ### 7.7 Turmas do NPOR
 
-Menu **Memória → Turmas do NPOR**. Alimenta a página **Turmas** do site, uma linha do tempo com as turmas formadas pelo NPOR do 16º BI Mtz.
+Menu **Memória → Turmas do NPOR**. Alimenta a página **Turmas** do site: as turmas formadas pelo NPOR do 16º BI Mtz, por década, da mais recente para a mais antiga, **uma linha por turma** (ano, denominação, quantos associados e se tem foto e álbum). A turma que tem foto, texto ou álbum abre ao clicar e mostra a foto (que amplia ao ser clicada), o texto e o botão **Fotos da turma**. Um link como `aorern.org/turmas#turma-2010` abre direto a turma daquele ano. Turma sem denominação aparece como "Turma 2010".
 
 1. **Nova turma:** informe o **ano de formação** e, se houver, a **denominação ou o patrono** (ex.: Turma Tiradentes).
 2. Envie uma **foto da turma** (de preferência na horizontal) e escreva um **texto** curto: comandante, número de formandos, fatos marcantes.
