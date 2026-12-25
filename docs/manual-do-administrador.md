@@ -326,7 +326,7 @@ As listas e o carômetro não aparecem no site público. Associados licenciados 
 
 ### 5.8 Relatórios
 
-Menu **Relatórios**. Todos da equipe consultam, menos a **Lista nominal** (só gerentes e administradores). As folhas e planilhas que levam nomes de associados para fora do painel ficam registradas no **Histórico de atividades** (seção 10.1); as que só têm contagens, não.
+Menu **Relatórios**. Todos da equipe consultam, menos a **Lista nominal** e os **Acessos dos associados** (só gerentes e administradores). As folhas e planilhas que levam nomes de associados para fora do painel ficam registradas no **Histórico de atividades** (seção 10.1); as que só têm contagens, não.
 
 **Quadro de associados.** Os números do quadro social hoje, para o relatório anual da Diretoria e as assembleias. Só contagens, sem nomes, por isso não entra no histórico:
 
@@ -406,6 +406,19 @@ Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz um
 | Revogar (não está ativo) | Licenciado, desligado ou falecido com carteirinha ainda válida. Revogue na ficha, informando o motivo. |
 
 Clique no nome para abrir a ficha e emitir ou revogar. A página não tem impressão nem planilha.
+
+**Acessos dos associados.** Só **gerentes** e **administradores**. Mostra quem usa a área do associado no site. O sistema anota o **dia** em que cada associado entrou, uma vez por dia, mesmo que ele volte pelo "Lembrar de mim" sem fazer login. Não anota quais páginas abriu, a hora nem o IP. Cada registro fica **12 meses** e depois é apagado sozinho, como diz a política de privacidade.
+
+No alto: ativos com conta, quantos entraram neste mês, quantos nos últimos 30 dias e quantos nunca entraram. A tabela traz cada associado ativo com o **último acesso** e os **dias de uso** nos últimos 30 e 90 dias; o nome abre a ficha. As abas separam:
+
+| Situação | O que fazer |
+|---|---|
+| Usaram nos últimos 30 dias | Nada: estão usando. |
+| Sem acesso há mais de 6 meses | Já entraram, mas não voltam. Vale um lembrete pelo botão **WhatsApp**, por exemplo antes do vencimento da anuidade. |
+| Nunca entraram | Têm conta e nunca usaram. Talvez não tenham recebido o login ou a senha provisória: confira o e-mail na ficha e passe de novo. |
+| Sem conta no site | Ativos sem conta ou com a conta bloqueada. Crie o acesso pela ficha (seção 5.5). |
+
+A contagem por dia começou em 25/12/2026. Antes disso, o último acesso vem do último login guardado na conta. No fim da página, **Mês a mês** mostra quantos associados diferentes entraram em cada um dos últimos 12 meses. A página não tem impressão nem planilha.
 
 ---
 
