@@ -49,7 +49,11 @@ class GalleryAlbumResource extends Resource
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn (Set $set, ?string $state, string $operation) => $operation === 'create' ? $set('slug', Str::slug((string) $state)) : null),
                 TextInput::make('slug')->label('Endereço')->prefix('/galeria/')->required()->alphaDash()->maxLength(150)->unique(ignoreRecord: true),
-                DatePicker::make('event_date')->label('Data do evento'),
+                TextInput::make('year')->label('Ano')->integer()->minValue(1900)->maxValue(now()->year + 1)
+                    ->placeholder('Ex.: 1985')
+                    ->helperText('Ordena a galeria e aparece no selo sobre a capa. Para turma, o ano da formação.'),
+                DatePicker::make('event_date')->label('Data do evento')
+                    ->helperText('Dia da solenidade ou do encontro, não o do envio das fotos.'),
                 Toggle::make('is_published')->label('Publicado no site')->default(true)->inline(false),
                 Textarea::make('description')->label('Descrição')->rows(2)->maxLength(1000)->columnSpanFull(),
             ]),
@@ -64,6 +68,7 @@ class GalleryAlbumResource extends Resource
             ->columns([
                 ImageColumn::make('cover.image')->label('')->disk('site')->imageHeight(44)->imageWidth(66),
                 TextColumn::make('name')->label('Álbum')->searchable()->weight('medium'),
+                TextColumn::make('year')->label('Ano')->placeholder('—')->sortable(),
                 TextColumn::make('event_date')->label('Data')->date('d/m/Y')->placeholder('—'),
                 TextColumn::make('photos_count')->label('Fotos')->counts('photos'),
                 ToggleColumn::make('is_published')->label('No site'),
