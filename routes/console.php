@@ -23,3 +23,9 @@ Schedule::command('anuidade:lembretes')
     ->dailyAt('09:00')
     ->withoutOverlapping()
     ->when(fn (): bool => file_exists(base_path('REVISION')));
+
+// Apaga os registros vencidos: dias de acesso dos associados com mais de 12 meses (MemberVisit).
+Schedule::command('model:prune', ['--model' => [\App\Models\MemberVisit::class]])
+    ->dailyAt('03:30')
+    ->withoutOverlapping()
+    ->when(fn (): bool => file_exists(base_path('REVISION')));
