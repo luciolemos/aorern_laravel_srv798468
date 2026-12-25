@@ -81,6 +81,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/painel-arquivos/arrecadacao.csv', FeeReportCsvController::class)->name('panel.fee-report.csv');
     Route::get('/painel-arquivos/relatorios/quadro-de-associados', [ReportController::class, 'board'])->name('panel.reports.board');
     Route::get('/painel-arquivos/relatorios/aniversariantes', [ReportController::class, 'birthdays'])->name('panel.reports.birthdays');
+    Route::get('/painel-arquivos/relatorios/filiacoes.csv', [ReportController::class, 'applicationsCsv'])->name('panel.reports.applications.csv');
     Route::get('/painel-arquivos/relatorios/assembleia', [ReportController::class, 'assembly'])->name('panel.reports.assembly');
     Route::get('/painel-arquivos/relatorios/assembleia.csv', [ReportController::class, 'assemblyCsv'])->name('panel.reports.assembly.csv');
     Route::get('/painel-arquivos/relatorios/cadastro-incompleto.csv', [ReportController::class, 'incompleteCsv'])->name('panel.reports.incomplete.csv');
