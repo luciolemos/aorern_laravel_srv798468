@@ -84,6 +84,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/painel-arquivos/relatorios/filiacoes.csv', [ReportController::class, 'applicationsCsv'])->name('panel.reports.applications.csv');
     Route::get('/painel-arquivos/relatorios/turmas', [ReportController::class, 'classes'])->name('panel.reports.classes');
     Route::get('/painel-arquivos/relatorios/turmas.csv', [ReportController::class, 'classesCsv'])->name('panel.reports.classes.csv');
+    Route::get('/painel-arquivos/relatorios/lista-nominal', [ReportController::class, 'roster'])->name('panel.reports.roster');
+    Route::get('/painel-arquivos/relatorios/lista-nominal.csv', [ReportController::class, 'rosterCsv'])->name('panel.reports.roster.csv');
     Route::get('/painel-arquivos/relatorios/assembleia', [ReportController::class, 'assembly'])->name('panel.reports.assembly');
     Route::get('/painel-arquivos/relatorios/assembleia.csv', [ReportController::class, 'assemblyCsv'])->name('panel.reports.assembly.csv');
     Route::get('/painel-arquivos/relatorios/cadastro-incompleto.csv', [ReportController::class, 'incompleteCsv'])->name('panel.reports.incomplete.csv');

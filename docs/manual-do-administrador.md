@@ -326,7 +326,7 @@ As listas e o carômetro não aparecem no site público. Associados licenciados 
 
 ### 5.8 Relatórios
 
-Menu **Relatórios**. Todos da equipe consultam. Cada planilha baixada ou lista impressa fica registrada no **Histórico de atividades** (seção 10.1), porque leva nomes de associados para fora do painel.
+Menu **Relatórios**. Todos da equipe consultam, menos a **Lista nominal** (só gerentes e administradores). As folhas e planilhas que levam nomes de associados para fora do painel ficam registradas no **Histórico de atividades** (seção 10.1); as que só têm contagens, não.
 
 **Quadro de associados.** Os números do quadro social hoje, para o relatório anual da Diretoria e as assembleias. Só contagens, sem nomes, por isso não entra no histórico:
 
@@ -338,6 +338,15 @@ Menu **Relatórios**. Todos da equipe consultam. Cada planilha baixada ou lista 
 - **entradas e saídas por ano**: entradas pela data de admissão; desligados e falecidos pela data da situação.
 
 **Imprimir quadro** abre a mesma informação numa folha A4, para imprimir ou salvar em PDF.
+
+**Lista nominal.** Só **gerentes** e **administradores** veem este relatório: ele traz dados pessoais de todos os associados. Filtre por **situação** (abre nos ativos; há a opção "Todas"), **categoria**, **turma** ou busque por nome, matrícula ou CPF. A tela mostra matrícula, nome, CPF, categoria, situação, data de adesão ("Associado desde"), nascimento, telefone, e-mail, cidade e turma. O nome abre a ficha.
+
+- Na **tela** o CPF aparece mascarado (\*\*\*.982.247-\*\*).
+- **Imprimir** abre uma folha A4 deitada com o CPF completo e o endereço, e o aviso de documento com dados pessoais.
+- **Baixar planilha (CSV)** traz tudo, em colunas: nome de guerra, posto, endereço completo, CEP e número de aluno também.
+- Cada impressão e cada planilha ficam no **Histórico de atividades**, com os filtros usados e quantos associados saíram (sem o texto da busca).
+
+Use a lista só para a gestão da associação (cadastro, cobrança, convocação). Não a envie por WhatsApp ou e-mail aberto, não a deixe em computador compartilhado e descarte o papel triturando. Para divulgar alguma coisa aos associados, use os outros relatórios, que não trazem dados pessoais.
 
 **Turmas.** Cada turma do NPOR com o **ano**, o **nome** e quantos associados tem: ativos, licenciados, desligados, falecidos e o total. Conta pelo **Ano do NPOR** da ficha, como a página Turmas do site (lá aparecem só os ativos). A lista junta:
 
@@ -374,7 +383,7 @@ Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz um
 - **Autorizou aparecer**: o associado ligou, na área dele, a opção de aparecer aos outros associados (a mesma das listas e do carômetro, seção 5.7);
 - **Não vai para a folha**: não autorizou. Ele aparece aqui só para a equipe dar os parabéns.
 
-**Imprimir lista** abre uma folha A4 com **só quem autorizou**: dia, posto e nome de guerra, nome e turma. Ninguém que não autorizou vai para o papel. Cada impressão fica no **Histórico de atividades**. Quem não tem data de nascimento não aparece em nenhum mês: a página mostra quantos são, e eles estão em **Cadastro incompleto**.
+**Imprimir lista** abre uma folha A4 com **só quem autorizou**: dia, posto e nome de guerra, nome e turma. Ninguém que não autorizou vai para o papel. A folha pode ser afixada no **mural da sede** e enviada (impressa ou salva em PDF) aos **grupos de WhatsApp da associação**: a política de privacidade e o texto da autorização na área do associado preveem esse uso. Não acrescente à lista nada além do que a folha traz (ano de nascimento, idade, foto, telefone) e não a envie a grupos de fora da associação. Cada impressão fica no **Histórico de atividades**. Quem não tem data de nascimento não aparece em nenhum mês: a página mostra quantos são, e eles estão em **Cadastro incompleto**.
 
 **Filiações em números.** Escolha o período (**De** e **Até**; abre do começo do ano até hoje) e veja:
 

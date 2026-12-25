@@ -25,7 +25,7 @@
     @if ($member?->status === \App\Enums\MemberStatus::Ativo)
         <section class="card space-y-3 p-6 sm:p-8">
             <h2 class="font-display text-xl font-semibold tracking-wide text-olive-900 uppercase">Entre associados</h2>
-            <p class="text-sm text-stone-600">Quem aparece nas listas (aniversariantes, Minha turma) e no carômetro, só para associados logados. Nada disso fica público no site.</p>
+            <p class="text-sm text-stone-600">Quem aparece nas listas (aniversariantes, Minha turma) e no carômetro, só para associados logados, e na lista de aniversariantes do mês que a secretaria divulga entre os associados. Nada disso fica público no site.</p>
     <form method="post" action="{{ route('member.privacy') }}" @class([
         'rounded-lg p-4 text-sm sm:flex sm:items-center sm:gap-4',
         'border border-gold-500/60 bg-gold-300/15' => ! $member->share_with_members,
@@ -34,11 +34,11 @@
         @csrf @method('put')
         @if ($member->share_with_members)
             <input type="hidden" name="share_with_members" value="0">
-            <p class="flex-1 text-stone-600">Você aparece para os outros associados, nestas listas e no carômetro{{ $since ? ', desde '.$since : '' }}: foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do aniversário (nunca o ano).</p>
+            <p class="flex-1 text-stone-600">Você aparece para os outros associados, nestas listas e no carômetro{{ $since ? ', desde '.$since : '' }}: foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do aniversário (nunca o ano). Você também entra na lista de aniversariantes do mês que a secretaria afixa no mural da sede e envia aos grupos de WhatsApp da associação (dia e mês, posto e nome de guerra, nome e turma).</p>
             <button class="btn-outline mt-3 shrink-0 sm:mt-0">Deixar de aparecer</button>
         @else
             <input type="hidden" name="share_with_members" value="1">
-            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas nem no carômetro.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do seu aniversário (nunca o ano). Nada disso fica público no site, e você pode desligar quando quiser.</p>
+            <p class="flex-1 text-stone-700"><strong>Você não aparece nestas listas nem no carômetro.</strong> Ao ativar, os outros associados logados veem sua foto, posto e nome de guerra, arma, ano do NPOR e número de aluno e o dia e mês do seu aniversário (nunca o ano), e você entra na lista de aniversariantes do mês que a secretaria afixa no mural da sede e envia aos grupos de WhatsApp da associação (dia e mês, posto e nome de guerra, nome e turma). Nada disso fica público no site, e você pode desligar quando quiser.</p>
             <button class="btn-primary mt-3 shrink-0 sm:mt-0">Aparecer para os associados</button>
         @endif
     </form>
