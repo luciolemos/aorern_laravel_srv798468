@@ -73,11 +73,13 @@ export DB_CONNECTION=sqlite DB_DATABASE=<scratchpad>/painel.sqlite
 php artisan tinker --execute='echo config("database.default");' < /dev/null   # deve ser sqlite
 php artisan migrate --force   # e crie um usuário de teste com forceCreate e o segredo 2FA acima
 cd public && DB_CONNECTION=sqlite DB_DATABASE=... APP_URL=http://127.0.0.1:8123 ASSET_URL=http://127.0.0.1:8123 \
-  SESSION_DRIVER=file SESSION_SECURE_COOKIE=false CACHE_STORE=array QUEUE_CONNECTION=sync MAIL_MAILER=log \
+  VIEW_COMPILED_PATH=<scratchpad>/views SESSION_DRIVER=file SESSION_SECURE_COOKIE=false CACHE_STORE=array QUEUE_CONNECTION=sync MAIL_MAILER=log \
   php -S 127.0.0.1:8123 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
 ```
 
 - Não use `artisan serve` (pode perder as variáveis e cair no MySQL).
+- O `VIEW_COMPILED_PATH` (crie a pasta antes) evita deixar views compiladas com o seu usuário em
+  `storage/framework/views`: o www-data não consegue atualizá-las e o site de desenvolvimento dá 500.
 - O Playwright fica em `/var/www/aorern/node_modules`: rode o script a partir de `/var/www/aorern` e apague-o depois.
 - O código 2FA é calculado em Node a partir do segredo de teste.
 - No fim, pare o servidor e apague o SQLite. Não apague `storage/framework/sessions` (derrubaria usuários reais).

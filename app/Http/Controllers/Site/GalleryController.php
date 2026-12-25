@@ -10,12 +10,25 @@ class GalleryController extends Controller
 {
     public function index(): View
     {
+        // Do ano mais recente para o mais antigo; no mesmo ano, a ordem do painel. Sem ano, no fim.
+        $albums = GalleryAlbum::published()->with(['cover', 'nporClass'])
+            ->whereHas('photos', fn ($q) => $q->where('is_published', true))
+            ->withCount(['photos' => fn ($q) => $q->where('is_published', true)])
+            ->get()
+            ->sortBy([
+                fn ($a, $b) => ($a->year() === null) <=> ($b->year() === null),
+                fn ($a, $b) => $b->year() <=> $a->year(),
+                fn ($a, $b) => $a->sort <=> $b->sort,
+                fn ($a, $b) => strcoll($a->name, $b->name),
+            ])
+            ->values();
+
         return view('site.gallery.index', [
-            'albums' => GalleryAlbum::published()->with('cover')
-                ->whereHas('photos', fn ($q) => $q->where('is_published', true))
-                ->withCount(['photos' => fn ($q) => $q->where('is_published', true)])
-                ->orderBy('sort')->latest('event_date')
-                ->get(),
+            'albums' => $albums,
+            'groups' => collect([
+                'turmas' => ['Turmas do NPOR', $albums->filter->isClassAlbum()->values()],
+                'outros' => ['Eventos e acervo', $albums->reject->isClassAlbum()->values()],
+            ])->filter(fn ($group) => $group[1]->isNotEmpty()),
         ]);
     }
 
