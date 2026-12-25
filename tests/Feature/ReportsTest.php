@@ -5,12 +5,15 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Filament\Pages\AssemblyRollPage;
 use App\Filament\Pages\IncompleteRecordsPage;
+use App\Filament\Pages\MemberBoardPage;
 use App\Models\AnnualFeePayment;
 use App\Models\AuditLog;
 use App\Models\Member;
+use App\Models\NporClass;
 use App\Models\User;
 use App\Support\AssemblyRoll;
 use App\Support\IncompleteRecords;
+use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -121,10 +124,57 @@ class ReportsTest extends TestCase
         $this->assertTrue(AuditLog::where('action', 'report.incomplete_exported')->exists());
     }
 
+    public function test_quadro_de_associados_conta_sem_mostrar_nomes(): void
+    {
+        NporClass::create(['year' => '2010', 'name' => 'Turma Tiradentes']);
+        $this->pay($this->member('EFETIVO EM DIA', ['npor_year' => '2010', 'city' => 'natal', 'state' => 'rn']), '2027-02-10');
+        $this->member('EFETIVO SUSPENSO', ['npor_year' => '2010', 'city' => 'Natal', 'state' => 'RN']);
+        $this->member('FUNDADOR', ['category' => 'fundador', 'npor_year' => '1995', 'city' => 'Mossoró', 'state' => 'RN', 'joined_on' => '2019-05-01']);
+        $this->member('HONORARIO', ['category' => 'honorario']);
+        $this->member('ALUNO', ['category' => 'aluno', 'npor_year' => '2026']);
+        $this->member('VETERANO', ['category' => 'veterano']);
+        $this->member('DESLIGADO', ['status' => 'desligado', 'status_since' => '2026-03-01']);
+        $this->member('FALECIDO', ['category' => 'fundador', 'status' => 'falecido', 'status_since' => '2025-08-01']);
+
+        $board = new MemberBoard(CarbonImmutable::parse('2027-05-10'));
+        $this->assertSame(8, $board->total());
+        $this->assertSame(6, $board->activeCount());
+        $this->assertSame(['ativo' => 6, 'licenciado' => 0, 'desligado' => 1, 'falecido' => 1], array_map(fn ($s) => $s['count'], $board->byStatus()));
+
+        $categories = collect($board->byCategory())->keyBy('label');
+        $this->assertSame(['ativo' => 2, 'licenciado' => 0, 'desligado' => 1, 'falecido' => 0], $categories['Sócio Efetivo']['counts']);
+        $this->assertSame(2, $categories['Sócio Fundador']['total']);
+        $this->assertTrue($categories['Sócio Veterano']['legacy']);
+        $this->assertArrayNotHasKey('Sócio Provisório', $categories->all());
+
+        $fees = $board->fees();
+        $this->assertSame(1, $fees['standing']['em_dia']['count']);
+        $this->assertSame(2, $fees['standing']['suspenso']['count']);   // efetivo sem pagar e veterano (regra dos efetivos)
+        $this->assertSame(2, $fees['facultativa']);
+        $this->assertSame(1, $fees['isenta']);
+        $this->assertSame(2, $fees['voters']);   // efetivo em dia e fundador
+
+        $this->assertSame([['year' => '2026', 'name' => null, 'count' => 1], ['year' => '2010', 'name' => 'Turma Tiradentes', 'count' => 2], ['year' => '1995', 'name' => null, 'count' => 1]], $board->byClass());
+        $this->assertSame(['missing' => 1, 'no_class' => 1], $board->withoutClass());
+        $this->assertSame(['cities' => [['label' => 'Natal/RN', 'count' => 2], ['label' => 'Mossoró/RN', 'count' => 1]], 'others' => 0, 'unknown' => 3], $board->byCity());
+
+        $movement = collect($board->movement())->keyBy('year');
+        $this->assertSame(7, $movement[2020]['joined']);
+        $this->assertSame(1, $movement[2019]['joined']);
+        $this->assertSame(1, $movement[2026]['left']);
+        $this->assertSame(1, $movement[2025]['deceased']);
+
+        $this->actingAs($this->staff());
+        Livewire::test(MemberBoardPage::class)->assertSee('Por categoria e situação')->assertSee('Turma Tiradentes')->assertSee('Natal/RN')
+            ->assertDontSee('EFETIVO EM DIA');
+        $this->get(route('panel.reports.board'))->assertOk()->assertSee('Quadro de associados')->assertSee('Turma Tiradentes')->assertDontSee('FUNDADOR');
+    }
+
     public function test_so_a_equipe_acessa(): void
     {
         $this->actingAs(User::factory()->create(['role' => UserRole::Associado]));
         $this->get(route('panel.reports.assembly'))->assertForbidden();
         $this->get(route('panel.reports.incomplete.csv'))->assertForbidden();
+        $this->get(route('panel.reports.board'))->assertForbidden();
     }
 }

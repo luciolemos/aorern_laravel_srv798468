@@ -328,6 +328,17 @@ As listas e o carômetro não aparecem no site público. Associados licenciados 
 
 Menu **Relatórios**. Todos da equipe consultam. Cada planilha baixada ou lista impressa fica registrada no **Histórico de atividades** (seção 10.1), porque leva nomes de associados para fora do painel.
 
+**Quadro de associados.** Os números do quadro social hoje, para o relatório anual da Diretoria e as assembleias. Só contagens, sem nomes, por isso não entra no histórico:
+
+- totais de **ativos**, **com direito a voto**, licenciados, desligados e falecidos;
+- tabela de **categoria × situação**. Provisório e Veterano aparecem marcados "fora do Estatuto" enquanto houver cadastros assim;
+- **anuidade dos ativos**: obrigatória (em dia, a vencer, suspenso, afastado), facultativa (fundadores e honorários) e isentos (alunos);
+- **ativos por turma**, pelo Ano do NPOR, com o nome da turma cadastrada. Quem não tem o ano aparece numa linha à parte (corrija em **Cadastro incompleto**); honorários e beneméritos sem turma, em outra;
+- **ativos por cidade** onde moram (as dez mais frequentes, o resto somado);
+- **entradas e saídas por ano**: entradas pela data de admissão; desligados e falecidos pela data da situação.
+
+**Imprimir quadro** abre a mesma informação numa folha A4, para imprimir ou salvar em PDF.
+
 **Lista para assembleia.** Mostra quem tem **direito a voto** numa data, pelas regras do Estatuto:
 
 - votam os associados **ativos** das categorias **Fundador**, **Efetivo** e **Benemérito** (Art. 23, § 2º), **em dia com a anuidade** na data da assembleia (Art. 11 e 18);
