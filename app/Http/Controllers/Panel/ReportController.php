@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Panel;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Filament\Pages\ApplicationsReportPage;
+use App\Support\ApplicationsReport;
 use App\Support\AssemblyRoll;
 use App\Support\Birthdays;
 use App\Support\IncompleteRecords;
@@ -58,6 +60,26 @@ class ReportController extends Controller
         return $this->csv('lista-assembleia-'.$roll->date->format('Y-m-d').'.csv',
             ['Matrícula', 'Nome', 'Categoria', 'Ano do NPOR', 'Direito a voto', 'Motivo'],
             $rows->map(fn ($r) => [$r[0]->registration, $r[0]->name, $r[0]->category?->getLabel(), $r[0]->npor_year, $r[1], $r[2]]));
+    }
+
+    /** Pedidos recebidos no período, com situação, data da decisão e dias até ela. */
+    public function applicationsCsv(Request $request): StreamedResponse
+    {
+        $this->authorizeStaff();
+        [$defaultFrom, $defaultTo] = ApplicationsReport::defaultPeriod();
+        $report = new ApplicationsReport(
+            ApplicationsReportPage::parse($request->query('de')) ?? $defaultFrom,
+            ApplicationsReportPage::parse($request->query('ate')) ?? $defaultTo,
+        );
+        AuditLog::record('report.applications_exported', details: ['período' => $report->from->format('d/m/Y').' a '.$report->to->format('d/m/Y'), 'pedidos' => $report->received->count()]);
+
+        return $this->csv('filiacoes-'.$report->from->format('Y-m-d').'-a-'.$report->to->format('Y-m-d').'.csv',
+            ['Pedido em', 'Nome', 'Ano do NPOR', 'Situação', 'Última decisão em', 'Dias até a decisão'],
+            $report->received->map(fn ($a) => [
+                $a->created_at->format('d/m/Y'), $a->name, $a->npor_year, $a->status->getLabel(), $a->reviewed_at?->format('d/m/Y'),
+                in_array($a->status, [\App\Enums\ApplicationStatus::Aprovada, \App\Enums\ApplicationStatus::Rejeitada], true) && $a->reviewed_at
+                    ? (int) $a->created_at->startOfDay()->diffInDays($a->reviewed_at->startOfDay()) : '',
+            ]));
     }
 
     public function incompleteCsv(): StreamedResponse

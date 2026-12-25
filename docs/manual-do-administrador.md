@@ -369,6 +369,15 @@ Clique no nome para abrir a ficha e completar. **Baixar planilha (CSV)** traz um
 
 **Imprimir lista** abre uma folha A4 com **só quem autorizou**: dia, posto e nome de guerra, nome e turma. Ninguém que não autorizou vai para o papel. Cada impressão fica no **Histórico de atividades**. Quem não tem data de nascimento não aparece em nenhum mês: a página mostra quantos são, e eles estão em **Cadastro incompleto**.
 
+**Filiações em números.** Escolha o período (**De** e **Até**; abre do começo do ano até hoje) e veja:
+
+- **pedidos recebidos** no período, **aprovados** e **rejeitados** (pela data da decisão, então um pedido de dezembro aprovado em janeiro conta em janeiro);
+- **dias até a decisão**: média, mediana e o maior prazo, do pedido à aprovação ou rejeição. Inclui os dias em que o pedido esperou a complementação do solicitante;
+- **em aberto agora**, qualquer que seja o período: os **pendentes** (a vez é da secretaria) primeiro, do que espera há mais tempo ao mais recente, e depois os que **aguardam complementação** (a vez é do solicitante). Os dias contam desde quando o pedido passou a esperar: o envio, ou a resposta à complementação. Pendentes há **7 dias ou mais** ficam em vermelho. Clique no nome para abrir o pedido;
+- **mês a mês**: recebidos, aprovados e rejeitados.
+
+**Baixar planilha (CSV)** traz os pedidos recebidos no período: data, nome, Ano do NPOR, situação, data da última decisão e dias até ela. Sem CPF, e-mail ou telefone. Cada planilha fica no **Histórico de atividades**.
+
 ---
 
 ## 6. Diretoria
