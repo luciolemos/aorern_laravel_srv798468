@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Support\AssemblyRoll;
+use App\Support\Birthdays;
 use App\Support\IncompleteRecords;
 use App\Support\MemberBoard;
 use Carbon\CarbonImmutable;
@@ -26,6 +27,16 @@ class ReportController extends Controller
         $this->authorizeStaff();
 
         return view('print.quadro-associados', ['board' => new MemberBoard]);
+    }
+
+    /** Lista impressa dos aniversariantes: só quem autorizou aparecer aos associados. */
+    public function birthdays(Request $request): View
+    {
+        $this->authorizeStaff();
+        $birthdays = new Birthdays($request->integer('mes') ?: null);
+        AuditLog::record('report.birthdays_printed', details: ['mês' => $birthdays->monthName(), 'na lista' => $birthdays->shared()->count()]);
+
+        return view('print.aniversariantes', ['birthdays' => $birthdays]);
     }
 
     public function assembly(Request $request): View
