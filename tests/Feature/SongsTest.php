@@ -47,7 +47,8 @@ class SongsTest extends TestCase
         Song::create(['title' => 'Canção Rascunho', 'group' => SongGroup::Military, 'lyrics' => 'x', 'is_published' => false]);
 
         $this->get(route('institutional.songs'))->assertOk()
-            ->assertSeeInOrder(['Hinos', 'Hino Nacional Brasileiro', 'Canções militares', 'Canção de Teste'])
+            ->assertSeeInOrder(['Todas (5)', 'Hinos (4)', 'Canções militares (1)', 'Hino Nacional Brasileiro', 'Hino da Proclamação da República', 'Canção de Teste'])
+            ->assertSee('data-group="militar"', false)->assertSee('verso de teste', false)
             ->assertDontSee('Canções do NPOR e da AORE/RN')->assertDontSee('Hinos nacionais</h2>', false)
             ->assertSee('Letra: Autor Fictício')
             ->assertDontSee('Canção Rascunho');

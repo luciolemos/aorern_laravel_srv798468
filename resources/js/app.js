@@ -461,10 +461,10 @@ document.querySelectorAll('[data-link-list]').forEach((list) => {
         const picks = selects.filter((select) => select.value !== '');
         let shown = 0;
         groups.forEach((section) => {
-            const inGroup = group === '' || section.dataset.linkGroup === group;
             let count = 0;
             section.querySelectorAll('[data-link-item]').forEach((item) => {
-                const match = inGroup
+                // O grupo vem do item (lista única, ex.: Hinos e canções) ou da seção (Galeria, Links úteis).
+                const match = (group === '' || (item.dataset.group ?? section.dataset.linkGroup) === group)
                     && terms.every((term) => item.dataset.search.includes(term))
                     && picks.every((select) => item.dataset[select.dataset.linkSelect] === select.value);
                 item.hidden = !match;
@@ -478,13 +478,24 @@ document.querySelectorAll('[data-link-list]').forEach((list) => {
         list.dispatchEvent(new CustomEvent('link-list:filtered'));
     };
 
-    search.addEventListener('input', apply);
-    selects.forEach((select) => select.addEventListener('change', apply));
-    chips.forEach((chip) => chip.addEventListener('click', () => {
+    // data-link-param="grupo": o filtro fica no endereço (?grupo=militar), para mandar o link já filtrado.
+    const param = list.dataset.linkParam;
+    const pick = (chip, remember) => {
         group = chip.dataset.linkFilter;
         chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+        if (param && remember) {
+            const url = new URL(window.location.href);
+            group === '' ? url.searchParams.delete(param) : url.searchParams.set(param, group);
+            history.replaceState(null, '', url);
+        }
         apply();
-    }));
+    };
+
+    search.addEventListener('input', apply);
+    selects.forEach((select) => select.addEventListener('change', apply));
+    chips.forEach((chip) => chip.addEventListener('click', () => pick(chip, true)));
+    const initial = param && chips.find((chip) => chip.dataset.linkFilter !== '' && chip.dataset.linkFilter === new URLSearchParams(window.location.search).get(param));
+    if (initial) pick(initial, false);
 });
 
 // Carômetro no celular: cada turma é uma faixa que desliza para o lado (data-roster-strip). O contador

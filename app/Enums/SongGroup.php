@@ -10,6 +10,15 @@ enum SongGroup: string implements HasLabel
     case National = 'nacional';
     case Military = 'militar';
 
+    /** Etiqueta de uma canção na lista (singular). */
+    public function singular(): string
+    {
+        return match ($this) {
+            self::National => 'Hino',
+            self::Military => 'Canção militar',
+        };
+    }
+
     public function getLabel(): string
     {
         return match ($this) {
