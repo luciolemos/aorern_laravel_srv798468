@@ -15,20 +15,16 @@ class SongController extends Controller
 {
     public function index(): View
     {
-        $songs = Song::published()->orderBy('sort')->orderBy('title')->get();
+        // Lista única: hinos primeiro, depois as canções militares; dentro do grupo, pela ordem do painel.
+        $order = array_flip(array_map(fn (SongGroup $g) => $g->value, SongGroup::cases()));
+        $songs = Song::published()->orderBy('sort')->orderBy('title')->get()
+            ->sortBy(fn (Song $s) => $order[$s->group->value])->values();
 
-        $groups = collect(SongGroup::cases())->mapWithKeys(function (SongGroup $group) use ($songs) {
-            $items = $songs->where('group', $group)->map(fn (Song $s) => [
-                'title' => $s->title,
-                'credits' => $s->credits(),
-                'url' => route('institutional.songs.show', $s),
-                'audio' => filled($s->audio),
-            ])->values();
+        $groups = collect(SongGroup::cases())
+            ->mapWithKeys(fn (SongGroup $g) => [$g->value => ['label' => $g->getLabel(), 'count' => $songs->where('group', $g)->count()]])
+            ->filter(fn (array $g) => $g['count'] > 0);
 
-            return [$group->getLabel() => $items];
-        })->filter(fn ($items) => $items->isNotEmpty());
-
-        return view('site.songs.index', ['groups' => $groups]);
+        return view('site.songs.index', ['songs' => $songs, 'groups' => $groups]);
     }
 
     public function show(Song $song): View
