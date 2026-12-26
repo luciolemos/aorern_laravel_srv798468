@@ -1,5 +1,5 @@
 <x-layouts.site title="Diretoria">
-    <x-page-header title="Diretoria" kicker="Governança" :crumbs="['Diretoria' => null]"
+    <x-page-header title="Diretoria" kicker="Governança" :crumbs="['Institucional' => route('institutional.index'), 'Diretoria' => null]"
         :lead="$term ? $term->fullTitle() : 'A composição da diretoria em exercício será publicada em breve.'" />
 
     @if ($term?->memberships->isEmpty())

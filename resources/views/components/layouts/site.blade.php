@@ -6,8 +6,7 @@
     $nav = [
         ['label' => 'Início', 'route' => 'home', 'active' => 'home'],
         ['label' => 'Sobre', 'route' => 'about', 'active' => 'about'],
-        ['label' => 'Institucional', 'route' => 'institutional.index', 'active' => 'institutional.*', 'mega' => true],
-        ['label' => 'Diretoria', 'route' => 'board', 'active' => 'board'],
+        ['label' => 'Institucional', 'route' => 'institutional.index', 'active' => ['institutional.*', 'board'], 'mega' => true],
         ['label' => 'Turmas', 'route' => 'npor-classes', 'active' => 'npor-classes'],
         ['label' => 'Notícias', 'route' => 'news.index', 'active' => 'news.*'],
         ['label' => 'Galeria', 'route' => 'gallery.index', 'active' => 'gallery.*'],

@@ -40,7 +40,8 @@ class InstitutionalMenu
 
     /**
      * Grupos na ordem de exibição: ['AORE/RN' => [['label', 'title', 'tagline', 'url', 'active'], ...], ...].
-     * "Hinos e canções" e "Documentos oficiais" não são páginas do config, mas entram em "Símbolos".
+     * Entram também páginas que não estão no config: Diretoria e Estatuto (AORE/RN), Hinos e canções e
+     * Documentos oficiais (Símbolos) e Turmas do NPOR (NPOR; esta fica também no topo do site).
      *
      * @return array<string, list<array{label: string, title: string, tagline: string, url: string, active: bool}>>
      */
@@ -57,6 +58,15 @@ class InstitutionalMenu
             ];
         }
 
+        // Diretoria logo depois de Missão, Valores e Visão de futuro.
+        array_splice($groups['AORE/RN'], 3, 0, [[
+            'label' => 'Diretoria',
+            'title' => 'Diretoria',
+            'tagline' => 'A composição da diretoria em exercício.',
+            'url' => route('board'),
+            'active' => request()->routeIs('board'),
+        ]]);
+
         if (static::hasStatute()) {
             $groups['AORE/RN'][] = [
                 'label' => 'Estatuto Social',
@@ -66,6 +76,14 @@ class InstitutionalMenu
                 'active' => request()->routeIs('institutional.statute'),
             ];
         }
+
+        $groups['NPOR'][] = [
+            'label' => 'Turmas do NPOR',
+            'title' => 'Turmas do NPOR',
+            'tagline' => 'As turmas de oficiais R/2 formadas pelo NPOR, ano a ano.',
+            'url' => route('npor-classes'),
+            'active' => request()->routeIs('npor-classes'),
+        ];
 
         $groups['Símbolos'][] = [
             'label' => 'Hinos e canções',
