@@ -41,13 +41,14 @@ class SongsTest extends TestCase
         ], $song->stanzas());
     }
 
-    public function test_pagina_lista_por_grupo_com_as_cancoes_da_casa(): void
+    public function test_pagina_lista_por_grupo(): void
     {
         Song::create(['title' => 'Canção de Teste', 'group' => SongGroup::Military, 'lyrics' => "Verso de teste\n\n[Refrão]\nRefrão de teste", 'lyrics_by' => 'Autor Fictício']);
         Song::create(['title' => 'Canção Rascunho', 'group' => SongGroup::Military, 'lyrics' => 'x', 'is_published' => false]);
 
         $this->get(route('institutional.songs'))->assertOk()
-            ->assertSeeInOrder(['Hinos nacionais', 'Hino Nacional Brasileiro', 'Canções militares', 'Canção de Teste', 'Canções do NPOR e da AORE/RN', 'Canção do NPOR', 'Canção da AORE/RN'])
+            ->assertSeeInOrder(['Hinos', 'Hino Nacional Brasileiro', 'Canções militares', 'Canção de Teste'])
+            ->assertDontSee('Canções do NPOR e da AORE/RN')->assertDontSee('Hinos nacionais</h2>', false)
             ->assertSee('Letra: Autor Fictício')
             ->assertDontSee('Canção Rascunho');
 
