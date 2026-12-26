@@ -1,4 +1,4 @@
-{{-- Hinos e canções: hinos nacionais, canções militares e as da casa (SongController::index). --}}
+{{-- Hinos e canções: hinos e canções militares (SongController::index). --}}
 <x-layouts.site title="Hinos e canções" description="Hinos nacionais e canções militares, com letra e áudio, reunidos pela AORE/RN.">
     <x-page-header title="Hinos e canções" kicker="Símbolos" :crumbs="['Institucional' => route('institutional.index'), 'Hinos e canções' => null]"
         lead="Hinos nacionais e canções militares, com a letra e, quando houver, o áudio para ouvir e acompanhar." />

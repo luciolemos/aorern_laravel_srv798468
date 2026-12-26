@@ -93,7 +93,7 @@ class SongResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->defaultSort(fn ($query) => $query->orderByRaw("case `group` when 'nacional' then 1 when 'militar' then 2 else 3 end")->orderBy('sort')->orderBy('title'))
+            ->defaultSort(fn ($query) => $query->orderByRaw("case `group` when 'nacional' then 1 else 2 end")->orderBy('sort')->orderBy('title'))
             ->columns([
                 TextColumn::make('title')->label('Título')->searchable()->weight('bold')
                     ->description(fn (Song $record) => $record->credits() ?: null),
