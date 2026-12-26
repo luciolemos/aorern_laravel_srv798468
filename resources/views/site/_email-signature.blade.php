@@ -46,8 +46,9 @@
                         </tr>
                         <tr>
                             <td style="font-size: 12px; color: #5b5646;">
-                                <span data-signature-line="phone" hidden>Cel. <span data-signature-out="phone"></span> · </span><a data-signature-out="email" href="mailto:{{ config('site.contact.email') }}" style="color: #435325; text-decoration: none;">{{ config('site.contact.email') }}</a><br>
-                                <a href="{{ url('/') }}" style="color: #435325; text-decoration: none;">{{ parse_url(url('/'), PHP_URL_HOST) }}</a> · <a href="{{ config('site.contact.instagram') }}" style="color: #435325; text-decoration: none;">Instagram {{ config('site.contact.instagram_handle') }}</a>
+                                <a href="{{ url('/') }}" style="color: #435325; text-decoration: none;">{{ parse_url(url('/'), PHP_URL_HOST) }}</a><br>
+                                <a data-signature-out="email" href="mailto:{{ config('site.contact.email') }}" style="color: #435325; text-decoration: none;">{{ config('site.contact.email') }}</a><br>
+                                <a href="{{ config('site.contact.instagram') }}" style="color: #435325; text-decoration: none;">Instagram {{ config('site.contact.instagram_handle') }}</a><span data-signature-line="phone" hidden><br>Cel. <span data-signature-out="phone"></span></span>
                             </td>
                         </tr>
                     </table>
