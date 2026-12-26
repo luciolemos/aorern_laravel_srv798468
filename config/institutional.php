@@ -774,11 +774,8 @@ return [
         'menu' => 'Canção do NPOR',
         'title' => 'Canção do NPOR',
         'badge' => 'NPOR',
-        'tagline' => 'A canção do NPOR/16º BI Mtz, com letra e áudio para ouvir.',
+        'tagline' => 'A canção do NPOR/16º BI Mtz, com a letra completa.',
         'lead' => 'O verso “Reforçando os da ativa na batalha Com glória, com orgulho excelso e ledo” mostra que os oficiais da reserva compartilham o mesmo compromisso e honra dos militares da ativa, reforçando a ideia de unidade e prontidão entre todos que servem ao Exército Brasileiro.',
-        'audio_label' => 'Ouça a Canção do NPOR',
-        'audio_type' => 'audio/mpeg',
-        'audio_url' => 'audio/cancao-npor-16bi-mtz.mp3',
         'lyrics_heading' => 'Letra da Canção do NPOR',
         'lyrics' => [
             [
@@ -827,12 +824,6 @@ return [
             ],
         ],
         'resources' => [
-            [
-                'label' => 'Abrir áudio (MP3)',
-                'type' => 'Arquivo local',
-                'url' => 'audio/cancao-npor-16bi-mtz.mp3',
-                'external' => true,
-            ],
             [
                 'label' => 'NPOR - Patrono',
                 'type' => 'Página institucional',
