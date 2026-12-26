@@ -65,7 +65,7 @@ Cada pessoa vê e faz coisas diferentes no painel, conforme o **perfil**:
 
 ## 3. Conhecendo a tela
 
-- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Notícias** (notícias e categorias), **Memória** (galeria, turmas do NPOR, documentos e pastas de documentos), **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores) e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
+- **Menu lateral (à esquerda):** as seções do painel, agrupadas em **Associados**, **Diretoria**, **Notícias** (notícias e categorias), **Memória** (galeria, turmas do NPOR, documentos, pastas de documentos e hinos e canções), **Site e contato** (mensagens, links úteis, grupos de links e patrocinadores) e **Administração**. No celular, o menu abre pelo botão de três traços no alto.
 - **Barra superior:** a busca rápida e, no canto direito, o seu **avatar**. Clicando nele: **Meu perfil e segurança**, **Ver o site** e **Sair**.
 - **Página inicial do painel:** quatro números de resumo e a lista dos aniversariantes do mês:
   - **Filiações em análise:** pedidos esperando decisão.
@@ -650,6 +650,18 @@ Ao lado de cada link o site mostra para onde ele leva (ex.: `eb.mil.br`, `gov.br
 **Grupos de links** (logo abaixo de Links úteis, no menu): renomeie e use o ícone ⇅ para mudar a ordem em que os grupos aparecem no site. Grupo sem nenhum link visível não aparece. Um grupo só pode ser excluído depois que os links dele forem movidos para outro grupo ou excluídos.
 
 **Confira antes de publicar:** só cadastre endereços conferidos (por exemplo, o site ou o perfil oficial de outra AORE). O botão **Ver no site**, no alto da lista, abre a página para conferir.
+
+### 7.11 Hinos e canções
+
+Menu **Memória → Hinos e canções**. Alimenta a página **Institucional → Hinos e canções** do site (`aorern.org/hinos-e-cancoes`), separada em **Hinos nacionais**, **Canções militares** e **Canções do NPOR e da AORE/RN**. Cada canção tem a sua página, com o áudio (se houver), a letra e o botão **Imprimir a letra**. Os quatro hinos nacionais (Nacional, à Bandeira, da Independência e da Proclamação da República) já vêm cadastrados, com a letra oficial da Presidência da República e ainda sem áudio. A **Canção do NPOR** e a **Canção da AORE/RN** continuam nas páginas institucionais delas e aparecem na lista como links: não as cadastre aqui.
+
+1. **Nova canção:** informe o **título**, o **grupo** e os autores da **letra** e da **música**. **Sobre a canção** é opcional: um pouco da história, que aparece acima da letra.
+2. **Letra:** copie da fonte oficial, **sem mudar nada**. Uma **linha em branco** separa as estrofes. Para dar título a uma estrofe, escreva-o entre colchetes na primeira linha dela, como `[Parte II]`. Estrofe com o título `[Estribilho]` ou `[Refrão]` aparece destacada, com um filete dourado; repita o título a cada vez que o estribilho volta. Indicações de canto entre parênteses, como `(bis)`, saem em itálico.
+3. **Fonte da letra:** o endereço da página oficial ou a publicação de onde a letra foi copiada. Aparece embaixo da letra.
+4. **Áudio:** envie um **MP3** de até 12 MB e escreva o **crédito da gravação** (quem gravou e, se for o caso, a autorização). Em vez do arquivo, ou além dele, pode colar o **link de um vídeo** em canal oficial; ele abre fora do site.
+5. **Ordem:** dentro de cada grupo, as canções aparecem da menor para a maior ordem (os hinos usam 10, 20, 30 e 40). **Publicada no site** desligada guarda a canção só no painel.
+
+**Direitos autorais.** Os hinos nacionais (letra e música) são de domínio público. Já a **gravação** tem dono, mesmo de um hino: só envie áudio gravado pela própria AORE/RN, de domínio público ou com autorização de quem gravou. Muitas **canções militares** ainda têm direitos de autor, que duram até 70 anos depois da morte do autor. Antes de publicar uma, confira a autoria. Na dúvida, publique só a letra com a fonte e use o **link de vídeo** do canal oficial do Exército no lugar do MP3.
 
 ## 8. Imagens: dicas rápidas
 

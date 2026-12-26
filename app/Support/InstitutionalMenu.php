@@ -40,7 +40,7 @@ class InstitutionalMenu
 
     /**
      * Grupos na ordem de exibição: ['AORE/RN' => [['label', 'title', 'tagline', 'url', 'active'], ...], ...].
-     * "Documentos oficiais" não é página do config, mas entra em "Símbolos" (acervo).
+     * "Hinos e canções" e "Documentos oficiais" não são páginas do config, mas entram em "Símbolos".
      *
      * @return array<string, list<array{label: string, title: string, tagline: string, url: string, active: bool}>>
      */
@@ -66,6 +66,14 @@ class InstitutionalMenu
                 'active' => request()->routeIs('institutional.statute'),
             ];
         }
+
+        $groups['Símbolos'][] = [
+            'label' => 'Hinos e canções',
+            'title' => 'Hinos e canções',
+            'tagline' => 'Hinos nacionais e canções militares, com letra e áudio.',
+            'url' => route('institutional.songs'),
+            'active' => request()->routeIs('institutional.songs*'),
+        ];
 
         $groups['Símbolos'][] = [
             'label' => 'Documentos oficiais',
