@@ -87,10 +87,11 @@ const masks = {
     cep: (v) => v.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'),
 };
 
+// Na captura: a máscara roda antes dos ouvintes do próprio campo (ex.: a prévia da assinatura de e-mail).
 document.addEventListener('input', (event) => {
     const mask = masks[event.target.dataset?.mask];
     if (mask) event.target.value = mask(event.target.value);
-});
+}, true);
 
 // UF → municípios (formulário de filiação: naturalidade e endereço).
 document.querySelectorAll('[data-cities-source]').forEach((uf) => {
@@ -588,6 +589,13 @@ document.querySelectorAll('[data-signature]').forEach((box) => {
         const email = fields.email.value.trim() || fields.email.defaultValue;
         out('email').textContent = email;
         out('email').href = `mailto:${email}`;
+        // Instagram: aceita @usuario, usuario ou o endereço do perfil; vazio tira a linha.
+        const handle = fields.instagram.value.trim()
+            .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '')
+            .replace(/[^A-Za-z0-9._]/g, '').slice(0, 30);
+        preview.querySelector('[data-signature-line="instagram"]').hidden = handle === '';
+        out('instagram').textContent = `Instagram @${handle}`;
+        out('instagram').href = `https://www.instagram.com/${handle}/`;
         status.textContent = '';
     };
 
