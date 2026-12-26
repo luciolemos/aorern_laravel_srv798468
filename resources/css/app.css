@@ -407,3 +407,46 @@
 @media (prefers-reduced-motion: reduce) {
     .toast { animation: none; transition: none; }
 }
+
+/* Ficha de identificação da página inicial "se digitando" (data-typewriter, resources/js/app.js).
+   .tw-armed esconde as partes antes da pintura; o texto real continua no lugar (transparente), para o
+   Google e os leitores de tela, e uma camada por cima (.tw-ghost, aria-hidden) recebe a digitação. */
+.tw-armed [data-tw]:not(.tw-done) { color: transparent; text-decoration-color: transparent; }
+.tw-armed [data-tw]:not(.tw-done) * { color: transparent; text-decoration-color: transparent; }
+.tw-armed [data-tw="fade"]:not(.tw-done),
+.tw-armed [data-tw="glitch"]:not(.tw-done) { opacity: 0; }
+.tw-armed [data-tw="line"]:not(.tw-done) { transform: scaleX(0); transform-origin: left; }
+.tw-armed [data-tw="line"].tw-done { transform-origin: left; animation: tw-line 0.35s ease-out; }
+.tw-armed [data-tw="fade"].tw-done { animation: tw-fade 0.4s ease-out; }
+.tw-armed [data-tw="glitch"].tw-done { animation: tw-glitch 0.45s steps(1, end); }
+.tw-armed [data-tw="type"] { position: relative; }
+.tw-ghost {
+    position: absolute;
+    inset: 0;
+    white-space: pre-line;
+    pointer-events: none;
+    text-decoration: none;
+}
+.tw-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: -0.12em;
+    background: var(--color-gold-500);
+    animation: tw-blink 0.8s steps(1, end) infinite;
+}
+@keyframes tw-blink { 50% { opacity: 0; } }
+@keyframes tw-line { from { transform: scaleX(0); } }
+@keyframes tw-fade { from { opacity: 0; } }
+@keyframes tw-glitch {
+    0% { opacity: 0.2; transform: translateX(-3px); clip-path: inset(0 0 55% 0); }
+    20% { opacity: 0.9; transform: translateX(2px); clip-path: inset(40% 0 0 0); }
+    40% { opacity: 0.4; transform: translateX(-1px); clip-path: inset(0 0 20% 0); }
+    60% { opacity: 1; transform: translateX(1px); clip-path: none; }
+    80% { opacity: 0.7; transform: none; }
+    100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tw-armed [data-tw] { color: inherit; opacity: 1; transform: none; animation: none; }
+}

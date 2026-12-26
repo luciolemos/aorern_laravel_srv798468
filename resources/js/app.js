@@ -744,3 +744,66 @@ const openTurmaFromHash = () => {
 };
 openTurmaFromHash();
 window.addEventListener('hashchange', openTurmaFromHash);
+
+// Ficha de identificação da página inicial "se digitando" (data-typewriter). Só roda se o script em linha da
+// ficha armou o efeito (.tw-armed: computador, sem "reduzir animações", primeira vez na sessão). O texto real fica
+// no lugar, transparente; uma camada aria-hidden por cima recebe as letras, com o cursor dourado no fim.
+document.querySelectorAll('[data-typewriter].tw-armed').forEach((fig) => {
+    const parts = [...fig.querySelectorAll('[data-tw]')];
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const cursor = document.createElement('span');
+    cursor.className = 'tw-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    let skipped = false;
+
+    const finish = () => {
+        parts.forEach((part) => part.classList.add('tw-done'));
+        fig.querySelectorAll('.tw-ghost').forEach((ghost) => ghost.remove());
+        cursor.remove();
+        try { sessionStorage.setItem('ficha-digitada', '1'); } catch (e) { /* navegação privada */ }
+    };
+
+    const type = async (part, speed) => {
+        // innerText respeita o <br> do rodapé; a cor é a do texto real, lida antes de escondê-lo.
+        const text = part.innerText.trim();
+        const ghost = document.createElement('span');
+        ghost.className = 'tw-ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.style.color = part.dataset.twColor;
+        part.append(ghost);
+        const out = document.createTextNode('');
+        ghost.append(out, cursor);
+        for (const char of text) {
+            if (skipped) return;
+            out.data += char;
+            await wait(char === ' ' ? speed / 2 : speed);
+        }
+        part.classList.add('tw-done');
+        ghost.remove();
+    };
+
+    // A cor de cada parte digitada é lida antes de escondê-la (a classe .tw-armed já a deixou transparente).
+    fig.classList.remove('tw-armed');
+    parts.forEach((part) => { part.dataset.twColor = getComputedStyle(part).color; });
+    fig.classList.add('tw-armed');
+
+    // Clicar na ficha completa na hora.
+    fig.addEventListener('click', () => { skipped = true; finish(); }, { once: true });
+
+    (async () => {
+        // Ritmo: uns 4 segundos ao todo (rótulos mais rápidos que os valores; rodapé num sopro).
+        await wait(200);
+        for (const part of parts) {
+            if (skipped) return;
+            const kind = part.dataset.tw;
+            if (kind === 'type') {
+                await type(part, part.tagName === 'DT' ? 10 : part.tagName === 'DD' ? 17 : 6);
+                await wait(part.tagName === 'DD' ? 70 : 15);
+            } else {
+                part.classList.add('tw-done');
+                await wait(kind === 'glitch' ? 280 : kind === 'line' ? 60 : 200);
+            }
+        }
+        finish();
+    })();
+});
