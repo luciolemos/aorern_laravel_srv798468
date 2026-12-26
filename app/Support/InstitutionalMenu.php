@@ -88,7 +88,7 @@ class InstitutionalMenu
         $groups['Símbolos'][] = [
             'label' => 'Hinos e canções',
             'title' => 'Hinos e canções',
-            'tagline' => 'Hinos nacionais e canções militares, com letra e áudio.',
+            'tagline' => 'Hinos e canções militares, com letra e áudio.',
             'url' => route('institutional.songs'),
             'active' => request()->routeIs('institutional.songs*'),
         ];
