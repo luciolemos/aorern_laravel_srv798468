@@ -30,5 +30,9 @@
             <a href="{{ route('news.show', $post->slug) }}" class="after:absolute after:inset-0 hover:text-olive-700">{{ $post->title }}</a>
         </h3>
         <p class="mt-2 line-clamp-3 text-sm text-stone-600">{{ $post->summary() }}</p>
+        {{-- Só sinal visual: o link é o cartão inteiro (título com after:inset-0), sem um link a mais por cartão. --}}
+        <span class="mt-auto inline-flex items-center gap-1 pt-4 font-display text-sm font-semibold tracking-[0.14em] text-gold-700 uppercase transition group-hover:text-olive-800" aria-hidden="true">
+            Ler notícia @svg('heroicon-m-arrow-right', 'size-4 transition group-hover:translate-x-1')
+        </span>
     </div>
 </article>
