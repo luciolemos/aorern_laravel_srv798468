@@ -1,7 +1,7 @@
 {{-- Galeria: álbuns do ano mais recente para o mais antigo, em "Turmas do NPOR" e "Eventos e acervo",
      com busca e filtros por ano e por grupo (resources/js/app.js, data-link-list). --}}
 <x-layouts.site title="Galeria">
-    <x-page-header title="Galeria" kicker="Memória" :crumbs="['Galeria' => null]" lead="Registros das solenidades, encontros e atividades da AORE/RN." />
+    <x-page-header title="Galeria" kicker="Memória" :crumbs="['Galeria' => null]" lead="Fotos das solenidades, encontros de turma, confraternizações, atividades esportivas e demais eventos da AORE/RN e de seus associados." />
 
     <section class="container-site mt-10">
         @if ($albums->isEmpty())
