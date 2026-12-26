@@ -29,7 +29,7 @@ class AuditLog extends Model
         'associados' => ['label' => 'Associados, filiações, carteirinhas e anuidades', 'actions' => ['member.', 'membership_application.', 'digital_card.', 'annual_fee_payment.', 'report.']],
         'diretoria' => ['label' => 'Diretoria', 'actions' => ['board_term.', 'board_position.', 'board_membership.']],
         'noticias' => ['label' => 'Notícias', 'actions' => ['post.', 'post_category.']],
-        'memoria' => ['label' => 'Memória e Estatuto', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'document.', 'document_folder.', 'statute_version.']],
+        'memoria' => ['label' => 'Memória e Estatuto', 'actions' => ['gallery_album.', 'gallery_photo.', 'npor_class.', 'song.', 'document.', 'document_folder.', 'statute_version.']],
         'site' => ['label' => 'Site e contato', 'actions' => ['contact_message.', 'useful_link.', 'link_group.', 'sponsor.']],
         'contas' => ['label' => 'Usuários e perfis', 'actions' => ['user.']],
     ];
@@ -53,6 +53,7 @@ class AuditLog extends Model
         'document' => 'documento',
         'document_folder' => 'pasta de documentos',
         'npor_class' => 'turma do NPOR',
+        'song' => 'hino ou canção',
         'sponsor' => 'patrocinador',
         'useful_link' => 'link útil',
         'link_group' => 'grupo de links',
@@ -118,6 +119,7 @@ class AuditLog extends Model
         'revoked_at' => 'revogada em', 'revoke_reason' => 'motivo da revogação', 'read_at' => 'lida', 'user_id' => 'conta',
         'reply_body' => 'resposta', 'replied_at' => 'respondida em', 'replied_by' => 'respondida por',
         'url' => 'endereço', 'link_group_id' => 'grupo',
+        'lyrics' => 'letra', 'lyrics_by' => 'autor da letra', 'music_by' => 'autor da música', 'audio' => 'áudio', 'audio_credit' => 'crédito da gravação', 'video_url' => 'vídeo', 'source' => 'fonte', 'sort' => 'ordem',
         'document_folder_id' => 'pasta', 'visibility' => 'visibilidade',
         'approved_on' => 'aprovação', 'registered_on' => 'registro', 'registry' => 'cartório', 'document_id' => 'PDF registrado', 'change_summary' => 'o que mudou',
     ];

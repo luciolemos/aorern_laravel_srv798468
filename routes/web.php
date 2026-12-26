@@ -28,6 +28,9 @@ Route::get('/noticias/{slug}', [Site\NewsController::class, 'show'])->name('news
 Route::get('/galeria', [Site\GalleryController::class, 'index'])->name('gallery.index');
 Route::get('/galeria/{album:slug}', [Site\GalleryController::class, 'show'])->name('gallery.show');
 
+Route::get('/hinos-e-cancoes', [Site\SongController::class, 'index'])->name('institutional.songs');
+Route::get('/hinos-e-cancoes/{song}', [Site\SongController::class, 'show'])->name('institutional.songs.show');
+Route::get('/hinos-e-cancoes/{song}/imprimir', [Site\SongController::class, 'print'])->name('institutional.songs.print');
 Route::get('/institucional', [Site\InstitutionalController::class, 'index'])->name('institutional.index');
 Route::get('/institucional/documentos', [Site\InstitutionalController::class, 'documents'])->name('institutional.documents');
 Route::get('/institucional/estatuto', [Site\InstitutionalController::class, 'statute'])->name('institutional.statute');
