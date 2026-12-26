@@ -27,6 +27,10 @@ class SitemapController extends Controller
         if (\App\Support\InstitutionalMenu::hasStatute()) {
             $urls[] = ['loc' => route('institutional.statute'), 'priority' => '0.6'];
         }
+        $urls[] = ['loc' => route('institutional.songs'), 'priority' => '0.6'];
+        foreach (\App\Models\Song::published()->get(['slug', 'updated_at']) as $song) {
+            $urls[] = ['loc' => route('institutional.songs.show', $song), 'lastmod' => $song->updated_at, 'priority' => '0.5'];
+        }
         foreach (InstitutionalMenu::pages()->keys() as $slug) {
             $urls[] = ['loc' => InstitutionalMenu::url($slug), 'priority' => '0.6'];
         }
