@@ -1,10 +1,10 @@
 {{-- Hinos e canções: lista única, hinos primeiro, com filtro por grupo e busca por título, autor ou trecho da letra
      (SongController::index; filtro em resources/js/app.js, data-link-list; ?grupo= no endereço). --}}
-<x-layouts.site title="Hinos e canções" description="Hinos nacionais e canções militares, com letra e áudio, reunidos pela AORE/RN.">
+<x-layouts.site title="Hinos e canções" description="Hinos e canções militares, com letra e áudio, reunidos pela AORE/RN.">
     <x-page-header title="Hinos e canções" kicker="Símbolos" :crumbs="['Institucional' => route('institutional.index'), 'Hinos e canções' => null]"
-        lead="Hinos nacionais e canções militares, com a letra e, quando houver, o áudio para ouvir e acompanhar." />
+        lead="Hinos e canções militares, com a letra e, quando houver, o áudio para ouvir e acompanhar." />
 
-    <section class="container-site mt-10 max-w-4xl">
+    <section class="container-site mt-10">
         @if ($songs->isEmpty())
             <p class="py-16 text-center text-stone-500">Em breve.</p>
         @else
