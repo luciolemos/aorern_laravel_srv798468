@@ -5,7 +5,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-olive-950 via-olive-950/90 to-olive-900/40"></div>
         <div class="bg-topo pointer-events-none absolute inset-0"></div>
         <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
-        <div class="container-site relative grid items-center gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:py-28">
+        <div class="container-site relative grid items-center gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-start lg:pt-12 lg:pb-24">
             <div>
                 <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// Natal · Rio Grande do Norte · Fundada em 1993</p>
                 <h1 class="stencil mt-5 text-5xl leading-[1.02] sm:text-7xl">
@@ -20,9 +20,21 @@
                     <a href="{{ route('about') }}" class="btn-ghost-light px-6 py-3 text-base">@svg('heroicon-o-map', 'size-5') Conheça a associação</a>
                 </div>
             </div>
-            {{-- Ficha de identificação (dossiê). --}}
+            {{-- Ficha de identificação (dossiê). No computador, na primeira visita da sessão, ela "se digita"
+                 (data-typewriter; resources/js/app.js e .tw-* em app.css). O script em linha logo abaixo arma o
+                 efeito antes da pintura, para a ficha pronta não piscar antes de sumir. --}}
             <div class="hidden justify-end lg:flex">
-                <figure class="relative w-full max-w-lg">
+                <figure class="relative w-full max-w-lg" data-typewriter>
+                    <script>
+                        (() => {
+                            const fig = document.currentScript.parentElement;
+                            try {
+                                if (matchMedia('(min-width: 1024px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ficha-digitada')) {
+                                    fig.classList.add('tw-armed');
+                                }
+                            } catch (e) {}
+                        })();
+                    </script>
                     <div class="relative overflow-hidden bg-olive-950/80 px-9 pt-7 pb-8 shadow-2xl ring-1 ring-gold-500/30 backdrop-blur-sm">
                         <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
                         <span class="absolute top-0 left-0 size-6 border-t-2 border-l-2 border-gold-500"></span>
@@ -31,14 +43,14 @@
                         <span class="absolute right-0 bottom-0 size-6 border-r-2 border-b-2 border-gold-500"></span>
 
                         <div class="relative">
-                            <div class="flex items-center justify-between border-b border-gold-500/25 pb-3 font-mono text-[0.65rem] tracking-[0.2em] text-sand-300 uppercase">
+                            <div data-tw="fade" class="flex items-center justify-between border-b border-gold-500/25 pb-3 font-mono text-[0.65rem] tracking-[0.2em] text-sand-300 uppercase">
                                 <span class="flex items-center gap-2"><span class="size-1.5 animate-pulse rounded-full bg-gold-500"></span> Ficha de identificação</span>
                                 <span>Nº 001/RN</span>
                             </div>
 
-                            <p class="stencil mt-6 text-6xl leading-none text-white">AORE/RN</p>
-                            <p class="stencil mt-2 text-2xl text-gold-400">Fundada em 1993</p>
-                            <div class="gold-rule mt-5"></div>
+                            <p data-tw="glitch" class="stencil mt-6 text-6xl leading-none text-white">AORE/RN</p>
+                            <p data-tw="glitch" class="stencil mt-2 text-2xl text-gold-400">Fundada em 1993</p>
+                            <div data-tw="line" class="gold-rule mt-5"></div>
 
                             <dl class="mt-6 space-y-3 font-mono text-sm uppercase">
                                 @foreach ([
@@ -51,9 +63,9 @@
                                     'Coord' => "05°47'S 035°12'W",
                                 ] as $label => $value)
                                     <div class="flex items-baseline gap-3">
-                                        <dt class="tracking-[0.2em] text-sand-300">{{ $label }}</dt>
-                                        <span class="flex-1 translate-y-[-0.2rem] border-b border-dotted border-sand-300/40" aria-hidden="true"></span>
-                                        <dd class="tracking-wider text-white">
+                                        <dt data-tw="type" class="tracking-[0.2em] text-sand-300">{{ $label }}</dt>
+                                        <span data-tw="line" class="flex-1 translate-y-[-0.2rem] border-b border-dotted border-sand-300/40" aria-hidden="true"></span>
+                                        <dd data-tw="type" class="tracking-wider text-white">
                                             @if ($label === 'Filiação')
                                                 <a href="{{ \App\Support\InstitutionalMenu::url('cnor') }}" class="underline decoration-gold-500/60 underline-offset-4 hover:text-gold-300" title="{{ config('site.affiliation.name') }}">{{ $value }}</a>
                                             @else
@@ -64,7 +76,7 @@
                                 @endforeach
                             </dl>
 
-                            <p class="mt-8 font-mono text-[0.6rem] leading-relaxed tracking-[0.25em] text-sand-300/60 uppercase">
+                            <p data-tw="type" class="mt-8 font-mono text-[0.6rem] leading-relaxed tracking-[0.25em] text-sand-300/60 uppercase">
                                 AORE-RN // 1993 // R-2<br>Classificação: ostensivo
                             </p>
                         </div>
