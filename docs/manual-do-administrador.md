@@ -147,6 +147,8 @@ Busque por nome, nome de guerra, CPF, e-mail ou matrícula. Os filtros permitem 
 
 Use **Novo associado** para incluir quem já era sócio antes do site, por exemplo.
 
+**Ficha cadastral em papel.** Quando for colher os dados pessoalmente (num evento, na sede ou com quem não usa internet), clique em **Imprimir ficha cadastral**, no alto da lista de associados ou da tela de novo associado. Abre uma ficha A4 em branco, de uma página, com os mesmos campos do formulário de filiação do site: dados pessoais, endereço, formação no NPOR, documentos entregues, ciência da anuidade, declaração e assinatura. No pé há um quadro **Uso da secretaria** (quem recebeu, quem cadastrou no painel e a matrícula). O associado preenche e assina, e a secretaria lança os dados aqui em **Novo associado**. Guarde a ficha assinada: ela vale como o aceite do estatuto e da política de privacidade. A senha não vai na ficha; o acesso ao site é criado depois, com **Criar acesso** (seção 5.5).
+
 **Matrícula: nunca é digitada.** O sistema a gera do **ano do NPOR** e do **número de aluno** (ex.: 2010 e 10 → **2010-10**), e o formulário mostra a matrícula que vai sair enquanto você preenche. O número de aluno aceita só dígitos (até 3). Se a matrícula já existir, ganha um sufixo (2010-10/2).
 
 **Corrigir ano ou número depois do cadastro:** corrija e salve. A matrícula é **refeita automaticamente** (ex.: ano 1987 corrigido para 2010 → 1987-09 vira **2010-09**) e um aviso mostra a troca. A carteirinha já emitida guarda a matrícula antiga: emita uma nova em seguida (seção 5.6). O botão **Refazer matrícula**, no alto da ficha, continua lá para algum cadastro antigo que ainda esteja com a matrícula desatualizada.

@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\Members\Pages;
 
 use App\Filament\Resources\Members\MemberResource;
+use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Resources\Pages\ListRecords;
 
 class ListMembers extends ListRecords
@@ -12,6 +14,11 @@ class ListMembers extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()];
+        return [
+            Action::make('memberForm')->label('Imprimir ficha cadastral')->icon(Heroicon::OutlinedPrinter)->color('gray')
+                ->tooltip('Ficha em branco para colher os dados à mão e depois cadastrar aqui')
+                ->url(route('panel.member-form'), shouldOpenInNewTab: true),
+            CreateAction::make(),
+        ];
     }
 }
