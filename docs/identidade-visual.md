@@ -179,6 +179,7 @@ Etiquetas no formato `// 01 · NOME DA SEÇÃO`, em fonte mono dourada. Dão o t
 - **Ícones de mira e mapa** nos botões principais do início: "Quero me filiar" e "Conheça a associação".
 - **Insígnias de posto na Diretoria:** ao lado da foto de cada membro, a platina do posto, do Aspirante ao Coronel, na disposição oficial do Exército: estrelas com o Cruzeiro do Sul, e estrelas compostas (com resplendor dourado) para os oficiais superiores. Generais e praças não têm platina. Componente `<x-insignia :rank="..."/>`.
 - **Datas militares:** no início, as quatro próximas datas comemorativas (Dia do Exército, dias das Armas e Serviços com seus patronos, Soldado, Reservista e datas cívicas como a Proclamação da República), com o dia em stencil e a contagem regressiva `D-123`; no próprio dia aparece "HOJE" em dourado.
+- **Teletipo (efeito de digitação):** no computador, a ficha de identificação do início se preenche letra a letra, com cursor dourado (`data-typewriter`, `.tw-*` em `app.css`). Só num destaque curto, no máximo um por página; uma vez por visita, em até 4 segundos, e o clique completa na hora. Nunca em textos longos, títulos de seção ou conteúdo que precisa ser lido logo. O texto real fica na página desde o início (Google e leitores de tela) e, com "reduzir animações", aparece pronto.
 - **Página 404 tática:** "Fora da área de operações", com a carta de fundo e o botão "Retornar à base".
 
 ### Cantos

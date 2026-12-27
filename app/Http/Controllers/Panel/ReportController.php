@@ -172,6 +172,14 @@ class ReportController extends Controller
         return ['data da assembleia' => $roll->date->format('d/m/Y'), 'eleição' => $roll->election ? 'sim' : 'não', 'com direito a voto' => $roll->voters->count()];
     }
 
+    /** Ficha cadastral em branco, para a secretaria colher os dados à mão (toda a equipe do painel). */
+    public function memberForm(): View
+    {
+        $this->authorizeStaff();
+
+        return view('print.ficha-cadastral');
+    }
+
     private function authorizeStaff(): void
     {
         $user = auth()->user();

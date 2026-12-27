@@ -324,6 +324,20 @@
                         <x-icon.mira class="mt-4 size-12 text-olive-800 transition group-hover:text-gold-600" stroke-width="1.4" />
                         <p class="mt-4 text-sm text-stone-600">Passe o mouse: as cantoneiras avançam e ficam douradas, como um retículo travando.</p>
                     </div>
+                    <div class="card grid gap-6 p-6 sm:col-span-2 lg:col-span-4 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+                        <div>
+                            <p class="font-mono text-xs tracking-[0.2em] text-stone-500 uppercase">Teletipo · efeito de digitação</p>
+                            <div class="mt-4 bg-olive-950 px-5 py-4 font-mono text-sm tracking-wider text-white uppercase" aria-hidden="true">
+                                <span class="text-sand-300">Quadro</span> <span class="text-sand-300/50">····</span> Oficiais R/<span class="tw-cursor"></span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-stone-600">
+                            A ficha de identificação do início se preenche letra a letra, com o cursor dourado no fim, como um terminal.
+                            <strong>Use só num destaque curto</strong>, no máximo um por página: uma vez por visita, em até 4 segundos, e um clique completa na hora.
+                            <strong>Nunca</strong> em textos longos, títulos de seção ou no que a pessoa precisa ler logo. O texto real fica na página desde o início,
+                            para o Google e os leitores de tela, e quem pediu ao sistema para reduzir animações vê tudo pronto.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
