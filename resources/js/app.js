@@ -761,6 +761,7 @@ document.querySelectorAll('[data-typewriter].tw-armed').forEach((fig) => {
         fig.querySelectorAll('.tw-ghost').forEach((ghost) => ghost.remove());
         cursor.remove();
         try { sessionStorage.setItem('ficha-digitada', '1'); } catch (e) { /* navegação privada */ }
+        document.dispatchEvent(new CustomEvent('ficha:pronta'));
     };
 
     const type = async (part, speed) => {
@@ -806,4 +807,15 @@ document.querySelectorAll('[data-typewriter].tw-armed').forEach((fig) => {
         }
         finish();
     })();
+});
+
+// PCot 62 da página inicial (data-radar): os anéis do pulso de radar começam quando a ficha termina de se digitar
+// (ou logo, se ela já veio pronta). Com "reduzir animações", o CSS deixa só o ponto e a cota.
+document.querySelectorAll('[data-radar]').forEach((radar) => {
+    const start = () => setTimeout(() => radar.classList.add('is-on'), 400);
+    if (document.querySelector('[data-typewriter].tw-armed')) {
+        document.addEventListener('ficha:pronta', start, { once: true });
+    } else {
+        start();
+    }
 });

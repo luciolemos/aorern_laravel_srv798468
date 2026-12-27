@@ -450,3 +450,32 @@
 @media (prefers-reduced-motion: reduce) {
     .tw-armed [data-tw] { color: inherit; opacity: 1; transform: none; animation: none; }
 }
+
+/* PCot 62 com pulso de radar sobre a carta da página inicial (data-radar). O ponto e a cota ficam fixos; três
+   anéis finos se abrem devagar a partir dele. Discreto: dourado transparente, atrás do texto. */
+.radar { width: 0; height: 0; }
+.radar-dot {
+    position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 9999px;
+    background: var(--color-gold-400); box-shadow: 0 0 0 3px rgb(223 189 79 / 0.18);
+}
+.radar-label {
+    position: absolute; right: 9px; top: -15px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgb(236 212 134 / 0.75);
+}
+.radar-rings { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; overflow: visible; }
+.radar-rings circle {
+    fill: none; stroke: rgb(223 189 79 / 0.6); stroke-width: 1; vector-effect: non-scaling-stroke;
+    transform-box: view-box; transform-origin: center; opacity: 0; transform: scale(0.02);
+}
+.radar.is-on .radar-rings circle { animation: radar-ping 6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
+.radar.is-on .radar-rings circle:nth-child(2) { animation-delay: 2s; }
+.radar.is-on .radar-rings circle:nth-child(3) { animation-delay: 4s; }
+@keyframes radar-ping {
+    0% { transform: scale(0.02); opacity: 0; }
+    8% { opacity: 0.7; }
+    100% { transform: scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .radar.is-on .radar-rings circle { animation: none; }
+}
