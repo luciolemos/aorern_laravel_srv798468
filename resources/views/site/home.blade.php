@@ -11,7 +11,7 @@
         {{-- PCot 62 com pulso de radar (computador): o ponto onde era feito o exercício de defensiva do NPOR.
              Os anéis começam depois que a ficha termina de se digitar (data-radar; resources/js/app.js). --}}
         <div class="radar pointer-events-none absolute hidden lg:block" style="left: 52.1%; top: 30.4%" data-radar aria-hidden="true">
-            <svg class="radar-rings" viewBox="-260 -260 520 520"><circle r="259" /><circle r="259" /><circle r="259" /></svg>
+            <svg class="radar-rings" viewBox="-150 -150 300 300"><circle r="149" /><circle r="149" /><circle r="149" /></svg>
             <span class="radar-dot"></span>
             <span class="radar-label">PCot 62</span>
         </div>
