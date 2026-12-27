@@ -16,6 +16,8 @@ use Filament\Schemas\Components\Utilities\Set;
 use App\Support\Cpf;
 use App\Support\Phone;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Placeholder;
@@ -58,6 +60,19 @@ class MemberResource extends Resource
     protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    /** "Imprimir ficha cadastral": fichas em branco para a secretaria colher os dados à mão (efetivo e honorário). */
+    public static function printFormsAction(): ActionGroup
+    {
+        return ActionGroup::make([
+            Action::make('memberForm')->label('Sócio efetivo')->icon(Heroicon::OutlinedDocumentText)
+                ->tooltip('Formados pelo NPOR do 16º BI Mtz: os mesmos campos do formulário de filiação')
+                ->url(route('panel.member-form'), shouldOpenInNewTab: true),
+            Action::make('honoraryMemberForm')->label('Sócio honorário')->icon(Heroicon::OutlinedStar)
+                ->tooltip('Honorários natos pelo cargo ou aprovados em assembleia (Estatuto, Art. 8)')
+                ->url(route('panel.member-form.honorary'), shouldOpenInNewTab: true),
+        ])->label('Imprimir ficha cadastral')->icon(Heroicon::OutlinedPrinter)->color('gray')->button();
+    }
 
     public static function getGloballySearchableAttributes(): array
     {
