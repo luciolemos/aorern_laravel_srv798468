@@ -463,19 +463,26 @@
     font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
     color: rgb(236 212 134 / 0.75);
 }
-.radar-rings { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; overflow: visible; }
+.radar-rings { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; overflow: visible; }
 .radar-rings circle {
-    fill: none; stroke: rgb(223 189 79 / 0.6); stroke-width: 1; vector-effect: non-scaling-stroke;
-    transform-box: view-box; transform-origin: center; opacity: 0; transform: scale(0.02);
+    fill: none; stroke: rgb(223 189 79 / 0.75); stroke-width: 1; vector-effect: non-scaling-stroke;
+    transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(0.03);
 }
-.radar.is-on .radar-rings circle { animation: radar-ping 6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
-.radar.is-on .radar-rings circle:nth-child(2) { animation-delay: 2s; }
-.radar.is-on .radar-rings circle:nth-child(3) { animation-delay: 4s; }
+/* Cada anel nasce forte no ponto e vai se apagando ao crescer (ritmo quase constante, para ver a saída). */
+.radar.is-on .radar-rings circle { animation: radar-ping 4.5s cubic-bezier(0.3, 0.3, 0.6, 1) infinite; }
+.radar.is-on .radar-rings circle:nth-child(2) { animation-delay: 1.5s; }
+.radar.is-on .radar-rings circle:nth-child(3) { animation-delay: 3s; }
+.radar.is-on .radar-dot { animation: radar-dot 1.5s ease-out infinite; }
 @keyframes radar-ping {
-    0% { transform: scale(0.02); opacity: 0; }
-    8% { opacity: 0.7; }
+    0% { transform: scale(0.03); opacity: 0.95; }
+    60% { opacity: 0.35; }
     100% { transform: scale(1); opacity: 0; }
 }
+@keyframes radar-dot {
+    0% { box-shadow: 0 0 0 0 rgb(223 189 79 / 0.7); background: var(--color-gold-300); }
+    40% { box-shadow: 0 0 0 7px rgb(223 189 79 / 0); background: var(--color-gold-400); }
+    100% { box-shadow: 0 0 0 3px rgb(223 189 79 / 0.18); }
+}
 @media (prefers-reduced-motion: reduce) {
-    .radar.is-on .radar-rings circle { animation: none; }
+    .radar.is-on .radar-rings circle, .radar.is-on .radar-dot { animation: none; }
 }
