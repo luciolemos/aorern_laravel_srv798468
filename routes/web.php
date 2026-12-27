@@ -86,6 +86,7 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('index')->name('panel.application-document');
     Route::get('/painel-arquivos/anuidade/{payment}', FeeReceiptController::class)->name('panel.fee-receipt');
     Route::get('/painel-arquivos/arrecadacao.csv', FeeReportCsvController::class)->name('panel.fee-report.csv');
+    Route::get('/painel-arquivos/ficha-cadastral', [ReportController::class, 'memberForm'])->name('panel.member-form');
     Route::get('/painel-arquivos/relatorios/quadro-de-associados', [ReportController::class, 'board'])->name('panel.reports.board');
     Route::get('/painel-arquivos/relatorios/aniversariantes', [ReportController::class, 'birthdays'])->name('panel.reports.birthdays');
     Route::get('/painel-arquivos/relatorios/filiacoes.csv', [ReportController::class, 'applicationsCsv'])->name('panel.reports.applications.csv');
