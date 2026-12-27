@@ -172,12 +172,20 @@ class ReportController extends Controller
         return ['data da assembleia' => $roll->date->format('d/m/Y'), 'eleição' => $roll->election ? 'sim' : 'não', 'com direito a voto' => $roll->voters->count()];
     }
 
-    /** Ficha cadastral em branco, para a secretaria colher os dados à mão (toda a equipe do painel). */
+    /** Fichas cadastrais em branco, para a secretaria colher os dados à mão (toda a equipe do painel). */
     public function memberForm(): View
     {
         $this->authorizeStaff();
 
         return view('print.ficha-cadastral');
+    }
+
+    /** Sócio honorário (Estatuto, Art. 8): fundamento nato ou por assembleia, sem dados do NPOR. */
+    public function honoraryMemberForm(): View
+    {
+        $this->authorizeStaff();
+
+        return view('print.ficha-cadastral-honorario');
     }
 
     private function authorizeStaff(): void
