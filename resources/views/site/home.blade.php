@@ -3,8 +3,18 @@
     <section class="relative overflow-hidden bg-olive-950 text-white">
         <img src="{{ asset('images/om-1600.webp') }}" alt="" class="absolute inset-0 size-full object-cover opacity-30 grayscale-[60%] sepia-[25%]" fetchpriority="high">
         <div class="absolute inset-0 bg-gradient-to-r from-olive-950 via-olive-950/90 to-olive-900/40"></div>
-        <div class="bg-topo pointer-events-none absolute inset-0"></div>
+        {{-- Carta de Muriú alinhada pelo PCot 62: com background-position igual à posição do ponto na carta (em %),
+             o ponto cai no mesmo % da seção em qualquer tela. O ponto é um topo real de ~61 m (relevo SRTM), em
+             -5.5576, -35.2723: tools/carta-topografica/muriu. --}}
+        <div class="bg-topo pointer-events-none absolute inset-0 lg:[background-position:52.1%_30.4%]"></div>
         <div class="bg-tactical-grid pointer-events-none absolute inset-0"></div>
+        {{-- PCot 62 com pulso de radar (computador): o ponto onde era feito o exercício de defensiva do NPOR.
+             Os anéis começam depois que a ficha termina de se digitar (data-radar; resources/js/app.js). --}}
+        <div class="radar pointer-events-none absolute hidden lg:block" style="left: 52.1%; top: 30.4%" data-radar aria-hidden="true">
+            <svg class="radar-rings" viewBox="-260 -260 520 520"><circle r="259" /><circle r="259" /><circle r="259" /></svg>
+            <span class="radar-dot"></span>
+            <span class="radar-label">PCot 62</span>
+        </div>
         <div class="container-site relative grid items-center gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-start lg:pt-12 lg:pb-24">
             <div>
                 <p class="font-mono text-xs tracking-[0.3em] text-gold-400 uppercase">// Natal · Rio Grande do Norte · Fundada em 1993</p>
